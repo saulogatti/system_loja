@@ -453,12 +453,6 @@ abstract class AppLocalizations {
   /// **'Dados da empresa emitente salvos com sucesso.'**
   String get issuerSavedSuccess;
 
-  /// Aviso de erro ao salvar a empresa emitente.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao salvar dados da empresa emitente: {message}'**
-  String issuerSaveError(String message);
-
   /// Título da seção de chave de acesso.
   ///
   /// In pt, this message translates to:
@@ -2134,18 +2128,6 @@ abstract class AppLocalizations {
   /// **'{price} - Estoque: {stock}'**
   String salesProductSubtitle(String price, int stock);
 
-  /// Erro ao carregar a lista de notas, seguido do detalhe do sistema.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar notas fiscais! {message}'**
-  String salesLoadInvoicesError(String message);
-
-  /// Erro ao carregar os produtos, seguido do detalhe do sistema.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar produtos! {message}'**
-  String salesLoadProductsError(String message);
-
   /// Aviso de nota fiscal cadastrada.
   ///
   /// In pt, this message translates to:
@@ -3065,30 +3047,6 @@ abstract class AppLocalizations {
   /// **'Funcionalidade não implementada: {name}'**
   String productsFindNotImplemented(String name);
 
-  /// Falha ao carregar categorias na tela de relatórios.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar categorias: {detail}'**
-  String reportsLoadCategoriesError(String detail);
-
-  /// Falha ao carregar notas de entrada nos relatórios.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar notas de entrada: {detail}'**
-  String reportsLoadEntryInvoicesError(String detail);
-
-  /// Falha ao carregar notas de saída nos relatórios.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar notas de saída: {detail}'**
-  String reportsLoadExitInvoicesError(String detail);
-
-  /// Falha ao carregar produtos nos relatórios.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar produtos: {detail}'**
-  String reportsLoadProductsError(String detail);
-
   /// Aviso ao adicionar item de saída acima do estoque.
   ///
   /// In pt, this message translates to:
@@ -3100,24 +3058,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Erro: Adicione pelo menos um item!'**
   String get salesAddAtLeastOneItem;
-
-  /// Erro ao carregar os clientes, seguido do detalhe do sistema.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar clientes: {detail}'**
-  String salesLoadCustomersError(String detail);
-
-  /// Erro ao carregar as vendas, seguido do detalhe do sistema.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar vendas: {detail}'**
-  String salesLoadSalesError(String detail);
-
-  /// Erro ao carregar as empresas, seguido do detalhe do sistema.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar empresas: {detail}'**
-  String salesLoadCompaniesError(String detail);
 
   /// Erro ao salvar a configuração sem nenhum tipo de pagamento.
   ///

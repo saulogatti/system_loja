@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/system_config/system_user_data.dart';
 import 'package:system_loja/screens/home/bloc/home_bloc.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 
 /// Tela de configuração da empresa emitente.
@@ -48,10 +49,10 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
             message: context.l10n.issuerSavedSuccess,
             tone: LumenStatusTone.success,
           );
-        case HomeError(:final message):
+        case HomeError(:final error):
           showLumenSnackBar(
             context: context,
-            message: context.l10n.issuerSaveError(message),
+            message: error.text(context.l10n),
             tone: LumenStatusTone.danger,
           );
         case HomeInitial() || HomeLoading():

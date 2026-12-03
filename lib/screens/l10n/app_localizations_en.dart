@@ -200,11 +200,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get issuerSavedSuccess => 'Issuing company data saved successfully.';
 
   @override
-  String issuerSaveError(String message) {
-    return 'Error saving issuing company data: $message';
-  }
-
-  @override
   String get issuerAccessTitle => 'System Access';
 
   @override
@@ -1143,16 +1138,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String salesLoadInvoicesError(String message) {
-    return 'Error loading invoices! $message';
-  }
-
-  @override
-  String salesLoadProductsError(String message) {
-    return 'Error loading products! $message';
-  }
-
-  @override
   String salesSavedSuccess(String number) {
     return 'Invoice \"$number\" registered successfully!';
   }
@@ -1747,47 +1732,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String reportsLoadCategoriesError(String detail) {
-    return 'Error loading categories: $detail';
-  }
-
-  @override
-  String reportsLoadEntryInvoicesError(String detail) {
-    return 'Error loading entry invoices: $detail';
-  }
-
-  @override
-  String reportsLoadExitInvoicesError(String detail) {
-    return 'Error loading exit invoices: $detail';
-  }
-
-  @override
-  String reportsLoadProductsError(String detail) {
-    return 'Error loading products: $detail';
-  }
-
-  @override
   String salesInsufficientStock(int available) {
     return 'Insufficient stock! Available: $available';
   }
 
   @override
   String get salesAddAtLeastOneItem => 'Error: Add at least one item!';
-
-  @override
-  String salesLoadCustomersError(String detail) {
-    return 'Error loading customers: $detail';
-  }
-
-  @override
-  String salesLoadSalesError(String detail) {
-    return 'Error loading sales: $detail';
-  }
-
-  @override
-  String salesLoadCompaniesError(String detail) {
-    return 'Error loading companies: $detail';
-  }
 
   @override
   String get systemConfigSelectPaymentMethod => 'Select at least one payment type.';

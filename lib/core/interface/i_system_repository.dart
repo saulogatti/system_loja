@@ -1,5 +1,7 @@
-import 'package:system_loja/core/interface/i_configuration_repository.dart' show IConfigurationRepository;
+import 'package:system_loja/core/interface/i_configuration_repository.dart'
+    show IConfigurationRepository;
 import 'package:system_loja/core/models/system_config/system_configuration.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 /// Contrato de configuração técnica do sistema (não preferências de UI).
@@ -18,7 +20,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// final resultado = await repository.getSystemConfiguration();
 /// resultado.when(
 ///   onSuccess: (config) => print(config.id),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -27,13 +29,13 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// - [IConfigurationRepository] — preferências do usuário
 abstract interface class ISystemRepository {
   /// Remove dados de negócio e devolve a configuração atual.
-  Future<ResultStatus<SystemConfiguration, String>> clearAllData();
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> clearAllData();
 
   /// Remove logs antigos conforme a política de retenção.
-  Future<ResultStatus<SystemConfiguration, String>> clearOldLogs();
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> clearOldLogs();
 
   /// Exporta a configuração técnica como DTO JSON.
-  Future<ResultStatus<SystemConfiguration, String>> exportConfigurationToJson();
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> exportConfigurationToJson();
 
   /// Retorna as configurações atuais do sistema.
   ///
@@ -41,19 +43,19 @@ abstract interface class ISystemRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com [SystemConfiguration]
-  Future<ResultStatus<SystemConfiguration, String>> getSystemConfiguration();
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> getSystemConfiguration();
 
   /// Importa configuração a partir de JSON e persiste.
   ///
   /// Faz parse, valida, normaliza e salva.
-  /// Em caso de falha, retorna [ResultStatus.error] com mensagem amigável.
-  Future<ResultStatus<SystemConfiguration, String>> importConfigurationFromJson();
+  /// Em caso de falha, retorna [ResultStatus.error] com um [RepositoryError].
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> importConfigurationFromJson();
 
   /// Redefine as configurações do sistema para os valores padrão.
   ///
   /// Sobrescreve a configuração existente com os valores padrão do sistema
   /// e persiste o resultado.
-  Future<ResultStatus<SystemConfiguration, String>> resetToDefaultConfiguration();
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> resetToDefaultConfiguration();
 
   /// Salva as configurações do sistema.
   ///
@@ -61,5 +63,7 @@ abstract interface class ISystemRepository {
   ///
   /// Parâmetros:
   /// - [data]: Objeto SystemConfiguration com as configurações a serem salvas
-  Future<ResultStatus<SystemConfiguration, String>> saveSystemConfiguration(SystemConfiguration data);
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> saveSystemConfiguration(
+    SystemConfiguration data,
+  );
 }

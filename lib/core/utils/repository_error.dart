@@ -95,6 +95,17 @@ enum ConfigurationIssue {
 /// detalhe. Nos demais casos a exceção fica só no `reportError`.
 ///
 /// [toString] devolve uma descrição técnica em inglês, para log e testes.
+///
+/// **Convenção do projeto**
+/// - Repositórios (`lib/domain/repository/`): usam `try/catch` em torno de
+///   I/O, Drift e parse; **não** propagam exceção para BLoC/Cubit; retornam
+///   `ResultStatus.error` com um [RepositoryError] (por
+///   [RepositoryError.fromException] quando há exceção capturada).
+/// - Apresentação (`lib/screens/`): **não** envolve chamadas ao repositório
+///   em `try/catch`; usa `when` ou `switch` em `ResultStatus` e guarda o
+///   [RepositoryError] no estado, sem montar frase.
+/// - `try/catch` na UI fica reservado a operações locais (ex.: seletor de
+///   arquivo, escrita em arquivo) que não passam pelo contrato do repositório.
 @immutable
 sealed class RepositoryError {
   const RepositoryError();

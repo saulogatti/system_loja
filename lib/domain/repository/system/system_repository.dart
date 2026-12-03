@@ -7,7 +7,7 @@ import 'package:system_loja/core/models/system_config/report_configuration.dart'
 import 'package:system_loja/core/models/system_config/system_configuration.dart';
 import 'package:system_loja/core/models/system_config/system_user_data.dart';
 import 'package:system_loja/core/services/selector_file_service.dart';
-import 'package:system_loja/core/utils/repository_error_mapper.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/converter/system_configuration_codec.dart';
 import 'package:system_loja/data/database/dao/system_dao.dart';
@@ -20,7 +20,7 @@ import 'package:system_loja/data/database/dao/system_dao.dart';
 /// Persiste e recupera [SystemConfiguration] via [SystemDao], incluindo
 /// métodos de pagamento, unidades de medida e dados do usuário do sistema.
 /// Todos os erros são capturados internamente e devolvidos como
-/// [ResultStatus.error] com mensagem amigável.
+/// [ResultStatus.error] com um [RepositoryError].
 ///
 /// Resolver com `appInjection.get<ISystemRepository>()`.
 ///
@@ -29,7 +29,7 @@ import 'package:system_loja/data/database/dao/system_dao.dart';
 /// final resultado = await repository.getSystemConfiguration();
 /// resultado.when(
 ///   onSuccess: (config) => print(config.id),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -42,36 +42,35 @@ class SystemRepository implements ISystemRepository {
   final ILogRepository _logRepository;
 
   @override
-  Future<ResultStatus<SystemConfiguration, String>> clearAllData() async {
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> clearAllData() async {
     try {
       await _systemDao.deleteSystemConfiguration();
       return ResultStatus.success(_createDefaultConfiguration());
     } catch (e) {
       return ResultStatus.error(
-        mensagemErroRepositorio(e, contexto: 'Falha ao limpar dados do sistema'),
+        RepositoryError.fromException(e, operation: RepositoryOperation.clearData),
       );
     }
   }
 
   @override
-  Future<ResultStatus<SystemConfiguration, String>> clearOldLogs() async {
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> clearOldLogs() async {
     try {
       final cutoffDate = DateTime.now().subtract(const Duration(days: 90));
       final result = await _logRepository.clearOldLogs(cutoffDate);
       if (result.hasError) {
-        // Ponte: o PR final troca a String por RepositoryError.
-        return ResultStatus.error('${result.asError}');
+        return ResultStatus.error(result.asError);
       }
       return ResultStatus.success(_createDefaultConfiguration());
     } catch (e) {
       return ResultStatus.error(
-        mensagemErroRepositorio(e, contexto: 'Falha ao limpar logs antigos'),
+        RepositoryError.fromException(e, operation: RepositoryOperation.clearOldLogs),
       );
     }
   }
 
   @override
-  Future<ResultStatus<SystemConfiguration, String>> exportConfigurationToJson() async {
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> exportConfigurationToJson() async {
     try {
       final systemConfiguration = await getSystemConfiguration();
       if (systemConfiguration.hasError) {
@@ -81,16 +80,13 @@ class SystemRepository implements ISystemRepository {
       return ResultStatus.success(systemConfiguration.asSuccess);
     } catch (e) {
       return ResultStatus.error(
-        mensagemErroRepositorio(
-          e,
-          contexto: 'Falha ao exportar configuração para o arquivo selecionado',
-        ),
+        RepositoryError.fromException(e, operation: RepositoryOperation.exportConfiguration),
       );
     }
   }
 
   @override
-  Future<ResultStatus<SystemConfiguration, String>> getSystemConfiguration() async {
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> getSystemConfiguration() async {
     try {
       var systemConfiguration = await _systemDao.getSystemConfiguration();
       if (systemConfiguration == null) {
@@ -100,17 +96,21 @@ class SystemRepository implements ISystemRepository {
       return ResultStatus.success(systemConfiguration);
     } catch (e) {
       return ResultStatus.error(
-        mensagemErroRepositorio(e, contexto: 'Falha ao obter configuração do sistema'),
+        RepositoryError.fromException(
+          e,
+          operation: RepositoryOperation.load,
+          entity: RepositoryEntity.configuration,
+        ),
       );
     }
   }
 
   @override
-  Future<ResultStatus<SystemConfiguration, String>> importConfigurationFromJson() async {
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> importConfigurationFromJson() async {
     try {
       final jsonContent = await SelectorFileService().getSystemConfiguration();
       if (jsonContent == null) {
-        return ResultStatus.error('');
+        return ResultStatus.error(const Cancelled());
       }
       final dataMap = jsonDecode(jsonContent) as Map<String, dynamic>;
       final importedData = SystemConfigurationCodec.fromJson(dataMap);
@@ -121,7 +121,7 @@ class SystemRepository implements ISystemRepository {
         reportConfiguration: importedData.priceConfiguration.reportConfiguration,
       );
       if (validationError != null) {
-        return ResultStatus.error(validationError);
+        return ResultStatus.error(InvalidConfiguration(validationError));
       }
 
       final normalizedData = SystemConfiguration(
@@ -140,26 +140,26 @@ class SystemRepository implements ISystemRepository {
       return ResultStatus.success(normalizedData);
     } catch (e) {
       return ResultStatus.error(
-        mensagemErroRepositorio(e, contexto: 'Falha ao importar configuração'),
+        RepositoryError.fromException(e, operation: RepositoryOperation.importConfiguration),
       );
     }
   }
 
   @override
-  Future<ResultStatus<SystemConfiguration, String>> resetToDefaultConfiguration() async {
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> resetToDefaultConfiguration() async {
     try {
       final defaultConfiguration = _createDefaultConfiguration();
       await _systemDao.saveSystemConfiguration(defaultConfiguration);
       return ResultStatus.success(defaultConfiguration);
     } catch (e) {
       return ResultStatus.error(
-        mensagemErroRepositorio(e, contexto: 'Falha ao restaurar configuração padrão'),
+        RepositoryError.fromException(e, operation: RepositoryOperation.restoreDefaults),
       );
     }
   }
 
   @override
-  Future<ResultStatus<SystemConfiguration, String>> saveSystemConfiguration(
+  Future<ResultStatus<SystemConfiguration, RepositoryError>> saveSystemConfiguration(
     SystemConfiguration data,
   ) async {
     try {
@@ -167,7 +167,11 @@ class SystemRepository implements ISystemRepository {
       return ResultStatus.success(data);
     } catch (e) {
       return ResultStatus.error(
-        mensagemErroRepositorio(e, contexto: 'Falha ao salvar configuração'),
+        RepositoryError.fromException(
+          e,
+          operation: RepositoryOperation.update,
+          entity: RepositoryEntity.configuration,
+        ),
       );
     }
   }
@@ -191,23 +195,23 @@ class SystemRepository implements ISystemRepository {
     return normalizedUnits;
   }
 
-  String? _validateConfigurationData({
+  ConfigurationIssue? _validateConfigurationData({
     required List<PaymentMethodType> paymentMethods,
     required List<String> measurementUnits,
     required ReportConfiguration? reportConfiguration,
   }) {
     if (paymentMethods.isEmpty) {
-      return 'Selecione pelo menos um tipo de pagamento.';
+      return ConfigurationIssue.noPaymentMethod;
     }
     if (paymentMethods.toSet().length != paymentMethods.length) {
-      return 'Existem tipos de pagamento duplicados na seleção.';
+      return ConfigurationIssue.duplicatePaymentMethod;
     }
     final normalizedUnits = _normalizeUnits(measurementUnits);
     if (normalizedUnits.isEmpty) {
-      return 'Adicione pelo menos uma unidade de medida.';
+      return ConfigurationIssue.noMeasurementUnit;
     }
     if (reportConfiguration != null && reportConfiguration.defaultPeriodInDays <= 0) {
-      return 'O período padrão de relatório deve ser maior que zero.';
+      return ConfigurationIssue.invalidReportPeriod;
     }
     return null;
   }
