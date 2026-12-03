@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/default/authorization_level.dart';
 import 'package:system_loja/core/models/extensions/nivel_permissao_extension.dart';
@@ -14,50 +15,34 @@ class UsuarioDetailsDialog extends StatelessWidget {
   final User usuario;
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: Text(usuario.name),
-    content: SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _buildDetailRow(context, 'ID', usuario.id.toString()),
-          _buildDetailRow(context, 'Email', usuario.email ?? 'N/A'),
-          _buildDetailRow(
-            context,
-            'Nível de Permissão',
-            AuthorizationLevel.values
-                .firstWhere((level) => level.value == usuario.permission)
-                .toDisplayName(),
-          ),
-          _buildDetailRow(
-            context,
-            'Data de Cadastro',
-            DateFormat('dd/MM/yyyy HH:mm:ss').format(usuario.registrationDate),
-          ),
-          _buildDetailRow(
-            context,
-            'Última Atualização',
-            DateFormat('dd/MM/yyyy HH:mm:ss').format(usuario.lastUpdatedDate),
-          ),
-        ],
-      ),
-    ),
-    actions: [
-      SizedBox(
-        width: double.maxFinite,
-        child: Row(
-          children: [
-            Expanded(
-              child: OutlinedButton(
-                onPressed: () => context.router.maybePop(),
-                child: const Text('Fechar'),
-              ),
-            ),
-          ],
+  Widget build(BuildContext context) => LumenDialog(
+    title: usuario.name,
+    content: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _buildDetailRow(context, 'ID', usuario.id.toString()),
+        _buildDetailRow(context, 'Email', usuario.email ?? 'N/A'),
+        _buildDetailRow(
+          context,
+          'Nível de Permissão',
+          AuthorizationLevel.values
+              .firstWhere((level) => level.value == usuario.permission)
+              .toDisplayName(),
         ),
-      ),
-    ],
+        _buildDetailRow(
+          context,
+          'Data de Cadastro',
+          DateFormat('dd/MM/yyyy HH:mm:ss').format(usuario.registrationDate),
+        ),
+        _buildDetailRow(
+          context,
+          'Última Atualização',
+          DateFormat('dd/MM/yyyy HH:mm:ss').format(usuario.lastUpdatedDate),
+        ),
+      ],
+    ),
+    actions: [LumenButton.outline(label: 'Fechar', onPressed: () => context.router.maybePop())],
   );
 
   Widget _buildDetailRow(BuildContext context, String label, String value) => Padding(
@@ -72,7 +57,7 @@ class UsuarioDetailsDialog extends StatelessWidget {
             label,
             style: TextStyle(
               fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
+              color: LumenThemeExt.of(context).palette.textSecondary,
               fontSize: 12,
             ),
           ),

@@ -1,11 +1,13 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/system_config/system_configuration.dart';
+import 'package:system_loja/screens/configuracoes/widgets/setting_tiles.dart';
 
 /// Widget da seção de configurações de segurança
 class SecuritySection extends StatelessWidget {
-
   const SecuritySection({required this.config, required this.onConfigChanged, super.key});
+
   /// Configuração atual do sistema
   final SystemConfiguration config;
 
@@ -13,63 +15,56 @@ class SecuritySection extends StatelessWidget {
   final Function(SystemConfiguration) onConfigChanged;
 
   @override
-  Widget build(BuildContext context) => Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+  Widget build(BuildContext context) => LumenCard(
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
           children: [
-            Row(
-              children: [
-                Icon(Icons.security, color: Theme.of(context).colorScheme.primary),
-                const SizedBox(width: 8),
-                const Text(
-                  'Segurança',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                ),
-              ],
-            ),
-            const Divider(),
-            SwitchListTile(
-              title: const Text('Exigir senha'),
-              subtitle: const Text('Solicitar senha ao abrir o aplicativo'),
-              value: config.isPasswordRequired,
-              onChanged: (value) {
-                onConfigChanged(config.copyWith(isPasswordRequired: value));
-              },
-            ),
-            if (config.isPasswordRequired)
-              ListTile(
-                title: const Text('Tempo de bloqueio'),
-                subtitle: Slider(
-                  value: config.lockTimeoutMinutes.toDouble(),
-                  min: 1,
-                  max: 60,
-                  divisions: 59,
-                  label: '${config.lockTimeoutMinutes} min',
-                  onChanged: (value) {
-                    onConfigChanged(config.copyWith(lockTimeoutMinutes: value.toInt()));
-                  },
-                ),
-                trailing: Text('${config.lockTimeoutMinutes} min'),
-              ),
-            SwitchListTile(
-              title: const Text('Permitir múltiplos usuários'),
-              subtitle: const Text('Habilitar gestão de usuários'),
-              value: config.isMultiUserEnabled,
-              onChanged: (value) {
-                onConfigChanged(config.copyWith(isMultiUserEnabled: value));
-              },
-            ),
+            Icon(Icons.security, color: LumenThemeExt.of(context).palette.primary),
+            const SizedBox(width: 8),
+            const Text('Segurança', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
           ],
         ),
-      ),
-    );
+        const LumenDivider(),
+        SettingSwitchTile(
+          title: 'Exigir senha',
+          subtitle: 'Solicitar senha ao abrir o aplicativo',
+          value: config.isPasswordRequired,
+          onChanged: (value) {
+            onConfigChanged(config.copyWith(isPasswordRequired: value));
+          },
+        ),
+        if (config.isPasswordRequired)
+          SettingSliderTile(
+            title: 'Tempo de bloqueio',
+            value: config.lockTimeoutMinutes.toDouble(),
+            valueLabel: '${config.lockTimeoutMinutes} min',
+            min: 1,
+            max: 60,
+            divisions: 59,
+            onChanged: (value) {
+              onConfigChanged(config.copyWith(lockTimeoutMinutes: value.toInt()));
+            },
+          ),
+        SettingSwitchTile(
+          title: 'Permitir múltiplos usuários',
+          subtitle: 'Habilitar gestão de usuários',
+          value: config.isMultiUserEnabled,
+          onChanged: (value) {
+            onConfigChanged(config.copyWith(isMultiUserEnabled: value));
+          },
+        ),
+      ],
+    ),
+  );
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
     properties.add(DiagnosticsProperty<SystemConfiguration>('config', config));
-    properties.add(ObjectFlagProperty<Function(SystemConfiguration)>.has('onConfigChanged', onConfigChanged));
+    properties.add(
+      ObjectFlagProperty<Function(SystemConfiguration)>.has('onConfigChanged', onConfigChanged),
+    );
   }
 }

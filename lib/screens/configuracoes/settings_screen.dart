@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_configuration_repository.dart';
@@ -57,97 +58,105 @@ class _SettingsScreenState extends State<SettingsScreen> {
   AppSettings? _draftConfig;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    persistentFooterDecoration: BoxDecoration(
-      color: Theme.of(context).colorScheme.surface,
-      border: Border(top: BorderSide(color: Theme.of(context).colorScheme.outline)),
-    ),
-    persistentFooterButtons: [
-      TextButton(onPressed: () => _resetToDefault(context), child: const Text('Restaurar Dados')),
-      TextButton(
-        onPressed: () => _openSystemSettings(context),
-        child: const Text('Configurações do Sistema'),
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+    return Scaffold(
+      persistentFooterDecoration: BoxDecoration(
+        color: palette.surface,
+        border: Border(top: BorderSide(color: palette.surfaceOutline)),
       ),
-      TextButton(
-        onPressed: () => context.router.push(const UsuarioRoute()),
-        child: const Text('Usuários'),
-      ),
-      TextButton(
-        onPressed: () => context.router.push(const IssuerConfigRoute()),
-        child: const Text('Empresa Emitente'),
-      ),
-    ],
-    body: BlocConsumer<SettingsBloc, SettingsState>(
-      listener: (context, state) {
-        if (state is SettingsLoadedState) {
-          _draftConfig = state.appSettings;
-          if (state.status != SettingsSuccessStatus.loaded) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.status.mensagem), backgroundColor: Colors.green),
+      persistentFooterButtons: [
+        LumenButton.ghost(label: 'Restaurar Dados', onPressed: () => _resetToDefault(context)),
+        LumenButton.ghost(
+          label: 'Configurações do Sistema',
+          onPressed: () => _openSystemSettings(context),
+        ),
+        LumenButton.ghost(
+          label: 'Usuários',
+          onPressed: () => context.router.push(const UsuarioRoute()),
+        ),
+        LumenButton.ghost(
+          label: 'Empresa Emitente',
+          onPressed: () => context.router.push(const IssuerConfigRoute()),
+        ),
+      ],
+      body: BlocConsumer<SettingsBloc, SettingsState>(
+        listener: (context, state) {
+          if (state is SettingsLoadedState) {
+            _draftConfig = state.appSettings;
+            if (state.status != SettingsSuccessStatus.loaded) {
+              showLumenSnackBar(
+                context: context,
+                message: state.status.mensagem,
+                tone: LumenStatusTone.success,
+              );
+            }
+          } else if (state is SettingsError) {
+            showLumenSnackBar(
+              context: context,
+              message: state.mensagem,
+              tone: LumenStatusTone.danger,
             );
           }
-        } else if (state is SettingsError) {
-          ScaffoldMessenger.of(context)
-              .showSnackBar(SnackBar(content: Text(state.mensagem), backgroundColor: Colors.red));
-        }
-      },
+        },
 
-      builder: (context, state) {
-        switch (state) {
-          case SettingsError():
-            return Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Icon(Icons.error, size: 64, color: Colors.red),
-                  const SizedBox(height: 16),
-                  Text(state.mensagem),
-                  const SizedBox(height: 16),
-                  ElevatedButton(
-                    onPressed: () => context.read<SettingsBloc>().add(const LoadSettingsEvent()),
-                    child: const Text('Tentar Novamente'),
-                  ),
-                ],
-              ),
-            );
-          case SettingsLoadingState():
-          case SettingsInitialState():
-            return const Center(child: CircularProgressIndicator());
+        builder: (context, state) {
+          switch (state) {
+            case SettingsError():
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.error, size: 64, color: palette.danger),
+                    const SizedBox(height: 16),
+                    Text(state.mensagem),
+                    const SizedBox(height: 16),
+                    LumenButton(
+                      onPressed: () => context.read<SettingsBloc>().add(const LoadSettingsEvent()),
+                      label: 'Tentar Novamente',
+                    ),
+                  ],
+                ),
+              );
+            case SettingsLoadingState():
+            case SettingsInitialState():
+              return const Center(child: LumenCircularProgress());
 
-          case SettingsLoadedState():
-            final currentConfig = _draftConfig ?? state.appSettings;
-            return SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SecaoNotificacoes(config: currentConfig, onConfigChanged: _updateConfig),
-                  const SizedBox(height: 24),
-                  ThemeSettings(
-                    config: currentConfig,
-                    onConfigChanged: _updateConfig,
-                    onOpenSeletorCor: () => _mostrarSeletorCor(context, currentConfig),
-                  ),
+            case SettingsLoadedState():
+              final currentConfig = _draftConfig ?? state.appSettings;
+              return SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SecaoNotificacoes(config: currentConfig, onConfigChanged: _updateConfig),
+                    const SizedBox(height: 24),
+                    ThemeSettings(
+                      config: currentConfig,
+                      onConfigChanged: _updateConfig,
+                      onOpenSeletorCor: () => _mostrarSeletorCor(context, currentConfig),
+                    ),
 
-                  const SizedBox(height: 24),
-                  SecaoBackup(
-                    config: currentConfig,
-                    onConfigChanged: _updateConfig,
-                    onRealizarBackup: () =>
-                        context.read<SettingsBloc>().add(const BackupSettingsEvent()),
-                    onSelecionarFrequencia: () =>
-                        _selecionarFrequenciaBackup(context, currentConfig),
-                  ),
+                    const SizedBox(height: 24),
+                    SecaoBackup(
+                      config: currentConfig,
+                      onConfigChanged: _updateConfig,
+                      onRealizarBackup: () =>
+                          context.read<SettingsBloc>().add(const BackupSettingsEvent()),
+                      onSelecionarFrequencia: () =>
+                          _selecionarFrequenciaBackup(context, currentConfig),
+                    ),
 
-                  const SizedBox(height: 32),
-                  _buildBotaoSalvar(context, currentConfig),
-                ],
-              ),
-            );
-        }
-      },
-    ),
-  );
+                    const SizedBox(height: 32),
+                    _buildBotaoSalvar(context, currentConfig),
+                  ],
+                ),
+              );
+          }
+        },
+      ),
+    );
+  }
 
   @override
   void initState() {
@@ -159,10 +168,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// Botão de salvar configurações
   Widget _buildBotaoSalvar(BuildContext context, AppSettings config) => SizedBox(
     width: double.infinity,
-    child: ElevatedButton.icon(
-      icon: const Icon(Icons.save),
-      label: const Text('Salvar Configurações'),
-      style: ElevatedButton.styleFrom(padding: const EdgeInsets.all(16)),
+    child: LumenButton(
+      icon: Icons.save,
+      label: 'Salvar Configurações',
+      expand: true,
       onPressed: () {
         context.read<SettingsBloc>().add(UpdateSettingsEvent(_draftConfig ?? config));
       },
@@ -170,38 +179,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   );
 
   Future<void> _confirmarRestaurarPadrao(BuildContext context) async {
-    final confirmado = await showDialog<bool>(
+    final confirmado = await showLumenDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Restaurar Configurações'),
-        content: const Text('Deseja restaurar todas as configurações para os valores padrão?'),
-        actions: [
-          SizedBox(
-            width: double.maxFinite,
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.pop(dialogContext, false),
-                    child: const Text('Cancelar'),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.pop(dialogContext, true),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.error,
-                      foregroundColor: Theme.of(context).colorScheme.onError,
-                    ),
-                    child: const Text('Restaurar'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      title: 'Restaurar Configurações',
+      content: const Text('Deseja restaurar todas as configurações para os valores padrão?'),
+      actions: [
+        LumenButton.outline(
+          label: 'Cancelar',
+          onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
+        ),
+        LumenButton.danger(
+          label: 'Restaurar',
+          onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
+        ),
+      ],
     );
 
     if (confirmado == true && context.mounted) {
@@ -211,44 +202,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   /// Mostra seletor de cor
   Future<void> _mostrarSeletorCor(BuildContext context, AppSettings config) async {
-    final selecionada = await showDialog<EnumColorAppThemeSettings>(
+    final palette = LumenThemeExt.of(context).palette;
+    final selecionada = await showLumenDialog<EnumColorAppThemeSettings>(
       context: context,
-      builder: (dialogContext) => SimpleDialog(
-        title: const Text('Escolher Cor'),
+      title: 'Escolher Cor',
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: EnumColorAppThemeSettings.values.map((entry) {
           final isSelected = config.corPrimaria == entry;
           return Semantics(
             selected: isSelected,
-            child: SimpleDialogOption(
-              onPressed: () => Navigator.pop(dialogContext, entry),
-              child: Row(
-                children: [
-                  Container(
-                    width: 24,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: entry.color,
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(
-                        color: isSelected
-                            ? Theme.of(context).colorScheme.primary
-                            : Theme.of(context).colorScheme.outlineVariant,
-                        width: isSelected ? 2.0 : 1.0,
-                      ),
-                    ),
+            child: LumenListTile(
+              selected: isSelected,
+              dense: true,
+              leading: Container(
+                width: 24,
+                height: 24,
+                decoration: BoxDecoration(
+                  color: entry.color,
+                  borderRadius: BorderRadius.circular(4),
+                  border: Border.all(
+                    color: isSelected ? palette.primary : palette.surfaceOutline,
+                    width: isSelected ? 2.0 : 1.0,
                   ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Text(
-                      entry.name,
-                      style: TextStyle(
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                      ),
-                    ),
-                  ),
-                  if (isSelected) Icon(Icons.check, color: Theme.of(context).colorScheme.primary),
-                ],
+                ),
               ),
+              title: entry.name,
+              trailing: isSelected ? Icon(Icons.check, color: palette.primary) : null,
+              onTap: () => Navigator.of(context, rootNavigator: true).pop(entry),
             ),
           );
         }).toList(),
@@ -268,59 +250,56 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// Restaura configurações padrão
   Future<void> _resetToDefault(BuildContext context) async {
     // Neste modal bottom sheet vai ter opções de recuperar padrão ou recuperar do backup. //
-    await showModalBottomSheet(
+    await showLumenBottomSheet<void>(
       context: context,
-      builder: (buildContext) => Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          ListTile(
-            leading: const Icon(Icons.restore),
-            title: const Text('Restaurar Configurações Padrão'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              Navigator.pop(buildContext);
-              _confirmarRestaurarPadrao(context);
-            },
-          ),
-          ListTile(
-            leading: const Icon(Icons.backup),
-            title: const Text('Restaurar de Backup'),
-            trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              Navigator.pop(buildContext);
-              context.read<SettingsBloc>().add(const RestoreBackupEvent());
-            },
-          ),
-        ],
+      builder: (buildContext) => Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            LumenListTile(
+              leading: const Icon(Icons.restore),
+              title: 'Restaurar Configurações Padrão',
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.pop(buildContext);
+                _confirmarRestaurarPadrao(context);
+              },
+            ),
+            LumenListTile(
+              leading: const Icon(Icons.backup),
+              title: 'Restaurar de Backup',
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () {
+                Navigator.pop(buildContext);
+                context.read<SettingsBloc>().add(const RestoreBackupEvent());
+              },
+            ),
+          ],
+        ),
       ),
     );
   }
 
   /// Seleciona a frequência de backup
   Future<void> _selecionarFrequenciaBackup(BuildContext context, AppSettings config) async {
-    final selecionado = await showDialog<FrequenciaBackup>(
+    final palette = LumenThemeExt.of(context).palette;
+    final selecionado = await showLumenDialog<FrequenciaBackup>(
       context: context,
-      builder: (dialogContext) => SimpleDialog(
-        title: const Text('Frequência de Backup'),
+      title: 'Frequência de Backup',
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: FrequenciaBackup.values.map((opcao) {
           final isSelected = config.frequenciaBackup == opcao.value;
           return Semantics(
             selected: isSelected,
-            child: SimpleDialogOption(
-              onPressed: () => Navigator.pop(dialogContext, opcao),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      opcao.label,
-                      style: TextStyle(
-                        fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                      ),
-                    ),
-                  ),
-                  if (isSelected) Icon(Icons.check, color: Theme.of(context).colorScheme.primary),
-                ],
-              ),
+            child: LumenListTile(
+              selected: isSelected,
+              dense: true,
+              title: opcao.label,
+              trailing: isSelected ? Icon(Icons.check, color: palette.primary) : null,
+              onTap: () => Navigator.of(context, rootNavigator: true).pop(opcao),
             ),
           );
         }).toList(),

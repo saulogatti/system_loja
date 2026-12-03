@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_state_cubit.dart';
@@ -19,13 +20,13 @@ class LogsAnalyticsScreen extends StatefulWidget {
 class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Análise de Logs')),
+    appBar: const LumenAppBar(title: 'Análise de Logs', leading: AutoLeadingButton()),
     body: BlocBuilder<LogsCubit, LogsState>(
       builder: (context, state) {
         switch (state) {
           case LogsStateInitial():
           case LogsLoading():
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child: LumenCircularProgress());
           case LogsLoaded(:final logs):
             return ListView.builder(
               itemCount: logs.length,
@@ -35,12 +36,11 @@ class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
                   label:
                       'Ação: ${log.action}, Usuário: ${log.userName}, Entidade: ${log.entity}, Detalhes: ${log.details}, Timestamp: ${log.timestamp}, Criado em: ${log.registrationDate}',
                   excludeSemantics: true,
-                  child: ListTile(
-                    title: Text('Ação: ${log.action}'),
-                    subtitle: Text(
-                      'Usuário: ${log.userName} - Entidade: ${log.entity}\nDetalhes: ${log.details} - Timestamp: ${log.timestamp} createdAt: ${log.registrationDate}',
-                    ),
-                    isThreeLine: true,
+                  child: LumenListTile(
+                    title: 'Ação: ${log.action}',
+                    subtitle:
+                        'Usuário: ${log.userName} - Entidade: ${log.entity}\nDetalhes: ${log.details} - Timestamp: ${log.timestamp} createdAt: ${log.registrationDate}',
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   ),
                 );
               },
@@ -50,21 +50,13 @@ class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
               child: Semantics(
                 tooltip: 'Tentar novamente',
                 button: true,
-                child: ElevatedButton.icon(
+                child: LumenButton.danger(
                   onPressed: () {
                     // Tenta carregar os logs novamente ao clicar no botão
                     context.read<LogsCubit>().fetchActivesLogs();
                   },
-                  icon: const Icon(Icons.refresh),
-                  label: Text(
-                    'Erro ao carregar logs: $message\nToque para tentar novamente',
-                    textAlign: TextAlign.center,
-                  ),
-
-                  style: ElevatedButton.styleFrom(
-                    foregroundColor: Theme.of(context).colorScheme.onError,
-                    backgroundColor: Theme.of(context).colorScheme.error,
-                  ),
+                  icon: Icons.refresh,
+                  label: 'Erro ao carregar logs: $message\nToque para tentar novamente',
                 ),
               ),
             );
