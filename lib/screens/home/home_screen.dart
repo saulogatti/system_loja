@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/system_config/system_user_data.dart';
 import 'package:system_loja/screens/home/bloc/home_bloc.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 
 /// Tela inicial do sistema de gerenciamento de loja.
 ///
@@ -37,7 +38,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: state.when(
                 initial: () => Center(child: Text(context.l10n.loading)),
                 loading: () => const Center(child: LumenCircularProgress()),
-                error: (message) => Center(child: Text(message)),
+                error: (error) => Center(child: Text(error.text(context.l10n))),
 
                 loaded: _makeBody,
                 saved: _makeBody,

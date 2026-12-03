@@ -8,7 +8,7 @@ For general information about Flutter and Dart development, see
 * **Layered pattern:** Strictly follow the separation between `Presentation` (UI, Bloc/Cubit), `Domain` (business rules, entities), and `Data` (repositories, DTOs, DAOs, data sources).
 * **Data-layer isolation:** The `data/` layer must **never** import classes from `domain/` or `application/`. Shared elements and contracts belong in `core/`.
 * **Error handling and databases:**
-    * Repositories must handle exceptions internally with `try/catch` and always return the `ResultStatus.error(...)` wrapper. Repository exceptions must never be propagated (thrown) to the Presentation layer.
+    * Repositories must handle exceptions internally with `try/catch` and always return the `ResultStatus.error(...)` wrapper with a `RepositoryError` (typed, no ready-made text; the screen translates it). Repository exceptions must never be propagated (thrown) to the Presentation layer.
     * The Presentation layer (BLoC) must **not** wrap repository calls in `try/catch`. It must pattern-match (check the status of) the returned `ResultStatus`.
     * Inject cache support (`CacheManager`) through `GetIt` or a constructor (never through hard-coded singletons using `.instance`).
 

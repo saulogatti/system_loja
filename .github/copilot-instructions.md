@@ -36,7 +36,7 @@ Use these instructions as a quick supplement to `README.md`, `CONTRIBUTING.md`, 
 
 - Code, comments, and `///` documentation are in English.
 - The UI must not call DAOs directly or depend on concrete repository implementations; it consumes interfaces from `lib/core/interface/`.
-- Repository operations return `ResultStatus<R, E>` (`lib/core/utils/result_status.dart`). Repositories catch exceptions internally and return `ResultStatus.error(...)`; the presentation layer handles the result with `when` or `switch`, without `try/catch` around repository calls.
+- Repository operations return `ResultStatus<R, E>` (`lib/core/utils/result_status.dart`). Repositories catch exceptions internally and return `ResultStatus.error(RepositoryError)` (typed, no ready-made text; the screen translates it with `error.text(l10n)`); the presentation layer handles the result with `when` or `switch`, without `try/catch` around repository calls.
 - In the UI, `try/catch` is limited to local operations that do not go through a repository, such as file pickers or direct I/O.
 - `lib/data/` must not import `lib/domain/` or `lib/application/`; keep persistence details below interfaces and repositories.
 - Drift conventions: table `XxxRecords`, generated row `XxxRecord`, DAO `XxxDao`. Do not use `@UseRowClass` with entities from `lib/core/models/`; perform mapping in `mapper/`, `extension/`, a DAO, or a repository.

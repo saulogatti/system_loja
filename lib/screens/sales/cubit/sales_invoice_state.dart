@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:system_loja/core/models/invoice_type.dart';
 import 'package:system_loja/core/models/system_config/price_configuration.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/screens/sales/models/invoice_line_entry.dart';
 import 'package:system_loja/screens/sales/models/person_selection.dart';
 
@@ -16,8 +17,9 @@ sealed class SalesInvoiceMessage with _$SalesInvoiceMessage {
   const factory SalesInvoiceMessage.personRequired() = SalesInvoicePersonRequired;
   const factory SalesInvoiceMessage.paymentMethodRequired() = SalesInvoicePaymentMethodRequired;
 
-  /// Falha ao registrar a nota; [detail] é o texto do repositório, exibido como está.
-  const factory SalesInvoiceMessage.saveError({required String detail}) = SalesInvoiceSaveError;
+  /// Falha ao registrar a nota; a tela traduz [error] com `error.text(l10n)`.
+  const factory SalesInvoiceMessage.saveError({required RepositoryError error}) =
+      SalesInvoiceSaveError;
 }
 
 /// Dados editáveis do formulário de nota fiscal.

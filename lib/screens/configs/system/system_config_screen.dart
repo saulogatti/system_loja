@@ -11,11 +11,11 @@ import 'package:system_loja/core/models/system_config/system_configuration.dart'
 import 'package:system_loja/screens/configs/system/bloc/system_config_cubit.dart';
 import 'package:system_loja/screens/configs/system/bloc/system_config_state.dart';
 import 'package:system_loja/screens/configs/system/log_error_system_section.dart';
-import 'package:system_loja/screens/configs/system/system_config_messages.dart';
 import 'package:system_loja/screens/configuracoes/widgets/maintenance_section.dart';
 import 'package:system_loja/screens/configuracoes/widgets/security_section.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 /// Tela para configurar dados padrão e parâmetros técnicos do sistema.
@@ -57,7 +57,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
         } else if (state is SystemConfigStateError) {
           showLumenSnackBar(
             context: context,
-            message: state.text(context.l10n),
+            message: state.error.text(context.l10n),
             tone: LumenStatusTone.danger,
           );
         }
@@ -67,7 +67,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
           case SystemConfigStateLoading():
             return const Center(child: LumenCircularProgress());
           case SystemConfigStateError():
-            return Center(child: Text(state.text(context.l10n)));
+            return Center(child: Text(state.error.text(context.l10n)));
           case SystemConfigStateLoaded():
             return SingleChildScrollView(
               padding: const EdgeInsets.all(16),

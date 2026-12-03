@@ -12,7 +12,7 @@ import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_cubit.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_state.dart';
-import 'package:system_loja/screens/relatorios/relatorio_messages.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 
 import '../../support/localized_app.dart';
 
@@ -25,12 +25,12 @@ class _Categories extends Fake implements ICategoryRepository {
 }
 
 class _Sales extends Fake implements ISalesRepository {
-  ResultStatus<Map<int, Invoice>, String> entry = ResultStatus.success(<int, Invoice>{});
-  ResultStatus<Map<int, Invoice>, String> exit = ResultStatus.success(<int, Invoice>{});
+  ResultStatus<Map<int, Invoice>, RepositoryError> entry = ResultStatus.success(<int, Invoice>{});
+  ResultStatus<Map<int, Invoice>, RepositoryError> exit = ResultStatus.success(<int, Invoice>{});
   @override
-  Future<ResultStatus<Map<int, Invoice>, String>> loadEntryInvoices() async => entry;
+  Future<ResultStatus<Map<int, Invoice>, RepositoryError>> loadEntryInvoices() async => entry;
   @override
-  Future<ResultStatus<Map<int, Invoice>, String>> loadExitInvoices() async => exit;
+  Future<ResultStatus<Map<int, Invoice>, RepositoryError>> loadExitInvoices() async => exit;
 }
 
 class _Products extends Fake implements IProductRepository {
@@ -62,41 +62,39 @@ void main() {
   }
 
   test('categories failure', () async {
-    categories.result = ResultStatus.error(const InvalidData(cause: 'falha'));
-    final error = await load();
-    expect(error.kind, RelatorioErrorKind.categories);
-    expect(error.detail, 'InvalidData(cause: falha)');
-    expect(
-      error.kind.message(l10n, error.detail),
-      'Erro ao carregar categorias: InvalidData(cause: falha)',
+    categories.result = ResultStatus.error(
+      const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.category),
     );
+    final error = await load();
+    expect(
+      error.error,
+      const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.category),
+    );
+    expect(error.error.text(l10n), 'Erro ao carregar categorias');
   });
 
   test('entry invoices failure', () async {
-    sales.entry = ResultStatus.error('falha');
+    sales.entry = ResultStatus.error(
+      const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.entryInvoice),
+    );
     final error = await load();
-    expect(error.kind, RelatorioErrorKind.entryInvoices);
-    expect(error.kind.message(l10n, error.detail), 'Erro ao carregar notas de entrada: falha');
+    expect(error.error.text(l10n), 'Erro ao carregar notas de entrada');
   });
 
   test('exit invoices failure', () async {
-    sales.exit = ResultStatus.error('falha');
+    sales.exit = ResultStatus.error(
+      const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.exitInvoice),
+    );
     final error = await load();
-    expect(error.kind, RelatorioErrorKind.exitInvoices);
-    expect(error.kind.message(l10n, error.detail), 'Erro ao carregar notas de saída: falha');
+    expect(error.error.text(l10n), 'Erro ao carregar notas de saída');
   });
 
   test('products failure, in english too', () async {
-    products.result = ResultStatus.error(const InvalidData(cause: 'falha'));
+    products.result = ResultStatus.error(
+      const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.product),
+    );
     final error = await load();
-    expect(error.kind, RelatorioErrorKind.products);
-    expect(
-      error.kind.message(l10n, error.detail),
-      'Erro ao carregar produtos: InvalidData(cause: falha)',
-    );
-    expect(
-      error.kind.message(testL10n(const Locale('en')), error.detail),
-      'Error loading products: InvalidData(cause: falha)',
-    );
+    expect(error.error.text(l10n), 'Erro ao carregar produtos');
+    expect(error.error.text(testL10n(const Locale('en'))), 'Error loading products');
   });
 }

@@ -126,10 +126,10 @@ return loading(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SystemConfigErrorKind kind,  String? detail)?  error,TResult Function()?  initial,TResult Function( SystemConfiguration data)?  loaded,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( RepositoryError error)?  error,TResult Function()?  initial,TResult Function( SystemConfiguration data)?  loaded,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SystemConfigStateError() when error != null:
-return error(_that.kind,_that.detail);case SystemConfigStateInitial() when initial != null:
+return error(_that.error);case SystemConfigStateInitial() when initial != null:
 return initial();case SystemConfigStateLoaded() when loaded != null:
 return loaded(_that.data);case SystemConfigStateLoading() when loading != null:
 return loading();case _:
@@ -150,10 +150,10 @@ return loading();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SystemConfigErrorKind kind,  String? detail)  error,required TResult Function()  initial,required TResult Function( SystemConfiguration data)  loaded,required TResult Function()  loading,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( RepositoryError error)  error,required TResult Function()  initial,required TResult Function( SystemConfiguration data)  loaded,required TResult Function()  loading,}) {final _that = this;
 switch (_that) {
 case SystemConfigStateError():
-return error(_that.kind,_that.detail);case SystemConfigStateInitial():
+return error(_that.error);case SystemConfigStateInitial():
 return initial();case SystemConfigStateLoaded():
 return loaded(_that.data);case SystemConfigStateLoading():
 return loading();}
@@ -170,10 +170,10 @@ return loading();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SystemConfigErrorKind kind,  String? detail)?  error,TResult? Function()?  initial,TResult? Function( SystemConfiguration data)?  loaded,TResult? Function()?  loading,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( RepositoryError error)?  error,TResult? Function()?  initial,TResult? Function( SystemConfiguration data)?  loaded,TResult? Function()?  loading,}) {final _that = this;
 switch (_that) {
 case SystemConfigStateError() when error != null:
-return error(_that.kind,_that.detail);case SystemConfigStateInitial() when initial != null:
+return error(_that.error);case SystemConfigStateInitial() when initial != null:
 return initial();case SystemConfigStateLoaded() when loaded != null:
 return loaded(_that.data);case SystemConfigStateLoading() when loading != null:
 return loading();case _:
@@ -188,11 +188,10 @@ return loading();case _:
 
 
 class SystemConfigStateError implements SystemConfigState {
-  const SystemConfigStateError({required this.kind, this.detail});
+  const SystemConfigStateError(this.error);
   
 
- final  SystemConfigErrorKind kind;
- final  String? detail;
+ final  RepositoryError error;
 
 /// Create a copy of SystemConfigState
 /// with the given fields replaced by the non-null parameter values.
@@ -204,18 +203,18 @@ $SystemConfigStateErrorCopyWith<SystemConfigStateError> get copyWith => _$System
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SystemConfigStateError&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.detail, detail) || other.detail == detail));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SystemConfigStateError&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,kind,detail);
+    return Object.hash(runtimeType,error);
 }
 
 @override
 String toString() {
-    return 'SystemConfigState.error(kind: $kind, detail: $detail)';
+    return 'SystemConfigState.error(error: $error)';
 }
 
 
@@ -226,7 +225,7 @@ abstract mixin class $SystemConfigStateErrorCopyWith<$Res> implements $SystemCon
   factory $SystemConfigStateErrorCopyWith(SystemConfigStateError value, $Res Function(SystemConfigStateError) _then) = _$SystemConfigStateErrorCopyWithImpl;
 @useResult
 $Res call({
- SystemConfigErrorKind kind, String? detail
+ RepositoryError error
 });
 
 
@@ -243,11 +242,10 @@ class _$SystemConfigStateErrorCopyWithImpl<$Res>
 
 /// Create a copy of SystemConfigState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? detail = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
   return _then(SystemConfigStateError(
-kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
-as SystemConfigErrorKind,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
-as String?,
+null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError,
   ));
 }
 

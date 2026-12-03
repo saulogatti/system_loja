@@ -40,9 +40,12 @@ ponto decimal (`toStringAsFixed(2)` e `PriceInputFormatter`): mudar a entrada ex
 ## O que não se traduz
 
 Log (`logInfo`/`logError`), SQL e nomes de coluna, chaves de cache e JSON, nomes de rota e texto que é
-gravado no banco (detalhes do log de atividade, nomes de estado gravados pelo `AddressForm`). Por enquanto,
-as mensagens que vêm de `domain`, `data` e `core` (`ResultStatus.error('...')`) também continuam em
-português.
+gravado no banco (detalhes do log de atividade, nomes de estado gravados pelo `AddressForm`).
+
+Os repositórios não devolvem frase: o erro vem como `RepositoryError`
+(`lib/core/utils/repository_error.dart`) e o cubit o guarda no estado. A tela traduz com
+`error.text(context.l10n)` (`lib/screens/utils/repository_error_text.dart`). Só o texto técnico da
+exceção (`cause`) aparece sem tradução.
 
 ## Testes
 

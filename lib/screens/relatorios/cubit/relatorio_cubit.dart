@@ -50,7 +50,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         categoryNamesById = _toCategoryMap(data);
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(kind: RelatorioErrorKind.categories, detail: '$error'));
+        emit(RelatorioState.error(error));
         return;
     }
 
@@ -58,7 +58,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         entryInvoices = data;
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(kind: RelatorioErrorKind.entryInvoices, detail: error));
+        emit(RelatorioState.error(error));
         return;
     }
 
@@ -66,7 +66,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         exitInvoices = data;
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(kind: RelatorioErrorKind.exitInvoices, detail: error));
+        emit(RelatorioState.error(error));
         return;
     }
 
@@ -74,7 +74,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         products = data;
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(kind: RelatorioErrorKind.products, detail: '$error'));
+        emit(RelatorioState.error(error));
         return;
     }
 
@@ -118,12 +118,10 @@ class RelatorioCubit extends Cubit<RelatorioState> {
     );
   }
 
-  String _resolveCategoryName(Map<int, String> categoryNamesById, int? categoryId) {
-    if (categoryId == null) {
-      return 'Sem categoria';
-    }
-    return categoryNamesById[categoryId] ?? 'Categoria #$categoryId';
-  }
+  /// Nome da categoria, ou vazio quando não há: a tela traduz o texto de
+  /// "sem categoria" por conta própria (o campo não é exibido).
+  String _resolveCategoryName(Map<int, String> categoryNamesById, int? categoryId) =>
+      categoryId == null ? '' : categoryNamesById[categoryId] ?? '';
 
   Map<int, String> _toCategoryMap(List<ProductCategory> categories) => {
     for (final category in categories) category.id: category.name,

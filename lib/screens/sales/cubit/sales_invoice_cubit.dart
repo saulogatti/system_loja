@@ -119,8 +119,8 @@ class SalesInvoiceCubit extends Cubit<SalesInvoiceState> {
       await _salesCubit.registerSale(notaFiscal, enableCodeGeneration: form.enableCodeGeneration);
       final registerResult = await registerFlow;
 
-      if (registerResult case SalesError(:final detail)) {
-        _emitFeedback(SalesInvoiceMessage.saveError(detail: detail));
+      if (registerResult case SalesError(:final error)) {
+        _emitFeedback(SalesInvoiceMessage.saveError(error: error));
       }
     } finally {
       if (!isClosed) {

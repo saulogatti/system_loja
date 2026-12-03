@@ -129,14 +129,14 @@ return saveError(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int available)?  insufficientStock,TResult Function()?  noItems,TResult Function()?  personRequired,TResult Function()?  paymentMethodRequired,TResult Function( String detail)?  saveError,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int available)?  insufficientStock,TResult Function()?  noItems,TResult Function()?  personRequired,TResult Function()?  paymentMethodRequired,TResult Function( RepositoryError error)?  saveError,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SalesInvoiceInsufficientStock() when insufficientStock != null:
 return insufficientStock(_that.available);case SalesInvoiceNoItems() when noItems != null:
 return noItems();case SalesInvoicePersonRequired() when personRequired != null:
 return personRequired();case SalesInvoicePaymentMethodRequired() when paymentMethodRequired != null:
 return paymentMethodRequired();case SalesInvoiceSaveError() when saveError != null:
-return saveError(_that.detail);case _:
+return saveError(_that.error);case _:
   return orElse();
 
 }
@@ -154,14 +154,14 @@ return saveError(_that.detail);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int available)  insufficientStock,required TResult Function()  noItems,required TResult Function()  personRequired,required TResult Function()  paymentMethodRequired,required TResult Function( String detail)  saveError,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int available)  insufficientStock,required TResult Function()  noItems,required TResult Function()  personRequired,required TResult Function()  paymentMethodRequired,required TResult Function( RepositoryError error)  saveError,}) {final _that = this;
 switch (_that) {
 case SalesInvoiceInsufficientStock():
 return insufficientStock(_that.available);case SalesInvoiceNoItems():
 return noItems();case SalesInvoicePersonRequired():
 return personRequired();case SalesInvoicePaymentMethodRequired():
 return paymentMethodRequired();case SalesInvoiceSaveError():
-return saveError(_that.detail);}
+return saveError(_that.error);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -175,14 +175,14 @@ return saveError(_that.detail);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int available)?  insufficientStock,TResult? Function()?  noItems,TResult? Function()?  personRequired,TResult? Function()?  paymentMethodRequired,TResult? Function( String detail)?  saveError,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int available)?  insufficientStock,TResult? Function()?  noItems,TResult? Function()?  personRequired,TResult? Function()?  paymentMethodRequired,TResult? Function( RepositoryError error)?  saveError,}) {final _that = this;
 switch (_that) {
 case SalesInvoiceInsufficientStock() when insufficientStock != null:
 return insufficientStock(_that.available);case SalesInvoiceNoItems() when noItems != null:
 return noItems();case SalesInvoicePersonRequired() when personRequired != null:
 return personRequired();case SalesInvoicePaymentMethodRequired() when paymentMethodRequired != null:
 return paymentMethodRequired();case SalesInvoiceSaveError() when saveError != null:
-return saveError(_that.detail);case _:
+return saveError(_that.error);case _:
   return null;
 
 }
@@ -358,10 +358,10 @@ String toString() {
 
 
 class SalesInvoiceSaveError implements SalesInvoiceMessage {
-  const SalesInvoiceSaveError({required this.detail});
+  const SalesInvoiceSaveError({required this.error});
   
 
- final  String detail;
+ final  RepositoryError error;
 
 /// Create a copy of SalesInvoiceMessage
 /// with the given fields replaced by the non-null parameter values.
@@ -373,18 +373,18 @@ $SalesInvoiceSaveErrorCopyWith<SalesInvoiceSaveError> get copyWith => _$SalesInv
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesInvoiceSaveError&&(identical(other.detail, detail) || other.detail == detail));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesInvoiceSaveError&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,detail);
+    return Object.hash(runtimeType,error);
 }
 
 @override
 String toString() {
-    return 'SalesInvoiceMessage.saveError(detail: $detail)';
+    return 'SalesInvoiceMessage.saveError(error: $error)';
 }
 
 
@@ -395,7 +395,7 @@ abstract mixin class $SalesInvoiceSaveErrorCopyWith<$Res> implements $SalesInvoi
   factory $SalesInvoiceSaveErrorCopyWith(SalesInvoiceSaveError value, $Res Function(SalesInvoiceSaveError) _then) = _$SalesInvoiceSaveErrorCopyWithImpl;
 @useResult
 $Res call({
- String detail
+ RepositoryError error
 });
 
 
@@ -412,10 +412,10 @@ class _$SalesInvoiceSaveErrorCopyWithImpl<$Res>
 
 /// Create a copy of SalesInvoiceMessage
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? detail = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
   return _then(SalesInvoiceSaveError(
-detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
-as String,
+error: null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError,
   ));
 }
 

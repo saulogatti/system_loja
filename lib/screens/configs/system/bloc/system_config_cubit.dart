@@ -3,6 +3,7 @@ import 'package:system_loja/core/interface/i_system_repository.dart';
 import 'package:system_loja/core/models/system_config/price_configuration.dart';
 import 'package:system_loja/core/models/system_config/report_configuration.dart';
 import 'package:system_loja/core/models/system_config/system_configuration.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/screens/configs/system/bloc/system_config_state.dart';
 
 class SystemConfigCubit extends Cubit<SystemConfigState> {
@@ -17,8 +18,8 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (data) {
         emit(SystemConfigState.loaded(data));
       },
-      onError: (message) {
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+      onError: (error) {
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -29,8 +30,8 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (data) {
         emit(SystemConfigState.loaded(data));
       },
-      onError: (message) {
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+      onError: (error) {
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -41,8 +42,8 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (systemConfiguration) {
         emit(SystemConfigState.loaded(systemConfiguration));
       },
-      onError: (message) {
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+      onError: (error) {
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -54,12 +55,12 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (normalizedData) {
         emit(SystemConfigState.loaded(normalizedData));
       },
-      onError: (message) {
-        //Cancelado pelo usuário que não selecionou um arquivo
-        if (message.isEmpty) {
+      onError: (error) {
+        // Cancelado pelo usuário, que não selecionou um arquivo.
+        if (error is Cancelled) {
           return;
         }
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -71,8 +72,8 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (configData) {
         emit(SystemConfigState.loaded(configData));
       },
-      onError: (message) {
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+      onError: (error) {
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -85,8 +86,8 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (defaultConfiguration) {
         emit(SystemConfigState.loaded(defaultConfiguration));
       },
-      onError: (message) {
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+      onError: (error) {
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -102,7 +103,7 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       reportConfiguration: reportConfiguration,
     );
     if (validationError != null) {
-      emit(SystemConfigState.error(kind: validationError));
+      emit(SystemConfigState.error(InvalidConfiguration(validationError)));
       return;
     }
 
@@ -129,8 +130,8 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (data) {
         emit(SystemConfigState.loaded(data));
       },
-      onError: (message) {
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+      onError: (error) {
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -146,8 +147,8 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (data) {
         emit(SystemConfigState.loaded(data));
       },
-      onError: (message) {
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+      onError: (error) {
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -163,8 +164,8 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
       onSuccess: (data) {
         emit(SystemConfigState.loaded(data));
       },
-      onError: (message) {
-        emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: message));
+      onError: (error) {
+        emit(SystemConfigState.error(error));
       },
     );
   }
@@ -189,30 +190,30 @@ class SystemConfigCubit extends Cubit<SystemConfigState> {
     if (result.isSuccessful) {
       return result.asSuccess;
     }
-    emit(SystemConfigState.error(kind: SystemConfigErrorKind.repository, detail: result.asError));
+    emit(SystemConfigState.error(result.asError));
     return null;
   }
 
-  SystemConfigErrorKind? _validateConfigurationData({
+  ConfigurationIssue? _validateConfigurationData({
     required List<PaymentMethodType> paymentMethods,
     required List<String> measurementUnits,
     required ReportConfiguration reportConfiguration,
   }) {
     if (paymentMethods.isEmpty) {
-      return SystemConfigErrorKind.noPaymentMethod;
+      return ConfigurationIssue.noPaymentMethod;
     }
 
     if (paymentMethods.toSet().length != paymentMethods.length) {
-      return SystemConfigErrorKind.duplicatePaymentMethod;
+      return ConfigurationIssue.duplicatePaymentMethod;
     }
 
     final normalizedUnits = _normalizeUnits(measurementUnits);
     if (normalizedUnits.isEmpty) {
-      return SystemConfigErrorKind.noMeasurementUnit;
+      return ConfigurationIssue.noMeasurementUnit;
     }
 
     if (reportConfiguration.defaultPeriodInDays <= 0) {
-      return SystemConfigErrorKind.invalidReportPeriod;
+      return ConfigurationIssue.invalidReportPeriod;
     }
 
     return null;
