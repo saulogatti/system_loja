@@ -7,6 +7,7 @@ import 'package:system_loja/core/interface/i_category_repository.dart';
 import 'package:system_loja/core/models/product_category.dart';
 import 'package:system_loja/screens/categories/cubit/category_cubit.dart';
 import 'package:system_loja/screens/categories/cubit/category_state.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Tela de gerenciamento de categorias de produtos.
 ///
@@ -32,7 +33,10 @@ class CategoryManagementScreen extends StatefulWidget implements AutoRouteWrappe
 class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const LumenAppBar(title: 'Gerenciar Categorias', leading: AutoLeadingButton()),
+    appBar: LumenAppBar(
+      title: context.l10n.categoriesManageTitle,
+      leading: const AutoLeadingButton(),
+    ),
     body: BlocConsumer<CategoryCubit, CategoryState>(
       listener: (context, state) {
         state.when(
@@ -42,21 +46,21 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
           created: (_) {
             showLumenSnackBar(
               context: context,
-              message: 'Categoria criada com sucesso',
+              message: context.l10n.categoriesCreatedSuccess,
               tone: LumenStatusTone.success,
             );
           },
           updated: (_) {
             showLumenSnackBar(
               context: context,
-              message: 'Categoria atualizada com sucesso',
+              message: context.l10n.categoriesUpdatedSuccess,
               tone: LumenStatusTone.success,
             );
           },
           deleted: (_) {
             showLumenSnackBar(
               context: context,
-              message: 'Categoria removida com sucesso',
+              message: context.l10n.categoriesDeletedSuccess,
               tone: LumenStatusTone.success,
             );
           },
@@ -78,16 +82,16 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
     floatingActionButton: LumenFab.extended(
       onPressed: _showCategoryDialog,
       icon: Icons.add,
-      label: 'Nova Categoria',
+      label: context.l10n.categoriesNew,
     ),
   );
 
   Widget _buildCategoryList(List<ProductCategory> categories) {
     if (categories.isEmpty) {
-      return const LumenEmptyState(
-        title: 'Nenhuma categoria cadastrada',
+      return LumenEmptyState(
+        title: context.l10n.categoriesEmptyTitle,
         icon: Icons.category_outlined,
-        message: 'Lista de categorias vazia. Nenhuma categoria cadastrada. Toque no botão + para adicionar.',
+        message: context.l10n.categoriesEmptyMessage,
       );
     }
 
@@ -118,7 +122,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
                   icon: Icons.delete,
                   accentColor: palette.danger,
                   onPressed: () => _confirmDeleteCategory(category),
-                  tooltip: 'Excluir ${category.name}',
+                  tooltip: context.l10n.actionDeleteItem(category.name),
                 ),
                 Icon(Icons.chevron_right, color: palette.textMuted),
               ],
@@ -135,14 +139,14 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
       children: [
         Icon(Icons.error_outline, size: 64, color: LumenThemeExt.of(context).palette.danger),
         const SizedBox(height: 16),
-        Text('Erro ao carregar categorias', style: Theme.of(context).textTheme.titleMedium),
+        Text(context.l10n.categoriesLoadError, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         Text(message),
         const SizedBox(height: 16),
         LumenButton(
           onPressed: () => context.read<CategoryCubit>().loadCategories(),
           icon: Icons.refresh,
-          label: 'Tentar novamente',
+          label: context.l10n.actionRetry,
         ),
       ],
     ),
@@ -151,18 +155,15 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
   Future<void> _confirmDeleteCategory(ProductCategory category) async {
     final confirmed = await showLumenDialog<bool>(
       context: context,
-      title: 'Confirmar Exclusão',
-      content: Text(
-        'Tem certeza que deseja excluir a categoria "${category.name}"?\n\n'
-        'Esta ação não poderá ser desfeita e falhará se houver produtos associados.',
-      ),
+      title: context.l10n.confirmDeleteTitle,
+      content: Text(context.l10n.categoriesDeleteConfirm(category.name)),
       actions: [
         LumenButton.outline(
-          label: 'Cancelar',
+          label: context.l10n.actionCancel,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
         ),
         LumenButton.danger(
-          label: 'Excluir',
+          label: context.l10n.actionDelete,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
         ),
       ],
@@ -181,7 +182,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
 
     await showLumenDialog<void>(
       context: context,
-      title: isEdit ? 'Editar Categoria' : 'Nova Categoria',
+      title: isEdit ? context.l10n.categoriesEdit : context.l10n.categoriesNew,
       content: Form(
         key: formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -192,12 +193,12 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
               controller: nameController,
               textInputAction: TextInputAction.next,
               textCapitalization: TextCapitalization.words,
-              label: 'Nome *',
-              hint: 'Ex: Eletrônicos',
+              label: context.l10n.fieldRequiredMarker(context.l10n.fieldName),
+              hint: context.l10n.categoriesHintName,
               icon: Icons.category,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Nome é obrigatório';
+                  return context.l10n.validationRequired(context.l10n.fieldName);
                 }
                 return null;
               },
@@ -208,8 +209,8 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
               keyboardType: TextInputType.multiline,
               textCapitalization: TextCapitalization.sentences,
               maxLength: 500,
-              label: 'Descrição',
-              hint: 'Ex: Produtos eletrônicos em geral',
+              label: context.l10n.fieldDescription,
+              hint: context.l10n.categoriesHintDescription,
               icon: Icons.description,
               minLines: 3,
               maxLines: null,
@@ -219,7 +220,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
       ),
       actions: [
         LumenButton(
-          label: 'Salvar',
+          label: context.l10n.actionSave,
           onPressed: () {
             if (formKey.currentState!.validate()) {
               if (isEdit) {

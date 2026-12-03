@@ -8,6 +8,7 @@ import 'package:system_loja/core/interface/i_category_repository.dart';
 import 'package:system_loja/core/models/product_category.dart';
 import 'package:system_loja/screens/categories/cubit/category_cubit.dart';
 import 'package:system_loja/screens/categories/cubit/category_state.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Widget de seleção e criação de categorias de produto.
 ///
@@ -60,7 +61,7 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
           created: (createdState) {
             showLumenSnackBar(
               context: context,
-              message: 'Categoria criada com sucesso',
+              message: context.l10n.categoriesCreatedSuccess,
               tone: LumenStatusTone.success,
             );
           },
@@ -89,8 +90,10 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
       Expanded(
         child: LumenDropdown<int>(
           value: _selectedCategoryId,
-          hint: 'Selecione uma categoria',
-          label: widget.required ? 'Categoria *' : 'Categoria',
+          hint: context.l10n.productsSelectCategory,
+          label: widget.required
+              ? context.l10n.fieldRequiredMarker(context.l10n.fieldCategory)
+              : context.l10n.fieldCategory,
           icon: Icons.category,
           items: categories
               .map((category) => LumenDropdownItem<int>(value: category.id, label: category.name))
@@ -105,7 +108,7 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
           validator: widget.required
               ? (value) {
                   if (value == null) {
-                    return 'Selecione uma categoria';
+                    return context.l10n.productsSelectCategory;
                   }
                   return null;
                 }
@@ -116,7 +119,7 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
       LumenIconButton.ghost(
         onPressed: widget.enabled ? () => _showCreateCategoryDialog(context) : null,
         icon: Icons.add,
-        tooltip: 'Adicionar nova categoria',
+        tooltip: context.l10n.productsAddCategoryTooltip,
       ),
     ],
   );
@@ -125,14 +128,14 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Text(
-        'Erro ao carregar categorias: $message',
+        context.l10n.categoriesLoadErrorWithMessage(message),
         style: TextStyle(color: LumenThemeExt.of(context).palette.danger),
       ),
       const SizedBox(height: 8),
       LumenButton(
         onPressed: () => context.read<CategoryCubit>().loadCategories(),
         icon: Icons.refresh,
-        label: 'Tentar novamente',
+        label: context.l10n.actionRetry,
       ),
     ],
   );
@@ -145,7 +148,7 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
 
     await showLumenDialog<void>(
       context: context,
-      title: 'Nova Categoria',
+      title: context.l10n.categoriesNew,
       content: Form(
         key: formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -157,12 +160,12 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
               autofocus: true,
               textCapitalization: TextCapitalization.words,
               textInputAction: TextInputAction.next,
-              label: 'Nome *',
-              hint: 'Ex: Eletrônicos',
+              label: context.l10n.fieldRequiredMarker(context.l10n.fieldName),
+              hint: context.l10n.categoriesHintName,
               icon: Icons.category,
               validator: (value) {
                 if (value == null || value.trim().isEmpty) {
-                  return 'Nome é obrigatório';
+                  return context.l10n.validationRequired(context.l10n.fieldName);
                 }
                 return null;
               },
@@ -173,8 +176,8 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
               keyboardType: TextInputType.multiline,
               textCapitalization: TextCapitalization.sentences,
               maxLength: 500,
-              label: 'Descrição',
-              hint: 'Ex: Produtos eletrônicos em geral',
+              label: context.l10n.fieldDescription,
+              hint: context.l10n.categoriesHintDescription,
               icon: Icons.description,
               minLines: 3,
               maxLines: null,
@@ -187,14 +190,14 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
           valueListenable: isSubmitting,
           builder: (context, loading, _) => LumenButton.outline(
             onPressed: loading ? null : () => context.router.pop(),
-            label: 'Cancelar',
+            label: context.l10n.actionCancel,
           ),
         ),
         ValueListenableBuilder<bool>(
           valueListenable: isSubmitting,
           builder: (context, loading, _) => LumenButton(
             busy: loading,
-            label: 'Criar',
+            label: context.l10n.actionCreate,
             onPressed: loading
                 ? null
                 : () async {

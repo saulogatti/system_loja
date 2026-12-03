@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/product.dart';
 import 'package:system_loja/core/utils/utils_extensions.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/widgets/card_list_item.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
@@ -28,17 +29,17 @@ class ProductList extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Text(
-        'Produtos Cadastrados',
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      Text(
+        context.l10n.productsListTitle,
+        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       const SizedBox(height: _defaultSpacing),
       if (products.isEmpty)
-        const EmptyWidget(
-          message: 'Nenhum produto cadastrado',
-          subMessage: 'Lista de produtos vazia.',
+        EmptyWidget(
+          message: context.l10n.productsEmptyTitle,
+          subMessage: context.l10n.productsEmptyMessage,
           icon: Icons.inventory_2_outlined,
-          semanticLabel: 'Lista de produtos vazia. Nenhum produto cadastrado.',
+          semanticLabel: context.l10n.productsEmptySemantics,
         )
       else
         Expanded(
@@ -51,8 +52,11 @@ class ProductList extends StatelessWidget {
               return CardListItem(
                 colorAvatar: Theme.of(context).colorScheme.primaryContainer,
                 title: product.name,
-                subTitle:
-                    'Código: ${product.code}\n${product.price.toFormattedPrice()} - Estoque: ${product.stockQuantity}',
+                subTitle: context.l10n.productsItemSubtitle(
+                  product.code,
+                  product.price.toFormattedPrice(),
+                  product.stockQuantity,
+                ),
                 margin: EdgeInsets.zero,
                 onTap: () => onProductTap(product),
               );

@@ -761,4 +761,165 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get systemConfigAnalyzeErrorLogs => 'Analyze system error logs';
+
+  @override
+  String fieldRequiredMarker(String field) {
+    return '$field *';
+  }
+
+  @override
+  String semanticsLabelValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get confirmDeleteTitle => 'Confirm Deletion';
+
+  @override
+  String get actionCreate => 'Create';
+
+  @override
+  String get hintPrice => 'E.g.: 10.50';
+
+  @override
+  String get hintStock => 'E.g.: 10';
+
+  @override
+  String get hintProductCode => 'E.g.: PROD-001';
+
+  @override
+  String get productsFieldProductName => 'Product Name';
+
+  @override
+  String get productsFieldPriceBrl => 'Price (R\$)';
+
+  @override
+  String get productsFieldId => 'ID';
+
+  @override
+  String get productsFieldRegistrationDate => 'Registration Date';
+
+  @override
+  String get productsFieldUpdateDate => 'Last Updated';
+
+  @override
+  String get productsHintName => 'E.g.: Smartphone';
+
+  @override
+  String get productsHintDescription => 'E.g.: Smartphone with 128GB of storage';
+
+  @override
+  String get productsPriceInvalid => 'Invalid price';
+
+  @override
+  String get productsStockInvalid => 'Invalid stock';
+
+  @override
+  String get productsSelectCategory => 'Select a category';
+
+  @override
+  String get productsAddCategoryTooltip => 'Add new category';
+
+  @override
+  String get productsDetailsTitle => 'Product Details';
+
+  @override
+  String get productsInfoTitle => 'Product Information';
+
+  @override
+  String get productsSystemInfoTitle => 'System Information';
+
+  @override
+  String get productsSaveChanges => 'Save Changes';
+
+  @override
+  String get productsDeleteConfirm => 'Are you sure you want to delete this product?';
+
+  @override
+  String get productsUpdatedSuccess => 'Product updated successfully!';
+
+  @override
+  String get productsDeletedSuccess => 'Product deleted successfully!';
+
+  @override
+  String get productsRegisteredSuccess => 'Product registered successfully!';
+
+  @override
+  String get productsRegisterTitle => 'Product Registration';
+
+  @override
+  String get productsNew => 'New Product';
+
+  @override
+  String get productsAddButton => 'Add Product';
+
+  @override
+  String get productsAdding => 'Adding...';
+
+  @override
+  String get productsCodeAutoOff => 'Turn off automatic generation';
+
+  @override
+  String get productsCodeAutoOn => 'Generate code automatically';
+
+  @override
+  String get productsListTitle => 'Registered Products';
+
+  @override
+  String get productsEmptyTitle => 'No products registered';
+
+  @override
+  String get productsEmptyMessage => 'The product list is empty.';
+
+  @override
+  String get productsEmptySemantics => 'The product list is empty. No products registered.';
+
+  @override
+  String productsItemSubtitle(String code, String price, int stock) {
+    return 'Code: $code\n$price - Stock: $stock';
+  }
+
+  @override
+  String get categoriesManageTitle => 'Manage Categories';
+
+  @override
+  String get categoriesNew => 'New Category';
+
+  @override
+  String get categoriesEdit => 'Edit Category';
+
+  @override
+  String get categoriesHintName => 'E.g.: Electronics';
+
+  @override
+  String get categoriesHintDescription => 'E.g.: General electronic products';
+
+  @override
+  String get categoriesCreatedSuccess => 'Category created successfully';
+
+  @override
+  String get categoriesUpdatedSuccess => 'Category updated successfully';
+
+  @override
+  String get categoriesDeletedSuccess => 'Category removed successfully';
+
+  @override
+  String get categoriesEmptyTitle => 'No categories registered';
+
+  @override
+  String get categoriesEmptyMessage =>
+      'The category list is empty. No categories registered. Tap the + button to add one.';
+
+  @override
+  String get categoriesLoadError => 'Error loading categories';
+
+  @override
+  String categoriesLoadErrorWithMessage(String message) {
+    return 'Error loading categories: $message';
+  }
+
+  @override
+  String categoriesDeleteConfirm(String name) {
+    return 'Are you sure you want to delete the category \"$name\"?\n\nThis action cannot be undone and will fail if there are associated products.';
+  }
 }
