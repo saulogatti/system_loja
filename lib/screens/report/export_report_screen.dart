@@ -1,3 +1,4 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/widgets/report_widget.dart';
@@ -16,7 +17,7 @@ class ExportReportScreen extends StatefulWidget {
 class ExportReportScreenState extends State<ExportReportScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const LumenAppBar(title: 'Exportar Relatório'),
+    appBar: const LumenAppBar(title: 'Exportar Relatório', leading: AutoLeadingButton()),
     body: Column(
       children: [
         Expanded(
