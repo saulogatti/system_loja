@@ -7,7 +7,7 @@ This document validates that all Copilot instruction files are properly configur
 ### Global Instructions
 - [x] `.github/copilot-instructions.md` exists
 - [x] Contains architecture overview
-- [x] Defines critical patterns (Drift DAO, ResultStatus, repository_error_mapper, Code Generation, BLoC)
+- [x] Defines critical patterns (Drift DAO, ResultStatus, RepositoryError, Code Generation, BLoC)
 - [x] Includes development workflows
 - [x] Defines code style requirements
 - [x] Lists known gotchas

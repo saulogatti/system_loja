@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:system_loja/core/models/product_category.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 
 part 'category_state.freezed.dart';
 
@@ -14,7 +15,7 @@ sealed class CategoryState with _$CategoryState {
       CategoryDeleted;
 
   /// Erro ao carregar ou manipular categorias
-  const factory CategoryState.error({required String message}) = CategoryError;
+  const factory CategoryState.error({required RepositoryError error}) = CategoryError;
 
   /// Estado inicial
   const factory CategoryState.initial() = CategoryInitial;

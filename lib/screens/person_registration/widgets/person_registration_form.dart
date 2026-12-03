@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/models/person_registration_form_data.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 import 'package:system_loja/screens/utils/validators.dart';
@@ -43,8 +44,10 @@ class PersonRegistrationForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isIndividual = selectedPersonType == PersonType.individual;
-    final documentLabel = selectedPersonType.documentLabel;
+    final documentLabel = isIndividual ? l10n.fieldCpf : l10n.fieldCnpj;
+    final nameLabel = isIndividual ? l10n.fieldFullName : l10n.fieldCompanyName;
 
     return Form(
       key: formKey,
@@ -53,7 +56,7 @@ class PersonRegistrationForm extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Cadastro de Pessoa',
+            l10n.personRegistrationTitle,
             style: Theme.of(context).textTheme.headlineMedium
                 ?.copyWith(fontWeight: FontWeight.bold),
           ),
@@ -62,7 +65,9 @@ class PersonRegistrationForm extends StatelessWidget {
             items: PersonType.values
                 .map(
                   (type) => LumenTabItem(
-                    label: type.displayName,
+                    label: type == PersonType.individual
+                        ? l10n.personTypeIndividual
+                        : l10n.personTypeCompany,
                     icon: type == PersonType.individual ? Icons.person : Icons.business,
                   ),
                 )
@@ -82,12 +87,12 @@ class PersonRegistrationForm extends StatelessWidget {
               },
             ],
             textInputAction: TextInputAction.next,
-            label: '${selectedPersonType.nameLabel} *',
-            hint: isIndividual ? 'Ex: João da Silva' : 'Ex: Empresa Silva LTDA',
+            label: '$nameLabel *',
+            hint: isIndividual ? l10n.hintFullName : l10n.hintCompanyName,
             icon: isIndividual ? Icons.person : Icons.business,
             validator: (value) => combineValidators([
-              (v) => validateRequired(v, selectedPersonType.nameLabel),
-              (v) => validateMinLength(v, 3, selectedPersonType.nameLabel),
+              (v) => validateRequired(l10n, v, nameLabel),
+              (v) => validateMinLength(l10n, v, 3, nameLabel),
             ])(value),
           ),
           const SizedBox(height: 16),
@@ -102,7 +107,7 @@ class PersonRegistrationForm extends StatelessWidget {
             icon: Icons.badge,
             hint: isIndividual ? '000.000.000-00' : '00.000.000/0000-00',
             inputFormatters: _documentInputFormatters(selectedPersonType),
-            validator: (value) => selectedPersonType.validateDocument(value: value),
+            validator: (value) => validateRequired(l10n, value, documentLabel),
           ),
           const SizedBox(height: 16),
           TextFormFieldEmail(emailController: emailController, isEditing: true),
@@ -120,7 +125,7 @@ class PersonRegistrationForm extends StatelessWidget {
           LumenButton(
             onPressed: onSubmit,
             icon: Icons.check_circle_outline,
-            label: 'Validar Dados',
+            label: l10n.personValidateData,
             expand: true,
           ),
         ],

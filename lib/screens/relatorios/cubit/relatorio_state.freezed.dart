@@ -126,10 +126,10 @@ return loading(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String message)?  error,TResult Function()?  initial,TResult Function( Map<int, String> categoryNamesById,  Map<int, Invoice> entryInvoices,  Map<int, Invoice> exitInvoices,  List<Product> products,  RelatorioEstoqueOverviewData estoqueOverview,  RelatorioNotasOverviewData notasOverview,  ProductDetailsReportData? selectedProductDetails)?  loaded,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( RepositoryError error)?  error,TResult Function()?  initial,TResult Function( Map<int, String> categoryNamesById,  Map<int, Invoice> entryInvoices,  Map<int, Invoice> exitInvoices,  List<Product> products,  RelatorioEstoqueOverviewData estoqueOverview,  RelatorioNotasOverviewData notasOverview,  ProductDetailsReportData? selectedProductDetails)?  loaded,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case RelatorioError() when error != null:
-return error(_that.message);case RelatorioInitial() when initial != null:
+return error(_that.error);case RelatorioInitial() when initial != null:
 return initial();case RelatorioLoaded() when loaded != null:
 return loaded(_that.categoryNamesById,_that.entryInvoices,_that.exitInvoices,_that.products,_that.estoqueOverview,_that.notasOverview,_that.selectedProductDetails);case RelatorioLoading() when loading != null:
 return loading();case _:
@@ -150,10 +150,10 @@ return loading();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String message)  error,required TResult Function()  initial,required TResult Function( Map<int, String> categoryNamesById,  Map<int, Invoice> entryInvoices,  Map<int, Invoice> exitInvoices,  List<Product> products,  RelatorioEstoqueOverviewData estoqueOverview,  RelatorioNotasOverviewData notasOverview,  ProductDetailsReportData? selectedProductDetails)  loaded,required TResult Function()  loading,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( RepositoryError error)  error,required TResult Function()  initial,required TResult Function( Map<int, String> categoryNamesById,  Map<int, Invoice> entryInvoices,  Map<int, Invoice> exitInvoices,  List<Product> products,  RelatorioEstoqueOverviewData estoqueOverview,  RelatorioNotasOverviewData notasOverview,  ProductDetailsReportData? selectedProductDetails)  loaded,required TResult Function()  loading,}) {final _that = this;
 switch (_that) {
 case RelatorioError():
-return error(_that.message);case RelatorioInitial():
+return error(_that.error);case RelatorioInitial():
 return initial();case RelatorioLoaded():
 return loaded(_that.categoryNamesById,_that.entryInvoices,_that.exitInvoices,_that.products,_that.estoqueOverview,_that.notasOverview,_that.selectedProductDetails);case RelatorioLoading():
 return loading();}
@@ -170,10 +170,10 @@ return loading();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String message)?  error,TResult? Function()?  initial,TResult? Function( Map<int, String> categoryNamesById,  Map<int, Invoice> entryInvoices,  Map<int, Invoice> exitInvoices,  List<Product> products,  RelatorioEstoqueOverviewData estoqueOverview,  RelatorioNotasOverviewData notasOverview,  ProductDetailsReportData? selectedProductDetails)?  loaded,TResult? Function()?  loading,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( RepositoryError error)?  error,TResult? Function()?  initial,TResult? Function( Map<int, String> categoryNamesById,  Map<int, Invoice> entryInvoices,  Map<int, Invoice> exitInvoices,  List<Product> products,  RelatorioEstoqueOverviewData estoqueOverview,  RelatorioNotasOverviewData notasOverview,  ProductDetailsReportData? selectedProductDetails)?  loaded,TResult? Function()?  loading,}) {final _that = this;
 switch (_that) {
 case RelatorioError() when error != null:
-return error(_that.message);case RelatorioInitial() when initial != null:
+return error(_that.error);case RelatorioInitial() when initial != null:
 return initial();case RelatorioLoaded() when loaded != null:
 return loaded(_that.categoryNamesById,_that.entryInvoices,_that.exitInvoices,_that.products,_that.estoqueOverview,_that.notasOverview,_that.selectedProductDetails);case RelatorioLoading() when loading != null:
 return loading();case _:
@@ -188,10 +188,10 @@ return loading();case _:
 
 
 class RelatorioError implements RelatorioState {
-   RelatorioError({required this.message});
+   RelatorioError(this.error);
   
 
- final  String message;
+ final  RepositoryError error;
 
 /// Create a copy of RelatorioState
 /// with the given fields replaced by the non-null parameter values.
@@ -203,18 +203,18 @@ $RelatorioErrorCopyWith<RelatorioError> get copyWith => _$RelatorioErrorCopyWith
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is RelatorioError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RelatorioError&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,error);
 }
 
 @override
 String toString() {
-    return 'RelatorioState.error(message: $message)';
+    return 'RelatorioState.error(error: $error)';
 }
 
 
@@ -225,7 +225,7 @@ abstract mixin class $RelatorioErrorCopyWith<$Res> implements $RelatorioStateCop
   factory $RelatorioErrorCopyWith(RelatorioError value, $Res Function(RelatorioError) _then) = _$RelatorioErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ RepositoryError error
 });
 
 
@@ -242,10 +242,10 @@ class _$RelatorioErrorCopyWithImpl<$Res>
 
 /// Create a copy of RelatorioState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
   return _then(RelatorioError(
-message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError,
   ));
 }
 

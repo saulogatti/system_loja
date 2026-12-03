@@ -6,7 +6,9 @@ import 'package:system_loja/screens/widgets/empty_widget.dart';
 import 'package:system_loja/screens/widgets/overlay_app_widget.dart';
 import 'package:system_loja/screens/widgets/report_widget.dart';
 
-Widget _app(Widget child) => MaterialApp(home: Scaffold(body: child));
+import '../../support/localized_app.dart';
+
+Widget _app(Widget child) => localizedApp(child);
 
 void main() {
   group('EmptyWidget', () {

@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_state.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 class SummaryCards extends StatelessWidget {
   const SummaryCards({required this.state, super.key});
@@ -10,35 +12,36 @@ class SummaryCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
           child: _SummaryCard(
-            title: 'Vendas',
+            title: l10n.analyticsSales,
             value: state.totalSales,
             color: palette.success,
             icon: Icons.trending_up,
-            suffix: r'R$',
+            isCurrency: true,
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
           child: _SummaryCard(
-            title: 'Compras',
+            title: l10n.analyticsPurchases,
             value: state.totalPurchases,
             color: palette.warning,
             icon: Icons.shopping_cart,
-            suffix: r'R$',
+            isCurrency: true,
           ),
         ),
         const SizedBox(width: 10),
         Expanded(
           child: _SummaryCard(
-            title: 'Produtos',
+            title: l10n.analyticsProducts,
             value: state.totalProducts.toDouble(),
             color: palette.primary,
             icon: Icons.inventory,
-            suffix: '',
+            isCurrency: false,
           ),
         ),
       ],
@@ -58,24 +61,24 @@ class _SummaryCard extends StatelessWidget {
     required this.value,
     required this.color,
     required this.icon,
-    required this.suffix,
+    required this.isCurrency,
   });
   final String title;
   final double value;
   final Color color;
   final IconData icon;
-  final String suffix;
+
+  /// Valor em reais (formatado no idioma da tela) ou contagem inteira.
+  final bool isCurrency;
 
   @override
   Widget build(BuildContext context) {
-    final textValue = suffix.isNotEmpty
-        ? '$suffix ${value.toStringAsFixed(2)}'
-        : value.toStringAsFixed(0);
+    final textValue = isCurrency ? context.formatCurrency(value) : value.toStringAsFixed(0);
 
     return Semantics(
       container: true,
       excludeSemantics: true,
-      label: '$title: $textValue',
+      label: context.l10n.labelWithValue(title, textValue),
       child: LumenCard(
         accent: color,
         padding: const EdgeInsets.all(12),
@@ -103,6 +106,6 @@ class _SummaryCard extends StatelessWidget {
     properties.add(DoubleProperty('value', value));
     properties.add(ColorProperty('color', color));
     properties.add(DiagnosticsProperty<IconData>('icon', icon));
-    properties.add(StringProperty('suffix', suffix));
+    properties.add(DiagnosticsProperty<bool>('isCurrency', isCurrency));
   }
 }

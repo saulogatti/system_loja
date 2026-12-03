@@ -5,7 +5,6 @@ import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_state.dart';
 
 class CustomerEditCubit extends Cubit<CustomerEditState> {
-
   CustomerEditCubit(this._repository) : super(const CustomerEditInitial());
   final ICustomerRepository _repository;
 
@@ -15,19 +14,13 @@ class CustomerEditCubit extends Cubit<CustomerEditState> {
 
     switch (result) {
       case ResultSuccess(:final result):
-        if (result) {
-          emit(
-            const CustomerEditDeleted('Pessoa física excluída com sucesso.'),
-          );
-        } else {
-          emit(
-            const CustomerEditError(
-              'Não foi possível excluir a pessoa física.',
-            ),
-          );
-        }
+        emit(
+          result
+              ? const CustomerEditDeleted()
+              : const CustomerEditError(CustomerEditFailure.deleteFailed),
+        );
       case ResultError(:final resultError):
-        emit(CustomerEditError(resultError));
+        emit(CustomerEditError(CustomerEditFailure.repository, error: resultError));
     }
   }
 
@@ -37,19 +30,13 @@ class CustomerEditCubit extends Cubit<CustomerEditState> {
 
     switch (result) {
       case ResultSuccess(:final result):
-        if (result) {
-          emit(
-            const CustomerEditSaved('Pessoa física atualizada com sucesso.'),
-          );
-        } else {
-          emit(
-            const CustomerEditError(
-              'Não foi possível atualizar a pessoa física.',
-            ),
-          );
-        }
+        emit(
+          result
+              ? const CustomerEditSaved()
+              : const CustomerEditError(CustomerEditFailure.updateFailed),
+        );
       case ResultError(:final resultError):
-        emit(CustomerEditError(resultError));
+        emit(CustomerEditError(CustomerEditFailure.repository, error: resultError));
     }
   }
 }

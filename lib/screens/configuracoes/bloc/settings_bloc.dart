@@ -4,6 +4,7 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:system_loja/core/interface/i_configuration_repository.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 import 'package:system_loja/screens/configuracoes/bloc/settings_event.dart';
@@ -15,9 +16,7 @@ import 'package:system_loja/screens/configuracoes/bloc/settings_state.dart';
 /// apenas mapeia para [SettingsState]. `try/catch` fica limitado a fluxo de
 /// seleção de diretório quando a plataforma lança exceção.
 class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
-
-  SettingsBloc({required this._configurationRepository})
-    : super(const SettingsInitialState()) {
+  SettingsBloc({required this._configurationRepository}) : super(const SettingsInitialState()) {
     on<LoadSettingsEvent>(_onLoadSettings);
     on<UpdateSettingsEvent>(_onUpdateSettings);
     on<ResetDefaultSettingsEvent>(_onResetToDefault);
@@ -29,15 +28,15 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
 
   void _emitResult({
     required Emitter<SettingsState> emit,
-    required ResultStatus<AppSettings, String> result,
+    required ResultStatus<AppSettings, RepositoryError> result,
     required SettingsSuccessStatus successStatus,
   }) {
     result.when(
       onSuccess: (settings) {
         emit(SettingsLoadedState(settings, successStatus));
       },
-      onError: (errorMessage) {
-        emit(SettingsError(errorMessage));
+      onError: (error) {
+        emit(SettingsError(SettingsFailure.repository, error: error));
       },
     );
   }
@@ -46,7 +45,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     emit(const SettingsLoadingState());
     final file = await getDirectoryPath(canCreateDirectories: true);
     if (file == null) {
-      emit(const SettingsError('Nenhum diretório selecionado para backup.'));
+      emit(const SettingsError(SettingsFailure.noBackupDirectory));
       return;
     }
     final result = await _configurationRepository.createBackup(file);
@@ -73,11 +72,11 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     try {
       direBackup = await getDirectoryPath();
     } catch (e) {
-      emit(SettingsError('Erro ao selecionar diretório de backup: $e'));
+      emit(SettingsError(SettingsFailure.directoryPickFailed, detail: '$e'));
       return;
     }
     if (direBackup == null) {
-      emit(const SettingsError('Nenhum diretório selecionado para restaurar o backup.'));
+      emit(const SettingsError(SettingsFailure.noRestoreDirectory));
       return;
     }
     emit(const SettingsLoadingState());

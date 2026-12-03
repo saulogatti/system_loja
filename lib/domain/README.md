@@ -74,7 +74,7 @@ All services must:
 ### Naming
 
 - Service classes should end with `Service` (e.g., `CodeGeneratorService`).
-- Methods should use clear English verbs (e.g., `generateProductCode`, `validateInvoiceNumber`).
+- Methods should use clear English verbs (e.g., `generateProductCode`, `generateInvoiceNumber`).
 - Comments and user-facing strings should be in English.
 
 ### Typical Service Structure
@@ -192,19 +192,26 @@ Do **NOT** create a service when:
 
 Repositories and services should:
 1. Use internal `try/catch` blocks — **never** rethrow exceptions to BLoC/Cubit.
-2. Return `ResultStatus<R, String>` with user-friendly messages through `mensagemErroRepositorio()` (`lib/core/utils/repository_error_mapper.dart`).
+2. Return `ResultStatus<R, RepositoryError>` (`lib/core/utils/repository_error.dart`): a typed error with no ready-made text. Use `RepositoryError.fromException(e, operation: ..., entity: ...)` for caught exceptions, or `NotFound`, `AlreadyExists`, etc. The screen translates it with `error.text(l10n)`.
 3. Log errors when appropriate (through `LoggerClassMixin` or similar).
-4. Provide clear error messages in English.
+4. Do not write user-facing text in repositories; the technical exception text goes in `cause` only where the screen already shows it.
 
 Example (repository):
 ```dart
-Future<ResultStatus<Customer, String>> buscar(int id) async {
+Future<ResultStatus<Customer, RepositoryError>> buscar(int id) async {
   try {
     final row = await _dao.getById(id);
-    return ResultStatus.success(row!.toCustomer());
+    if (row == null) {
+      return ResultStatus.error(NotFound(RepositoryEntity.customer, key: '$id'));
+    }
+    return ResultStatus.success(row.toCustomer());
   } catch (e) {
     return ResultStatus.error(
-      mensagemErroRepositorio(e, contexto: 'Falha ao buscar cliente'),
+      RepositoryError.fromException(
+        e,
+        operation: RepositoryOperation.find,
+        entity: RepositoryEntity.customer,
+      ),
     );
   }
 }

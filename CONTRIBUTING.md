@@ -122,8 +122,8 @@ Review Copilot Agent pull requests as you would review any developer's code:
 class CustomerRepository implements ICustomerRepository {
   /// Finds a customer by ID.
   ///
-  /// Returns [ResultStatus] with the [Customer] or a user-friendly error message.
-  Future<ResultStatus<Customer, String>> buscar({required int id}) async { ... }
+  /// Returns [ResultStatus] with the [Customer] or a [RepositoryError].
+  Future<ResultStatus<Customer, RepositoryError>> buscar({required int id}) async { ... }
 }
 ```
 
@@ -132,8 +132,8 @@ class CustomerRepository implements ICustomerRepository {
 #### Layers (current)
 
 - **Interface + ResultStatus**: operations exposed to the UI return `ResultStatus<R, E>` (`lib/core/utils/result_status.dart`, which uses `package:meta`); do not propagate exceptions through a repository/interface.
-- **Repositories** (`lib/domain/repository/`): coordinate DAOs and rules; use internal `try/catch` blocks and return `ResultStatus.error(mensagemErroRepositorio(...))` with user-friendly messages (`lib/core/utils/repository_error_mapper.dart`). They depend on interfaces and types from `lib/core/models/`.
-- **Presentation** (`lib/screens/`): does **not** wrap repository calls in `try/catch`; uses `when`/`switch` on `ResultStatus` and emits an error state with the already-processed message.
+- **Repositories** (`lib/domain/repository/`): coordinate DAOs and rules; use internal `try/catch` blocks and return `ResultStatus.error(...)` with a typed `RepositoryError` (`lib/core/utils/repository_error.dart`), never user-facing text. They depend on interfaces and types from `lib/core/models/`.
+- **Presentation** (`lib/screens/`): does **not** wrap repository calls in `try/catch`; uses `when`/`switch` on `ResultStatus`, keeps the `RepositoryError` in the error state and shows it with `error.text(context.l10n)`.
 - **Data** (`lib/data/`): Drift tables/DAOs, DTOs in `entry/`, and record-to-domain mapping; it does **not** import `domain/` or `application/`. `CacheManager` is registered through `GetIt` (DI) — do not use `CacheManager.instance`.
 - **DI**: `setupAppInjection()` in `lib/application/app_injection.dart`; resolve dependencies with `appInjection.get<T>()`.
 

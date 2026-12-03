@@ -7,11 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_product_repository.dart';
 import 'package:system_loja/core/models/product.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/products/cubit/product_cubit.dart';
 import 'package:system_loja/screens/products/cubit/product_state.dart';
 import 'package:system_loja/screens/products/product_list_screen.dart';
+import 'package:system_loja/screens/products/product_messages.dart';
 import 'package:system_loja/screens/products/widgets/product_category_widget.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 /// Tela de detalhes do produto com opções de edição e exclusão.
 ///
@@ -60,7 +62,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         case ProductStateUpdateSuccess():
           showLumenSnackBar(
             context: context,
-            message: 'Produto atualizado com sucesso!',
+            message: context.l10n.productsUpdatedSuccess,
             tone: LumenStatusTone.success,
           );
           ProductListScreen.requestReload();
@@ -68,22 +70,27 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         case ProductStateDeleteSuccess():
           showLumenSnackBar(
             context: context,
-            message: 'Produto deletado com sucesso!',
+            message: context.l10n.productsDeletedSuccess,
             tone: LumenStatusTone.success,
           );
           ProductListScreen.requestReload();
           context.router.maybePop(true);
-        case ProductStateError(:final message):
-          showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
+        case ProductStateError(:final kind, :final error, :final detail):
+          showLumenSnackBar(
+            context: context,
+            message: kind.message(context.l10n, error: error, detail: detail),
+            tone: LumenStatusTone.danger,
+          );
         default:
           break;
       }
     },
     builder: (context, state) {
       final isLoading = state is ProductStateLoading;
+      final l10n = context.l10n;
       return Scaffold(
         appBar: LumenAppBar(
-          title: 'Detalhes do Produto',
+          title: l10n.productsDetailsTitle,
           leading: const AutoLeadingButton(),
           actions: [
             LumenIconButton.ghost(
@@ -91,7 +98,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               accentColor: LumenThemeExt.of(context).palette.danger,
               busy: isLoading,
               onPressed: isLoading ? null : _confirmarExclusao,
-              tooltip: 'Deletar ${widget.product.name}',
+              tooltip: l10n.actionDeleteItem(widget.product.name),
             ),
           ],
         ),
@@ -119,22 +126,22 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Informações do Produto',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      Text(
+                        l10n.productsInfoTitle,
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 16),
                       LumenTextField(
                         controller: _nomeController,
                         textInputAction: TextInputAction.next,
                         textCapitalization: TextCapitalization.words,
-                        label: 'Nome *',
-                        hint: 'Ex: Smartphone',
+                        label: l10n.fieldRequiredMarker(l10n.fieldName),
+                        hint: l10n.productsHintName,
                         icon: Icons.inventory_2,
                         enabled: !isLoading,
                         validator: (value) {
                           if (value == null || value.trim().isEmpty) {
-                            return 'Nome é obrigatório';
+                            return l10n.validationRequired(l10n.fieldName);
                           }
                           return null;
                         },
@@ -142,8 +149,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       const SizedBox(height: 16),
                       LumenTextField(
                         controller: _codigoController,
-                        label: 'Código *',
-                        hint: 'Ex: PROD-001',
+                        label: l10n.fieldRequiredMarker(l10n.fieldCode),
+                        hint: l10n.hintProductCode,
                         icon: Icons.qr_code,
                         enabled: false,
                         readOnly: true,
@@ -155,18 +162,18 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             child: LumenTextField(
                               controller: _precoController,
                               textInputAction: TextInputAction.next,
-                              label: r'Preço (R$) *',
-                              hint: 'Ex: 10,50',
+                              label: l10n.fieldRequiredMarker(l10n.productsFieldPriceBrl),
+                              hint: l10n.hintPrice,
                               icon: Icons.attach_money,
                               keyboardType: const TextInputType.numberWithOptions(decimal: true),
                               enabled: !isLoading,
                               validator: (value) {
                                 if (value == null || value.trim().isEmpty) {
-                                  return 'Preço é obrigatório';
+                                  return l10n.validationRequired(l10n.fieldPrice);
                                 }
                                 final preco = double.tryParse(value.trim().replaceAll(',', '.'));
                                 if (preco == null || preco < 0) {
-                                  return 'Preço inválido';
+                                  return l10n.productsPriceInvalid;
                                 }
                                 return null;
                               },
@@ -177,19 +184,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                             child: LumenTextField(
                               controller: _estoqueController,
                               textInputAction: TextInputAction.next,
-                              label: 'Estoque *',
-                              hint: 'Ex: 10',
+                              label: l10n.fieldRequiredMarker(l10n.fieldStock),
+                              hint: l10n.hintStock,
                               icon: Icons.inventory,
                               keyboardType: TextInputType.number,
                               inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                               enabled: !isLoading,
                               validator: (value) {
                                 if (value == null || value.trim().isEmpty) {
-                                  return 'Estoque é obrigatório';
+                                  return l10n.validationRequired(l10n.fieldStock);
                                 }
                                 final estoque = int.tryParse(value.trim());
                                 if (estoque == null || estoque < 0) {
-                                  return 'Estoque inválido';
+                                  return l10n.productsStockInvalid;
                                 }
                                 return null;
                               },
@@ -213,8 +220,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         keyboardType: TextInputType.multiline,
                         textCapitalization: TextCapitalization.sentences,
                         maxLength: Product.descriptionMaxLength,
-                        label: 'Descrição',
-                        hint: 'Ex: Smartphone com 128GB de armazenamento',
+                        label: l10n.fieldDescription,
+                        hint: l10n.productsHintDescription,
                         icon: Icons.description,
                         enabled: !isLoading,
                         minLines: 3,
@@ -230,24 +237,29 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Informações do Sistema',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      Text(
+                        l10n.productsSystemInfoTitle,
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 16),
-                      _buildInfoRow(context, 'ID', widget.product.code, Icons.numbers),
+                      _buildInfoRow(
+                        context,
+                        l10n.productsFieldId,
+                        widget.product.code,
+                        Icons.numbers,
+                      ),
                       const LumenDivider(),
                       _buildInfoRow(
                         context,
-                        'Data de Cadastro',
-                        widget.product.registrationDate.toFormattedDate(),
+                        l10n.productsFieldRegistrationDate,
+                        context.formatDateTime(widget.product.registrationDate),
                         Icons.calendar_today,
                       ),
                       const LumenDivider(),
                       _buildInfoRow(
                         context,
-                        'Data de Atualização',
-                        widget.product.lastUpdatedDate.toFormattedDate(),
+                        l10n.productsFieldUpdateDate,
+                        context.formatDateTime(widget.product.lastUpdatedDate),
                         Icons.calendar_today,
                       ),
                     ],
@@ -261,7 +273,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     Expanded(
                       child: LumenButton.outline(
                         onPressed: isLoading ? null : () => context.router.maybePop(false),
-                        label: 'Voltar',
+                        label: l10n.actionBack,
                       ),
                     ),
                     const SizedBox(width: 16),
@@ -269,7 +281,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       child: LumenButton(
                         onPressed: isLoading ? null : _salvarAlteracoes,
                         busy: isLoading,
-                        label: 'Salvar Alterações',
+                        label: l10n.productsSaveChanges,
                       ),
                     ),
                   ],
@@ -306,7 +318,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   Widget _buildInfoRow(BuildContext context, String label, String value, IconData icon) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 8),
     child: Semantics(
-      label: '$label: $value',
+      label: context.l10n.semanticsLabelValue(label, value),
       excludeSemantics: true,
       child: Row(
         children: [
@@ -335,14 +347,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   );
 
   void _confirmarExclusao() {
+    final l10n = context.l10n;
     showLumenDialog<void>(
       context: context,
-      title: 'Confirmar Exclusão',
-      content: const Text('Tem certeza que deseja excluir este produto?'),
+      title: l10n.confirmDeleteTitle,
+      content: Text(l10n.productsDeleteConfirm),
       actions: [
-        LumenButton.outline(label: 'Cancelar', onPressed: () => context.router.maybePop()),
+        LumenButton.outline(label: l10n.actionCancel, onPressed: () => context.router.maybePop()),
         LumenButton.danger(
-          label: 'Deletar',
+          label: l10n.actionDelete,
           onPressed: () {
             context.router.maybePop(); // Fecha o diálogo
             context.read<ProductCubit>().deleteProduct(widget.product.id);

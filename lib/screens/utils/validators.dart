@@ -1,4 +1,5 @@
 import 'package:system_loja/core/constants/app_constants.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Combina múltiplos validadores em um único.
 ///
@@ -8,39 +9,38 @@ import 'package:system_loja/core/constants/app_constants.dart';
 /// Exemplo:
 /// ```dart
 /// validator: combineValidators([
-///   (value) => validateRequired(value, 'Nome'),
-///   (value) => validateMinLength(value, 3, 'Nome'),
+///   (value) => validateRequired(l10n, value, l10n.fieldName),
+///   (value) => validateMinLength(l10n, value, 3, l10n.fieldName),
 /// ]),
 /// ```
-String? Function(String? value) combineValidators(
-  List<String? Function(String?)> validators,
-) => (value) {
-    for (final validator in validators) {
-      final error = validator(value);
-      if (error != null) return error;
-    }
-    return null;
-  };
+String? Function(String? value) combineValidators(List<String? Function(String?)> validators) =>
+    (value) {
+      for (final validator in validators) {
+        final error = validator(value);
+        if (error != null) return error;
+      }
+      return null;
+    };
 
 /// Valida se um texto tem um comprimento mínimo.
 ///
-/// Retorna `null` se o valor for válido, ou uma mensagem de erro caso contrário.
+/// Retorna `null` se o valor for válido, ou uma mensagem de erro no idioma de [l10n].
 ///
 /// Parâmetros:
 /// - [minLength]: Comprimento mínimo requerido
-/// - [fieldName]: Nome do campo a ser exibido na mensagem de erro
+/// - [fieldName]: Nome do campo, já traduzido, exibido na mensagem de erro
 ///
 /// Exemplo:
 /// ```dart
-/// validator: (value) => validateMinLength(value, 3, 'Nome'),
+/// validator: (value) => validateMinLength(l10n, value, 3, l10n.fieldName),
 /// ```
-String? validateMinLength(String? value, int minLength, String fieldName) {
+String? validateMinLength(AppLocalizations l10n, String? value, int minLength, String fieldName) {
   if (value == null || value.trim().isEmpty) {
-    return '$fieldName é obrigatório';
+    return l10n.validationRequired(fieldName);
   }
 
   if (value.trim().length < minLength) {
-    return '$fieldName deve ter no mínimo $minLength caracteres';
+    return l10n.validationMinLength(fieldName, minLength);
   }
 
   return null;
@@ -48,7 +48,7 @@ String? validateMinLength(String? value, int minLength, String fieldName) {
 
 /// Valida se um texto representa um preço válido.
 ///
-/// Retorna `null` se o valor for válido, ou uma mensagem de erro caso contrário.
+/// Retorna `null` se o valor for válido, ou uma mensagem de erro no idioma de [l10n].
 ///
 /// Validações aplicadas:
 /// - Não pode ser vazio
@@ -58,11 +58,11 @@ String? validateMinLength(String? value, int minLength, String fieldName) {
 ///
 /// Exemplo:
 /// ```dart
-/// validator: validatePrice,
+/// validator: (value) => validatePrice(l10n, value),
 /// ```
-String? validatePrice(String? value) {
+String? validatePrice(AppLocalizations l10n, String? value) {
   if (value == null || value.trim().isEmpty) {
-    return 'Preço é obrigatório';
+    return l10n.validationRequired(l10n.fieldPrice);
   }
 
   // Substitui vírgula por ponto para parsing
@@ -71,18 +71,17 @@ String? validatePrice(String? value) {
   final price = double.tryParse(normalizedValue);
 
   if (price == null) {
-    return 'Preço inválido. Use apenas números (ex: 10.50)';
+    return l10n.validationPriceInvalid;
   }
 
   if (price < 0) {
-    return 'Preço não pode ser negativo';
+    return l10n.validationPriceNegative;
   }
 
   // Verifica se tem mais de 2 casas decimais
   final parts = normalizedValue.split('.');
-  // Verifica se tem mais de 2 casas decimais
   if (parts.length > 1 && parts[1].isNotEmpty && parts[1].length > 2) {
-    return 'Preço deve ter no máximo 2 casas decimais';
+    return l10n.validationPriceDecimals;
   }
 
   return null;
@@ -90,7 +89,7 @@ String? validatePrice(String? value) {
 
 /// Valida se um texto representa um código de produto válido.
 ///
-/// Retorna `null` se o valor for válido, ou uma mensagem de erro caso contrário.
+/// Retorna `null` se o valor for válido, ou uma mensagem de erro no idioma de [l10n].
 ///
 /// Validações aplicadas:
 /// - Não pode ser vazio
@@ -100,34 +99,34 @@ String? validatePrice(String? value) {
 ///
 /// Exemplo:
 /// ```dart
-/// validator: validateProductCode,
+/// validator: (value) => validateProductCode(l10n, value),
 /// ```
-String? validateProductCode(String? value) {
+String? validateProductCode(AppLocalizations l10n, String? value) {
   if (value == null || value.trim().isEmpty) {
-    return 'Código é obrigatório';
+    return l10n.validationRequired(l10n.fieldCode);
   }
 
   final code = value.trim();
 
   if (code.length < 3) {
-    return 'Código deve ter no mínimo 3 caracteres';
+    return l10n.validationMinLength(l10n.fieldCode, 3);
   }
 
   if (code.length > 20) {
-    return 'Código deve ter no máximo 20 caracteres';
+    return l10n.validationMaxLength(l10n.fieldCode, 20);
   }
 
   // Permite apenas letras, números e hífens
   if (!Constants.productCodeValidRegExp.hasMatch(code)) {
-    return 'Código deve conter apenas letras, números e hífens';
+    return l10n.validationCodeChars;
   }
 
   return null;
 }
 
-/// Valida se um texto representa uma quantidade/estoque válido.
+/// Valida se um texto representa uma quantidade válida.
 ///
-/// Retorna `null` se o valor for válido, ou uma mensagem de erro caso contrário.
+/// Retorna `null` se o valor for válido, ou uma mensagem de erro no idioma de [l10n].
 ///
 /// Validações aplicadas:
 /// - Não pode ser vazio
@@ -136,21 +135,21 @@ String? validateProductCode(String? value) {
 ///
 /// Exemplo:
 /// ```dart
-/// validator: validateQuantity,
+/// validator: (value) => validateQuantity(l10n, value),
 /// ```
-String? validateQuantity(String? value) {
+String? validateQuantity(AppLocalizations l10n, String? value) {
   if (value == null || value.trim().isEmpty) {
-    return 'Quantidade é obrigatória';
+    return l10n.validationQuantityRequired;
   }
 
   final quantity = int.tryParse(value.trim());
 
   if (quantity == null) {
-    return 'Quantidade inválida. Use apenas números inteiros';
+    return l10n.validationQuantityInvalid;
   }
 
   if (quantity < 0) {
-    return 'Quantidade não pode ser negativa';
+    return l10n.validationQuantityNegative;
   }
 
   return null;
@@ -158,25 +157,25 @@ String? validateQuantity(String? value) {
 
 /// Valida se um texto não está vazio.
 ///
-/// Retorna `null` se o valor for válido, ou uma mensagem de erro caso contrário.
+/// Retorna `null` se o valor for válido, ou uma mensagem de erro no idioma de [l10n].
 ///
 /// Parâmetros:
-/// - [fieldName]: Nome do campo a ser exibido na mensagem de erro
+/// - [fieldName]: Nome do campo, já traduzido, exibido na mensagem de erro
 ///
 /// Exemplo:
 /// ```dart
-/// validator: (value) => validateRequired(value, 'Nome'),
+/// validator: (value) => validateRequired(l10n, value, l10n.fieldName),
 /// ```
-String? validateRequired(String? value, String fieldName) {
+String? validateRequired(AppLocalizations l10n, String? value, String fieldName) {
   if (value == null || value.trim().isEmpty) {
-    return '$fieldName é obrigatório';
+    return l10n.validationRequired(fieldName);
   }
   return null;
 }
 
 /// Valida se um texto representa um estoque válido.
 ///
-/// Retorna `null` se o valor for válido, ou uma mensagem de erro caso contrário.
+/// Retorna `null` se o valor for válido, ou uma mensagem de erro no idioma de [l10n].
 ///
 /// Validações aplicadas:
 /// - Não pode ser vazio
@@ -185,21 +184,21 @@ String? validateRequired(String? value, String fieldName) {
 ///
 /// Exemplo:
 /// ```dart
-/// validator: validateStock,
+/// validator: (value) => validateStock(l10n, value),
 /// ```
-String? validateStock(String? value) {
+String? validateStock(AppLocalizations l10n, String? value) {
   if (value == null || value.trim().isEmpty) {
-    return 'Estoque é obrigatório';
+    return l10n.validationRequired(l10n.fieldStock);
   }
 
   final stock = int.tryParse(value.trim());
 
   if (stock == null) {
-    return 'Estoque inválido. Use apenas números inteiros';
+    return l10n.validationStockInvalid;
   }
 
   if (stock < 0) {
-    return 'Estoque não pode ser negativo';
+    return l10n.validationStockNegative;
   }
 
   return null;

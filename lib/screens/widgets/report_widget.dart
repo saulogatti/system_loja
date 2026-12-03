@@ -2,8 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
-@Preview()
+@Preview(localizations: previewLocalizations)
 Widget previewReportSelector() =>
     Center(child: ReportSelector(hasData: false, onAction: (action) async {}));
 
@@ -18,25 +19,25 @@ class ReportSelector extends StatelessWidget {
   Widget build(BuildContext context) => LumenMenuButton<ReportAction>(
     // Sem dados, onSelected nulo desabilita o botão.
     onSelected: hasData ? onAction : null,
-    items: const [
+    items: [
       LumenMenuItem(
         value: ReportAction.shareCsv,
-        label: 'Exportar CSV',
+        label: context.l10n.reportExportCsv,
         icon: Icons.table_chart_outlined,
       ),
       LumenMenuItem(
         value: ReportAction.sharePdf,
-        label: 'Compartilhar PDF',
+        label: context.l10n.reportSharePdf,
         icon: Icons.share_outlined,
       ),
       LumenMenuItem(
         value: ReportAction.printPdf,
-        label: 'Imprimir PDF',
+        label: context.l10n.reportPrintPdf,
         icon: Icons.print_outlined,
       ),
     ],
     icon: Icons.picture_as_pdf_outlined,
-    tooltip: hasData ? 'Exportar relatório' : 'Cadastre itens para habilitar o relatório',
+    tooltip: hasData ? context.l10n.reportExportTooltip : context.l10n.reportNoDataTooltip,
   );
 
   @override

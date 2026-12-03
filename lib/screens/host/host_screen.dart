@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
 
 /// Shell com abas de navegação principal do aplicativo.
@@ -11,13 +12,16 @@ import 'package:system_loja/screens/route/route_app.gr.dart';
 class HostScreen extends StatelessWidget {
   const HostScreen({super.key});
 
-  static const List<LumenNavItem> _navItems = [
-    LumenNavItem(icon: Icons.home, label: 'Home'),
-    LumenNavItem(icon: Icons.person_add, label: 'Cadastro'),
-    LumenNavItem(icon: Icons.shopping_cart, label: 'Vendas'),
-    LumenNavItem(icon: Icons.bar_chart, label: 'Relatórios'),
-    LumenNavItem(icon: Icons.settings, label: 'Configurações'),
-  ];
+  List<LumenNavItem> _navItems(BuildContext context) {
+    final l10n = context.l10n;
+    return [
+      LumenNavItem(icon: Icons.home, label: l10n.navHome),
+      LumenNavItem(icon: Icons.person_add, label: l10n.navRegister),
+      LumenNavItem(icon: Icons.shopping_cart, label: l10n.navSales),
+      LumenNavItem(icon: Icons.bar_chart, label: l10n.navReports),
+      LumenNavItem(icon: Icons.settings, label: l10n.navSettings),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) => AutoTabsScaffold(
@@ -34,7 +38,7 @@ class HostScreen extends StatelessWidget {
         FadeTransition(opacity: animation, child: child),
 
     bottomNavigationBuilder: (context, tabsRouter) => LumenBottomNavBar(
-      items: _navItems,
+      items: _navItems(context),
       selectedIndex: tabsRouter.activeIndex,
       onChanged: tabsRouter.setActiveIndex,
     ),

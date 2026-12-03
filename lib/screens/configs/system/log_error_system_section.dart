@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
 
 class LogErrorSystemSection extends StatelessWidget {
@@ -9,6 +10,7 @@ class LogErrorSystemSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return LumenCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -17,16 +19,16 @@ class LogErrorSystemSection extends StatelessWidget {
             children: [
               Icon(Icons.analytics, color: palette.primary),
               const SizedBox(width: 8),
-              const Text(
-                'Análise de Logs do Sistema',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                l10n.systemConfigLogAnalysisTitle,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ],
           ),
           const LumenDivider(),
           LumenListTile(
-            title: 'Analisar logs de erro do sistema',
-            subtitle: 'Abrir análise detalhada dos logs',
+            title: l10n.systemConfigAnalyzeErrorLogs,
+            subtitle: l10n.settingsAnalyzeLogsHint,
             leading: const Icon(Icons.analytics),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => onOpenLogsAnalysis(context),

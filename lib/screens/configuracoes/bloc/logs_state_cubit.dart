@@ -1,14 +1,13 @@
 import 'package:meta/meta.dart';
 import 'package:system_loja/core/models/activity_log.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 
 class LogsError extends LogsState {
-
-  const LogsError(this.message);
-  final String message;
+  const LogsError(this.error);
+  final RepositoryError error;
 }
 
 class LogsLoaded extends LogsState {
-
   const LogsLoaded(this.logs);
   final List<ActivityLog> logs;
 }

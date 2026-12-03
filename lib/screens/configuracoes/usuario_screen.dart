@@ -9,10 +9,12 @@ import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/core/utils/string_extensions.dart';
 import 'package:system_loja/screens/configuracoes/bloc/user_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/usuario_state.dart';
+import 'package:system_loja/screens/configuracoes/configuracoes_messages.dart';
 import 'package:system_loja/screens/configuracoes/widgets/usuario_delete_confirm_dialog.dart';
 import 'package:system_loja/screens/configuracoes/widgets/usuario_details_dialog.dart';
 import 'package:system_loja/screens/configuracoes/widgets/usuario_form.dart';
 import 'package:system_loja/screens/configuracoes/widgets/usuario_list.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/widgets/overlay_app_widget.dart';
 
 /// Tela de gestão de usuários com listagem, adição, edição e exclusão.
@@ -52,22 +54,22 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const LumenAppBar(title: 'Gestão de Usuários', leading: AutoLeadingButton()),
+    appBar: LumenAppBar(title: context.l10n.usersTitle, leading: const AutoLeadingButton()),
     body: BlocListener<UserCubit, UsuarioState>(
       bloc: context.read<UserCubit>(),
       listener: (context, state) {
         state.when(
-          loadFailure: (errorMessage) {
+          loadFailure: (failure, error) {
             _overlayLoader.removeHighlightOverlay();
             showLumenSnackBar(
               context: context,
-              message: 'Erro ao carregar usuários: $errorMessage',
+              message: userFailureMessage(context.l10n, failure, error),
               tone: LumenStatusTone.danger,
             );
           },
           loading: () {
             _overlayLoader.createHighlightOverlay(
-              label: 'Carregando...',
+              label: context.l10n.loading,
               color: LumenThemeExt.of(context).palette.backgroundDeep,
               context: context,
               widget: widget,
@@ -81,14 +83,11 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
           initial: () {
             // Estado inicial, nada a fazer
           },
-          senhaInvalida: (mensagem) {
-            showLumenSnackBar(context: context, message: mensagem, tone: LumenStatusTone.danger);
-          },
           usuarioRemovido: (id) {
             final usuario = _users.firstWhere((usuario) => usuario.id == id);
             showLumenSnackBar(
               context: context,
-              message: 'Usuário "${usuario.name}" excluído com sucesso!',
+              message: context.l10n.usersDeleted(usuario.name),
               tone: LumenStatusTone.warning,
             );
             _users.removeWhere((usuario) => usuario.id == id);
@@ -102,8 +101,8 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
             showLumenSnackBar(
               context: context,
               message: novoUsuario
-                  ? 'Usuário "${usuario.name}" adicionado com sucesso!'
-                  : 'Usuário "${usuario.name}" atualizado com sucesso!',
+                  ? context.l10n.usersAdded(usuario.name)
+                  : context.l10n.usersUpdated(usuario.name),
               tone: LumenStatusTone.success,
             );
             if (!novoUsuario) {

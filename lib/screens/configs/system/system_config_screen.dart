@@ -13,7 +13,9 @@ import 'package:system_loja/screens/configs/system/bloc/system_config_state.dart
 import 'package:system_loja/screens/configs/system/log_error_system_section.dart';
 import 'package:system_loja/screens/configuracoes/widgets/maintenance_section.dart';
 import 'package:system_loja/screens/configuracoes/widgets/security_section.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 /// Tela para configurar dados padrão e parâmetros técnicos do sistema.
@@ -46,14 +48,18 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const LumenAppBar(title: 'Configurações de Dados Padrão', leading: AutoLeadingButton()),
+    appBar: LumenAppBar(title: context.l10n.systemConfigTitle, leading: const AutoLeadingButton()),
     body: BlocConsumer<SystemConfigCubit, SystemConfigState>(
       listener: (context, state) {
         if (state is SystemConfigStateLoaded) {
           _applyLoadedData(state.data);
           setState(() {});
         } else if (state is SystemConfigStateError) {
-          showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
+          showLumenSnackBar(
+            context: context,
+            message: state.error.text(context.l10n),
+            tone: LumenStatusTone.danger,
+          );
         }
       },
       builder: (context, state) {
@@ -61,7 +67,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
           case SystemConfigStateLoading():
             return const Center(child: LumenCircularProgress());
           case SystemConfigStateError():
-            return Center(child: Text(state.message));
+            return Center(child: Text(state.error.text(context.l10n)));
           case SystemConfigStateLoaded():
             return SingleChildScrollView(
               padding: const EdgeInsets.all(16),
@@ -79,7 +85,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
               ),
             );
           case SystemConfigStateInitial():
-            return const Center(child: Text('Carregando dados...'));
+            return Center(child: Text(context.l10n.systemConfigLoadingData));
         }
       },
     ),
@@ -101,7 +107,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
     if (_measurementUnits.any((unit) => unit.toUpperCase() == rawUnit)) {
       showLumenSnackBar(
         context: context,
-        message: 'Unidade de medida já adicionada.',
+        message: context.l10n.systemConfigUnitAlreadyAdded,
         tone: LumenStatusTone.warning,
       );
       return;
@@ -125,43 +131,45 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
     _defaultPeriodController.text = reportConfiguration?.defaultPeriodInDays.toString() ?? '0';
   }
 
-  Widget _buildActions(BuildContext context) => LumenCard(
-    child: Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        LumenButton(
-          onPressed: () => _saveConfiguration(context),
-          icon: Icons.save,
-          label: 'Salvar',
-        ),
-        LumenButton.outline(
-          onPressed: () => _resetConfiguration(context, context.read<SystemConfigCubit>()),
-          icon: Icons.restore,
-          label: 'Restaurar padrão',
-        ),
-        LumenButton.outline(
-          onPressed: () {
-            context.read<SystemConfigCubit>().exportConfiguration();
-          },
-          icon: Icons.upload_file,
-          label: 'Exportar',
-        ),
-        LumenButton.outline(
-          onPressed: () => _importConfiguration(context, context.read<SystemConfigCubit>()),
-          icon: Icons.download,
-          label: 'Importar',
-        ),
-      ],
-    ),
-  );
+  Widget _buildActions(BuildContext context) {
+    final l10n = context.l10n;
+    return LumenCard(
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          LumenButton(
+            onPressed: () => _saveConfiguration(context),
+            icon: Icons.save,
+            label: l10n.actionSave,
+          ),
+          LumenButton.outline(
+            onPressed: () => _resetConfiguration(context, context.read<SystemConfigCubit>()),
+            icon: Icons.restore,
+            label: l10n.systemConfigRestoreDefault,
+          ),
+          LumenButton.outline(
+            onPressed: () {
+              context.read<SystemConfigCubit>().exportConfiguration();
+            },
+            icon: Icons.upload_file,
+            label: l10n.systemConfigExport,
+          ),
+          LumenButton.outline(
+            onPressed: () => _importConfiguration(context, context.read<SystemConfigCubit>()),
+            icon: Icons.download,
+            label: l10n.systemConfigImport,
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildCategoriesSection(BuildContext context) => LumenCard(
     child: LumenListTile(
       leading: const Icon(Icons.category),
-      title: 'Categorias de produtos',
-      subtitle:
-          'O cadastro de categorias é centralizado e pode ser gerenciado em uma tela dedicada.',
+      title: context.l10n.systemConfigProductCategories,
+      subtitle: context.l10n.systemConfigProductCategoriesHint,
       trailing: const Icon(Icons.chevron_right),
       onTap: () {
         context.router.push(const CategoryManagementRoute());
@@ -169,62 +177,65 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
     ),
   );
 
-  Widget _buildMeasurementUnitsSection() => LumenCard(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text('Unidades de medida padrão'),
-        const SizedBox(height: 8),
-        LumenTextField(
-          controller: _measurementUnitController,
-          textInputAction: TextInputAction.done,
-          textCapitalization: TextCapitalization.characters,
-          onSubmitted: (_) => _addMeasurementUnit(),
-          label: 'Nova unidade',
-          hint: 'Ex.: UN, KG, CX',
-          suffix: LumenIconButton.ghost(
-            onPressed: _addMeasurementUnit,
-            icon: Icons.add_circle,
-            tooltip: 'Adicionar unidade',
+  Widget _buildMeasurementUnitsSection() {
+    final l10n = context.l10n;
+    return LumenCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.systemConfigMeasurementUnits),
+          const SizedBox(height: 8),
+          LumenTextField(
+            controller: _measurementUnitController,
+            textInputAction: TextInputAction.done,
+            textCapitalization: TextCapitalization.characters,
+            onSubmitted: (_) => _addMeasurementUnit(),
+            label: l10n.systemConfigNewUnit,
+            hint: l10n.systemConfigNewUnitHint,
+            suffix: LumenIconButton.ghost(
+              onPressed: _addMeasurementUnit,
+              icon: Icons.add_circle,
+              tooltip: l10n.systemConfigAddUnit,
+            ),
           ),
-        ),
-        const SizedBox(height: 8),
-        if (_measurementUnits.isEmpty)
-          const EmptyWidget(
-            message: 'Nenhuma unidade adicionada.',
-            subMessage: 'Lista de unidades vazia.',
-            icon: Icons.straighten_outlined,
-            semanticLabel: 'Lista de unidades vazia. Nenhuma unidade adicionada.',
-          )
-        else
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: _measurementUnits
-                .map(
-                  // Tocar na unidade remove (ícone de fechar), como o onDeleted do InputChip.
-                  (unit) => LumenChip(
-                    label: unit,
-                    selected: false,
-                    icon: Icons.close,
-                    onSelected: (_) {
-                      setState(() {
-                        _measurementUnits.remove(unit);
-                      });
-                    },
-                  ),
-                )
-                .toList(),
-          ),
-      ],
-    ),
-  );
+          const SizedBox(height: 8),
+          if (_measurementUnits.isEmpty)
+            EmptyWidget(
+              message: l10n.systemConfigNoUnits,
+              subMessage: l10n.systemConfigNoUnitsMessage,
+              icon: Icons.straighten_outlined,
+              semanticLabel: l10n.systemConfigNoUnitsSemantics,
+            )
+          else
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: _measurementUnits
+                  .map(
+                    // Tocar na unidade remove (ícone de fechar), como o onDeleted do InputChip.
+                    (unit) => LumenChip(
+                      label: unit,
+                      selected: false,
+                      icon: Icons.close,
+                      onSelected: (_) {
+                        setState(() {
+                          _measurementUnits.remove(unit);
+                        });
+                      },
+                    ),
+                  )
+                  .toList(),
+            ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildPaymentMethodsSection() => LumenCard(
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text('Tipos de pagamento padrão'),
+        Text(context.l10n.systemConfigPaymentTypes),
         const SizedBox(height: 8),
         ...PaymentMethodType.values.map(
           (paymentMethod) => LumenCheckbox(
@@ -247,41 +258,44 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
     ),
   );
 
-  Widget _buildReportsSection() => LumenCard(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: 8,
-      children: [
-        const Text('Parâmetros técnicos de relatórios'),
-        LumenSwitch(
-          value: _enableSalesByPeriod,
-          label: 'Habilitar vendas por período',
-          onChanged: (value) {
-            setState(() {
-              _enableSalesByPeriod = value;
-            });
-          },
-        ),
-        LumenSwitch(
-          value: _enableTopProducts,
-          label: 'Habilitar produtos mais vendidos',
-          onChanged: (value) {
-            setState(() {
-              _enableTopProducts = value;
-            });
-          },
-        ),
-        LumenTextField(
-          controller: _defaultPeriodController,
-          keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-          textInputAction: TextInputAction.done,
-          label: 'Período padrão (dias)',
-          hint: 'Ex: 30',
-        ),
-      ],
-    ),
-  );
+  Widget _buildReportsSection() {
+    final l10n = context.l10n;
+    return LumenCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Text(l10n.systemConfigReportParams),
+          LumenSwitch(
+            value: _enableSalesByPeriod,
+            label: l10n.systemConfigEnableSalesByPeriod,
+            onChanged: (value) {
+              setState(() {
+                _enableSalesByPeriod = value;
+              });
+            },
+          ),
+          LumenSwitch(
+            value: _enableTopProducts,
+            label: l10n.systemConfigEnableTopProducts,
+            onChanged: (value) {
+              setState(() {
+                _enableTopProducts = value;
+              });
+            },
+          ),
+          LumenTextField(
+            controller: _defaultPeriodController,
+            keyboardType: TextInputType.number,
+            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+            textInputAction: TextInputAction.done,
+            label: l10n.systemConfigDefaultPeriod,
+            hint: l10n.systemConfigDefaultPeriodHint,
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _buildSystemSection(BuildContext context) {
     final currentConfig = _systemData;
@@ -289,7 +303,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Configurações de manutenção e segurança'),
+          Text(context.l10n.systemConfigMaintenanceSecurity),
           const SizedBox(height: 24),
           MaintenanceSection(
             config: currentConfig,
@@ -319,7 +333,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
       content: Text(message),
       actions: [
         LumenButton.outline(
-          label: 'Cancelar',
+          label: context.l10n.actionCancel,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
         ),
         LumenButton.danger(
@@ -335,11 +349,12 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
     BuildContext context,
     SystemConfigCubit systemConfigCubit,
   ) async {
+    final l10n = context.l10n;
     final shouldImport = await _confirmDestructive(
       context,
-      title: 'Importar configurações',
-      message: 'Esta ação sobrescreve a configuração atual. Deseja continuar?',
-      confirmLabel: 'Importar',
+      title: l10n.systemConfigImportTitle,
+      message: l10n.systemConfigImportConfirm,
+      confirmLabel: l10n.systemConfigImport,
     );
 
     if (!shouldImport) {
@@ -351,11 +366,12 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
 
   /// Limpa logs antigos
   Future<void> _limparLogsAntigos(BuildContext context, SystemConfiguration config) async {
+    final l10n = context.l10n;
     final confirmado = await _confirmDestructive(
       context,
-      title: 'Limpar Logs Antigos',
-      message: 'Deseja remover logs com mais de ${config.logRetentionDays} dias?',
-      confirmLabel: 'Limpar',
+      title: l10n.systemConfigCleanOldLogsTitle,
+      message: l10n.systemConfigCleanOldLogsConfirm(config.logRetentionDays),
+      confirmLabel: l10n.logsSystemClearAction,
     );
 
     if (confirmado && context.mounted) {
@@ -365,15 +381,12 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
 
   /// Limpa todos os dados do sistema
   Future<void> _limparTodosDados(BuildContext context) async {
+    final l10n = context.l10n;
     final confirmado = await _confirmDestructive(
       context,
-      title: 'ATENÇÃO!',
-      message:
-          'Esta ação irá REMOVER TODOS OS DADOS do sistema '
-          '(clientes, produtos, notas fiscais, usuários e logs).\n\n'
-          'Esta ação NÃO PODE ser desfeita!\n\n'
-          'Tem certeza que deseja continuar?',
-      confirmLabel: 'Sim, Limpar Tudo',
+      title: l10n.systemConfigWarningTitle,
+      message: l10n.systemConfigClearAllConfirm,
+      confirmLabel: l10n.systemConfigClearAllAction,
     );
 
     if (confirmado && context.mounted) {
@@ -385,11 +398,12 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
     BuildContext context,
     SystemConfigCubit systemConfigCubit,
   ) async {
+    final l10n = context.l10n;
     final shouldReset = await _confirmDestructive(
       context,
-      title: 'Restaurar padrão',
-      message: 'Deseja restaurar as configurações para os valores padrão?',
-      confirmLabel: 'Restaurar',
+      title: l10n.systemConfigRestoreDefault,
+      message: l10n.systemConfigRestoreConfirm,
+      confirmLabel: l10n.settingsRestoreAction,
     );
 
     if (!shouldReset) {
@@ -405,7 +419,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
     if (parsedPeriod == null || parsedPeriod <= 0) {
       showLumenSnackBar(
         context: context,
-        message: 'Informe um período padrão válido (maior que zero).',
+        message: context.l10n.systemConfigInvalidPeriod,
         tone: LumenStatusTone.warning,
       );
       return;

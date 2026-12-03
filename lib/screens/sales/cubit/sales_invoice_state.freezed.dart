@@ -13,6 +13,416 @@ part of 'sales_invoice_state.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
+mixin _$SalesInvoiceMessage {
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesInvoiceMessage);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SalesInvoiceMessage()';
+}
+
+
+}
+
+/// @nodoc
+class $SalesInvoiceMessageCopyWith<$Res>  {
+$SalesInvoiceMessageCopyWith(SalesInvoiceMessage _, $Res Function(SalesInvoiceMessage) __);
+}
+
+
+/// Adds pattern-matching-related methods to [SalesInvoiceMessage].
+extension SalesInvoiceMessagePatterns on SalesInvoiceMessage {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( SalesInvoiceInsufficientStock value)?  insufficientStock,TResult Function( SalesInvoiceNoItems value)?  noItems,TResult Function( SalesInvoicePersonRequired value)?  personRequired,TResult Function( SalesInvoicePaymentMethodRequired value)?  paymentMethodRequired,TResult Function( SalesInvoiceSaveError value)?  saveError,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case SalesInvoiceInsufficientStock() when insufficientStock != null:
+return insufficientStock(_that);case SalesInvoiceNoItems() when noItems != null:
+return noItems(_that);case SalesInvoicePersonRequired() when personRequired != null:
+return personRequired(_that);case SalesInvoicePaymentMethodRequired() when paymentMethodRequired != null:
+return paymentMethodRequired(_that);case SalesInvoiceSaveError() when saveError != null:
+return saveError(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( SalesInvoiceInsufficientStock value)  insufficientStock,required TResult Function( SalesInvoiceNoItems value)  noItems,required TResult Function( SalesInvoicePersonRequired value)  personRequired,required TResult Function( SalesInvoicePaymentMethodRequired value)  paymentMethodRequired,required TResult Function( SalesInvoiceSaveError value)  saveError,}){
+final _that = this;
+switch (_that) {
+case SalesInvoiceInsufficientStock():
+return insufficientStock(_that);case SalesInvoiceNoItems():
+return noItems(_that);case SalesInvoicePersonRequired():
+return personRequired(_that);case SalesInvoicePaymentMethodRequired():
+return paymentMethodRequired(_that);case SalesInvoiceSaveError():
+return saveError(_that);}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( SalesInvoiceInsufficientStock value)?  insufficientStock,TResult? Function( SalesInvoiceNoItems value)?  noItems,TResult? Function( SalesInvoicePersonRequired value)?  personRequired,TResult? Function( SalesInvoicePaymentMethodRequired value)?  paymentMethodRequired,TResult? Function( SalesInvoiceSaveError value)?  saveError,}){
+final _that = this;
+switch (_that) {
+case SalesInvoiceInsufficientStock() when insufficientStock != null:
+return insufficientStock(_that);case SalesInvoiceNoItems() when noItems != null:
+return noItems(_that);case SalesInvoicePersonRequired() when personRequired != null:
+return personRequired(_that);case SalesInvoicePaymentMethodRequired() when paymentMethodRequired != null:
+return paymentMethodRequired(_that);case SalesInvoiceSaveError() when saveError != null:
+return saveError(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int available)?  insufficientStock,TResult Function()?  noItems,TResult Function()?  personRequired,TResult Function()?  paymentMethodRequired,TResult Function( RepositoryError error)?  saveError,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case SalesInvoiceInsufficientStock() when insufficientStock != null:
+return insufficientStock(_that.available);case SalesInvoiceNoItems() when noItems != null:
+return noItems();case SalesInvoicePersonRequired() when personRequired != null:
+return personRequired();case SalesInvoicePaymentMethodRequired() when paymentMethodRequired != null:
+return paymentMethodRequired();case SalesInvoiceSaveError() when saveError != null:
+return saveError(_that.error);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int available)  insufficientStock,required TResult Function()  noItems,required TResult Function()  personRequired,required TResult Function()  paymentMethodRequired,required TResult Function( RepositoryError error)  saveError,}) {final _that = this;
+switch (_that) {
+case SalesInvoiceInsufficientStock():
+return insufficientStock(_that.available);case SalesInvoiceNoItems():
+return noItems();case SalesInvoicePersonRequired():
+return personRequired();case SalesInvoicePaymentMethodRequired():
+return paymentMethodRequired();case SalesInvoiceSaveError():
+return saveError(_that.error);}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int available)?  insufficientStock,TResult? Function()?  noItems,TResult? Function()?  personRequired,TResult? Function()?  paymentMethodRequired,TResult? Function( RepositoryError error)?  saveError,}) {final _that = this;
+switch (_that) {
+case SalesInvoiceInsufficientStock() when insufficientStock != null:
+return insufficientStock(_that.available);case SalesInvoiceNoItems() when noItems != null:
+return noItems();case SalesInvoicePersonRequired() when personRequired != null:
+return personRequired();case SalesInvoicePaymentMethodRequired() when paymentMethodRequired != null:
+return paymentMethodRequired();case SalesInvoiceSaveError() when saveError != null:
+return saveError(_that.error);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+
+
+class SalesInvoiceInsufficientStock implements SalesInvoiceMessage {
+  const SalesInvoiceInsufficientStock({required this.available});
+  
+
+ final  int available;
+
+/// Create a copy of SalesInvoiceMessage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SalesInvoiceInsufficientStockCopyWith<SalesInvoiceInsufficientStock> get copyWith => _$SalesInvoiceInsufficientStockCopyWithImpl<SalesInvoiceInsufficientStock>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesInvoiceInsufficientStock&&(identical(other.available, available) || other.available == available));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,available);
+}
+
+@override
+String toString() {
+    return 'SalesInvoiceMessage.insufficientStock(available: $available)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SalesInvoiceInsufficientStockCopyWith<$Res> implements $SalesInvoiceMessageCopyWith<$Res> {
+  factory $SalesInvoiceInsufficientStockCopyWith(SalesInvoiceInsufficientStock value, $Res Function(SalesInvoiceInsufficientStock) _then) = _$SalesInvoiceInsufficientStockCopyWithImpl;
+@useResult
+$Res call({
+ int available
+});
+
+
+
+
+}
+/// @nodoc
+class _$SalesInvoiceInsufficientStockCopyWithImpl<$Res>
+    implements $SalesInvoiceInsufficientStockCopyWith<$Res> {
+  _$SalesInvoiceInsufficientStockCopyWithImpl(this._self, this._then);
+
+  final SalesInvoiceInsufficientStock _self;
+  final $Res Function(SalesInvoiceInsufficientStock) _then;
+
+/// Create a copy of SalesInvoiceMessage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? available = null,}) {
+  return _then(SalesInvoiceInsufficientStock(
+available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class SalesInvoiceNoItems implements SalesInvoiceMessage {
+  const SalesInvoiceNoItems();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesInvoiceNoItems);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SalesInvoiceMessage.noItems()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class SalesInvoicePersonRequired implements SalesInvoiceMessage {
+  const SalesInvoicePersonRequired();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesInvoicePersonRequired);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SalesInvoiceMessage.personRequired()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class SalesInvoicePaymentMethodRequired implements SalesInvoiceMessage {
+  const SalesInvoicePaymentMethodRequired();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesInvoicePaymentMethodRequired);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'SalesInvoiceMessage.paymentMethodRequired()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class SalesInvoiceSaveError implements SalesInvoiceMessage {
+  const SalesInvoiceSaveError({required this.error});
+  
+
+ final  RepositoryError error;
+
+/// Create a copy of SalesInvoiceMessage
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SalesInvoiceSaveErrorCopyWith<SalesInvoiceSaveError> get copyWith => _$SalesInvoiceSaveErrorCopyWithImpl<SalesInvoiceSaveError>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesInvoiceSaveError&&(identical(other.error, error) || other.error == error));
+}
+
+
+@override
+int get hashCode {
+    return Object.hash(runtimeType,error);
+}
+
+@override
+String toString() {
+    return 'SalesInvoiceMessage.saveError(error: $error)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SalesInvoiceSaveErrorCopyWith<$Res> implements $SalesInvoiceMessageCopyWith<$Res> {
+  factory $SalesInvoiceSaveErrorCopyWith(SalesInvoiceSaveError value, $Res Function(SalesInvoiceSaveError) _then) = _$SalesInvoiceSaveErrorCopyWithImpl;
+@useResult
+$Res call({
+ RepositoryError error
+});
+
+
+
+
+}
+/// @nodoc
+class _$SalesInvoiceSaveErrorCopyWithImpl<$Res>
+    implements $SalesInvoiceSaveErrorCopyWith<$Res> {
+  _$SalesInvoiceSaveErrorCopyWithImpl(this._self, this._then);
+
+  final SalesInvoiceSaveError _self;
+  final $Res Function(SalesInvoiceSaveError) _then;
+
+/// Create a copy of SalesInvoiceMessage
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
+  return _then(SalesInvoiceSaveError(
+error: null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError,
+  ));
+}
+
+
+}
+
+/// @nodoc
 mixin _$SalesInvoiceFormData {
 
  InvoiceType get invoiceType; PaymentMethodType? get paymentMethod; PersonSelection? get person; Map<int, InvoiceLineEntry> get linesByProductId; List<int> get orderedProductIds; bool get enableCodeGeneration; String get invoiceNumber; bool get isSubmitting;
@@ -462,7 +872,7 @@ return feedback(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SalesInvoiceFormData form)?  editing,TResult Function( SalesInvoiceFormData form,  String message)?  feedback,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SalesInvoiceFormData form)?  editing,TResult Function( SalesInvoiceFormData form,  SalesInvoiceMessage message)?  feedback,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SalesInvoiceEditing() when editing != null:
 return editing(_that.form);case SalesInvoiceFeedback() when feedback != null:
@@ -484,7 +894,7 @@ return feedback(_that.form,_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SalesInvoiceFormData form)  editing,required TResult Function( SalesInvoiceFormData form,  String message)  feedback,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SalesInvoiceFormData form)  editing,required TResult Function( SalesInvoiceFormData form,  SalesInvoiceMessage message)  feedback,}) {final _that = this;
 switch (_that) {
 case SalesInvoiceEditing():
 return editing(_that.form);case SalesInvoiceFeedback():
@@ -502,7 +912,7 @@ return feedback(_that.form,_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SalesInvoiceFormData form)?  editing,TResult? Function( SalesInvoiceFormData form,  String message)?  feedback,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SalesInvoiceFormData form)?  editing,TResult? Function( SalesInvoiceFormData form,  SalesInvoiceMessage message)?  feedback,}) {final _that = this;
 switch (_that) {
 case SalesInvoiceEditing() when editing != null:
 return editing(_that.form);case SalesInvoiceFeedback() when feedback != null:
@@ -599,7 +1009,7 @@ class SalesInvoiceFeedback implements SalesInvoiceState {
   
 
 @override final  SalesInvoiceFormData form;
- final  String message;
+ final  SalesInvoiceMessage message;
 
 /// Create a copy of SalesInvoiceState
 /// with the given fields replaced by the non-null parameter values.
@@ -633,11 +1043,11 @@ abstract mixin class $SalesInvoiceFeedbackCopyWith<$Res> implements $SalesInvoic
   factory $SalesInvoiceFeedbackCopyWith(SalesInvoiceFeedback value, $Res Function(SalesInvoiceFeedback) _then) = _$SalesInvoiceFeedbackCopyWithImpl;
 @override @useResult
 $Res call({
- SalesInvoiceFormData form, String message
+ SalesInvoiceFormData form, SalesInvoiceMessage message
 });
 
 
-@override $SalesInvoiceFormDataCopyWith<$Res> get form;
+@override $SalesInvoiceFormDataCopyWith<$Res> get form;$SalesInvoiceMessageCopyWith<$Res> get message;
 
 }
 /// @nodoc
@@ -654,7 +1064,7 @@ class _$SalesInvoiceFeedbackCopyWithImpl<$Res>
   return _then(SalesInvoiceFeedback(
 form: null == form ? _self.form : form // ignore: cast_nullable_to_non_nullable
 as SalesInvoiceFormData,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+as SalesInvoiceMessage,
   ));
 }
 
@@ -666,6 +1076,15 @@ $SalesInvoiceFormDataCopyWith<$Res> get form {
   
   return $SalesInvoiceFormDataCopyWith<$Res>(_self.form, (value) {
     return _then(_self.copyWith(form: value));
+  });
+}/// Create a copy of SalesInvoiceState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SalesInvoiceMessageCopyWith<$Res> get message {
+  
+  return $SalesInvoiceMessageCopyWith<$Res>(_self.message, (value) {
+    return _then(_self.copyWith(message: value));
   });
 }
 }

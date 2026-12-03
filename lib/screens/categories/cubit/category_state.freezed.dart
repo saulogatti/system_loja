@@ -135,12 +135,12 @@ return updated(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<ProductCategory> categories)?  created,TResult Function( List<ProductCategory> categories)?  deleted,TResult Function( String message)?  error,TResult Function()?  initial,TResult Function( List<ProductCategory> categories)?  loaded,TResult Function()?  loading,TResult Function( List<ProductCategory> categories)?  updated,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<ProductCategory> categories)?  created,TResult Function( List<ProductCategory> categories)?  deleted,TResult Function( RepositoryError error)?  error,TResult Function()?  initial,TResult Function( List<ProductCategory> categories)?  loaded,TResult Function()?  loading,TResult Function( List<ProductCategory> categories)?  updated,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case CategoryCreated() when created != null:
 return created(_that.categories);case CategoryDeleted() when deleted != null:
 return deleted(_that.categories);case CategoryError() when error != null:
-return error(_that.message);case CategoryInitial() when initial != null:
+return error(_that.error);case CategoryInitial() when initial != null:
 return initial();case CategoryLoaded() when loaded != null:
 return loaded(_that.categories);case CategoryLoading() when loading != null:
 return loading();case CategoryUpdated() when updated != null:
@@ -162,12 +162,12 @@ return updated(_that.categories);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<ProductCategory> categories)  created,required TResult Function( List<ProductCategory> categories)  deleted,required TResult Function( String message)  error,required TResult Function()  initial,required TResult Function( List<ProductCategory> categories)  loaded,required TResult Function()  loading,required TResult Function( List<ProductCategory> categories)  updated,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<ProductCategory> categories)  created,required TResult Function( List<ProductCategory> categories)  deleted,required TResult Function( RepositoryError error)  error,required TResult Function()  initial,required TResult Function( List<ProductCategory> categories)  loaded,required TResult Function()  loading,required TResult Function( List<ProductCategory> categories)  updated,}) {final _that = this;
 switch (_that) {
 case CategoryCreated():
 return created(_that.categories);case CategoryDeleted():
 return deleted(_that.categories);case CategoryError():
-return error(_that.message);case CategoryInitial():
+return error(_that.error);case CategoryInitial():
 return initial();case CategoryLoaded():
 return loaded(_that.categories);case CategoryLoading():
 return loading();case CategoryUpdated():
@@ -185,12 +185,12 @@ return updated(_that.categories);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<ProductCategory> categories)?  created,TResult? Function( List<ProductCategory> categories)?  deleted,TResult? Function( String message)?  error,TResult? Function()?  initial,TResult? Function( List<ProductCategory> categories)?  loaded,TResult? Function()?  loading,TResult? Function( List<ProductCategory> categories)?  updated,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<ProductCategory> categories)?  created,TResult? Function( List<ProductCategory> categories)?  deleted,TResult? Function( RepositoryError error)?  error,TResult? Function()?  initial,TResult? Function( List<ProductCategory> categories)?  loaded,TResult? Function()?  loading,TResult? Function( List<ProductCategory> categories)?  updated,}) {final _that = this;
 switch (_that) {
 case CategoryCreated() when created != null:
 return created(_that.categories);case CategoryDeleted() when deleted != null:
 return deleted(_that.categories);case CategoryError() when error != null:
-return error(_that.message);case CategoryInitial() when initial != null:
+return error(_that.error);case CategoryInitial() when initial != null:
 return initial();case CategoryLoaded() when loaded != null:
 return loaded(_that.categories);case CategoryLoading() when loading != null:
 return loading();case CategoryUpdated() when updated != null:
@@ -354,10 +354,10 @@ as List<ProductCategory>,
 
 
 class CategoryError implements CategoryState {
-  const CategoryError({required this.message});
+  const CategoryError({required this.error});
   
 
- final  String message;
+ final  RepositoryError error;
 
 /// Create a copy of CategoryState
 /// with the given fields replaced by the non-null parameter values.
@@ -369,18 +369,18 @@ $CategoryErrorCopyWith<CategoryError> get copyWith => _$CategoryErrorCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoryError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is CategoryError&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,error);
 }
 
 @override
 String toString() {
-    return 'CategoryState.error(message: $message)';
+    return 'CategoryState.error(error: $error)';
 }
 
 
@@ -391,7 +391,7 @@ abstract mixin class $CategoryErrorCopyWith<$Res> implements $CategoryStateCopyW
   factory $CategoryErrorCopyWith(CategoryError value, $Res Function(CategoryError) _then) = _$CategoryErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ RepositoryError error
 });
 
 
@@ -408,10 +408,10 @@ class _$CategoryErrorCopyWithImpl<$Res>
 
 /// Create a copy of CategoryState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
   return _then(CategoryError(
-message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+error: null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError,
   ));
 }
 

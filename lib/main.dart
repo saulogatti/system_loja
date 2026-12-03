@@ -11,6 +11,7 @@ import 'package:system_loja/core/interface/i_user_repository.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/user_cubit.dart';
 import 'package:system_loja/screens/home/bloc/home_bloc.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_bloc.dart';
 import 'package:system_loja/screens/route/route_app.dart';
 import 'package:system_loja/screens/sales/cubit/sales_cubit.dart';
@@ -61,13 +62,15 @@ class SystemLojaApp extends StatelessWidget {
       child: ValueListenableBuilder(
         valueListenable: appInjection.get<SettingsService>().currentThemeNotifier,
         builder: (context, value, child) => MaterialApp.router(
-            title: 'Sistema de Gerenciamento de Loja',
-            theme: value,
-            themeMode: appInjection.get<SettingsService>().temaEscuro
-                ? ThemeMode.dark
-                : ThemeMode.light,
-            routerConfig: appInjection.get<RouteApp>().config(),
-          ),
+          onGenerateTitle: (context) => context.l10n.appTitle,
+          localizationsDelegates: AppL10n.delegates,
+          supportedLocales: AppL10n.supportedLocales,
+          theme: value,
+          themeMode: appInjection.get<SettingsService>().temaEscuro
+              ? ThemeMode.dark
+              : ThemeMode.light,
+          routerConfig: appInjection.get<RouteApp>().config(),
+        ),
       ),
     );
   }

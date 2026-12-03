@@ -30,7 +30,7 @@ Rules:
 
 - The official return type is `ResultStatus<R, E>` (`lib/core/utils/result_status.dart`, which uses `package:meta`).
 - Do not introduce `OperationResult`, `Either`, or alternative contracts without prior agreement.
-- Do not propagate exceptions between Interface and Repository; return `ResultStatus`. Repositories use internal `try/catch` blocks and return `ResultStatus.error(mensagemErroRepositorio(error, contexto: '...'))` with user-friendly messages (see `lib/core/utils/repository_error_mapper.dart`).
+- Do not propagate exceptions between Interface and Repository; return `ResultStatus`. Repositories use internal `try/catch` blocks and return `ResultStatus.error(...)` with a typed `RepositoryError` (see `lib/core/utils/repository_error.dart`; caught exceptions go through `RepositoryError.fromException`), never user-facing text. The screen translates it with `error.text(l10n)` (`lib/screens/utils/repository_error_text.dart`).
 - The presentation layer (BLoC/Cubit/Screen) does **not** wrap repository calls in `try/catch`; it uses `when` or `switch` on `ResultStatus`. In the UI, `try/catch` is reserved for local operations (file picker, writing to `File`) that do not use the repository contract.
 
 ## 4) Code Conventions

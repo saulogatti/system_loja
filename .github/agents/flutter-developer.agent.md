@@ -53,7 +53,7 @@ class CustomerDao extends DatabaseAccessor<AppDatabase> with _$CustomerDaoMixin 
 *Convenção:* Tabela `XxxRecords`, linha gerada `XxxRecord`, DAO `XxxDao`.
 
 ## Error Handling Rules
-1. Repositórios DEVEM encapsular chamadas aos DAOs com `try/catch` e retornar `ResultStatus.error(mensagemErroRepositorio(erro, contexto: '...'))` em falhas.
+1. Repositórios DEVEM encapsular chamadas aos DAOs com `try/catch` e retornar `ResultStatus.error(...)` com um `RepositoryError` tipado em falhas (`RepositoryError.fromException(e, operation: ..., entity: ...)` para exceção capturada; `NotFound`, `AlreadyExists` etc. para caso de negócio). Repositório não devolve texto para o usuário.
 2. Repositórios DEVEM retornar `ResultStatus.success(valor)` em sucesso.
 3. BLoC/Cubit DEVE consumir resultados via `.when(onSuccess:, onError:)`, sem `try/catch` para chamadas ao repositório.
 4. NUNCA lançar exceções através das fronteiras entre camadas.
@@ -61,27 +61,32 @@ class CustomerDao extends DatabaseAccessor<AppDatabase> with _$CustomerDaoMixin 
 
 ### 2. ResultStatus para Erros
 Use `ResultStatus<R, E>` para retorno de operações que podem falhar (`lib/core/utils/result_status.dart`, usa `package:meta`).
-As mensagens de erro devem usar `mensagemErroRepositorio(...)` (ver `lib/core/utils/repository_error_mapper.dart`).
+O erro dos repositórios é o `RepositoryError` (`lib/core/utils/repository_error.dart`), sem texto pronto. A tela traduz com `error.text(context.l10n)` (`lib/screens/utils/repository_error_text.dart`).
 
 ```dart
 // No repositório:
-Future<ResultStatus<Customer, String>> buscar(int id) async {
+Future<ResultStatus<Customer, RepositoryError>> buscar(int id) async {
   try {
     final row = await _dao.getById(id);
-    return ResultStatus.success(row!.toCustomer());
+    if (row == null) {
+      return ResultStatus.error(NotFound(RepositoryEntity.customer, key: '$id'));
+    }
+    return ResultStatus.success(row.toCustomer());
   } catch (e) {
     return ResultStatus.error(
-      mensagemErroRepositorio(e, contexto: 'Falha ao buscar cliente'),
+      RepositoryError.fromException(e, operation: RepositoryOperation.find, entity: RepositoryEntity.customer),
     );
   }
 }
 
-// Na apresentação (BLoC/Cubit):
+// Na apresentação (BLoC/Cubit): o estado guarda o erro tipado.
 final resultado = await repository.buscar(id);
 resultado.when(
   onSuccess: (customer) => emit(State.success(customer)),
-  onError: (mensagem) => emit(State.error(mensagem)),
+  onError: (error) => emit(State.error(error)),
 );
+
+// Na tela: Text(state.error.text(context.l10n))
 ```
 
 ### 3. State Management (BLoC + Freezed)
@@ -112,7 +117,7 @@ dart run build_runner build
 ## Workflow de Desenvolvimento de Feature
 1. **Domain/Model:** Criar modelo base em `lib/core/models/`.
 2. **Drift:** Criar tabela (sem `@UseRowClass` com entidade de domínio), registrar no `AppDatabase` (ou `SystemDatabase`) e atualizar `schemaVersion`. Mapear `XxxRecord` → domínio em mapper/DAO/repositório.
-3. **DAO & Repository:** Criar a persistência usando `ResultStatus`. No repositório, usar `try/catch` + `mensagemErroRepositorio()` e retornar `ResultStatus.error(...)`.
+3. **DAO & Repository:** Criar a persistência usando `ResultStatus`. No repositório, usar `try/catch` e retornar `ResultStatus.error(...)` com um `RepositoryError`.
 4. **DI:** Registrar o Repository/DAO no `GetIt`. Se o repositório precisar de `CacheManager`, injetar via construtor.
 5. **BLoC:** Criar bloc/cubit com `@freezed`.
 6. **CodeGen:** Rodar o `build_runner`.

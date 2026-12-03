@@ -4,8 +4,10 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_product_repository.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/products/cubit/product_cubit.dart';
 import 'package:system_loja/screens/products/cubit/product_state.dart';
+import 'package:system_loja/screens/products/product_messages.dart';
 import 'package:system_loja/screens/products/widgets/product_form.dart';
 
 /// Tela de cadastro de produtos.
@@ -29,8 +31,6 @@ class ProductInfoScreen extends StatefulWidget implements AutoRouteWrapper {
 }
 
 class _ProductInfoScreenState extends State<ProductInfoScreen> {
-  static const String _messageSuccess = 'Produto cadastrado com sucesso!';
-
   final _formKey = GlobalKey<FormState>();
   final _nomeController = TextEditingController();
   final _codigoController = TextEditingController();
@@ -43,15 +43,18 @@ class _ProductInfoScreenState extends State<ProductInfoScreen> {
   Widget build(BuildContext context) => BlocListener<ProductCubit, ProductState>(
     listener: (context, state) {
       if (state is ProductStateInsertSuccess) {
-        _showSuccess(_messageSuccess);
+        _showSuccess(context.l10n.productsRegisteredSuccess);
         context.router.maybePop(true);
       }
       if (state is ProductStateError) {
-        _showError(state.message);
+        _showError(state.kind.message(context.l10n, error: state.error, detail: state.detail));
       }
     },
     child: Scaffold(
-      appBar: const LumenAppBar(title: 'Cadastro de Produto', leading: AutoLeadingButton()),
+      appBar: LumenAppBar(
+        title: context.l10n.productsRegisterTitle,
+        leading: const AutoLeadingButton(),
+      ),
       body: BlocBuilder<ProductCubit, ProductState>(
         builder: (context, state) {
           final isLoading = state is ProductStateLoading;

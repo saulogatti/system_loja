@@ -1,0 +1,2908 @@
+{
+  "@@locale": "pt",
+
+  "appTitle": "Sistema de Gerenciamento de Loja",
+  "@appTitle": {
+    "description": "Título do aplicativo (janela e alternador de tarefas)."
+  },
+
+  "actionSave": "Salvar",
+  "@actionSave": {
+    "description": "Ação comum: salvar."
+  },
+  "actionCancel": "Cancelar",
+  "@actionCancel": {
+    "description": "Ação comum: cancelar."
+  },
+  "actionDelete": "Excluir",
+  "@actionDelete": {
+    "description": "Ação comum: excluir."
+  },
+  "actionDeleteItem": "Excluir {item}",
+  "@actionDeleteItem": {
+    "description": "Dica do botão que exclui um item nomeado.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "Maria"
+      }
+    }
+  },
+  "actionConfirm": "Confirmar",
+  "@actionConfirm": {
+    "description": "Ação comum: confirmar."
+  },
+  "actionEdit": "Editar",
+  "@actionEdit": {
+    "description": "Ação comum: editar."
+  },
+  "actionAdd": "Adicionar",
+  "@actionAdd": {
+    "description": "Ação comum: adicionar."
+  },
+  "actionClose": "Fechar",
+  "@actionClose": {
+    "description": "Ação comum: fechar."
+  },
+  "actionBack": "Voltar",
+  "@actionBack": {
+    "description": "Ação comum: voltar."
+  },
+  "actionSearch": "Buscar",
+  "@actionSearch": {
+    "description": "Ação comum: buscar."
+  },
+  "actionRemove": "Remover",
+  "@actionRemove": {
+    "description": "Ação comum: remover."
+  },
+  "actionRetry": "Tentar novamente",
+  "@actionRetry": {
+    "description": "Ação comum: repetir a operação que falhou."
+  },
+  "actionYes": "Sim",
+  "@actionYes": {
+    "description": "Resposta afirmativa."
+  },
+  "actionNo": "Não",
+  "@actionNo": {
+    "description": "Resposta negativa."
+  },
+  "loading": "Carregando...",
+  "@loading": {
+    "description": "Texto genérico de carregamento."
+  },
+
+  "fieldName": "Nome",
+  "@fieldName": {
+    "description": "Rótulo do campo nome."
+  },
+  "fieldEmail": "Email",
+  "@fieldEmail": {
+    "description": "Rótulo do campo e-mail."
+  },
+  "fieldPhone": "Telefone",
+  "@fieldPhone": {
+    "description": "Rótulo do campo telefone."
+  },
+  "fieldCpf": "CPF",
+  "@fieldCpf": {
+    "description": "Rótulo do campo CPF (documento brasileiro de pessoa física)."
+  },
+  "fieldCnpj": "CNPJ",
+  "@fieldCnpj": {
+    "description": "Rótulo do campo CNPJ (documento brasileiro de pessoa jurídica)."
+  },
+  "fieldAddress": "Endereço",
+  "@fieldAddress": {
+    "description": "Título da seção de endereço."
+  },
+  "fieldStreet": "Rua",
+  "@fieldStreet": {
+    "description": "Rótulo do campo rua do endereço."
+  },
+  "fieldZipCode": "CEP",
+  "@fieldZipCode": {
+    "description": "Rótulo do campo CEP (código postal brasileiro)."
+  },
+  "fieldNeighborhood": "Bairro",
+  "@fieldNeighborhood": {
+    "description": "Rótulo do campo bairro do endereço."
+  },
+  "fieldCity": "Cidade",
+  "@fieldCity": {
+    "description": "Rótulo do campo cidade do endereço."
+  },
+  "fieldState": "Estado",
+  "@fieldState": {
+    "description": "Rótulo do campo estado (UF) do endereço."
+  },
+  "fieldDescription": "Descrição",
+  "@fieldDescription": {
+    "description": "Rótulo do campo descrição."
+  },
+  "fieldPrice": "Preço",
+  "@fieldPrice": {
+    "description": "Rótulo do campo preço."
+  },
+  "fieldStock": "Estoque",
+  "@fieldStock": {
+    "description": "Rótulo do campo estoque."
+  },
+  "fieldCode": "Código",
+  "@fieldCode": {
+    "description": "Rótulo do campo código."
+  },
+  "fieldCategory": "Categoria",
+  "@fieldCategory": {
+    "description": "Rótulo do campo categoria."
+  },
+
+  "hintStreet": "Ex: Rua das Flores, 123",
+  "@hintStreet": {
+    "description": "Exemplo no campo rua."
+  },
+  "hintNeighborhood": "Ex: Centro",
+  "@hintNeighborhood": {
+    "description": "Exemplo no campo bairro."
+  },
+  "hintCity": "Ex: São Paulo",
+  "@hintCity": {
+    "description": "Exemplo no campo cidade."
+  },
+  "hintState": "Ex: SP",
+  "@hintState": {
+    "description": "Exemplo no campo estado (sigla da UF)."
+  },
+  "hintEmail": "Ex: nome@exemplo.com",
+  "@hintEmail": {
+    "description": "Exemplo no campo e-mail."
+  },
+  "hintCpf": "Ex: 000.000.000-00",
+  "@hintCpf": {
+    "description": "Exemplo de máscara do CPF."
+  },
+  "hintPhone": "Ex: (11) 99999-9999",
+  "@hintPhone": {
+    "description": "Exemplo de máscara de telefone brasileiro."
+  },
+
+  "validationRequired": "{field} é obrigatório",
+  "@validationRequired": {
+    "description": "Erro de campo obrigatório vazio.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "Nome"
+      }
+    }
+  },
+  "validationMinLength": "{field} deve ter no mínimo {min} caracteres",
+  "@validationMinLength": {
+    "description": "Erro de texto mais curto que o mínimo.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "Nome"
+      },
+      "min": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "validationMaxLength": "{field} deve ter no máximo {max} caracteres",
+  "@validationMaxLength": {
+    "description": "Erro de texto mais longo que o máximo.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "Código"
+      },
+      "max": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "validationInvalidEmail": "Email inválido",
+  "@validationInvalidEmail": {
+    "description": "Erro de e-mail com formato inválido."
+  },
+  "validationPriceInvalid": "Preço inválido. Use apenas números (ex: 10.50)",
+  "@validationPriceInvalid": {
+    "description": "Erro de preço que não é número."
+  },
+  "validationPriceNegative": "Preço não pode ser negativo",
+  "@validationPriceNegative": {
+    "description": "Erro de preço negativo."
+  },
+  "validationPriceDecimals": "Preço deve ter no máximo 2 casas decimais",
+  "@validationPriceDecimals": {
+    "description": "Erro de preço com mais de duas casas decimais."
+  },
+  "validationCodeChars": "Código deve conter apenas letras, números e hífens",
+  "@validationCodeChars": {
+    "description": "Erro de código com caractere não permitido."
+  },
+  "validationQuantityRequired": "Quantidade é obrigatória",
+  "@validationQuantityRequired": {
+    "description": "Erro de quantidade vazia."
+  },
+  "validationQuantityInvalid": "Quantidade inválida. Use apenas números inteiros",
+  "@validationQuantityInvalid": {
+    "description": "Erro de quantidade que não é número inteiro."
+  },
+  "validationQuantityNegative": "Quantidade não pode ser negativa",
+  "@validationQuantityNegative": {
+    "description": "Erro de quantidade negativa."
+  },
+  "validationStockInvalid": "Estoque inválido. Use apenas números inteiros",
+  "@validationStockInvalid": {
+    "description": "Erro de estoque que não é número inteiro."
+  },
+  "validationStockNegative": "Estoque não pode ser negativo",
+  "@validationStockNegative": {
+    "description": "Erro de estoque negativo."
+  },
+
+  "reportExportCsv": "Exportar CSV",
+  "@reportExportCsv": {
+    "description": "Opção do menu de relatório: exportar CSV."
+  },
+  "reportSharePdf": "Compartilhar PDF",
+  "@reportSharePdf": {
+    "description": "Opção do menu de relatório: compartilhar PDF."
+  },
+  "reportPrintPdf": "Imprimir PDF",
+  "@reportPrintPdf": {
+    "description": "Opção do menu de relatório: imprimir PDF."
+  },
+  "reportExportTooltip": "Exportar relatório",
+  "@reportExportTooltip": {
+    "description": "Dica do botão de exportar relatório."
+  },
+  "reportNoDataTooltip": "Cadastre itens para habilitar o relatório",
+  "@reportNoDataTooltip": {
+    "description": "Dica do botão de relatório desabilitado por falta de dados."
+  },
+  "actionEditItem": "Editar {item}",
+  "@actionEditItem": {
+    "description": "Dica do botão que edita um item nomeado.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "issuerTitle": "Empresa Emitente",
+  "@issuerTitle": {
+    "description": "Título da tela e botão da empresa emitente."
+  },
+  "issuerSavedSuccess": "Dados da empresa emitente salvos com sucesso.",
+  "@issuerSavedSuccess": {
+    "description": "Aviso de sucesso ao salvar a empresa emitente."
+  },
+  "issuerAccessTitle": "Acesso ao Sistema",
+  "@issuerAccessTitle": {
+    "description": "Título da seção de chave de acesso."
+  },
+  "issuerAccessReserved": "Reservado para futura validação de chave de acesso",
+  "@issuerAccessReserved": {
+    "description": "Descrição da seção de chave de acesso."
+  },
+  "issuerAccessKeyLabel": "Chave de Acesso",
+  "@issuerAccessKeyLabel": {
+    "description": "Rótulo do campo de chave de acesso."
+  },
+  "issuerAccessKeyHint": "Disponível em breve",
+  "@issuerAccessKeyHint": {
+    "description": "Dica do campo de chave de acesso desabilitado."
+  },
+  "issuerAccessKeyVisibilityTooltip": "Visibilidade da chave de acesso indisponível",
+  "@issuerAccessKeyVisibilityTooltip": {
+    "description": "Dica do botão de visibilidade da chave, desabilitado."
+  },
+  "issuerAccessKeyHelper": "Este campo será habilitado em uma versão futura.",
+  "@issuerAccessKeyHelper": {
+    "description": "Texto de ajuda do campo de chave de acesso."
+  },
+  "issuerCompanyData": "Dados da Empresa",
+  "@issuerCompanyData": {
+    "description": "Título da seção de dados da empresa."
+  },
+  "issuerFantasyNameLabel": "Nome Fantasia *",
+  "@issuerFantasyNameLabel": {
+    "description": "Rótulo do campo nome fantasia (obrigatório)."
+  },
+  "issuerFantasyNameHint": "Ex.: Minha Loja",
+  "@issuerFantasyNameHint": {
+    "description": "Exemplo do campo nome fantasia."
+  },
+  "issuerFantasyNameRequired": "Informe o Nome Fantasia",
+  "@issuerFantasyNameRequired": {
+    "description": "Erro quando o nome fantasia está vazio."
+  },
+  "issuerFantasyNameMinLength": "Nome Fantasia deve ter ao menos 2 caracteres",
+  "@issuerFantasyNameMinLength": {
+    "description": "Erro quando o nome fantasia é curto demais."
+  },
+  "issuerEmailHint": "Ex.: contato@minhaloja.com",
+  "@issuerEmailHint": {
+    "description": "Exemplo do campo email da empresa."
+  },
+  "issuerEmailRequired": "Informe o Email",
+  "@issuerEmailRequired": {
+    "description": "Erro quando o email da empresa está vazio."
+  },
+  "issuerPhoneRequired": "Informe o Telefone",
+  "@issuerPhoneRequired": {
+    "description": "Erro quando o telefone da empresa está vazio."
+  },
+  "issuerCnpjHint": "Ex.: 12.345.678/0001-90",
+  "@issuerCnpjHint": {
+    "description": "Exemplo do campo CNPJ."
+  },
+  "issuerCnpjRequired": "Informe o CNPJ",
+  "@issuerCnpjRequired": {
+    "description": "Erro quando o CNPJ está vazio."
+  },
+  "issuerDescriptionHint": "Descreva brevemente a empresa ou os produtos/serviços oferecidos",
+  "@issuerDescriptionHint": {
+    "description": "Exemplo do campo descrição da empresa."
+  },
+  "issuerLogoTitle": "Logotipo",
+  "@issuerLogoTitle": {
+    "description": "Título da seção do logotipo."
+  },
+  "issuerLogoSelect": "Selecionar Imagem",
+  "@issuerLogoSelect": {
+    "description": "Botão que seleciona a imagem do logotipo."
+  },
+  "issuerLogoFormats": "Formatos suportados: PNG, JPG. Tamanho máximo: 2 MB.",
+  "@issuerLogoFormats": {
+    "description": "Texto sobre formatos e tamanho do logotipo."
+  },
+  "issuerLogoSoon": "Seleção de logotipo disponível em breve.",
+  "@issuerLogoSoon": {
+    "description": "Aviso de que a seleção de logotipo ainda não existe."
+  },
+  "issuerSaveSettings": "Salvar Configurações",
+  "@issuerSaveSettings": {
+    "description": "Botão que salva as configurações."
+  },
+  "logsAnalyticsTitle": "Análise de Logs",
+  "@logsAnalyticsTitle": {
+    "description": "Título da tela de análise de logs de atividade."
+  },
+  "logsEntryAction": "Ação: {action}",
+  "@logsEntryAction": {
+    "description": "Título do item do log de atividade.",
+    "placeholders": {
+      "action": {
+        "type": "String",
+        "example": "Criar"
+      }
+    }
+  },
+  "logsEntrySubtitle": "Usuário: {user} - Entidade: {entity}\nDetalhes: {details} - Timestamp: {timestamp} createdAt: {createdAt}",
+  "@logsEntrySubtitle": {
+    "description": "Subtítulo do item do log de atividade.",
+    "placeholders": {
+      "user": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "entity": {
+        "type": "String",
+        "example": "Produto"
+      },
+      "details": {
+        "type": "String",
+        "example": "Produto criado"
+      },
+      "timestamp": {
+        "type": "String",
+        "example": "2026-12-03 10:00"
+      },
+      "createdAt": {
+        "type": "String",
+        "example": "2026-12-03 10:00"
+      }
+    }
+  },
+  "logsEntrySemantics": "Ação: {action}, Usuário: {user}, Entidade: {entity}, Detalhes: {details}, Timestamp: {timestamp}, Criado em: {createdAt}",
+  "@logsEntrySemantics": {
+    "description": "Rótulo de acessibilidade do item do log de atividade.",
+    "placeholders": {
+      "action": {
+        "type": "String",
+        "example": "Criar"
+      },
+      "user": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "entity": {
+        "type": "String",
+        "example": "Produto"
+      },
+      "details": {
+        "type": "String",
+        "example": "Produto criado"
+      },
+      "timestamp": {
+        "type": "String",
+        "example": "2026-12-03 10:00"
+      },
+      "createdAt": {
+        "type": "String",
+        "example": "2026-12-03 10:00"
+      }
+    }
+  },
+  "logsSystemTitle": "Logs do Sistema",
+  "@logsSystemTitle": {
+    "description": "Título da tela de logs de erro do sistema."
+  },
+  "logsSystemClearAll": "Limpar todos os logs",
+  "@logsSystemClearAll": {
+    "description": "Dica do botão que limpa todos os logs."
+  },
+  "logsSystemClearTitle": "Limpar Logs",
+  "@logsSystemClearTitle": {
+    "description": "Título do diálogo de limpar logs."
+  },
+  "logsSystemClearConfirm": "Tem certeza que deseja limpar todos os logs do sistema? Esta ação não poderá ser desfeita.",
+  "@logsSystemClearConfirm": {
+    "description": "Pergunta de confirmação para limpar os logs."
+  },
+  "logsSystemClearAction": "Limpar",
+  "@logsSystemClearAction": {
+    "description": "Botão de confirmar a limpeza."
+  },
+  "logsSystemClearedSuccess": "Logs do sistema limpos com sucesso.",
+  "@logsSystemClearedSuccess": {
+    "description": "Aviso de sucesso ao limpar os logs."
+  },
+  "logsSystemClearedTitle": "Logs limpos com sucesso",
+  "@logsSystemClearedTitle": {
+    "description": "Título do estado vazio após limpar os logs."
+  },
+  "logsSystemClearedMessage": "Todos os logs do sistema foram removidos.",
+  "@logsSystemClearedMessage": {
+    "description": "Mensagem do estado vazio após limpar os logs."
+  },
+  "logsSystemClearedSemantics": "Logs limpos. Nenhum log registrado.",
+  "@logsSystemClearedSemantics": {
+    "description": "Rótulo de acessibilidade do estado após limpar os logs."
+  },
+  "logsSystemLoadPrompt": "Por favor, carregue os logs.",
+  "@logsSystemLoadPrompt": {
+    "description": "Texto do estado inicial da tela de logs."
+  },
+  "logsSystemEmptyTitle": "Nenhum log registrado",
+  "@logsSystemEmptyTitle": {
+    "description": "Título do estado vazio da lista de logs."
+  },
+  "logsSystemEmptyMessage": "O sistema não possui erros registrados no momento.",
+  "@logsSystemEmptyMessage": {
+    "description": "Mensagem do estado vazio da lista de logs."
+  },
+  "logsSystemEmptySemantics": "Lista de logs vazia. Nenhum log registrado.",
+  "@logsSystemEmptySemantics": {
+    "description": "Rótulo de acessibilidade da lista de logs vazia."
+  },
+  "logsSystemErrorDetailsTitle": "Detalhes do Erro",
+  "@logsSystemErrorDetailsTitle": {
+    "description": "Título do diálogo de detalhes do erro."
+  },
+  "logsSystemErrorDetails": "Código: {code}\nMensagem: {message}\nDetalhes: {details}",
+  "@logsSystemErrorDetails": {
+    "description": "Conteúdo do diálogo de detalhes do erro.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "500"
+      },
+      "message": {
+        "type": "String",
+        "example": "Erro interno"
+      },
+      "details": {
+        "type": "String",
+        "example": "stack trace"
+      }
+    }
+  },
+  "logsSystemErrorSemantics": "Erro código {code}. Mensagem: {message}",
+  "@logsSystemErrorSemantics": {
+    "description": "Rótulo de acessibilidade do item de erro.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "500"
+      },
+      "message": {
+        "type": "String",
+        "example": "Erro interno"
+      }
+    }
+  },
+  "logsSystemViewDetailsHint": "Ver detalhes do erro",
+  "@logsSystemViewDetailsHint": {
+    "description": "Dica de acessibilidade do toque no item de erro."
+  },
+  "logsSystemErrorCode": "Código do Erro: {code}",
+  "@logsSystemErrorCode": {
+    "description": "Título do item de erro na lista.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "500"
+      }
+    }
+  },
+  "settingsRestoreData": "Restaurar Dados",
+  "@settingsRestoreData": {
+    "description": "Botão do rodapé que abre as opções de restauração."
+  },
+  "settingsSystemSettings": "Configurações do Sistema",
+  "@settingsSystemSettings": {
+    "description": "Botão do rodapé que abre as configurações do sistema."
+  },
+  "settingsUsers": "Usuários",
+  "@settingsUsers": {
+    "description": "Botão do rodapé que abre a gestão de usuários."
+  },
+  "settingsRestoreTitle": "Restaurar Configurações",
+  "@settingsRestoreTitle": {
+    "description": "Título do diálogo de restaurar configurações."
+  },
+  "settingsRestoreConfirm": "Deseja restaurar todas as configurações para os valores padrão?",
+  "@settingsRestoreConfirm": {
+    "description": "Pergunta de confirmação para restaurar as configurações."
+  },
+  "settingsRestoreAction": "Restaurar",
+  "@settingsRestoreAction": {
+    "description": "Botão de confirmar a restauração."
+  },
+  "settingsChooseColor": "Escolher Cor",
+  "@settingsChooseColor": {
+    "description": "Título do diálogo de escolha da cor primária."
+  },
+  "settingsRestoreDefaults": "Restaurar Configurações Padrão",
+  "@settingsRestoreDefaults": {
+    "description": "Opção que restaura os valores padrão."
+  },
+  "settingsRestoreFromBackup": "Restaurar de Backup",
+  "@settingsRestoreFromBackup": {
+    "description": "Opção que restaura os dados de um backup."
+  },
+  "settingsBackupFrequency": "Frequência de Backup",
+  "@settingsBackupFrequency": {
+    "description": "Título da frequência de backup (seção e diálogo)."
+  },
+  "settingsBackupFrequencyDaily": "Diário",
+  "@settingsBackupFrequencyDaily": {
+    "description": "Frequência de backup diária."
+  },
+  "settingsBackupFrequencyWeekly": "Semanal",
+  "@settingsBackupFrequencyWeekly": {
+    "description": "Frequência de backup semanal."
+  },
+  "settingsBackupFrequencyMonthly": "Mensal",
+  "@settingsBackupFrequencyMonthly": {
+    "description": "Frequência de backup mensal."
+  },
+  "settingsBackupTitle": "Backup de Dados",
+  "@settingsBackupTitle": {
+    "description": "Título da seção de backup."
+  },
+  "settingsAutoBackup": "Backup automático",
+  "@settingsAutoBackup": {
+    "description": "Título do interruptor de backup automático."
+  },
+  "settingsAutoBackupHint": "Realizar backups periodicamente",
+  "@settingsAutoBackupHint": {
+    "description": "Descrição do interruptor de backup automático."
+  },
+  "settingsBackupNow": "Realizar backup agora",
+  "@settingsBackupNow": {
+    "description": "Título da ação de backup manual."
+  },
+  "settingsBackupNowHint": "Criar cópia dos dados manualmente",
+  "@settingsBackupNowHint": {
+    "description": "Descrição da ação de backup manual."
+  },
+  "settingsNotificationsTitle": "Notificações",
+  "@settingsNotificationsTitle": {
+    "description": "Título da seção de notificações."
+  },
+  "settingsNotificationsEnable": "Ativar notificações",
+  "@settingsNotificationsEnable": {
+    "description": "Título do interruptor de notificações."
+  },
+  "settingsNotificationsEnableHint": "Receber alertas do sistema",
+  "@settingsNotificationsEnableHint": {
+    "description": "Descrição do interruptor de notificações."
+  },
+  "settingsNotifySales": "Notificar vendas",
+  "@settingsNotifySales": {
+    "description": "Título do interruptor de notificar vendas."
+  },
+  "settingsNotifySalesHint": "Alertas sobre novas vendas",
+  "@settingsNotifySalesHint": {
+    "description": "Descrição do interruptor de notificar vendas."
+  },
+  "settingsNotifyLowStock": "Notificar estoque baixo",
+  "@settingsNotifyLowStock": {
+    "description": "Título do interruptor de notificar estoque baixo."
+  },
+  "settingsNotifyLowStockHint": "Alertas quando estoque está baixo",
+  "@settingsNotifyLowStockHint": {
+    "description": "Descrição do interruptor de notificar estoque baixo."
+  },
+  "settingsLowStockThreshold": "Limite de estoque baixo",
+  "@settingsLowStockThreshold": {
+    "description": "Título do controle do limite de estoque baixo."
+  },
+  "settingsUnitsCount": "{count, plural, =1{1 unidade} other{{count} unidades}}",
+  "@settingsUnitsCount": {
+    "description": "Quantidade de unidades exibida no controle deslizante.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "settingsSecurityTitle": "Segurança",
+  "@settingsSecurityTitle": {
+    "description": "Título da seção de segurança."
+  },
+  "settingsRequirePassword": "Exigir senha",
+  "@settingsRequirePassword": {
+    "description": "Título do interruptor de exigir senha."
+  },
+  "settingsRequirePasswordHint": "Solicitar senha ao abrir o aplicativo",
+  "@settingsRequirePasswordHint": {
+    "description": "Descrição do interruptor de exigir senha."
+  },
+  "settingsLockTimeout": "Tempo de bloqueio",
+  "@settingsLockTimeout": {
+    "description": "Título do controle do tempo de bloqueio."
+  },
+  "settingsMinutesShort": "{count} min",
+  "@settingsMinutesShort": {
+    "description": "Minutos abreviados exibidos no controle deslizante.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "settingsAllowMultiUser": "Permitir múltiplos usuários",
+  "@settingsAllowMultiUser": {
+    "description": "Título do interruptor de múltiplos usuários."
+  },
+  "settingsAllowMultiUserHint": "Habilitar gestão de usuários",
+  "@settingsAllowMultiUserHint": {
+    "description": "Descrição do interruptor de múltiplos usuários."
+  },
+  "settingsAppearanceTitle": "Aparência",
+  "@settingsAppearanceTitle": {
+    "description": "Título da seção de aparência."
+  },
+  "settingsDarkTheme": "Tema escuro",
+  "@settingsDarkTheme": {
+    "description": "Título do interruptor de tema escuro."
+  },
+  "settingsDarkThemeHint": "Ativar modo escuro",
+  "@settingsDarkThemeHint": {
+    "description": "Descrição do interruptor de tema escuro."
+  },
+  "settingsPrimaryColor": "Cor primária",
+  "@settingsPrimaryColor": {
+    "description": "Título da escolha da cor primária."
+  },
+  "settingsPrimaryColorHint": "Cor principal do aplicativo",
+  "@settingsPrimaryColorHint": {
+    "description": "Descrição da escolha da cor primária."
+  },
+  "settingsDataCleanupTitle": "Limpeza de Dados",
+  "@settingsDataCleanupTitle": {
+    "description": "Título da seção de limpeza de dados."
+  },
+  "settingsAutoCleanLogs": "Limpeza automática de logs",
+  "@settingsAutoCleanLogs": {
+    "description": "Título do interruptor de limpeza automática de logs."
+  },
+  "settingsAutoCleanLogsHint": "Remover logs antigos automaticamente",
+  "@settingsAutoCleanLogsHint": {
+    "description": "Descrição do interruptor de limpeza automática."
+  },
+  "settingsLogRetentionDays": "Dias para manter logs",
+  "@settingsLogRetentionDays": {
+    "description": "Título do controle de retenção de logs."
+  },
+  "settingsDaysCount": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@settingsDaysCount": {
+    "description": "Quantidade de dias exibida no controle deslizante.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "settingsAnalyzeLogs": "Analisar logs do sistema",
+  "@settingsAnalyzeLogs": {
+    "description": "Título da ação que abre a análise de logs."
+  },
+  "settingsAnalyzeLogsHint": "Abrir análise detalhada dos logs",
+  "@settingsAnalyzeLogsHint": {
+    "description": "Descrição da ação que abre a análise de logs."
+  },
+  "settingsCleanOldLogsNow": "Limpar logs antigos agora",
+  "@settingsCleanOldLogsNow": {
+    "description": "Título da ação de limpar logs antigos."
+  },
+  "settingsCleanOldLogsNowHint": "Remover logs com base na configuração",
+  "@settingsCleanOldLogsNowHint": {
+    "description": "Descrição da ação de limpar logs antigos."
+  },
+  "settingsClearAllData": "Limpar todos os dados",
+  "@settingsClearAllData": {
+    "description": "Título da ação de limpar todos os dados."
+  },
+  "settingsClearAllDataHint": "Remover TODOS os dados do sistema",
+  "@settingsClearAllDataHint": {
+    "description": "Descrição da ação de limpar todos os dados."
+  },
+  "usersTitle": "Gestão de Usuários",
+  "@usersTitle": {
+    "description": "Título da tela de usuários."
+  },
+  "usersDeleted": "Usuário \"{name}\" excluído com sucesso!",
+  "@usersDeleted": {
+    "description": "Aviso de usuário excluído.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "usersAdded": "Usuário \"{name}\" adicionado com sucesso!",
+  "@usersAdded": {
+    "description": "Aviso de usuário adicionado.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "usersUpdated": "Usuário \"{name}\" atualizado com sucesso!",
+  "@usersUpdated": {
+    "description": "Aviso de usuário atualizado.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "usersDeleteConfirmTitle": "Confirmar Exclusão",
+  "@usersDeleteConfirmTitle": {
+    "description": "Título do diálogo de excluir usuário."
+  },
+  "usersDeleteConfirmMessage": "Deseja realmente excluir o usuário \"{name}\"?",
+  "@usersDeleteConfirmMessage": {
+    "description": "Pergunta de confirmação para excluir um usuário.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "usersNotAvailable": "N/A",
+  "@usersNotAvailable": {
+    "description": "Valor exibido quando o usuário não tem email."
+  },
+  "usersPermissionLevel": "Nível de Permissão",
+  "@usersPermissionLevel": {
+    "description": "Rótulo do nível de permissão nos detalhes do usuário."
+  },
+  "usersRegistrationDate": "Data de Cadastro",
+  "@usersRegistrationDate": {
+    "description": "Rótulo da data de cadastro nos detalhes do usuário."
+  },
+  "usersLastUpdate": "Última Atualização",
+  "@usersLastUpdate": {
+    "description": "Rótulo da última atualização nos detalhes do usuário."
+  },
+  "usersNewUser": "Novo Usuário",
+  "@usersNewUser": {
+    "description": "Título do formulário ao criar usuário."
+  },
+  "usersEditUser": "Editar Usuário",
+  "@usersEditUser": {
+    "description": "Título do formulário ao editar usuário."
+  },
+  "usersNameLabel": "Nome *",
+  "@usersNameLabel": {
+    "description": "Rótulo do campo nome do usuário (obrigatório)."
+  },
+  "usersNameHint": "Ex: João da Silva",
+  "@usersNameHint": {
+    "description": "Exemplo do campo nome do usuário."
+  },
+  "usersEmailLabel": "Email *",
+  "@usersEmailLabel": {
+    "description": "Rótulo do campo email do usuário (obrigatório)."
+  },
+  "usersPasswordLabel": "Senha *",
+  "@usersPasswordLabel": {
+    "description": "Rótulo do campo senha ao criar usuário."
+  },
+  "usersNewPasswordLabel": "Nova Senha (deixe vazio para manter)",
+  "@usersNewPasswordLabel": {
+    "description": "Rótulo do campo senha ao editar usuário."
+  },
+  "usersPasswordHint": "Ex: S3nh@F0rt3",
+  "@usersPasswordHint": {
+    "description": "Exemplo do campo senha."
+  },
+  "usersHidePassword": "Ocultar senha",
+  "@usersHidePassword": {
+    "description": "Dica do botão que oculta a senha."
+  },
+  "usersShowPassword": "Mostrar senha",
+  "@usersShowPassword": {
+    "description": "Dica do botão que mostra a senha."
+  },
+  "usersPasswordHelper": "Mínimo 8 caracteres, com maiúscula, minúscula e número",
+  "@usersPasswordHelper": {
+    "description": "Texto de ajuda do campo senha."
+  },
+  "usersPasswordRequired": "Senha é obrigatória",
+  "@usersPasswordRequired": {
+    "description": "Erro quando a senha está vazia."
+  },
+  "usersPermissionLevelLabel": "Nível de Permissão *",
+  "@usersPermissionLevelLabel": {
+    "description": "Rótulo do seletor de nível de permissão."
+  },
+  "usersPermissionLevelHint": "Ex: Usuário Comum",
+  "@usersPermissionLevelHint": {
+    "description": "Exemplo do seletor de nível de permissão."
+  },
+  "usersLevelCommon": "Usuário Comum",
+  "@usersLevelCommon": {
+    "description": "Nível de permissão de usuário comum."
+  },
+  "usersLevelAdmin": "Administrador",
+  "@usersLevelAdmin": {
+    "description": "Nível de permissão de administrador."
+  },
+  "usersAddUser": "Adicionar Usuário",
+  "@usersAddUser": {
+    "description": "Botão que adiciona o usuário."
+  },
+  "usersSaveChanges": "Salvar Alterações",
+  "@usersSaveChanges": {
+    "description": "Botão que salva as alterações do usuário."
+  },
+  "usersRegisteredTitle": "Usuários Cadastrados",
+  "@usersRegisteredTitle": {
+    "description": "Título da lista de usuários."
+  },
+  "usersEmptyTitle": "Nenhum usuário cadastrado",
+  "@usersEmptyTitle": {
+    "description": "Título do estado vazio da lista de usuários."
+  },
+  "usersEmptyMessage": "Lista de usuários vazia.",
+  "@usersEmptyMessage": {
+    "description": "Mensagem do estado vazio da lista de usuários."
+  },
+  "usersEmptySemantics": "Lista de usuários vazia. Nenhum usuário cadastrado.",
+  "@usersEmptySemantics": {
+    "description": "Rótulo de acessibilidade da lista de usuários vazia."
+  },
+  "systemConfigTitle": "Configurações de Dados Padrão",
+  "@systemConfigTitle": {
+    "description": "Título da tela de configurações de dados padrão."
+  },
+  "systemConfigLoadingData": "Carregando dados...",
+  "@systemConfigLoadingData": {
+    "description": "Texto exibido antes dos dados carregarem."
+  },
+  "systemConfigUnitAlreadyAdded": "Unidade de medida já adicionada.",
+  "@systemConfigUnitAlreadyAdded": {
+    "description": "Aviso de unidade de medida duplicada."
+  },
+  "systemConfigRestoreDefault": "Restaurar padrão",
+  "@systemConfigRestoreDefault": {
+    "description": "Botão e título do diálogo de restaurar o padrão."
+  },
+  "systemConfigExport": "Exportar",
+  "@systemConfigExport": {
+    "description": "Botão que exporta a configuração."
+  },
+  "systemConfigImport": "Importar",
+  "@systemConfigImport": {
+    "description": "Botão que importa a configuração."
+  },
+  "systemConfigProductCategories": "Categorias de produtos",
+  "@systemConfigProductCategories": {
+    "description": "Título do atalho para as categorias de produtos."
+  },
+  "systemConfigProductCategoriesHint": "O cadastro de categorias é centralizado e pode ser gerenciado em uma tela dedicada.",
+  "@systemConfigProductCategoriesHint": {
+    "description": "Descrição do atalho para as categorias de produtos."
+  },
+  "systemConfigMeasurementUnits": "Unidades de medida padrão",
+  "@systemConfigMeasurementUnits": {
+    "description": "Título da seção de unidades de medida."
+  },
+  "systemConfigNewUnit": "Nova unidade",
+  "@systemConfigNewUnit": {
+    "description": "Rótulo do campo de nova unidade de medida."
+  },
+  "systemConfigNewUnitHint": "Ex.: UN, KG, CX",
+  "@systemConfigNewUnitHint": {
+    "description": "Exemplo do campo de nova unidade de medida."
+  },
+  "systemConfigAddUnit": "Adicionar unidade",
+  "@systemConfigAddUnit": {
+    "description": "Dica do botão que adiciona a unidade."
+  },
+  "systemConfigNoUnits": "Nenhuma unidade adicionada.",
+  "@systemConfigNoUnits": {
+    "description": "Título do estado vazio das unidades."
+  },
+  "systemConfigNoUnitsMessage": "Lista de unidades vazia.",
+  "@systemConfigNoUnitsMessage": {
+    "description": "Mensagem do estado vazio das unidades."
+  },
+  "systemConfigNoUnitsSemantics": "Lista de unidades vazia. Nenhuma unidade adicionada.",
+  "@systemConfigNoUnitsSemantics": {
+    "description": "Rótulo de acessibilidade da lista de unidades vazia."
+  },
+  "systemConfigPaymentTypes": "Tipos de pagamento padrão",
+  "@systemConfigPaymentTypes": {
+    "description": "Título da seção de tipos de pagamento."
+  },
+  "systemConfigReportParams": "Parâmetros técnicos de relatórios",
+  "@systemConfigReportParams": {
+    "description": "Título da seção de parâmetros de relatórios."
+  },
+  "systemConfigEnableSalesByPeriod": "Habilitar vendas por período",
+  "@systemConfigEnableSalesByPeriod": {
+    "description": "Interruptor do relatório de vendas por período."
+  },
+  "systemConfigEnableTopProducts": "Habilitar produtos mais vendidos",
+  "@systemConfigEnableTopProducts": {
+    "description": "Interruptor do relatório de produtos mais vendidos."
+  },
+  "systemConfigDefaultPeriod": "Período padrão (dias)",
+  "@systemConfigDefaultPeriod": {
+    "description": "Rótulo do campo de período padrão."
+  },
+  "systemConfigDefaultPeriodHint": "Ex: 30",
+  "@systemConfigDefaultPeriodHint": {
+    "description": "Exemplo do campo de período padrão."
+  },
+  "systemConfigMaintenanceSecurity": "Configurações de manutenção e segurança",
+  "@systemConfigMaintenanceSecurity": {
+    "description": "Título da seção de manutenção e segurança."
+  },
+  "systemConfigImportTitle": "Importar configurações",
+  "@systemConfigImportTitle": {
+    "description": "Título do diálogo de importar configurações."
+  },
+  "systemConfigImportConfirm": "Esta ação sobrescreve a configuração atual. Deseja continuar?",
+  "@systemConfigImportConfirm": {
+    "description": "Pergunta de confirmação para importar configurações."
+  },
+  "systemConfigCleanOldLogsTitle": "Limpar Logs Antigos",
+  "@systemConfigCleanOldLogsTitle": {
+    "description": "Título do diálogo de limpar logs antigos."
+  },
+  "systemConfigCleanOldLogsConfirm": "{days, plural, =1{Deseja remover logs com mais de 1 dia?} other{Deseja remover logs com mais de {days} dias?}}",
+  "@systemConfigCleanOldLogsConfirm": {
+    "description": "Pergunta de confirmação para limpar logs antigos.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "systemConfigWarningTitle": "ATENÇÃO!",
+  "@systemConfigWarningTitle": {
+    "description": "Título do diálogo de limpar todos os dados."
+  },
+  "systemConfigClearAllConfirm": "Esta ação irá REMOVER TODOS OS DADOS do sistema (clientes, produtos, notas fiscais, usuários e logs).\n\nEsta ação NÃO PODE ser desfeita!\n\nTem certeza que deseja continuar?",
+  "@systemConfigClearAllConfirm": {
+    "description": "Pergunta de confirmação para limpar todos os dados."
+  },
+  "systemConfigClearAllAction": "Sim, Limpar Tudo",
+  "@systemConfigClearAllAction": {
+    "description": "Botão de confirmar a limpeza de todos os dados."
+  },
+  "systemConfigRestoreConfirm": "Deseja restaurar as configurações para os valores padrão?",
+  "@systemConfigRestoreConfirm": {
+    "description": "Pergunta de confirmação para restaurar o padrão."
+  },
+  "systemConfigInvalidPeriod": "Informe um período padrão válido (maior que zero).",
+  "@systemConfigInvalidPeriod": {
+    "description": "Aviso de período padrão inválido."
+  },
+  "systemConfigLogAnalysisTitle": "Análise de Logs do Sistema",
+  "@systemConfigLogAnalysisTitle": {
+    "description": "Título da seção de análise de logs do sistema."
+  },
+  "systemConfigAnalyzeErrorLogs": "Analisar logs de erro do sistema",
+  "@systemConfigAnalyzeErrorLogs": {
+    "description": "Título da ação que abre os logs de erro."
+  },
+
+  "fieldRequiredMarker": "{field} *",
+  "@fieldRequiredMarker": {
+    "description": "Rótulo de campo obrigatório: o nome do campo seguido de asterisco.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "Nome"
+      }
+    }
+  },
+  "semanticsLabelValue": "{label}: {value}",
+  "@semanticsLabelValue": {
+    "description": "Texto lido por leitor de tela para um par rótulo e valor.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Código"
+      },
+      "value": {
+        "type": "String",
+        "example": "PROD-001"
+      }
+    }
+  },
+  "confirmDeleteTitle": "Confirmar Exclusão",
+  "@confirmDeleteTitle": {
+    "description": "Título dos diálogos de confirmação de exclusão."
+  },
+  "actionCreate": "Criar",
+  "@actionCreate": {
+    "description": "Botão que cria um novo registro."
+  },
+  "hintPrice": "Ex: 10,50",
+  "@hintPrice": {
+    "description": "Exemplo de preço em reais."
+  },
+  "hintStock": "Ex: 10",
+  "@hintStock": {
+    "description": "Exemplo de quantidade em estoque."
+  },
+  "hintProductCode": "Ex: PROD-001",
+  "@hintProductCode": {
+    "description": "Exemplo de código de produto."
+  },
+  "productsFieldProductName": "Nome do Produto",
+  "@productsFieldProductName": {
+    "description": "Rótulo do campo de nome no cadastro de produto."
+  },
+  "productsFieldPriceBrl": "Preço (R$)",
+  "@productsFieldPriceBrl": {
+    "description": "Rótulo do campo de preço do produto, com a moeda."
+  },
+  "productsFieldId": "ID",
+  "@productsFieldId": {
+    "description": "Rótulo do identificador do produto nas informações do sistema."
+  },
+  "productsFieldRegistrationDate": "Data de Cadastro",
+  "@productsFieldRegistrationDate": {
+    "description": "Rótulo da data em que o produto foi cadastrado."
+  },
+  "productsFieldUpdateDate": "Data de Atualização",
+  "@productsFieldUpdateDate": {
+    "description": "Rótulo da data da última atualização do produto."
+  },
+  "productsHintName": "Ex: Smartphone",
+  "@productsHintName": {
+    "description": "Exemplo de nome de produto."
+  },
+  "productsHintDescription": "Ex: Smartphone com 128GB de armazenamento",
+  "@productsHintDescription": {
+    "description": "Exemplo de descrição de produto."
+  },
+  "productsPriceInvalid": "Preço inválido",
+  "@productsPriceInvalid": {
+    "description": "Erro de preço que não é um número válido ou é negativo."
+  },
+  "productsStockInvalid": "Estoque inválido",
+  "@productsStockInvalid": {
+    "description": "Erro de estoque que não é um inteiro válido ou é negativo."
+  },
+  "productsSelectCategory": "Selecione uma categoria",
+  "@productsSelectCategory": {
+    "description": "Dica e erro do seletor de categoria do produto."
+  },
+  "productsAddCategoryTooltip": "Adicionar nova categoria",
+  "@productsAddCategoryTooltip": {
+    "description": "Dica do botão que abre o diálogo de nova categoria no cadastro de produto."
+  },
+  "productsDetailsTitle": "Detalhes do Produto",
+  "@productsDetailsTitle": {
+    "description": "Título da tela de detalhes do produto."
+  },
+  "productsInfoTitle": "Informações do Produto",
+  "@productsInfoTitle": {
+    "description": "Título do cartão com os dados editáveis do produto."
+  },
+  "productsSystemInfoTitle": "Informações do Sistema",
+  "@productsSystemInfoTitle": {
+    "description": "Título do cartão com ID e datas do produto."
+  },
+  "productsSaveChanges": "Salvar Alterações",
+  "@productsSaveChanges": {
+    "description": "Botão que salva a edição do produto."
+  },
+  "productsDeleteConfirm": "Tem certeza que deseja excluir este produto?",
+  "@productsDeleteConfirm": {
+    "description": "Mensagem do diálogo de confirmação de exclusão de produto."
+  },
+  "productsUpdatedSuccess": "Produto atualizado com sucesso!",
+  "@productsUpdatedSuccess": {
+    "description": "Aviso de produto atualizado."
+  },
+  "productsDeletedSuccess": "Produto deletado com sucesso!",
+  "@productsDeletedSuccess": {
+    "description": "Aviso de produto excluído."
+  },
+  "productsRegisteredSuccess": "Produto cadastrado com sucesso!",
+  "@productsRegisteredSuccess": {
+    "description": "Aviso de produto cadastrado."
+  },
+  "productsRegisterTitle": "Cadastro de Produto",
+  "@productsRegisterTitle": {
+    "description": "Título da tela de cadastro de produto."
+  },
+  "productsNew": "Novo Produto",
+  "@productsNew": {
+    "description": "Cabeçalho do formulário de produto novo."
+  },
+  "productsAddButton": "Adicionar Produto",
+  "@productsAddButton": {
+    "description": "Botão que envia o formulário de produto novo."
+  },
+  "productsAdding": "Adicionando...",
+  "@productsAdding": {
+    "description": "Rótulo do botão de adicionar produto enquanto salva."
+  },
+  "productsCodeAutoOff": "Desativar geração automática",
+  "@productsCodeAutoOff": {
+    "description": "Dica do botão de código quando a geração automática está ligada."
+  },
+  "productsCodeAutoOn": "Gerar código automaticamente",
+  "@productsCodeAutoOn": {
+    "description": "Dica do botão de código quando a geração automática está desligada."
+  },
+  "productsListTitle": "Produtos Cadastrados",
+  "@productsListTitle": {
+    "description": "Título da lista de produtos."
+  },
+  "productsEmptyTitle": "Nenhum produto cadastrado",
+  "@productsEmptyTitle": {
+    "description": "Título do estado vazio da lista de produtos."
+  },
+  "productsEmptyMessage": "Lista de produtos vazia.",
+  "@productsEmptyMessage": {
+    "description": "Mensagem do estado vazio da lista de produtos."
+  },
+  "productsEmptySemantics": "Lista de produtos vazia. Nenhum produto cadastrado.",
+  "@productsEmptySemantics": {
+    "description": "Texto de leitor de tela do estado vazio da lista de produtos."
+  },
+  "productsItemSubtitle": "Código: {code}\n{price} - Estoque: {stock}",
+  "@productsItemSubtitle": {
+    "description": "Subtítulo do cartão de produto na lista: código, preço já formatado e estoque.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "PROD-001"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10.50"
+      },
+      "stock": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "categoriesManageTitle": "Gerenciar Categorias",
+  "@categoriesManageTitle": {
+    "description": "Título da tela de gerenciamento de categorias."
+  },
+  "categoriesNew": "Nova Categoria",
+  "@categoriesNew": {
+    "description": "Botão e título do diálogo de categoria nova."
+  },
+  "categoriesEdit": "Editar Categoria",
+  "@categoriesEdit": {
+    "description": "Título do diálogo de edição de categoria."
+  },
+  "categoriesHintName": "Ex: Eletrônicos",
+  "@categoriesHintName": {
+    "description": "Exemplo de nome de categoria."
+  },
+  "categoriesHintDescription": "Ex: Produtos eletrônicos em geral",
+  "@categoriesHintDescription": {
+    "description": "Exemplo de descrição de categoria."
+  },
+  "categoriesCreatedSuccess": "Categoria criada com sucesso",
+  "@categoriesCreatedSuccess": {
+    "description": "Aviso de categoria criada."
+  },
+  "categoriesUpdatedSuccess": "Categoria atualizada com sucesso",
+  "@categoriesUpdatedSuccess": {
+    "description": "Aviso de categoria atualizada."
+  },
+  "categoriesDeletedSuccess": "Categoria removida com sucesso",
+  "@categoriesDeletedSuccess": {
+    "description": "Aviso de categoria removida."
+  },
+  "categoriesEmptyTitle": "Nenhuma categoria cadastrada",
+  "@categoriesEmptyTitle": {
+    "description": "Título do estado vazio da lista de categorias."
+  },
+  "categoriesEmptyMessage": "Lista de categorias vazia. Nenhuma categoria cadastrada. Toque no botão + para adicionar.",
+  "@categoriesEmptyMessage": {
+    "description": "Mensagem do estado vazio da lista de categorias."
+  },
+  "categoriesLoadError": "Erro ao carregar categorias",
+  "@categoriesLoadError": {
+    "description": "Título do erro ao carregar a lista de categorias."
+  },
+  "categoriesDeleteConfirm": "Tem certeza que deseja excluir a categoria \"{name}\"?\n\nEsta ação não poderá ser desfeita e falhará se houver produtos associados.",
+  "@categoriesDeleteConfirm": {
+    "description": "Mensagem do diálogo de confirmação de exclusão de categoria.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Eletrônicos"
+      }
+    }
+  },
+
+  "actionSaveChanges": "Salvar Alterações",
+  "@actionSaveChanges": {
+    "description": "Botão que salva as alterações de um cadastro em edição."
+  },
+  "actionOk": "OK",
+  "@actionOk": {
+    "description": "Botão de confirmação simples de diálogo."
+  },
+  "actionRemoveItem": "Remover {item}",
+  "@actionRemoveItem": {
+    "description": "Dica do botão que remove um item nomeado.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "Camiseta"
+      }
+    }
+  },
+  "fieldFullName": "Nome Completo",
+  "@fieldFullName": {
+    "description": "Rótulo do campo nome completo de pessoa física."
+  },
+  "fieldCompanyName": "Razão Social",
+  "@fieldCompanyName": {
+    "description": "Rótulo do campo razão social de pessoa jurídica."
+  },
+  "fieldRegistrationDate": "Data de Cadastro",
+  "@fieldRegistrationDate": {
+    "description": "Rótulo da data em que o cadastro foi criado."
+  },
+  "fieldLastUpdate": "Última Atualização",
+  "@fieldLastUpdate": {
+    "description": "Rótulo da data da última atualização do cadastro."
+  },
+  "hintFullName": "Ex: João da Silva",
+  "@hintFullName": {
+    "description": "Exemplo no campo nome completo."
+  },
+  "hintCnpj": "Ex: 00.000.000/0000-00",
+  "@hintCnpj": {
+    "description": "Exemplo no campo CNPJ."
+  },
+  "hintDate": "Ex: 01/01/2023",
+  "@hintDate": {
+    "description": "Exemplo em campo de data somente leitura."
+  },
+  "hintCompanyName": "Ex: Empresa Silva LTDA",
+  "@hintCompanyName": {
+    "description": "Exemplo no campo razão social do cadastro de pessoa."
+  },
+  "listEmptySubMessage": "Lista vazia.",
+  "@listEmptySubMessage": {
+    "description": "Texto secundário de estado vazio de uma lista."
+  },
+  "listEmptySemantic": "Lista vazia. {message}",
+  "@listEmptySemantic": {
+    "description": "Descrição de acessibilidade do estado vazio de uma lista.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Nenhum registro"
+      }
+    }
+  },
+  "errorWithMessage": "Erro: {error}",
+  "@errorWithMessage": {
+    "description": "Mensagem de erro genérica seguida do detalhe vindo do sistema.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Falha de conexão"
+      }
+    }
+  },
+  "personTypeIndividual": "Pessoa Física",
+  "@personTypeIndividual": {
+    "description": "Tipo de pessoa: pessoa física."
+  },
+  "personTypeCompany": "Pessoa Jurídica",
+  "@personTypeCompany": {
+    "description": "Tipo de pessoa: pessoa jurídica."
+  },
+  "personRegistrationTitle": "Cadastro de Pessoa",
+  "@personRegistrationTitle": {
+    "description": "Título da tela de cadastro de pessoa."
+  },
+  "personRegistrationSuccess": "Cadastro realizado com sucesso!",
+  "@personRegistrationSuccess": {
+    "description": "Aviso de cadastro de pessoa concluído."
+  },
+  "personValidateData": "Validar Dados",
+  "@personValidateData": {
+    "description": "Botão que valida o formulário de cadastro de pessoa."
+  },
+  "personDeleteConfirm": "Deseja realmente excluir \"{name}\"?",
+  "@personDeleteConfirm": {
+    "description": "Pergunta de confirmação para excluir uma pessoa.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maria Silva"
+      }
+    }
+  },
+  "customerEditTitle": "Editar Pessoa Física",
+  "@customerEditTitle": {
+    "description": "Título da tela de edição de pessoa física."
+  },
+  "customerDeleteTitle": "Excluir pessoa física",
+  "@customerDeleteTitle": {
+    "description": "Título do diálogo de exclusão de pessoa física."
+  },
+  "companyEditTitle": "Editar Pessoa Jurídica",
+  "@companyEditTitle": {
+    "description": "Título da tela de edição de pessoa jurídica."
+  },
+  "companyDeleteTitle": "Excluir pessoa jurídica",
+  "@companyDeleteTitle": {
+    "description": "Título do diálogo de exclusão de pessoa jurídica."
+  },
+  "companyEditNameHint": "Ex: Loja de Departamentos S.A.",
+  "@companyEditNameHint": {
+    "description": "Exemplo no campo razão social da edição de pessoa jurídica."
+  },
+  "customerListEmpty": "Nenhuma pessoa física cadastrada.",
+  "@customerListEmpty": {
+    "description": "Estado vazio da lista de pessoas físicas."
+  },
+  "companyListEmpty": "Nenhuma pessoa jurídica cadastrada.",
+  "@companyListEmpty": {
+    "description": "Estado vazio da lista de pessoas jurídicas."
+  },
+  "customerListSubtitle": "CPF: {cpf} • E-mail: {email} • Telefone: {phone}",
+  "@customerListSubtitle": {
+    "description": "Subtítulo do cartão de pessoa física na lista.",
+    "placeholders": {
+      "cpf": {
+        "type": "String",
+        "example": "000.000.000-00"
+      },
+      "email": {
+        "type": "String",
+        "example": "nome@exemplo.com"
+      },
+      "phone": {
+        "type": "String",
+        "example": "(11) 99999-9999"
+      }
+    }
+  },
+  "companyListSubtitle": "CNPJ: {cnpj} • E-mail: {email} • Telefone: {phone}",
+  "@companyListSubtitle": {
+    "description": "Subtítulo do cartão de pessoa jurídica na lista.",
+    "placeholders": {
+      "cnpj": {
+        "type": "String",
+        "example": "00.000.000/0000-00"
+      },
+      "email": {
+        "type": "String",
+        "example": "contato@exemplo.com"
+      },
+      "phone": {
+        "type": "String",
+        "example": "(11) 99999-9999"
+      }
+    }
+  },
+  "salesInvoiceTitle": "Cadastro de Nota Fiscal",
+  "@salesInvoiceTitle": {
+    "description": "Título da tela de cadastro de nota fiscal."
+  },
+  "salesInvoiceNumberLabel": "Número da Nota",
+  "@salesInvoiceNumberLabel": {
+    "description": "Rótulo do campo número da nota."
+  },
+  "salesInvoiceNumberFieldName": "Número da nota",
+  "@salesInvoiceNumberFieldName": {
+    "description": "Nome do campo número da nota usado em mensagens de validação."
+  },
+  "salesInvoiceNumberHint": "Ex: 123456",
+  "@salesInvoiceNumberHint": {
+    "description": "Exemplo no campo número da nota."
+  },
+  "salesAutoNumberDisable": "Desativar geração automática",
+  "@salesAutoNumberDisable": {
+    "description": "Dica do botão que desliga a geração automática do número da nota."
+  },
+  "salesAutoNumberEnable": "Gerar número automaticamente",
+  "@salesAutoNumberEnable": {
+    "description": "Dica do botão que liga a geração automática do número da nota."
+  },
+  "salesTypeExit": "Saída (Venda)",
+  "@salesTypeExit": {
+    "description": "Tipo de nota de saída, uma venda."
+  },
+  "salesTypeEntry": "Entrada (Compra)",
+  "@salesTypeEntry": {
+    "description": "Tipo de nota de entrada, uma compra."
+  },
+  "salesPersonLabel": "Cliente ou Empresa",
+  "@salesPersonLabel": {
+    "description": "Rótulo do seletor de cliente ou empresa da nota."
+  },
+  "salesPersonRequired": "Selecione um cliente ou empresa",
+  "@salesPersonRequired": {
+    "description": "Erro do seletor de cliente ou empresa vazio."
+  },
+  "salesPaymentMethodLabel": "Forma de Pagamento",
+  "@salesPaymentMethodLabel": {
+    "description": "Rótulo da forma de pagamento."
+  },
+  "salesPaymentMethodHint": "Ex: Dinheiro, Cartão, Pix",
+  "@salesPaymentMethodHint": {
+    "description": "Exemplo no seletor de forma de pagamento."
+  },
+  "salesPaymentMethodRequired": "Selecione uma forma de pagamento",
+  "@salesPaymentMethodRequired": {
+    "description": "Erro do seletor de forma de pagamento vazio."
+  },
+  "salesItemsTitle": "Itens",
+  "@salesItemsTitle": {
+    "description": "Título da seção de itens da nota."
+  },
+  "salesAddItem": "Adicionar Item",
+  "@salesAddItem": {
+    "description": "Botão que adiciona um item à nota."
+  },
+  "salesNoItems": "Nenhum item adicionado",
+  "@salesNoItems": {
+    "description": "Estado vazio da lista de itens da nota."
+  },
+  "salesNoItemsSub": "Lista de itens vazia.",
+  "@salesNoItemsSub": {
+    "description": "Texto secundário do estado vazio da lista de itens."
+  },
+  "salesNoItemsSemantic": "Lista de itens vazia. Nenhum item adicionado.",
+  "@salesNoItemsSemantic": {
+    "description": "Descrição de acessibilidade do estado vazio da lista de itens."
+  },
+  "salesSaveInvoice": "Salvar Nota Fiscal",
+  "@salesSaveInvoice": {
+    "description": "Botão que salva a nota fiscal."
+  },
+  "salesRemoveItemTitle": "Remover Item",
+  "@salesRemoveItemTitle": {
+    "description": "Título do diálogo de remoção de item da nota."
+  },
+  "salesRemoveItemConfirm": "Tem certeza que deseja remover o item \"{product}\" da nota?",
+  "@salesRemoveItemConfirm": {
+    "description": "Confirmação de remoção de item da nota.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      }
+    }
+  },
+  "salesConfirmRemovalTitle": "Confirmar Remoção",
+  "@salesConfirmRemovalTitle": {
+    "description": "Título do diálogo de confirmação de remoção de linha."
+  },
+  "salesConfirmRemovalMessage": "Tem certeza que deseja remover {product} da nota?",
+  "@salesConfirmRemovalMessage": {
+    "description": "Confirmação de remoção de linha da nota.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      }
+    }
+  },
+  "salesLineSemantic": "{product}, {quantity} vezes {price}",
+  "@salesLineSemantic": {
+    "description": "Descrição de acessibilidade de uma linha da nota.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      },
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10.00"
+      }
+    }
+  },
+  "salesLineSubtitle": "{quantity}x {price}",
+  "@salesLineSubtitle": {
+    "description": "Subtítulo de uma linha da nota com quantidade e preço.",
+    "placeholders": {
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10.00"
+      }
+    }
+  },
+  "salesQuantityTitle": "Quantidade de {product}",
+  "@salesQuantityTitle": {
+    "description": "Título do diálogo de quantidade de um produto.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      }
+    }
+  },
+  "salesQuantityLabel": "Quantidade",
+  "@salesQuantityLabel": {
+    "description": "Descrição de acessibilidade do seletor de quantidade."
+  },
+  "salesStockAvailable": "Estoque disponível: {count}",
+  "@salesStockAvailable": {
+    "description": "Estoque disponível numa nota de saída.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesStockCurrent": "Estoque atual: {count}",
+  "@salesStockCurrent": {
+    "description": "Estoque atual numa nota de entrada.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesNoStockAvailable": "Sem estoque disponível",
+  "@salesNoStockAvailable": {
+    "description": "Aviso de produto sem estoque para saída."
+  },
+  "salesTotalValue": "Valor Total",
+  "@salesTotalValue": {
+    "description": "Rótulo do valor total da nota."
+  },
+  "salesTotalValueColon": "Valor Total:",
+  "@salesTotalValueColon": {
+    "description": "Rótulo do valor total na faixa de total da nota."
+  },
+  "salesTotalSemantic": "Valor Total: {total}",
+  "@salesTotalSemantic": {
+    "description": "Descrição de acessibilidade da faixa de total da nota.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "R$ 100.00"
+      }
+    }
+  },
+  "salesSelectProductTitle": "Selecionar Produto",
+  "@salesSelectProductTitle": {
+    "description": "Título do diálogo de escolha de produto."
+  },
+  "salesNoProductsAvailable": "Nenhum produto disponível",
+  "@salesNoProductsAvailable": {
+    "description": "Estado vazio do diálogo de produtos."
+  },
+  "salesNoProductsToAdd": "Não há produtos para adicionar.",
+  "@salesNoProductsToAdd": {
+    "description": "Texto secundário do estado vazio do diálogo de produtos."
+  },
+  "salesNoProductsSemantic": "Não há produtos para adicionar. Nenhum produto disponível.",
+  "@salesNoProductsSemantic": {
+    "description": "Descrição de acessibilidade do estado vazio do diálogo de produtos."
+  },
+  "salesAddProductSemantic": "Adicionar produto: {product}, preço: {price}, estoque: {stock}",
+  "@salesAddProductSemantic": {
+    "description": "Descrição de acessibilidade de um produto no diálogo de escolha.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10.00"
+      },
+      "stock": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesAddProductHint": "Adicionar produto à nota",
+  "@salesAddProductHint": {
+    "description": "Dica de acessibilidade ao tocar num produto do diálogo de escolha."
+  },
+  "salesProductSubtitle": "{price} - Estoque: {stock}",
+  "@salesProductSubtitle": {
+    "description": "Subtítulo de um produto no diálogo de escolha.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "R$ 10.00"
+      },
+      "stock": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesSavedSuccess": "Nota Fiscal \"{number}\" cadastrada com sucesso!",
+  "@salesSavedSuccess": {
+    "description": "Aviso de nota fiscal cadastrada.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123456"
+      }
+    }
+  },
+  "salesTotalSalesValue": "Valor Total das Vendas",
+  "@salesTotalSalesValue": {
+    "description": "Rótulo do total de todas as notas da lista."
+  },
+  "salesInvoiceCount": "{count, plural, =1{1 nota fiscal} other{{count} notas fiscais}}",
+  "@salesInvoiceCount": {
+    "description": "Quantidade de notas fiscais na lista.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "salesEmptyInvoices": "Nenhuma nota fiscal cadastrada",
+  "@salesEmptyInvoices": {
+    "description": "Estado vazio da lista de notas fiscais."
+  },
+  "salesEmptyInvoicesSub": "Lista de notas fiscais vazia.",
+  "@salesEmptyInvoicesSub": {
+    "description": "Texto secundário do estado vazio da lista de notas."
+  },
+  "salesEmptyInvoicesSemantic": "Lista de notas fiscais vazia. Nenhuma nota fiscal cadastrada.",
+  "@salesEmptyInvoicesSemantic": {
+    "description": "Descrição de acessibilidade do estado vazio da lista de notas."
+  },
+  "salesLoadingSales": "Carregando vendas...",
+  "@salesLoadingSales": {
+    "description": "Mensagem de carregamento da lista de notas."
+  },
+  "salesLoadingProducts": "Carregando produtos...",
+  "@salesLoadingProducts": {
+    "description": "Mensagem de carregamento dos produtos."
+  },
+  "salesNewInvoice": "Nova Nota Fiscal",
+  "@salesNewInvoice": {
+    "description": "Botão flutuante que abre o cadastro de nota fiscal."
+  },
+  "salesWaitForData": "Aguarde o carregamento completo dos dados para continuar.",
+  "@salesWaitForData": {
+    "description": "Aviso ao tentar criar nota antes de os dados carregarem."
+  },
+  "salesNoPeopleRegistered": "Erro: Nenhum cliente ou empresa cadastrada!",
+  "@salesNoPeopleRegistered": {
+    "description": "Erro ao criar nota sem clientes nem empresas."
+  },
+  "salesNoProductsRegistered": "Erro: Nenhum produto cadastrado!",
+  "@salesNoProductsRegistered": {
+    "description": "Erro ao criar nota sem produtos."
+  },
+  "salesInvoiceShort": "NF {number}",
+  "@salesInvoiceShort": {
+    "description": "Título curto da nota no cartão.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123456"
+      }
+    }
+  },
+  "salesInvoiceId": "ID: {id}",
+  "@salesInvoiceId": {
+    "description": "Identificador da nota no cartão.",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "42"
+      }
+    }
+  },
+  "salesItemCount": "{count, plural, =1{1 item} other{{count} itens}}",
+  "@salesItemCount": {
+    "description": "Quantidade de itens de uma nota.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "salesCardSemantic": "Nota Fiscal {number}, Cliente: {customer}, Data: {date}, {items}, Valor total: {total}",
+  "@salesCardSemantic": {
+    "description": "Descrição de acessibilidade do cartão da nota.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123456"
+      },
+      "customer": {
+        "type": "String",
+        "example": "Maria Silva"
+      },
+      "date": {
+        "type": "String",
+        "example": "01/01/2023"
+      },
+      "items": {
+        "type": "String",
+        "example": "3 itens"
+      },
+      "total": {
+        "type": "String",
+        "example": "R$ 100.00"
+      }
+    }
+  },
+  "salesViewDetailsHint": "Ver detalhes da nota fiscal",
+  "@salesViewDetailsHint": {
+    "description": "Dica de acessibilidade ao tocar no cartão da nota."
+  },
+  "salesCustomer": "Cliente",
+  "@salesCustomer": {
+    "description": "Rótulo do cliente da nota."
+  },
+  "salesCompany": "Empresa",
+  "@salesCompany": {
+    "description": "Rótulo da empresa da nota."
+  },
+  "salesIssueDate": "Data de Emissão",
+  "@salesIssueDate": {
+    "description": "Rótulo da data de emissão da nota."
+  },
+  "salesItemsWithCount": "Itens ({count})",
+  "@salesItemsWithCount": {
+    "description": "Título da lista de itens com a contagem.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "salesItemSemantic": "{quantity} vezes {product}, {total}",
+  "@salesItemSemantic": {
+    "description": "Descrição de acessibilidade de um item da nota.",
+    "placeholders": {
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      },
+      "total": {
+        "type": "String",
+        "example": "R$ 20.00"
+      }
+    }
+  },
+
+  "fieldTotal": "Total",
+  "@fieldTotal": {
+    "description": "Rótulo de campo/cartão: total."
+  },
+  "noRecordsFound": "Nenhum registro encontrado.",
+  "@noRecordsFound": {
+    "description": "Mensagem de lista vazia genérica."
+  },
+  "notInformed": "Não informado",
+  "@notInformed": {
+    "description": "Valor exibido quando o dado não foi informado."
+  },
+  "labelWithValue": "{label}: {value}",
+  "@labelWithValue": {
+    "description": "Rótulo seguido do valor, usado em leitores de tela.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Vendas"
+      },
+      "value": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Item de navegação e título de rota: início."
+  },
+  "navRegister": "Cadastro",
+  "@navRegister": {
+    "description": "Item de navegação e título de rota: cadastros."
+  },
+  "navSales": "Vendas",
+  "@navSales": {
+    "description": "Item de navegação e título de rota: vendas."
+  },
+  "navReports": "Relatórios",
+  "@navReports": {
+    "description": "Item de navegação e título de rota: relatórios."
+  },
+  "navSettings": "Configurações",
+  "@navSettings": {
+    "description": "Item de navegação e título de rota: configurações."
+  },
+  "routeSalesPurchaseCharts": "Gráficos de Vendas e Compras",
+  "@routeSalesPurchaseCharts": {
+    "description": "Título da rota dos gráficos de vendas e compras."
+  },
+  "routePersonList": "Lista de Pessoas",
+  "@routePersonList": {
+    "description": "Título da rota da lista de pessoas."
+  },
+  "routeProductList": "Lista de Produtos",
+  "@routeProductList": {
+    "description": "Título da rota da lista de produtos."
+  },
+  "routeSalesInvoice": "Nota de Venda",
+  "@routeSalesInvoice": {
+    "description": "Título da rota da nota fiscal de venda."
+  },
+  "routePersonRegistration": "Cadastro de Pessoa",
+  "@routePersonRegistration": {
+    "description": "Título da rota de cadastro de pessoa."
+  },
+  "routeCustomerEdit": "Editar Pessoa Física",
+  "@routeCustomerEdit": {
+    "description": "Título da rota de edição de pessoa física."
+  },
+  "routeCompanyEdit": "Editar Pessoa Jurídica",
+  "@routeCompanyEdit": {
+    "description": "Título da rota de edição de pessoa jurídica."
+  },
+  "routeProductRegistration": "Cadastro de Produto",
+  "@routeProductRegistration": {
+    "description": "Título da rota de cadastro de produto."
+  },
+  "routeProductDetail": "Detalhes do Produto",
+  "@routeProductDetail": {
+    "description": "Título da rota de detalhes do produto."
+  },
+  "routeCategoryManagement": "Gerenciar Categorias",
+  "@routeCategoryManagement": {
+    "description": "Título da rota de gerenciamento de categorias."
+  },
+  "routeSystemLogs": "Logs do Sistema",
+  "@routeSystemLogs": {
+    "description": "Título da rota de logs do sistema."
+  },
+  "routeLogsAnalytics": "Análise de Logs",
+  "@routeLogsAnalytics": {
+    "description": "Título da rota de análise de logs."
+  },
+  "routeSystemConfig": "Configurações do Sistema",
+  "@routeSystemConfig": {
+    "description": "Título da rota de configurações do sistema."
+  },
+  "routeUsers": "Usuários",
+  "@routeUsers": {
+    "description": "Título da rota de usuários."
+  },
+  "routeIssuerConfig": "Empresa Emitente",
+  "@routeIssuerConfig": {
+    "description": "Título da rota de configuração da empresa emitente."
+  },
+  "hostTabPeople": "Pessoas",
+  "@hostTabPeople": {
+    "description": "Aba do grupo Cadastro: pessoas."
+  },
+  "hostTabProducts": "Produtos",
+  "@hostTabProducts": {
+    "description": "Aba do grupo Cadastro: produtos."
+  },
+  "hostRegisterPerson": "Cadastrar Pessoa",
+  "@hostRegisterPerson": {
+    "description": "Botão flutuante para cadastrar pessoa."
+  },
+  "hostRegisterProduct": "Cadastrar Produto",
+  "@hostRegisterProduct": {
+    "description": "Botão flutuante para cadastrar produto."
+  },
+  "homeWelcome": "Bem-vindo!",
+  "@homeWelcome": {
+    "description": "Saudação na tela inicial."
+  },
+  "homeLicenseTitle": "Licença do Sistema",
+  "@homeLicenseTitle": {
+    "description": "Título do cartão de licença na tela inicial."
+  },
+  "homeActivationKey": "Chave de Ativação",
+  "@homeActivationKey": {
+    "description": "Rótulo do campo da chave de ativação."
+  },
+  "homeActivationKeyHint": "Ex: ABCD-1234-WXYZ-5678",
+  "@homeActivationKeyHint": {
+    "description": "Exemplo dentro do campo da chave de ativação."
+  },
+  "homeActivate": "Ativar",
+  "@homeActivate": {
+    "description": "Botão que ativa a chave de licença."
+  },
+  "homeValidUntil": "Válido até: {date}",
+  "@homeValidUntil": {
+    "description": "Validade da licença.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "31/12/2025"
+      }
+    }
+  },
+  "homeKeyRequired": "Por favor, insira uma chave válida.",
+  "@homeKeyRequired": {
+    "description": "Aviso quando a chave de ativação está vazia."
+  },
+  "homeKeyActivated": "Chave ativada com sucesso!",
+  "@homeKeyActivated": {
+    "description": "Confirmação de ativação da chave."
+  },
+  "reportsExportTitle": "Exportar Relatório",
+  "@reportsExportTitle": {
+    "description": "Título da tela de exportação de relatório."
+  },
+  "reportsTabInvoices": "Notas Fiscais",
+  "@reportsTabInvoices": {
+    "description": "Aba de notas fiscais na tela de relatórios."
+  },
+  "reportsProductsCount": "Produtos ({count})",
+  "@reportsProductsCount": {
+    "description": "Cabeçalho da lista de produtos com a quantidade.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "reportsNoProducts": "Nenhum produto cadastrado",
+  "@reportsNoProducts": {
+    "description": "Mensagem da lista de produtos vazia no relatório."
+  },
+  "reportsProductListEmpty": "Lista de produtos vazia.",
+  "@reportsProductListEmpty": {
+    "description": "Submensagem da lista de produtos vazia."
+  },
+  "reportsProductListEmptySemantic": "Lista de produtos vazia. Nenhum produto cadastrado.",
+  "@reportsProductListEmptySemantic": {
+    "description": "Descrição para leitor de tela da lista de produtos vazia."
+  },
+  "reportsNoCategory": "Sem categoria",
+  "@reportsNoCategory": {
+    "description": "Texto quando o produto não tem categoria."
+  },
+  "reportsCategoryNumber": "Categoria #{id}",
+  "@reportsCategoryNumber": {
+    "description": "Categoria sem nome conhecido, identificada pelo número.",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "reportsInvoiceSemantic": "Nota Fiscal {number}, Destino: {destination}, Data: {date}, Valor total: {total}",
+  "@reportsInvoiceSemantic": {
+    "description": "Descrição para leitor de tela de uma nota fiscal na lista.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123"
+      },
+      "destination": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "date": {
+        "type": "String",
+        "example": "01/12/2025"
+      },
+      "total": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "reportsViewInvoiceDetails": "Ver detalhes da nota fiscal",
+  "@reportsViewInvoiceDetails": {
+    "description": "Dica de acessibilidade do toque em uma nota fiscal."
+  },
+  "reportsInvoiceShort": "NF {number}",
+  "@reportsInvoiceShort": {
+    "description": "Número da nota fiscal abreviado.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123"
+      }
+    }
+  },
+  "reportsSectionCount": "{title} ({count})",
+  "@reportsSectionCount": {
+    "description": "Título de seção seguido da quantidade de itens.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Entradas"
+      },
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "reportsNoMovements": "Nenhuma movimentação registrada.",
+  "@reportsNoMovements": {
+    "description": "Submensagem quando o produto não tem movimentação."
+  },
+  "reportsNoMovementsSemantic": "Nenhuma movimentação registrada. Nenhum registro encontrado.",
+  "@reportsNoMovementsSemantic": {
+    "description": "Descrição para leitor de tela quando não há movimentação."
+  },
+  "reportsMovementSemantic": "Nota Fiscal {number}, Cliente {customer}, Data {date}, Quantidade {quantity}, Preço unitário {unitPrice}, Valor total {total}",
+  "@reportsMovementSemantic": {
+    "description": "Descrição para leitor de tela de uma movimentação de produto.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123"
+      },
+      "customer": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "date": {
+        "type": "String",
+        "example": "01/12/2025"
+      },
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "unitPrice": {
+        "type": "String",
+        "example": "R$ 5,00"
+      },
+      "total": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "reportsMovementTitle": "NF {number} • {person}",
+  "@reportsMovementTitle": {
+    "description": "Título de uma movimentação: nota e pessoa.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123"
+      },
+      "person": {
+        "type": "String",
+        "example": "Maria"
+      }
+    }
+  },
+  "reportsMovementSubtitle": "{date} • Qtd: {quantity} • Unit: {unitPrice}",
+  "@reportsMovementSubtitle": {
+    "description": "Subtítulo de uma movimentação: data, quantidade e preço unitário.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12/2025"
+      },
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "unitPrice": {
+        "type": "String",
+        "example": "R$ 5,00"
+      }
+    }
+  },
+  "reportsEntryInvoices": "Notas de Entrada ({count})",
+  "@reportsEntryInvoices": {
+    "description": "Cabeçalho/filtro das notas de entrada com a quantidade.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "reportsExitInvoices": "Notas de Saída ({count})",
+  "@reportsExitInvoices": {
+    "description": "Cabeçalho/filtro das notas de saída com a quantidade.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "reportsNoEntryInvoices": "Nenhuma nota de entrada cadastrada",
+  "@reportsNoEntryInvoices": {
+    "description": "Mensagem da lista de notas de entrada vazia."
+  },
+  "reportsNoExitInvoices": "Nenhuma nota de saída cadastrada",
+  "@reportsNoExitInvoices": {
+    "description": "Mensagem da lista de notas de saída vazia."
+  },
+  "reportsListEmpty": "Lista vazia.",
+  "@reportsListEmpty": {
+    "description": "Submensagem de lista vazia."
+  },
+  "reportsListEmptySemantic": "Lista vazia. {message}",
+  "@reportsListEmptySemantic": {
+    "description": "Descrição para leitor de tela de lista vazia.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Nenhuma nota de entrada cadastrada"
+      }
+    }
+  },
+  "reportsProductCode": "Código: {code}",
+  "@reportsProductCode": {
+    "description": "Código do produto nos detalhes.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "ABC-1"
+      }
+    }
+  },
+  "reportsProductCategory": "Categoria: {category}",
+  "@reportsProductCategory": {
+    "description": "Categoria do produto nos detalhes.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Bebidas"
+      }
+    }
+  },
+  "reportsProductPrice": "Preço: {price}",
+  "@reportsProductPrice": {
+    "description": "Preço do produto nos detalhes.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "reportsCurrentStock": "Estoque atual: {count, plural, =1{1 unidade} other{{count} unidades}}",
+  "@reportsCurrentStock": {
+    "description": "Estoque atual do produto nos detalhes.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "reportsProductEntries": "Entradas do produto",
+  "@reportsProductEntries": {
+    "description": "Título da seção de entradas do produto."
+  },
+  "reportsProductExits": "Saídas do produto",
+  "@reportsProductExits": {
+    "description": "Título da seção de saídas do produto."
+  },
+  "reportsMovementSummary": "Resumo de Movimentação",
+  "@reportsMovementSummary": {
+    "description": "Título do cartão de resumo de movimentação."
+  },
+  "reportsEntries": "Entradas",
+  "@reportsEntries": {
+    "description": "Rótulo de entradas."
+  },
+  "reportsExits": "Saídas",
+  "@reportsExits": {
+    "description": "Rótulo de saídas."
+  },
+  "reportsBalance": "Saldo",
+  "@reportsBalance": {
+    "description": "Rótulo do saldo (entradas menos saídas)."
+  },
+  "reportsUnitsShort": "{count} un.",
+  "@reportsUnitsShort": {
+    "description": "Quantidade abreviada em unidades.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "reportsProductSemantic": "Produto: {name}, Código: {code}, Categoria: {category}, Estoque: {stock, plural, =1{1 unidade} other{{stock} unidades}}, Preço: {price}",
+  "@reportsProductSemantic": {
+    "description": "Descrição para leitor de tela de um produto na lista de estoque.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Café"
+      },
+      "code": {
+        "type": "String",
+        "example": "ABC-1"
+      },
+      "category": {
+        "type": "String",
+        "example": "Bebidas"
+      },
+      "stock": {
+        "type": "int",
+        "example": "5"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "reportsViewProductDetails": "Ver detalhes do produto",
+  "@reportsViewProductDetails": {
+    "description": "Dica de acessibilidade do toque em um produto."
+  },
+  "reportsProductSubtitle": "Código: {code}\nCategoria: {category}",
+  "@reportsProductSubtitle": {
+    "description": "Subtítulo do produto na lista de estoque (duas linhas).",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "ABC-1"
+      },
+      "category": {
+        "type": "String",
+        "example": "Bebidas"
+      }
+    }
+  },
+  "reportsSummaryCardSemantic": "{title}: {value}. {count, plural, =1{1 nota} other{{count} notas}}",
+  "@reportsSummaryCardSemantic": {
+    "description": "Descrição para leitor de tela do cartão de resumo de notas.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Entradas"
+      },
+      "value": {
+        "type": "String",
+        "example": "R$ 10,00"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "reportsInvoiceCount": "{count, plural, =1{1 nota} other{{count} notas}}",
+  "@reportsInvoiceCount": {
+    "description": "Quantidade de notas fiscais.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "reportsLowStock": "Estoque baixo",
+  "@reportsLowStock": {
+    "description": "Rótulo do cartão de produtos com estoque baixo."
+  },
+  "reportsOutOfStock": "Sem estoque",
+  "@reportsOutOfStock": {
+    "description": "Rótulo do cartão de produtos sem estoque."
+  },
+  "reportsFilterSemantic": "Filtro: {title}",
+  "@reportsFilterSemantic": {
+    "description": "Descrição para leitor de tela de um filtro de notas.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Notas de Entrada (5)"
+      }
+    }
+  },
+  "reportsApplyFilter": "Aplicar filtro",
+  "@reportsApplyFilter": {
+    "description": "Dica de acessibilidade do toque em um filtro."
+  },
+  "reportsSummaryLineSemantic": "{label}. {quantity}. {value}",
+  "@reportsSummaryLineSemantic": {
+    "description": "Descrição para leitor de tela de uma linha do resumo de movimentação.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Entradas"
+      },
+      "quantity": {
+        "type": "String",
+        "example": "5 un."
+      },
+      "value": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "analyticsSale": "Venda",
+  "@analyticsSale": {
+    "description": "Legenda singular de venda nos gráficos."
+  },
+  "analyticsPurchase": "Compra",
+  "@analyticsPurchase": {
+    "description": "Legenda singular de compra nos gráficos."
+  },
+  "analyticsSales": "Vendas",
+  "@analyticsSales": {
+    "description": "Rótulo plural de vendas nos gráficos."
+  },
+  "analyticsPurchases": "Compras",
+  "@analyticsPurchases": {
+    "description": "Rótulo plural de compras nos gráficos."
+  },
+  "analyticsProducts": "Produtos",
+  "@analyticsProducts": {
+    "description": "Rótulo do cartão de total de produtos."
+  },
+  "analyticsPointSemantic": "Data: {date}. Vendas: {sales}. Compras: {purchases}. Produtos movimentados: {count}",
+  "@analyticsPointSemantic": {
+    "description": "Descrição para leitor de tela de um par de barras de vendas e compras.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12"
+      },
+      "sales": {
+        "type": "String",
+        "example": "R$ 10,00"
+      },
+      "purchases": {
+        "type": "String",
+        "example": "R$ 5,00"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "analyticsProductsMoved": "Produtos movimentados: {count}",
+  "@analyticsProductsMoved": {
+    "description": "Quantidade de produtos movimentados.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "analyticsChartNoValues": "Sem valores para exibir no gráfico.",
+  "@analyticsChartNoValues": {
+    "description": "Mensagem do gráfico de distribuição sem valores."
+  },
+  "analyticsDonutTitle": "Distribuição: Vendas x Compras",
+  "@analyticsDonutTitle": {
+    "description": "Título do gráfico de distribuição de vendas e compras."
+  },
+  "analyticsDonutSemanticEmpty": "Gráfico de distribuição: {message}",
+  "@analyticsDonutSemanticEmpty": {
+    "description": "Descrição para leitor de tela do gráfico de distribuição sem valores.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Sem valores para exibir no gráfico."
+      }
+    }
+  },
+  "analyticsDonutSemantic": "Gráfico de distribuição de vendas e compras. Total: {total}. Vendas: {sales} ({salesPercent}%). Compras: {purchases} ({purchasesPercent}%).",
+  "@analyticsDonutSemantic": {
+    "description": "Descrição para leitor de tela do gráfico de distribuição.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "R$ 15,00"
+      },
+      "sales": {
+        "type": "String",
+        "example": "R$ 10,00"
+      },
+      "salesPercent": {
+        "type": "String",
+        "example": "67"
+      },
+      "purchases": {
+        "type": "String",
+        "example": "R$ 5,00"
+      },
+      "purchasesPercent": {
+        "type": "String",
+        "example": "33"
+      }
+    }
+  },
+  "analyticsDonutZoom": "Ampliar gráfico de distribuição",
+  "@analyticsDonutZoom": {
+    "description": "Dica/tooltip para ampliar o gráfico de distribuição."
+  },
+  "analyticsValueWithPercent": "{value} • {percent}%",
+  "@analyticsValueWithPercent": {
+    "description": "Valor monetário seguido do percentual.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "R$ 10,00"
+      },
+      "percent": {
+        "type": "String",
+        "example": "67"
+      }
+    }
+  },
+  "analyticsSortRecent": "Recentes",
+  "@analyticsSortRecent": {
+    "description": "Ordenação: mais recentes primeiro."
+  },
+  "analyticsSortOldest": "Antigos",
+  "@analyticsSortOldest": {
+    "description": "Ordenação: mais antigos primeiro."
+  },
+  "analyticsGroupByDate": "Por Data",
+  "@analyticsGroupByDate": {
+    "description": "Agrupamento por data."
+  },
+  "analyticsGroupByProduct": "Por Produto",
+  "@analyticsGroupByProduct": {
+    "description": "Agrupamento por produto."
+  },
+  "analyticsItemsByDate": "Itens movimentados por data",
+  "@analyticsItemsByDate": {
+    "description": "Título do gráfico de itens movimentados por data."
+  },
+  "analyticsNoData": "Sem dados para exibir.",
+  "@analyticsNoData": {
+    "description": "Mensagem de gráfico sem dados."
+  },
+  "analyticsBarSemantic": "Data: {date}. Produtos movimentados: {count}",
+  "@analyticsBarSemantic": {
+    "description": "Descrição para leitor de tela de uma barra do gráfico de itens por data.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "analyticsEmptyByDate": "Nenhum dado encontrado por data.",
+  "@analyticsEmptyByDate": {
+    "description": "Mensagem sem dados no agrupamento por data."
+  },
+  "analyticsEmptyByProduct": "Nenhum dado encontrado por produto.",
+  "@analyticsEmptyByProduct": {
+    "description": "Mensagem sem dados no agrupamento por produto."
+  },
+  "analyticsReload": "Recarregar",
+  "@analyticsReload": {
+    "description": "Botão para recarregar os dados do gráfico."
+  },
+  "personCpfInvalidLength": "CPF deve conter 11 dígitos",
+  "@personCpfInvalidLength": {
+    "description": "Erro quando o CPF do cadastro de pessoa não tem 11 dígitos."
+  },
+  "personCnpjInvalidLength": "CNPJ deve conter 14 dígitos",
+  "@personCnpjInvalidLength": {
+    "description": "Erro quando o CNPJ do cadastro de pessoa não tem 14 dígitos."
+  },
+  "customerSaveError": "Erro ao salvar cliente.",
+  "@customerSaveError": {
+    "description": "Erro quando o cadastro de pessoa física não é salvo."
+  },
+  "companySaveError": "Erro ao salvar empresa.",
+  "@companySaveError": {
+    "description": "Erro quando o cadastro de pessoa jurídica não é salvo."
+  },
+  "customerDeleteSuccess": "Pessoa física excluída com sucesso.",
+  "@customerDeleteSuccess": {
+    "description": "Aviso de sucesso ao excluir uma pessoa física."
+  },
+  "customerUpdateSuccess": "Pessoa física atualizada com sucesso.",
+  "@customerUpdateSuccess": {
+    "description": "Aviso de sucesso ao atualizar uma pessoa física."
+  },
+  "customerDeleteFailed": "Não foi possível excluir a pessoa física.",
+  "@customerDeleteFailed": {
+    "description": "Erro quando a exclusão da pessoa física não é concluída."
+  },
+  "customerUpdateFailed": "Não foi possível atualizar a pessoa física.",
+  "@customerUpdateFailed": {
+    "description": "Erro quando a atualização da pessoa física não é concluída."
+  },
+  "companyDeleteSuccess": "Pessoa jurídica excluída com sucesso.",
+  "@companyDeleteSuccess": {
+    "description": "Aviso de sucesso ao excluir uma pessoa jurídica."
+  },
+  "companyUpdateSuccess": "Pessoa jurídica atualizada com sucesso.",
+  "@companyUpdateSuccess": {
+    "description": "Aviso de sucesso ao atualizar uma pessoa jurídica."
+  },
+  "companyDeleteFailed": "Não foi possível excluir a pessoa jurídica.",
+  "@companyDeleteFailed": {
+    "description": "Erro quando a exclusão da pessoa jurídica não é concluída."
+  },
+  "companyUpdateFailed": "Não foi possível atualizar a pessoa jurídica.",
+  "@companyUpdateFailed": {
+    "description": "Erro quando a atualização da pessoa jurídica não é concluída."
+  },
+
+  "settingsBackupNoDirectory": "Nenhum diretório selecionado para backup.",
+  "@settingsBackupNoDirectory": {
+    "description": "Erro quando o usuário não escolhe um diretório para o backup."
+  },
+  "settingsRestoreNoDirectory": "Nenhum diretório selecionado para restaurar o backup.",
+  "@settingsRestoreNoDirectory": {
+    "description": "Erro quando o usuário não escolhe um diretório para restaurar o backup."
+  },
+  "settingsDirectoryPickError": "Erro ao selecionar diretório de backup: {detail}",
+  "@settingsDirectoryPickError": {
+    "description": "Erro da plataforma ao abrir o seletor de diretório de backup.",
+    "placeholders": {
+      "detail": {
+        "type": "String",
+        "example": "Acesso negado"
+      }
+    }
+  },
+  "settingsUpdatedSuccess": "Configurações atualizadas com sucesso!",
+  "@settingsUpdatedSuccess": {
+    "description": "Aviso de configurações atualizadas."
+  },
+  "settingsBackupSuccess": "Backup realizado com sucesso!",
+  "@settingsBackupSuccess": {
+    "description": "Aviso de backup concluído."
+  },
+  "settingsRestoredToDefaultSuccess": "Configurações restauradas para o padrão com sucesso!",
+  "@settingsRestoredToDefaultSuccess": {
+    "description": "Aviso de configurações restauradas para o padrão."
+  },
+  "settingsBackupRestoredSuccess": "Backup restaurado com sucesso!",
+  "@settingsBackupRestoredSuccess": {
+    "description": "Aviso de backup restaurado."
+  },
+  "usersAddFailed": "Não foi possível adicionar o usuário.",
+  "@usersAddFailed": {
+    "description": "Falha ao adicionar usuário, sem detalhe do repositório."
+  },
+  "usersRemoveFailed": "Falha ao remover usuário.",
+  "@usersRemoveFailed": {
+    "description": "Falha ao remover usuário, sem detalhe do repositório."
+  },
+  "usersUpdateFailed": "Falha ao atualizar usuário.",
+  "@usersUpdateFailed": {
+    "description": "Falha ao atualizar usuário, sem detalhe do repositório."
+  },
+  "logsSystemClearFailed": "Falha ao limpar logs do sistema.",
+  "@logsSystemClearFailed": {
+    "description": "Falha ao limpar os logs do sistema."
+  },
+  "logsSystemLoadFailed": "Falha ao carregar logs do sistema.",
+  "@logsSystemLoadFailed": {
+    "description": "Falha ao carregar os logs do sistema."
+  },
+
+  "productsAddFailed": "Erro ao adicionar produto: operação falhou",
+  "@productsAddFailed": {
+    "description": "Falha ao adicionar produto sem detalhe do repositório."
+  },
+  "productsFindNotImplemented": "Funcionalidade não implementada: {name}",
+  "@productsFindNotImplemented": {
+    "description": "Busca por código ainda sem tela; {name} é o nome do produto achado.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+
+  "salesInsufficientStock": "Estoque insuficiente! Disponível: {available}",
+  "@salesInsufficientStock": {
+    "description": "Aviso ao adicionar item de saída acima do estoque.",
+    "placeholders": {
+      "available": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesAddAtLeastOneItem": "Erro: Adicione pelo menos um item!",
+  "@salesAddAtLeastOneItem": {
+    "description": "Erro ao registrar nota sem nenhum item."
+  },
+  "systemConfigSelectPaymentMethod": "Selecione pelo menos um tipo de pagamento.",
+  "@systemConfigSelectPaymentMethod": {
+    "description": "Erro ao salvar a configuração sem nenhum tipo de pagamento."
+  },
+  "systemConfigDuplicatePaymentMethods": "Existem tipos de pagamento duplicados na seleção.",
+  "@systemConfigDuplicatePaymentMethods": {
+    "description": "Erro ao salvar a configuração com tipos de pagamento repetidos."
+  },
+  "systemConfigAddAtLeastOneUnit": "Adicione pelo menos uma unidade de medida.",
+  "@systemConfigAddAtLeastOneUnit": {
+    "description": "Erro ao salvar a configuração sem nenhuma unidade de medida."
+  },
+
+  "repositoryLoadFailed": "Erro ao carregar {entity, select, analytics{análises} category{categorias} company{empresas} configuration{configurações} customer{clientes} entryInvoice{notas de entrada} exitInvoice{notas de saída} log{logs} product{produtos} sale{vendas} user{usuários} other{dados}}",
+  "@repositoryLoadFailed": {
+    "description": "Erro de um repositório ao carregar uma lista (RepositoryOperation.load). entity é o nome de RepositoryEntity.",
+    "placeholders": {
+      "entity": {
+        "type": "String",
+        "example": "product"
+      }
+    }
+  },
+  "repositoryRecordFailed": "Erro ao {operation, select, find{buscar} create{salvar} update{atualizar} delete{excluir} other{processar}} {entity, select, analytics{análise} category{categoria} company{empresa} configuration{configurações} customer{cliente} entryInvoice{nota de entrada} exitInvoice{nota de saída} log{log} product{produto} sale{venda} user{usuário} other{registro}}",
+  "@repositoryRecordFailed": {
+    "description": "Erro de um repositório numa operação de cadastro (find, create, update, delete) sobre uma entidade.",
+    "placeholders": {
+      "operation": {
+        "type": "String",
+        "example": "create"
+      },
+      "entity": {
+        "type": "String",
+        "example": "product"
+      }
+    }
+  },
+  "repositoryOperationFailed": "{operation, select, clearData{Erro ao limpar todos os dados do sistema} clearOldLogs{Erro ao limpar os logs antigos} backup{Erro ao realizar o backup} restoreBackup{Erro ao restaurar o backup} restoreDefaults{Erro ao restaurar as configurações padrão} exportConfiguration{Erro ao exportar a configuração} importConfiguration{Erro ao importar a configuração} generateInvoiceNumber{Erro ao gerar o número da nota fiscal} nextId{Erro ao obter o próximo ID} other{Erro ao concluir a operação}}",
+  "@repositoryOperationFailed": {
+    "description": "Erro de um repositório numa operação que não é de cadastro (RepositoryOperation).",
+    "placeholders": {
+      "operation": {
+        "type": "String",
+        "example": "backup"
+      }
+    }
+  },
+  "repositoryErrorDetail": "{message}: {detail}",
+  "@repositoryErrorDetail": {
+    "description": "Junta a frase do erro com o registro afetado ou com o texto técnico da exceção.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Erro ao salvar produto"
+      },
+      "detail": {
+        "type": "String",
+        "example": "Café"
+      }
+    }
+  },
+  "repositoryNotFound": "{entity, select, analytics{Análise não encontrada} category{Categoria não encontrada} company{Empresa não encontrada} configuration{Configuração não encontrada} customer{Cliente não encontrado} entryInvoice{Nota de entrada não encontrada} exitInvoice{Nota de saída não encontrada} log{Log não encontrado} product{Produto não encontrado} sale{Venda não encontrada} user{Usuário não encontrado} other{Registro não encontrado}}",
+  "@repositoryNotFound": {
+    "description": "O registro procurado não existe. entity é o nome de RepositoryEntity.",
+    "placeholders": {
+      "entity": {
+        "type": "String",
+        "example": "product"
+      }
+    }
+  },
+  "repositoryNotFoundWithKey": "{entity, select, analytics{Análise {key} não encontrada} category{Categoria {key} não encontrada} company{Empresa {key} não encontrada} configuration{Configuração {key} não encontrada} customer{Cliente {key} não encontrado} entryInvoice{Nota de entrada {key} não encontrada} exitInvoice{Nota de saída {key} não encontrada} log{Log {key} não encontrado} product{Produto {key} não encontrado} sale{Venda {key} não encontrada} user{Usuário {key} não encontrado} other{Registro {key} não encontrado}}",
+  "@repositoryNotFoundWithKey": {
+    "description": "O registro procurado não existe; key é o id, código ou nome procurado.",
+    "placeholders": {
+      "entity": {
+        "type": "String",
+        "example": "product"
+      },
+      "key": {
+        "type": "String",
+        "example": "PRD-001"
+      }
+    }
+  },
+  "repositoryAlreadyExists": "{entity, select, category{Já existe uma categoria com o nome {key}} company{Já existe uma empresa com o CNPJ {key}} customer{Já existe um cliente com o CPF {key}} product{Já existe um produto com o código {key}} user{Já existe um usuário com {key}} other{Já existe um registro com {key}}}",
+  "@repositoryAlreadyExists": {
+    "description": "Já existe um registro com a mesma chave única; key é o valor repetido.",
+    "placeholders": {
+      "entity": {
+        "type": "String",
+        "example": "category"
+      },
+      "key": {
+        "type": "String",
+        "example": "Bebidas"
+      }
+    }
+  },
+  "repositoryCategoryInUse": "Não é possível remover esta categoria porque há produtos associados a ela",
+  "@repositoryCategoryInUse": {
+    "description": "Tentativa de remover uma categoria que ainda tem produtos."
+  },
+  "repositoryInsufficientStock": "Estoque insuficiente para o produto {product}",
+  "@repositoryInsufficientStock": {
+    "description": "A venda pede mais do que há em estoque.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Café"
+      }
+    }
+  },
+  "repositoryBackupFailed": "Não foi possível concluir o backup no diretório selecionado",
+  "@repositoryBackupFailed": {
+    "description": "O backup não foi gravado no diretório escolhido."
+  },
+  "repositoryInvalidData": "Dados inválidos ou em formato não suportado",
+  "@repositoryInvalidData": {
+    "description": "Dados (JSON, tipos) em formato inválido."
+  },
+  "repositoryCancelled": "Operação cancelada",
+  "@repositoryCancelled": {
+    "description": "O usuário cancelou a operação; em geral a tela não mostra nada."
+  },
+  "logsRetryMessage": "{message}\nToque para tentar novamente",
+  "@logsRetryMessage": {
+    "description": "Botão de erro da lista de logs: texto do erro e convite para tentar de novo.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Erro ao carregar logs"
+      }
+    }
+  },
+
+  "validationPasswordTooShort": "Senha deve ter no mínimo {min} caracteres",
+  "@validationPasswordTooShort": {
+    "description": "Erro de senha curta demais.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "validationPasswordNoUppercase": "Senha deve conter pelo menos uma letra maiúscula",
+  "@validationPasswordNoUppercase": {
+    "description": "Erro de senha sem letra maiúscula."
+  },
+  "validationPasswordNoLowercase": "Senha deve conter pelo menos uma letra minúscula",
+  "@validationPasswordNoLowercase": {
+    "description": "Erro de senha sem letra minúscula."
+  },
+  "validationPasswordNoDigit": "Senha deve conter pelo menos um número",
+  "@validationPasswordNoDigit": {
+    "description": "Erro de senha sem número."
+  },
+  "settingsColorBlue": "Azul",
+  "@settingsColorBlue": {
+    "description": "Nome da cor azul do tema."
+  },
+  "settingsColorGreen": "Verde",
+  "@settingsColorGreen": {
+    "description": "Nome da cor verde do tema."
+  },
+  "settingsColorOrange": "Laranja",
+  "@settingsColorOrange": {
+    "description": "Nome da cor laranja do tema."
+  },
+  "settingsColorPurple": "Roxo",
+  "@settingsColorPurple": {
+    "description": "Nome da cor roxa do tema."
+  },
+  "settingsColorRed": "Vermelho",
+  "@settingsColorRed": {
+    "description": "Nome da cor vermelha do tema."
+  },
+  "settingsColorPink": "Rosa",
+  "@settingsColorPink": {
+    "description": "Nome da cor rosa do tema."
+  },
+  "settingsColorCyan": "Ciano",
+  "@settingsColorCyan": {
+    "description": "Nome da cor ciano do tema."
+  },
+  "settingsColorIndigo": "Índigo",
+  "@settingsColorIndigo": {
+    "description": "Nome da cor índigo do tema."
+  },
+  "productsCodeAutoHint": "Será gerado automaticamente",
+  "@productsCodeAutoHint": {
+    "description": "Texto do campo código quando o código é gerado automaticamente."
+  },
+  "salesInvoiceNumberAutoHint": "Será gerado automaticamente",
+  "@salesInvoiceNumberAutoHint": {
+    "description": "Texto do campo número da nota quando o número é gerado automaticamente."
+  }
+}

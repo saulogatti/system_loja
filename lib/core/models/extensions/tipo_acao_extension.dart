@@ -8,20 +8,6 @@ import 'package:system_loja/core/models/activity_log.dart';
 /// Fornece métodos utilitários para converter tipos de ação
 /// para strings e vice-versa, mantendo consistência em todo o sistema.
 extension TipoAcaoExtension on ActionType {
-  /// Converte o tipo de ação para texto legível
-  String toDisplayName() {
-    switch (this) {
-      case ActionType.criar:
-        return 'Criação';
-      case ActionType.ler:
-        return 'Leitura';
-      case ActionType.atualizar:
-        return 'Atualização';
-      case ActionType.deletar:
-        return 'Exclusão';
-    }
-  }
-
   /// Converte o tipo de ação para string
   String toStringValue() {
     switch (this) {

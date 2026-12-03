@@ -3,9 +3,9 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
-
-const message = 'Sem valores para exibir no gráfico.';
 
 class SalesPurchaseDonutCard extends StatelessWidget {
   const SalesPurchaseDonutCard({required this.totalSales, required this.totalPurchases, super.key});
@@ -14,16 +14,21 @@ class SalesPurchaseDonutCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final total = totalSales + totalPurchases;
     final salesPct = total <= 0 ? 0.0 : totalSales / total;
     final purchasesPct = total <= 0 ? 0.0 : totalPurchases / total;
+    final emptyMessage = l10n.analyticsChartNoValues;
 
     final semanticLabel = total <= 0
-        ? 'Gráfico de distribuição: $message'
-        : 'Gráfico de distribuição de vendas e compras. '
-              'Total: R\$ ${total.toStringAsFixed(2)}. '
-              'Vendas: R\$ ${totalSales.toStringAsFixed(2)} (${(salesPct * 100).toStringAsFixed(0)}%). '
-              'Compras: R\$ ${totalPurchases.toStringAsFixed(2)} (${(purchasesPct * 100).toStringAsFixed(0)}%).';
+        ? l10n.analyticsDonutSemanticEmpty(emptyMessage)
+        : l10n.analyticsDonutSemantic(
+            context.formatCurrency(total),
+            context.formatCurrency(totalSales),
+            (salesPct * 100).toStringAsFixed(0),
+            context.formatCurrency(totalPurchases),
+            (purchasesPct * 100).toStringAsFixed(0),
+          );
 
     final palette = LumenThemeExt.of(context).palette;
 
@@ -32,11 +37,11 @@ class SalesPurchaseDonutCard extends StatelessWidget {
       container: true,
       excludeSemantics: true,
       label: semanticLabel,
-      hint: 'Ampliar gráfico de distribuição',
+      hint: l10n.analyticsDonutZoom,
       onTap: () => _openZoom(context),
-      onTapHint: 'Ampliar gráfico de distribuição',
+      onTapHint: l10n.analyticsDonutZoom,
       child: LumenTooltip(
-        message: 'Ampliar gráfico de distribuição',
+        message: l10n.analyticsDonutZoom,
         child: LumenCard(
           onTap: () => _openZoom(context),
           padding: const EdgeInsets.all(12),
@@ -47,10 +52,10 @@ class SalesPurchaseDonutCard extends StatelessWidget {
                 children: [
                   Icon(Icons.donut_large, color: palette.primary),
                   const SizedBox(width: 8),
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Distribuição: Vendas x Compras',
-                      style: TextStyle(fontWeight: FontWeight.w700),
+                      l10n.analyticsDonutTitle,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
                   Icon(Icons.zoom_in, color: palette.textMuted),
@@ -75,12 +80,15 @@ class SalesPurchaseDonutCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'R\$ ${total.toStringAsFixed(2)}',
+                              context.formatCurrency(total),
                               textAlign: TextAlign.center,
                               style: const TextStyle(fontWeight: FontWeight.w800),
                             ),
                             const SizedBox(height: 2),
-                            Text('Total', style: TextStyle(fontSize: 12, color: palette.textMuted)),
+                            Text(
+                              l10n.fieldTotal,
+                              style: TextStyle(fontSize: 12, color: palette.textMuted),
+                            ),
                           ],
                         ),
                       ),
@@ -92,14 +100,14 @@ class SalesPurchaseDonutCard extends StatelessWidget {
                       children: [
                         _DonutLegendLine(
                           color: palette.success,
-                          title: 'Vendas',
+                          title: l10n.analyticsSales,
                           value: totalSales,
                           percent: salesPct,
                         ),
                         const SizedBox(height: 10),
                         _DonutLegendLine(
                           color: palette.warning,
-                          title: 'Compras',
+                          title: l10n.analyticsPurchases,
                           value: totalPurchases,
                           percent: purchasesPct,
                         ),
@@ -110,10 +118,10 @@ class SalesPurchaseDonutCard extends StatelessWidget {
               ),
               if (total <= 0) ...[
                 const SizedBox(height: 10),
-                const EmptyWidget(
-                  message: message,
+                EmptyWidget(
+                  message: emptyMessage,
                   icon: Icons.pie_chart_outline,
-                  semanticLabel: message,
+                  semanticLabel: emptyMessage,
                 ),
               ],
             ],
@@ -132,12 +140,14 @@ class SalesPurchaseDonutCard extends StatelessWidget {
 
   Future<void> _openZoom(BuildContext context) => showLumenDialog<void>(
     context: context,
-    title: 'Distribuição: Vendas x Compras',
+    title: context.l10n.analyticsDonutTitle,
     content: _DonutZoomContent(totalSales: totalSales, totalPurchases: totalPurchases),
     actions: [
       Builder(
-        builder: (dialogContext) =>
-            LumenButton.ghost(label: 'Fechar', onPressed: () => Navigator.of(dialogContext).pop()),
+        builder: (dialogContext) => LumenButton.ghost(
+          label: dialogContext.l10n.actionClose,
+          onPressed: () => Navigator.of(dialogContext).pop(),
+        ),
       ),
     ],
   );
@@ -175,7 +185,7 @@ class _DonutLegendLine extends StatelessWidget {
               Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
               Text(
-                'R\$ ${value.toStringAsFixed(2)} • $pctText%',
+                context.l10n.analyticsValueWithPercent(context.formatCurrency(value), pctText),
                 style: TextStyle(color: LumenThemeExt.of(context).palette.textMuted, fontSize: 12),
               ),
             ],
@@ -270,6 +280,7 @@ class _DonutZoomContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final palette = LumenThemeExt.of(context).palette;
     final total = totalSales + totalPurchases;
     final salesPct = total <= 0 ? 0.0 : totalSales / total;
@@ -296,12 +307,12 @@ class _DonutZoomContent extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'R\$ ${total.toStringAsFixed(2)}',
+                      context.formatCurrency(total),
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18),
                     ),
                     const SizedBox(height: 2),
-                    Text('Total', style: TextStyle(fontSize: 12, color: palette.textMuted)),
+                    Text(l10n.fieldTotal, style: TextStyle(fontSize: 12, color: palette.textMuted)),
                   ],
                 ),
               ),
@@ -311,23 +322,23 @@ class _DonutZoomContent extends StatelessWidget {
         const SizedBox(height: 12),
         _DonutLegendLine(
           color: palette.success,
-          title: 'Vendas',
+          title: l10n.analyticsSales,
           value: totalSales,
           percent: salesPct,
         ),
         const SizedBox(height: 10),
         _DonutLegendLine(
           color: palette.warning,
-          title: 'Compras',
+          title: l10n.analyticsPurchases,
           value: totalPurchases,
           percent: purchasesPct,
         ),
         if (total <= 0) ...[
           const SizedBox(height: 12),
-          const EmptyWidget(
-            message: message,
+          EmptyWidget(
+            message: l10n.analyticsChartNoValues,
             icon: Icons.pie_chart_outline,
-            semanticLabel: message,
+            semanticLabel: l10n.analyticsChartNoValues,
           ),
         ],
       ],

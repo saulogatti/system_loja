@@ -7,11 +7,13 @@ import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_company_repository.dart';
 import 'package:system_loja/core/models/address.dart';
 import 'package:system_loja/core/models/company.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_state.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/person_registration/person_registration_messages.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 import 'package:system_loja/screens/widgets/address_form.dart';
+import 'package:system_loja/screens/widgets/read_only_date_field.dart';
 import 'package:system_loja/screens/widgets/text_form_field_email.dart';
 import 'package:system_loja/screens/widgets/text_form_field_phone.dart';
 
@@ -59,10 +61,14 @@ class _CompanyEditViewState extends State<CompanyEditView> {
     listener: _onStateChanged,
     child: Scaffold(
       appBar: LumenAppBar(
-        title: 'Editar Pessoa Jurídica',
+        title: context.l10n.companyEditTitle,
         leading: const AutoLeadingButton(),
         actions: [
-          LumenIconButton.ghost(tooltip: 'Excluir', onPressed: _confirmDelete, icon: Icons.delete),
+          LumenIconButton.ghost(
+            tooltip: context.l10n.actionDelete,
+            onPressed: _confirmDelete,
+            icon: Icons.delete,
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -79,18 +85,18 @@ class _CompanyEditViewState extends State<CompanyEditView> {
                 textCapitalization: TextCapitalization.words,
                 autofillHints: const [AutofillHints.organizationName],
                 textInputAction: TextInputAction.next,
-                label: 'Razão Social *',
-                hint: 'Ex: Loja de Departamentos S.A.',
+                label: '${context.l10n.fieldCompanyName} *',
+                hint: context.l10n.companyEditNameHint,
                 validator: (value) => combineValidators([
-                  (v) => validateRequired(v, 'Razão Social'),
-                  (v) => validateMinLength(v, 3, 'Razão Social'),
+                  (v) => validateRequired(context.l10n, v, context.l10n.fieldCompanyName),
+                  (v) => validateMinLength(context.l10n, v, 3, context.l10n.fieldCompanyName),
                 ])(value),
               ),
               const SizedBox(height: 16),
               LumenTextField(
                 controller: _cnpjController,
-                label: 'CNPJ',
-                hint: 'Ex: 00.000.000/0000-00',
+                label: context.l10n.fieldCnpj,
+                hint: context.l10n.hintCnpj,
                 icon: Icons.badge,
                 readOnly: true,
                 enabled: false,
@@ -108,14 +114,14 @@ class _CompanyEditViewState extends State<CompanyEditView> {
                 stateController: _stateController,
               ),
               const SizedBox(height: 16),
-              _buildReadOnlyDateField(
-                label: 'Data de Cadastro',
-                value: widget.company.registrationDate.toFormattedDate(),
+              ReadOnlyDateField(
+                label: context.l10n.fieldRegistrationDate,
+                date: widget.company.registrationDate,
               ),
               const SizedBox(height: 16),
-              _buildReadOnlyDateField(
-                label: 'Última Atualização',
-                value: widget.company.lastUpdatedDate.toFormattedDate(),
+              ReadOnlyDateField(
+                label: context.l10n.fieldLastUpdate,
+                date: widget.company.lastUpdatedDate,
               ),
               const SizedBox(height: 24),
               Row(
@@ -123,12 +129,15 @@ class _CompanyEditViewState extends State<CompanyEditView> {
                   Expanded(
                     child: LumenButton.outline(
                       onPressed: () => context.router.maybePop(false),
-                      label: 'Voltar',
+                      label: context.l10n.actionBack,
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: LumenButton(onPressed: _saveChanges, label: 'Salvar Alterações'),
+                    child: LumenButton(
+                      onPressed: _saveChanges,
+                      label: context.l10n.actionSaveChanges,
+                    ),
                   ),
                 ],
               ),
@@ -171,15 +180,15 @@ class _CompanyEditViewState extends State<CompanyEditView> {
   Future<void> _confirmDelete() async {
     final shouldDelete = await showLumenDialog<bool>(
       context: context,
-      title: 'Excluir pessoa jurídica',
-      content: Text('Deseja realmente excluir "${widget.company.name}"?'),
+      title: context.l10n.companyDeleteTitle,
+      content: Text(context.l10n.personDeleteConfirm(widget.company.name)),
       actions: [
         LumenButton.outline(
-          label: 'Cancelar',
+          label: context.l10n.actionCancel,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
         ),
         LumenButton.danger(
-          label: 'Excluir',
+          label: context.l10n.actionDelete,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
         ),
       ],
@@ -219,19 +228,31 @@ class _CompanyEditViewState extends State<CompanyEditView> {
     _hideLoadingIfNeeded();
 
     if (state is CompanyEditSaved) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
+      showLumenSnackBar(
+        context: context,
+        message: context.l10n.companyUpdateSuccess,
+        tone: LumenStatusTone.success,
+      );
       context.router.maybePop(true);
       return;
     }
 
     if (state is CompanyEditDeleted) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
+      showLumenSnackBar(
+        context: context,
+        message: context.l10n.companyDeleteSuccess,
+        tone: LumenStatusTone.success,
+      );
       context.router.maybePop(true);
       return;
     }
 
     if (state is CompanyEditError) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
+      showLumenSnackBar(
+        context: context,
+        message: state.failure.message(context.l10n, state.error),
+        tone: LumenStatusTone.danger,
+      );
     }
   }
 
@@ -271,13 +292,4 @@ class _CompanyEditViewState extends State<CompanyEditView> {
       builder: (_) => const Center(child: LumenCircularProgress()),
     );
   }
-
-  Widget _buildReadOnlyDateField({required String label, required String value}) => LumenTextField(
-    initialValue: value,
-    label: label,
-    hint: 'Ex: 01/01/2023',
-    icon: Icons.event_note,
-    readOnly: true,
-    enabled: false,
-  );
 }

@@ -1,5 +1,6 @@
 import 'package:system_loja/core/models/invoice.dart';
 import 'package:system_loja/core/models/invoice_type.dart' show InvoiceType;
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 /// Contrato de persistência de notas fiscais (entrada e saída).
@@ -7,7 +8,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// {@category contratos}
 /// {@subCategory Vendas}
 ///
-/// CRUD de [Invoice] via Drift, com geração e validação de número único.
+/// CRUD de [Invoice] via Drift, com geração de número único.
 /// Erros voltam como [ResultStatus.error].
 ///
 /// Resolver com `appInjection.get<ISalesRepository>()`.
@@ -17,7 +18,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// final numero = await repository.generateInvoiceNumber();
 /// numero.when(
 ///   onSuccess: (valor) => print(valor),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -35,8 +36,8 @@ abstract interface class ISalesRepository {
   /// - [id]: ID único da venda a ser removida
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se removida com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> deleteSale(int id);
+  /// - [ResultStatus] com true se removida com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> deleteSale(int id);
 
   /// Gera um novo número de nota fiscal único.
   ///
@@ -44,16 +45,16 @@ abstract interface class ISalesRepository {
   /// garantindo que não haja duplicação.
   ///
   /// Retorna:
-  /// - [ResultStatus] com String contendo o novo número ou mensagem de erro
-  Future<ResultStatus<String, String>> generateInvoiceNumber();
+  /// - [ResultStatus] com String contendo o novo número ou [RepositoryError]
+  Future<ResultStatus<String, RepositoryError>> generateInvoiceNumber();
 
   /// Obtém o próximo ID disponível para uma venda.
   ///
   /// Útil para pré-alocação de IDs em interfaces de cadastro.
   ///
   /// Retorna:
-  /// - [ResultStatus] com o próximo ID disponível ou mensagem de erro
-  Future<ResultStatus<int, String>> getNextSaleId();
+  /// - [ResultStatus] com o próximo ID disponível ou [RepositoryError]
+  Future<ResultStatus<int, RepositoryError>> getNextSaleId();
 
   /// Busca uma venda específica pelo ID.
   ///
@@ -61,32 +62,32 @@ abstract interface class ISalesRepository {
   /// - [id]: ID único da venda
   ///
   /// Retorna:
-  /// - [ResultStatus] com a venda encontrada ou mensagem de erro
-  Future<ResultStatus<Invoice, String>> getSaleById(int id);
+  /// - [ResultStatus] com a venda encontrada ou [RepositoryError]
+  Future<ResultStatus<Invoice, RepositoryError>> getSaleById(int id);
 
   /// Retorna todas as vendas mapeadas por ID.
   ///
   /// Útil para acesso rápido a vendas por ID sem necessidade de busca.
   ///
   /// Retorna:
-  /// - [ResultStatus] com `Map<int, Invoice>` ou mensagem de erro
-  Future<ResultStatus<Map<int, Invoice>, String>> loadAllSales();
+  /// - [ResultStatus] com `Map<int, Invoice>` ou [RepositoryError]
+  Future<ResultStatus<Map<int, Invoice>, RepositoryError>> loadAllSales();
 
   /// Retorna todas as notas de entrada mapeadas por ID.
   ///
   /// Notas de entrada são vinculadas a empresas ([InvoiceType.entry]).
   ///
   /// Retorna:
-  /// - [ResultStatus] com `Map<int, Invoice>` ou mensagem de erro
-  Future<ResultStatus<Map<int, Invoice>, String>> loadEntryInvoices();
+  /// - [ResultStatus] com `Map<int, Invoice>` ou [RepositoryError]
+  Future<ResultStatus<Map<int, Invoice>, RepositoryError>> loadEntryInvoices();
 
   /// Retorna todas as notas de saída mapeadas por ID.
   ///
   /// Notas de saída são vinculadas a clientes ([InvoiceType.exit]).
   ///
   /// Retorna:
-  /// - [ResultStatus] com `Map<int, Invoice>` ou mensagem de erro
-  Future<ResultStatus<Map<int, Invoice>, String>> loadExitInvoices();
+  /// - [ResultStatus] com `Map<int, Invoice>` ou [RepositoryError]
+  Future<ResultStatus<Map<int, Invoice>, RepositoryError>> loadExitInvoices();
 
   /// Salva uma nova venda no sistema.
   ///
@@ -97,8 +98,8 @@ abstract interface class ISalesRepository {
   /// - [invoice]: Objeto Invoice a ser salvo
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se salva com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> saveSale(Invoice invoice);
+  /// - [ResultStatus] com true se salva com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> saveSale(Invoice invoice);
 
   /// Atualiza os dados de uma venda existente.
   ///
@@ -108,19 +109,6 @@ abstract interface class ISalesRepository {
   /// - [invoice]: Objeto Invoice com dados atualizados
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se atualizada com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> updateSale(Invoice invoice);
-
-  /// Valida se um número de nota fiscal é único no sistema.
-  ///
-  /// Útil para verificação antes de criar ou atualizar vendas.
-  ///
-  /// Parâmetros:
-  /// - [invoiceNumber]: Número da nota fiscal a ser validado
-  ///
-  /// Retorna:
-  /// - [ResultStatus] com true se o número é válido (não existe) ou mensagem de erro
-  Future<ResultStatus<bool, String>> validateInvoiceNumber(
-    String invoiceNumber,
-  );
+  /// - [ResultStatus] com true se atualizada com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> updateSale(Invoice invoice);
 }

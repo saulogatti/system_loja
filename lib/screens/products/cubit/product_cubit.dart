@@ -61,18 +61,18 @@ class ProductCubit extends Cubit<ProductState> {
     switch (resultSave) {
       case ResultSuccess(result: final saved):
         if (!saved) {
-          emit(ProductState.error(message: 'Erro ao adicionar produto: operação falhou'));
+          emit(ProductState.error(kind: ProductErrorKind.addFailed));
           return;
         }
         final result = await _productRepository.fetchProducts();
         switch (result) {
           case ResultSuccess(result: final produtos):
             emit(ProductState.insertSuccess(produtos: produtos.toList()));
-          case ResultError(resultError: final errorMessage):
-            emit(ProductState.error(message: 'Erro ao adicionar produto: $errorMessage'));
+          case ResultError(resultError: final error):
+            emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
         }
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(message: 'Erro ao adicionar produto: $errorMessage'));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 
@@ -91,13 +91,11 @@ class ProductCubit extends Cubit<ProductState> {
         switch (result) {
           case ResultSuccess(result: final produtos):
             emit(ProductState.deleteSuccess(produtos: produtos.toList()));
-          case ResultError(resultError: final errorMessage):
-            emit(
-              ProductState.error(message: 'Erro ao carregar produtos após exclusão: $errorMessage'),
-            );
+          case ResultError(resultError: final error):
+            emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
         }
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(message: 'Erro ao deletar produto: $errorMessage'));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 
@@ -112,10 +110,10 @@ class ProductCubit extends Cubit<ProductState> {
     final result = await _productRepository.findByCode(codigo);
     switch (result) {
       case ResultSuccess(result: final produto):
-        emit(ProductState.error(message: 'Funcionalidade não implementada: ${produto.name}'));
+        emit(ProductState.error(kind: ProductErrorKind.findNotImplemented, detail: produto.name));
 
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(message: 'Erro ao buscar produto: $errorMessage'));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 
@@ -124,8 +122,8 @@ class ProductCubit extends Cubit<ProductState> {
     switch (result) {
       case ResultSuccess(result: final produtos):
         emit(ProductState.loaded(produtos: produtos.toList()));
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(message: 'Erro ao carregar produtos: $errorMessage'));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 
@@ -145,15 +143,11 @@ class ProductCubit extends Cubit<ProductState> {
         switch (result) {
           case ResultSuccess(result: final produtos):
             emit(ProductState.updateSuccess(produtos: produtos.toList()));
-          case ResultError(resultError: final errorMessage):
-            emit(
-              ProductState.error(
-                message: 'Erro ao carregar produtos após atualização: $errorMessage',
-              ),
-            );
+          case ResultError(resultError: final error):
+            emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
         }
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(message: 'Erro ao atualizar produto: $errorMessage'));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 }

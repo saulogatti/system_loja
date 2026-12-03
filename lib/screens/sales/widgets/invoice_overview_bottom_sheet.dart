@@ -2,7 +2,8 @@ import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 /// Exibe um bottom sheet com visão geral dos dados da nota fiscal.
 ///
@@ -23,6 +24,7 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final data = invoice.data;
     final palette = LumenThemeExt.of(context).palette;
 
@@ -51,12 +53,12 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'NF ${data.invoiceNumber}',
+                        l10n.salesInvoiceShort(data.invoiceNumber),
                         style: Theme.of(context).textTheme.titleLarge
                             ?.copyWith(fontWeight: FontWeight.bold, color: palette.textPrimary),
                       ),
                       Text(
-                        'ID: ${invoice.id}',
+                        l10n.salesInvoiceId('${invoice.id}'),
                         style: Theme.of(context).textTheme.bodySmall
                             ?.copyWith(color: palette.textSecondary),
                       ),
@@ -73,32 +75,32 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                 children: [
                   _InfoRow(
                     icon: data.customerId != null ? Icons.person_outline : Icons.business_outlined,
-                    label: data.customerId != null ? 'Cliente' : 'Empresa',
+                    label: data.customerId != null ? l10n.salesCustomer : l10n.salesCompany,
                     value: data.personDisplayName,
                   ),
                   _InfoRow(
                     icon: Icons.badge_outlined,
-                    label: data.customerId != null ? 'CPF' : 'CNPJ',
+                    label: data.customerId != null ? l10n.fieldCpf : l10n.fieldCnpj,
                     value: data.personDocument,
                   ),
                   _InfoRow(
                     icon: Icons.payment_outlined,
-                    label: 'Forma de Pagamento',
+                    label: l10n.salesPaymentMethodLabel,
                     value: data.paymentMethod,
                   ),
                   _InfoRow(
                     icon: Icons.calendar_today_outlined,
-                    label: 'Data de Emissão',
-                    value: data.issueDate.toFormattedDate(),
+                    label: l10n.salesIssueDate,
+                    value: context.formatDateTime(data.issueDate),
                   ),
                   _InfoRow(
                     icon: Icons.attach_money,
-                    label: 'Valor Total',
-                    value: 'R\$ ${data.totalValue.toStringAsFixed(2)}',
+                    label: l10n.salesTotalValue,
+                    value: context.formatCurrency(data.totalValue),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Itens (${data.items.length})',
+                    l10n.salesItemsWithCount(data.items.length),
                     style: Theme.of(context).textTheme.titleMedium
                         ?.copyWith(fontWeight: FontWeight.bold, color: palette.textPrimary),
                   ),
@@ -107,8 +109,11 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                     (item) => Padding(
                       padding: const EdgeInsets.only(bottom: 6),
                       child: Semantics(
-                        label:
-                            '${item.quantity} vezes ${item.productName}, R\$ ${item.totalValue.toStringAsFixed(2)}',
+                        label: l10n.salesItemSemantic(
+                          item.quantity,
+                          item.productName,
+                          context.formatCurrency(item.totalValue),
+                        ),
                         excludeSemantics: true,
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -122,7 +127,7 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              'R\$ ${item.totalValue.toStringAsFixed(2)}',
+                              context.formatCurrency(item.totalValue),
                               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
                                 color: palette.textPrimary,
@@ -137,7 +142,10 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            LumenButton.ghost(label: 'Fechar', onPressed: () => Navigator.of(context).pop()),
+            LumenButton.ghost(
+              label: l10n.actionClose,
+              onPressed: () => Navigator.of(context).pop(),
+            ),
           ],
         ),
       ),

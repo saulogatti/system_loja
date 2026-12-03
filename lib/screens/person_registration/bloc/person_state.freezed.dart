@@ -126,13 +126,13 @@ return failure(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  success,TResult Function( String error)?  failure,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function()?  success,TResult Function( PersonFailureReason reason,  RepositoryError? error)?  failure,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case PersonInitial() when initial != null:
 return initial();case PersonLoading() when loading != null:
 return loading();case PersonSuccess() when success != null:
 return success();case PersonFailure() when failure != null:
-return failure(_that.error);case _:
+return failure(_that.reason,_that.error);case _:
   return orElse();
 
 }
@@ -150,13 +150,13 @@ return failure(_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  success,required TResult Function( String error)  failure,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function()  success,required TResult Function( PersonFailureReason reason,  RepositoryError? error)  failure,}) {final _that = this;
 switch (_that) {
 case PersonInitial():
 return initial();case PersonLoading():
 return loading();case PersonSuccess():
 return success();case PersonFailure():
-return failure(_that.error);}
+return failure(_that.reason,_that.error);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -170,13 +170,13 @@ return failure(_that.error);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  success,TResult? Function( String error)?  failure,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function()?  success,TResult? Function( PersonFailureReason reason,  RepositoryError? error)?  failure,}) {final _that = this;
 switch (_that) {
 case PersonInitial() when initial != null:
 return initial();case PersonLoading() when loading != null:
 return loading();case PersonSuccess() when success != null:
 return success();case PersonFailure() when failure != null:
-return failure(_that.error);case _:
+return failure(_that.reason,_that.error);case _:
   return null;
 
 }
@@ -284,10 +284,11 @@ String toString() {
 
 
 class PersonFailure implements PersonState {
-  const PersonFailure(this.error);
+  const PersonFailure(this.reason, {this.error});
   
 
- final  String error;
+ final  PersonFailureReason reason;
+ final  RepositoryError? error;
 
 /// Create a copy of PersonState
 /// with the given fields replaced by the non-null parameter values.
@@ -299,18 +300,18 @@ $PersonFailureCopyWith<PersonFailure> get copyWith => _$PersonFailureCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonFailure&&(identical(other.error, error) || other.error == error));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is PersonFailure&&(identical(other.reason, reason) || other.reason == reason)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,error);
+    return Object.hash(runtimeType,reason,error);
 }
 
 @override
 String toString() {
-    return 'PersonState.failure(error: $error)';
+    return 'PersonState.failure(reason: $reason, error: $error)';
 }
 
 
@@ -321,7 +322,7 @@ abstract mixin class $PersonFailureCopyWith<$Res> implements $PersonStateCopyWit
   factory $PersonFailureCopyWith(PersonFailure value, $Res Function(PersonFailure) _then) = _$PersonFailureCopyWithImpl;
 @useResult
 $Res call({
- String error
+ PersonFailureReason reason, RepositoryError? error
 });
 
 
@@ -338,10 +339,11 @@ class _$PersonFailureCopyWithImpl<$Res>
 
 /// Create a copy of PersonState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? reason = null,Object? error = freezed,}) {
   return _then(PersonFailure(
-null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
-as String,
+null == reason ? _self.reason : reason // ignore: cast_nullable_to_non_nullable
+as PersonFailureReason,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError?,
   ));
 }
 

@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/default/authorization_level.dart';
 import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/core/utils/string_extensions.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/domain_texts.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 
 /// Widget do formulário de cadastro e edição de usuário
@@ -61,137 +63,146 @@ class _UsuarioFormState extends State<UsuarioForm> {
   bool _senhaVisivel = false;
 
   @override
-  Widget build(BuildContext context) => Form(
-    key: widget.formKey,
-    autovalidateMode: AutovalidateMode.onUserInteraction,
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          widget.usuarioEditando == null ? 'Novo Usuário' : 'Editar Usuário',
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-        ),
-        const SizedBox(height: 20),
-        LumenTextField(
-          controller: widget.nomeController,
-          keyboardType: TextInputType.name,
-          textCapitalization: TextCapitalization.words,
-          textInputAction: TextInputAction.next,
-          autofillHints: const [AutofillHints.name],
-          label: 'Nome *',
-          hint: 'Ex: João da Silva',
-          icon: Icons.person,
-          validator: (value) => combineValidators([
-            (v) => validateRequired(v, 'Nome'),
-            (v) => validateMinLength(v, 3, 'Nome'),
-          ])(value),
-        ),
-        const SizedBox(height: 16),
-        LumenTextField(
-          controller: widget.emailController,
-          keyboardType: TextInputType.emailAddress,
-          autocorrect: false,
-          enableSuggestions: false,
-          textInputAction: TextInputAction.next,
-          autofillHints: const [AutofillHints.email],
-          label: 'Email *',
-          hint: 'Ex: nome@exemplo.com',
-          icon: Icons.email,
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return 'Email é obrigatório';
-            }
-            if (!value.trim().isValidEmail()) {
-              return 'Email inválido';
-            }
-            return null;
-          },
-        ),
-        const SizedBox(height: 16),
-        LumenTextField(
-          controller: widget.senhaController,
-          keyboardType: TextInputType.visiblePassword,
-          textInputAction: TextInputAction.done,
-          autofillHints: const [AutofillHints.newPassword],
-          autocorrect: false,
-          enableSuggestions: false,
-          label: widget.usuarioEditando == null
-              ? 'Senha *'
-              : 'Nova Senha (deixe vazio para manter)',
-          hint: 'Ex: S3nh@F0rt3',
-          icon: Icons.lock,
-          suffix: LumenIconButton.ghost(
-            tooltip: _senhaVisivel ? 'Ocultar senha' : 'Mostrar senha',
-            icon: _senhaVisivel ? Icons.visibility_off : Icons.visibility,
-            onPressed: () {
-              setState(() {
-                _senhaVisivel = !_senhaVisivel;
-              });
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Form(
+      key: widget.formKey,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            widget.usuarioEditando == null ? l10n.usersNewUser : l10n.usersEditUser,
+            style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 20),
+          LumenTextField(
+            controller: widget.nomeController,
+            keyboardType: TextInputType.name,
+            textCapitalization: TextCapitalization.words,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.name],
+            label: l10n.usersNameLabel,
+            hint: l10n.usersNameHint,
+            icon: Icons.person,
+            validator: (value) => combineValidators([
+              (v) => validateRequired(l10n, v, l10n.fieldName),
+              (v) => validateMinLength(l10n, v, 3, l10n.fieldName),
+            ])(value),
+          ),
+          const SizedBox(height: 16),
+          LumenTextField(
+            controller: widget.emailController,
+            keyboardType: TextInputType.emailAddress,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.email],
+            label: l10n.usersEmailLabel,
+            hint: l10n.hintEmail,
+            icon: Icons.email,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return l10n.validationRequired(l10n.fieldEmail);
+              }
+              if (!value.trim().isValidEmail()) {
+                return l10n.validationInvalidEmail;
+              }
+              return null;
             },
           ),
-          helperText: 'Mínimo 8 caracteres, com maiúscula, minúscula e número',
-          obscure: !_senhaVisivel,
-          onSubmitted: (_) => widget.onSubmit(),
-          validator: (value) {
-            // Se está editando e senha está vazia, não valida
-            if (widget.usuarioEditando != null && (value == null || value.isEmpty)) {
-              return null;
-            }
-            // Se está criando novo usuário, senha é obrigatória
-            if (widget.usuarioEditando == null && (value == null || value.isEmpty)) {
-              return 'Senha é obrigatória';
-            }
-            // Valida força da senha
-            if (value != null && value.isNotEmpty) {
-              final passwordError = value.validatePassword();
-              if (passwordError != null) {
-                return passwordError;
-              }
-            }
-            return null;
-          },
-        ),
-        const SizedBox(height: 16),
-        LumenDropdown<AuthorizationLevel>(
-          value: widget.nivelPermissaoSelecionado,
-          label: 'Nível de Permissão *',
-          hint: 'Ex: Usuário Comum',
-          icon: Icons.security,
-          items: const [
-            LumenDropdownItem(value: AuthorizationLevel.usuarioComum, label: 'Usuário Comum'),
-            LumenDropdownItem(value: AuthorizationLevel.administrador, label: 'Administrador'),
-          ],
-          onChanged: (value) {
-            if (value != null) {
-              widget.onPermissaoChanged(value);
-            }
-          },
-        ),
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            Expanded(
-              child: LumenButton(
-                onPressed: widget.onSubmit,
-                icon: widget.usuarioEditando == null ? Icons.add : Icons.save,
-                label: widget.usuarioEditando == null ? 'Adicionar Usuário' : 'Salvar Alterações',
-                expand: true,
-              ),
+          const SizedBox(height: 16),
+          LumenTextField(
+            controller: widget.senhaController,
+            keyboardType: TextInputType.visiblePassword,
+            textInputAction: TextInputAction.done,
+            autofillHints: const [AutofillHints.newPassword],
+            autocorrect: false,
+            enableSuggestions: false,
+            label: widget.usuarioEditando == null
+                ? l10n.usersPasswordLabel
+                : l10n.usersNewPasswordLabel,
+            hint: l10n.usersPasswordHint,
+            icon: Icons.lock,
+            suffix: LumenIconButton.ghost(
+              tooltip: _senhaVisivel ? l10n.usersHidePassword : l10n.usersShowPassword,
+              icon: _senhaVisivel ? Icons.visibility_off : Icons.visibility,
+              onPressed: () {
+                setState(() {
+                  _senhaVisivel = !_senhaVisivel;
+                });
+              },
             ),
-            if (widget.usuarioEditando != null && widget.onCancel != null) ...[
-              const SizedBox(width: 8),
+            helperText: l10n.usersPasswordHelper,
+            obscure: !_senhaVisivel,
+            onSubmitted: (_) => widget.onSubmit(),
+            validator: (value) {
+              // Se está editando e senha está vazia, não valida
+              if (widget.usuarioEditando != null && (value == null || value.isEmpty)) {
+                return null;
+              }
+              // Se está criando novo usuário, senha é obrigatória
+              if (widget.usuarioEditando == null && (value == null || value.isEmpty)) {
+                return l10n.usersPasswordRequired;
+              }
+              // Valida força da senha
+              if (value != null && value.isNotEmpty) {
+                final passwordError = value.validatePassword();
+                if (passwordError != null) {
+                  return passwordError.text(l10n);
+                }
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 16),
+          LumenDropdown<AuthorizationLevel>(
+            value: widget.nivelPermissaoSelecionado,
+            label: l10n.usersPermissionLevelLabel,
+            hint: l10n.usersPermissionLevelHint,
+            icon: Icons.security,
+            items: [
+              LumenDropdownItem(
+                value: AuthorizationLevel.usuarioComum,
+                label: l10n.usersLevelCommon,
+              ),
+              LumenDropdownItem(
+                value: AuthorizationLevel.administrador,
+                label: l10n.usersLevelAdmin,
+              ),
+            ],
+            onChanged: (value) {
+              if (value != null) {
+                widget.onPermissaoChanged(value);
+              }
+            },
+          ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
               Expanded(
-                child: LumenButton.outline(
-                  onPressed: widget.onCancel,
-                  icon: Icons.cancel,
-                  label: 'Cancelar',
+                child: LumenButton(
+                  onPressed: widget.onSubmit,
+                  icon: widget.usuarioEditando == null ? Icons.add : Icons.save,
+                  label: widget.usuarioEditando == null ? l10n.usersAddUser : l10n.usersSaveChanges,
                   expand: true,
                 ),
               ),
+              if (widget.usuarioEditando != null && widget.onCancel != null) ...[
+                const SizedBox(width: 8),
+                Expanded(
+                  child: LumenButton.outline(
+                    onPressed: widget.onCancel,
+                    icon: Icons.cancel,
+                    label: l10n.actionCancel,
+                    expand: true,
+                  ),
+                ),
+              ],
             ],
-          ],
-        ),
-      ],
-    ),
-  );
+          ),
+        ],
+      ),
+    );
+  }
 }

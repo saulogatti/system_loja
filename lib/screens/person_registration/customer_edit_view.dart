@@ -7,11 +7,13 @@ import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_customer_repository.dart';
 import 'package:system_loja/core/models/address.dart';
 import 'package:system_loja/core/models/customer.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_state.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/person_registration/person_registration_messages.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 import 'package:system_loja/screens/widgets/address_form.dart';
+import 'package:system_loja/screens/widgets/read_only_date_field.dart';
 import 'package:system_loja/screens/widgets/text_form_field_cpf.dart';
 import 'package:system_loja/screens/widgets/text_form_field_email.dart';
 import 'package:system_loja/screens/widgets/text_form_field_phone.dart';
@@ -60,10 +62,14 @@ class _CustomerEditViewState extends State<CustomerEditView> {
     listener: _onStateChanged,
     child: Scaffold(
       appBar: LumenAppBar(
-        title: 'Editar Pessoa Física',
+        title: context.l10n.customerEditTitle,
         leading: const AutoLeadingButton(),
         actions: [
-          LumenIconButton.ghost(tooltip: 'Excluir', onPressed: _confirmDelete, icon: Icons.delete),
+          LumenIconButton.ghost(
+            tooltip: context.l10n.actionDelete,
+            onPressed: _confirmDelete,
+            icon: Icons.delete,
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -80,11 +86,11 @@ class _CustomerEditViewState extends State<CustomerEditView> {
                 textCapitalization: TextCapitalization.words,
                 autofillHints: const [AutofillHints.name],
                 textInputAction: TextInputAction.next,
-                label: 'Nome Completo *',
-                hint: 'Ex: João da Silva',
+                label: '${context.l10n.fieldFullName} *',
+                hint: context.l10n.hintFullName,
                 validator: (value) => combineValidators([
-                  (v) => validateRequired(v, 'Nome Completo'),
-                  (v) => validateMinLength(v, 3, 'Nome Completo'),
+                  (v) => validateRequired(context.l10n, v, context.l10n.fieldFullName),
+                  (v) => validateMinLength(context.l10n, v, 3, context.l10n.fieldFullName),
                 ])(value),
               ),
               const SizedBox(height: 16),
@@ -102,14 +108,14 @@ class _CustomerEditViewState extends State<CustomerEditView> {
                 stateController: _stateController,
               ),
               const SizedBox(height: 16),
-              _buildReadOnlyDateField(
-                label: 'Data de Cadastro',
-                value: widget.customer.registrationDate.toFormattedDate(),
+              ReadOnlyDateField(
+                label: context.l10n.fieldRegistrationDate,
+                date: widget.customer.registrationDate,
               ),
               const SizedBox(height: 16),
-              _buildReadOnlyDateField(
-                label: 'Última Atualização',
-                value: widget.customer.lastUpdatedDate.toFormattedDate(),
+              ReadOnlyDateField(
+                label: context.l10n.fieldLastUpdate,
+                date: widget.customer.lastUpdatedDate,
               ),
               const SizedBox(height: 24),
               Row(
@@ -117,12 +123,15 @@ class _CustomerEditViewState extends State<CustomerEditView> {
                   Expanded(
                     child: LumenButton.outline(
                       onPressed: () => context.router.maybePop(false),
-                      label: 'Voltar',
+                      label: context.l10n.actionBack,
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: LumenButton(onPressed: _saveChanges, label: 'Salvar Alterações'),
+                    child: LumenButton(
+                      onPressed: _saveChanges,
+                      label: context.l10n.actionSaveChanges,
+                    ),
                   ),
                 ],
               ),
@@ -165,15 +174,15 @@ class _CustomerEditViewState extends State<CustomerEditView> {
   Future<void> _confirmDelete() async {
     final shouldDelete = await showLumenDialog<bool>(
       context: context,
-      title: 'Excluir pessoa física',
-      content: Text('Deseja realmente excluir "${widget.customer.name}"?'),
+      title: context.l10n.customerDeleteTitle,
+      content: Text(context.l10n.personDeleteConfirm(widget.customer.name)),
       actions: [
         LumenButton.outline(
-          label: 'Cancelar',
+          label: context.l10n.actionCancel,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
         ),
         LumenButton.danger(
-          label: 'Excluir',
+          label: context.l10n.actionDelete,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
         ),
       ],
@@ -213,19 +222,31 @@ class _CustomerEditViewState extends State<CustomerEditView> {
     _hideLoadingIfNeeded();
 
     if (state is CustomerEditSaved) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
+      showLumenSnackBar(
+        context: context,
+        message: context.l10n.customerUpdateSuccess,
+        tone: LumenStatusTone.success,
+      );
       context.router.maybePop(true);
       return;
     }
 
     if (state is CustomerEditDeleted) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
+      showLumenSnackBar(
+        context: context,
+        message: context.l10n.customerDeleteSuccess,
+        tone: LumenStatusTone.success,
+      );
       context.router.maybePop(true);
       return;
     }
 
     if (state is CustomerEditError) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
+      showLumenSnackBar(
+        context: context,
+        message: state.failure.message(context.l10n, state.error),
+        tone: LumenStatusTone.danger,
+      );
     }
   }
 
@@ -265,13 +286,4 @@ class _CustomerEditViewState extends State<CustomerEditView> {
       builder: (_) => const Center(child: LumenCircularProgress()),
     );
   }
-
-  Widget _buildReadOnlyDateField({required String label, required String value}) => LumenTextField(
-    initialValue: value,
-    label: label,
-    hint: 'Ex: 01/01/2023',
-    icon: Icons.event_note,
-    readOnly: true,
-    enabled: false,
-  );
 }

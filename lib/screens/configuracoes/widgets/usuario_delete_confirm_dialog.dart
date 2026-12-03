@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/user.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Widget do dialog de confirmação de exclusão de usuário
 ///
@@ -13,20 +14,23 @@ class UsuarioDeleteConfirmDialog extends StatelessWidget {
   final VoidCallback onConfirm;
 
   @override
-  Widget build(BuildContext context) => LumenDialog(
-    title: 'Confirmar Exclusão',
-    content: Text('Deseja realmente excluir o usuário "${usuario.name}"?'),
-    actions: [
-      LumenButton.outline(label: 'Cancelar', onPressed: () => context.router.maybePop()),
-      LumenButton.danger(
-        label: 'Excluir',
-        onPressed: () {
-          Navigator.pop(context);
-          onConfirm();
-        },
-      ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return LumenDialog(
+      title: l10n.usersDeleteConfirmTitle,
+      content: Text(l10n.usersDeleteConfirmMessage(usuario.name)),
+      actions: [
+        LumenButton.outline(label: l10n.actionCancel, onPressed: () => context.router.maybePop()),
+        LumenButton.danger(
+          label: l10n.actionDelete,
+          onPressed: () {
+            Navigator.pop(context);
+            onConfirm();
+          },
+        ),
+      ],
+    );
+  }
 
   /// Mostra o dialog de confirmação de exclusão
   static void show(BuildContext context, User usuario, VoidCallback onConfirm) {

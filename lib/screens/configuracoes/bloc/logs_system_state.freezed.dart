@@ -129,13 +129,13 @@ return deleted(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<SystemError> logs)?  loaded,TResult Function( String message)?  error,TResult Function()?  deleted,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function()?  loading,TResult Function( List<SystemError> logs)?  loaded,TResult Function( LogsSystemFailure failure)?  error,TResult Function()?  deleted,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case LogsSystemInitial() when initial != null:
 return initial();case LogsSystemLoading() when loading != null:
 return loading();case LogsSystemLoaded() when loaded != null:
 return loaded(_that.logs);case LogsSystemError() when error != null:
-return error(_that.message);case LogsSystemDeleted() when deleted != null:
+return error(_that.failure);case LogsSystemDeleted() when deleted != null:
 return deleted();case _:
   return orElse();
 
@@ -154,13 +154,13 @@ return deleted();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<SystemError> logs)  loaded,required TResult Function( String message)  error,required TResult Function()  deleted,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function()  loading,required TResult Function( List<SystemError> logs)  loaded,required TResult Function( LogsSystemFailure failure)  error,required TResult Function()  deleted,}) {final _that = this;
 switch (_that) {
 case LogsSystemInitial():
 return initial();case LogsSystemLoading():
 return loading();case LogsSystemLoaded():
 return loaded(_that.logs);case LogsSystemError():
-return error(_that.message);case LogsSystemDeleted():
+return error(_that.failure);case LogsSystemDeleted():
 return deleted();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -175,13 +175,13 @@ return deleted();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<SystemError> logs)?  loaded,TResult? Function( String message)?  error,TResult? Function()?  deleted,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function()?  loading,TResult? Function( List<SystemError> logs)?  loaded,TResult? Function( LogsSystemFailure failure)?  error,TResult? Function()?  deleted,}) {final _that = this;
 switch (_that) {
 case LogsSystemInitial() when initial != null:
 return initial();case LogsSystemLoading() when loading != null:
 return loading();case LogsSystemLoaded() when loaded != null:
 return loaded(_that.logs);case LogsSystemError() when error != null:
-return error(_that.message);case LogsSystemDeleted() when deleted != null:
+return error(_that.failure);case LogsSystemDeleted() when deleted != null:
 return deleted();case _:
   return null;
 
@@ -332,10 +332,10 @@ as List<SystemError>,
 
 
 class LogsSystemError implements LogsSystemState {
-  const LogsSystemError(this.message);
+  const LogsSystemError(this.failure);
   
 
- final  String message;
+ final  LogsSystemFailure failure;
 
 /// Create a copy of LogsSystemState
 /// with the given fields replaced by the non-null parameter values.
@@ -347,18 +347,18 @@ $LogsSystemErrorCopyWith<LogsSystemError> get copyWith => _$LogsSystemErrorCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is LogsSystemError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is LogsSystemError&&(identical(other.failure, failure) || other.failure == failure));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,failure);
 }
 
 @override
 String toString() {
-    return 'LogsSystemState.error(message: $message)';
+    return 'LogsSystemState.error(failure: $failure)';
 }
 
 
@@ -369,7 +369,7 @@ abstract mixin class $LogsSystemErrorCopyWith<$Res> implements $LogsSystemStateC
   factory $LogsSystemErrorCopyWith(LogsSystemError value, $Res Function(LogsSystemError) _then) = _$LogsSystemErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ LogsSystemFailure failure
 });
 
 
@@ -386,10 +386,10 @@ class _$LogsSystemErrorCopyWithImpl<$Res>
 
 /// Create a copy of LogsSystemState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,}) {
   return _then(LogsSystemError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
+as LogsSystemFailure,
   ));
 }
 

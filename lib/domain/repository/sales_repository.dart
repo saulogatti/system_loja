@@ -2,6 +2,7 @@ import 'package:system_loja/application/system_error_manager.dart';
 import 'package:system_loja/core/interface/i_sales_repository.dart';
 import 'package:system_loja/core/models/invoice.dart';
 import 'package:system_loja/core/models/invoice_type.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/database/dao/invoice_dao.dart';
 import 'package:system_loja/data/database/dao/invoice_item_dao.dart';
@@ -16,7 +17,7 @@ import 'package:system_loja/domain/code_generator_service.dart';
 /// Coordena CRUD de [Invoice] via [InvoiceDao] e [InvoiceItemDao],
 /// atualização de estoque e geração de número único via
 /// [CodeGeneratorService]. Todos os erros são capturados internamente
-/// e devolvidos como [ResultStatus.error] com mensagem amigável.
+/// e devolvidos como [ResultStatus.error] com um [RepositoryError].
 ///
 /// Resolver com `appInjection.get<ISalesRepository>()`.
 ///
@@ -25,7 +26,7 @@ import 'package:system_loja/domain/code_generator_service.dart';
 /// final numero = await repository.generateInvoiceNumber();
 /// numero.when(
 ///   onSuccess: (valor) => print(valor),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -33,7 +34,6 @@ import 'package:system_loja/domain/code_generator_service.dart';
 /// - [ISalesRepository] - contrato da interface
 /// - [InvoiceDao] - DAO do Drift
 class SalesRepository implements ISalesRepository {
-
   SalesRepository({
     required this._invoiceDao,
     required this._invoiceItemDao,
@@ -50,13 +50,15 @@ class SalesRepository implements ISalesRepository {
   /// Remove a nota fiscal e seus itens (cascade).
   /// Retorna sucesso ou erro.
   @override
-  Future<ResultStatus<bool, String>> deleteSale(int id) async {
+  Future<ResultStatus<bool, RepositoryError>> deleteSale(int id) async {
     try {
       await _invoiceDao.deleteInvoice(id);
       return ResultSuccess(true);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao deletar venda.');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.delete, entity: RepositoryEntity.sale),
+      );
     }
   }
 
@@ -64,13 +66,13 @@ class SalesRepository implements ISalesRepository {
   ///
   /// Retorna um número no formato NF-YYYYMMDD-NNNN que não existe no banco.
   @override
-  Future<ResultStatus<String, String>> generateInvoiceNumber() async {
+  Future<ResultStatus<String, RepositoryError>> generateInvoiceNumber() async {
     try {
       final invoiceNumber = await _codeGeneratorService.generateInvoiceNumber();
       return ResultSuccess(invoiceNumber);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao gerar número de nota fiscal.');
+      return ResultError(const OperationFailed(RepositoryOperation.generateInvoiceNumber));
     }
   }
 
@@ -78,7 +80,7 @@ class SalesRepository implements ISalesRepository {
   ///
   /// Retorna 1 se não houver vendas, caso contrário retorna o maior ID + 1.
   @override
-  Future<ResultStatus<int, String>> getNextSaleId() async {
+  Future<ResultStatus<int, RepositoryError>> getNextSaleId() async {
     try {
       final result = await loadAllSales();
       if (result.hasError) {
@@ -92,7 +94,7 @@ class SalesRepository implements ISalesRepository {
       return ResultSuccess(maxId + 1);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao obter próximo ID.');
+      return ResultError(const OperationFailed(RepositoryOperation.nextId));
     }
   }
 
@@ -100,16 +102,18 @@ class SalesRepository implements ISalesRepository {
   ///
   /// Retorna a venda encontrada ou erro se não existir.
   @override
-  Future<ResultStatus<Invoice, String>> getSaleById(int id) async {
+  Future<ResultStatus<Invoice, RepositoryError>> getSaleById(int id) async {
     try {
       final invoice = await _invoiceDao.getById(id);
       if (invoice != null) {
         return ResultSuccess(invoice);
       }
-      return ResultError('Venda com ID $id não encontrada');
+      return ResultError(NotFound(RepositoryEntity.sale, key: '$id'));
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao buscar venda.');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.find, entity: RepositoryEntity.sale),
+      );
     }
   }
 
@@ -118,7 +122,7 @@ class SalesRepository implements ISalesRepository {
   /// Retorna um Map com ID como chave e Invoice como valor.
   /// Retorna sucesso com o mapa ou erro se houver falha no carregamento.
   @override
-  Future<ResultStatus<Map<int, Invoice>, String>> loadAllSales() async {
+  Future<ResultStatus<Map<int, Invoice>, RepositoryError>> loadAllSales() async {
     try {
       final invoices = await _invoiceDao.getAll();
       final sales = <int, Invoice>{};
@@ -130,31 +134,37 @@ class SalesRepository implements ISalesRepository {
       return ResultSuccess(sales);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao carregar vendas.');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.sale),
+      );
     }
   }
 
   /// Carrega apenas notas fiscais de entrada.
   @override
-  Future<ResultStatus<Map<int, Invoice>, String>> loadEntryInvoices() async {
+  Future<ResultStatus<Map<int, Invoice>, RepositoryError>> loadEntryInvoices() async {
     try {
       final invoices = await _invoiceDao.getEntryInvoices();
       return ResultSuccess({for (final i in invoices) i.id: i});
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao carregar notas de entrada.');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.entryInvoice),
+      );
     }
   }
 
   /// Carrega apenas notas fiscais de saída.
   @override
-  Future<ResultStatus<Map<int, Invoice>, String>> loadExitInvoices() async {
+  Future<ResultStatus<Map<int, Invoice>, RepositoryError>> loadExitInvoices() async {
     try {
       final invoices = await _invoiceDao.getExitInvoices();
       return ResultSuccess({for (final i in invoices) i.id: i});
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao carregar notas de saída.');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.exitInvoice),
+      );
     }
   }
 
@@ -162,21 +172,20 @@ class SalesRepository implements ISalesRepository {
   ///
   /// Salva tanto a nota fiscal quanto seus itens em uma transação e aplica estoque.
   @override
-  Future<ResultStatus<bool, String>> saveSale(Invoice invoice) async {
+  Future<ResultStatus<bool, RepositoryError>> saveSale(Invoice invoice) async {
     try {
       if (invoice.data.type == InvoiceType.exit) {
-        final productIds =
-            invoice.data.items.map((i) => i.productId).toSet().toList();
+        final productIds = invoice.data.items.map((i) => i.productId).toSet().toList();
         final products = await _productDao.getByIds(productIds);
         final productMap = {for (final p in products) p.id: p};
 
         for (final item in invoice.data.items) {
           final product = productMap[item.productId];
           if (product == null) {
-            return ResultError('Produto id ${item.productId} não encontrado.');
+            return ResultError(NotFound(RepositoryEntity.product, key: '${item.productId}'));
           }
           if (product.stockQuantity < item.quantity) {
-            return ResultError('Estoque insuficiente para o produto ${product.name}.');
+            return ResultError(InsufficientStock(product.name));
           }
         }
       }
@@ -197,7 +206,9 @@ class SalesRepository implements ISalesRepository {
       return ResultSuccess(true);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao salvar venda.');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.create, entity: RepositoryEntity.sale),
+      );
     }
   }
 
@@ -205,7 +216,7 @@ class SalesRepository implements ISalesRepository {
   ///
   /// Atualiza a nota fiscal e seus itens (sem recalcular estoque automaticamente).
   @override
-  Future<ResultStatus<bool, String>> updateSale(Invoice invoice) async {
+  Future<ResultStatus<bool, RepositoryError>> updateSale(Invoice invoice) async {
     try {
       await _invoiceDao.transaction(() async {
         final result = await _invoiceDao.updateInvoice(invoice);
@@ -220,27 +231,9 @@ class SalesRepository implements ISalesRepository {
       return ResultSuccess(true);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao atualizar venda.');
-    }
-  }
-
-  /// Valida um número de nota fiscal fornecido pelo usuário.
-  ///
-  /// [invoiceNumber] Número da nota a ser validado.
-  /// Retorna sucesso se válido ou erro com mensagem descritiva.
-  @override
-  Future<ResultStatus<bool, String>> validateInvoiceNumber(String invoiceNumber) async {
-    try {
-      final validationResult = await _codeGeneratorService.validateInvoiceNumber(invoiceNumber);
-
-      if (validationResult.isValid) {
-        return ResultSuccess(true);
-      } else {
-        return ResultError(validationResult.message);
-      }
-    } catch (e, stackTrace) {
-      await reportError(e, stackTrace);
-      return ResultError('Erro ao validar número de nota fiscal.');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.update, entity: RepositoryEntity.sale),
+      );
     }
   }
 }

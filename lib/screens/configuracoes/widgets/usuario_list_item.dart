@@ -2,8 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/default/authorization_level.dart';
-import 'package:system_loja/core/models/extensions/nivel_permissao_extension.dart';
 import 'package:system_loja/core/models/user.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/domain_texts.dart';
 
 /// Widget do item individual da lista de usuários
 ///
@@ -28,7 +29,7 @@ class UsuarioListItem extends StatelessWidget {
           (level) => level.value == usuario.permission,
           orElse: () => AuthorizationLevel.usuarioComum,
         )
-        .toDisplayName();
+        .text(context.l10n);
 
     final palette = LumenThemeExt.of(context).palette;
     final isAdmin = usuario.permission == AuthorizationLevel.administrador.value;
@@ -51,13 +52,13 @@ class UsuarioListItem extends StatelessWidget {
               LumenIconButton.ghost(
                 icon: Icons.edit,
                 onPressed: onEdit,
-                tooltip: 'Editar ${usuario.name}',
+                tooltip: context.l10n.actionEditItem(usuario.name),
               ),
               LumenIconButton.ghost(
                 icon: Icons.delete,
                 accentColor: palette.danger,
                 onPressed: onDelete,
-                tooltip: 'Excluir ${usuario.name}',
+                tooltip: context.l10n.actionDeleteItem(usuario.name),
               ),
               const Icon(Icons.chevron_right),
             ],

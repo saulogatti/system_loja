@@ -12,6 +12,8 @@ dependencies:
 
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
 
   path_provider: ^2.1.6
   synchronized: ^3.6.1+1
@@ -55,3 +57,4 @@ dev_dependencies:
   mockito: ^5.8.1
 flutter:
   uses-material-design: true
+  generate: true

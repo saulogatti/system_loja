@@ -7,11 +7,14 @@ import 'package:system_loja/core/models/customer.dart';
 import 'package:system_loja/core/models/invoice.dart';
 import 'package:system_loja/core/models/product.dart';
 import 'package:system_loja/core/models/system_config/price_configuration.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
 import 'package:system_loja/screens/sales/cubit/sales_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_state.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_card.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_overview_bottom_sheet.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 import 'package:system_loja/screens/widgets/loading_overlay.dart';
 
@@ -65,13 +68,13 @@ class _SalesViewState extends State<SalesView> {
             case SalesError():
               showLumenSnackBar(
                 context: context,
-                message: 'Erro ao carregar notas fiscais! ${state.message}',
+                message: state.error.text(context.l10n),
                 tone: LumenStatusTone.danger,
               );
             case SalesLoadProductsFailure():
               showLumenSnackBar(
                 context: context,
-                message: 'Erro ao carregar produtos! ${state.message}',
+                message: state.error.text(context.l10n),
                 tone: LumenStatusTone.danger,
               );
             case SalesLoaded() || SalesLoadedCustomers() || SalesLoadedAll():
@@ -82,8 +85,7 @@ class _SalesViewState extends State<SalesView> {
             case SalesSaved():
               showLumenSnackBar(
                 context: context,
-                message:
-                    'Nota Fiscal "${state.items.values.last.data.invoiceNumber}" cadastrada com sucesso!',
+                message: context.l10n.salesSavedSuccess(state.items.values.last.data.invoiceNumber),
                 tone: LumenStatusTone.success,
               );
               salesCubit.loadProducts();
@@ -122,7 +124,7 @@ class _SalesViewState extends State<SalesView> {
                                   Icon(Icons.analytics_outlined, color: palette.primary, size: 24),
                                   const SizedBox(width: 8),
                                   Text(
-                                    'Valor Total das Vendas',
+                                    context.l10n.salesTotalSalesValue,
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w500,
@@ -133,7 +135,7 @@ class _SalesViewState extends State<SalesView> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'R\$ ${totalValue.toStringAsFixed(2)}',
+                                context.formatCurrency(totalValue),
                                 style: TextStyle(
                                   fontSize: 32,
                                   fontWeight: FontWeight.bold,
@@ -142,7 +144,7 @@ class _SalesViewState extends State<SalesView> {
                               ),
                               const SizedBox(height: 4),
                               Text(
-                                '${invoices.length} ${invoices.length == 1 ? 'nota fiscal' : 'notas fiscais'}',
+                                context.l10n.salesInvoiceCount(invoices.length),
                                 style: TextStyle(fontSize: 14, color: palette.textMuted),
                               ),
                             ],
@@ -152,12 +154,11 @@ class _SalesViewState extends State<SalesView> {
                     ),
                   Expanded(
                     child: invoices.isEmpty
-                        ? const EmptyWidget(
-                            message: 'Nenhuma nota fiscal cadastrada',
-                            subMessage: 'Lista de notas fiscais vazia.',
+                        ? EmptyWidget(
+                            message: context.l10n.salesEmptyInvoices,
+                            subMessage: context.l10n.salesEmptyInvoicesSub,
                             icon: Icons.receipt_long,
-                            semanticLabel:
-                                'Lista de notas fiscais vazia. Nenhuma nota fiscal cadastrada.',
+                            semanticLabel: context.l10n.salesEmptyInvoicesSemantic,
                           )
                         : GridView.builder(
                             padding: const EdgeInsets.all(12),
@@ -178,9 +179,9 @@ class _SalesViewState extends State<SalesView> {
               if (state is SalesLoading || state is SalesLoadingProducts)
                 LoadingOverlay(
                   message: switch (state) {
-                    SalesLoading() => 'Carregando vendas...',
-                    SalesLoadingProducts() => 'Carregando produtos...',
-                    _ => 'Carregando...',
+                    SalesLoading() => context.l10n.salesLoadingSales,
+                    SalesLoadingProducts() => context.l10n.salesLoadingProducts,
+                    _ => context.l10n.loading,
                   },
                 ),
             ],
@@ -190,7 +191,7 @@ class _SalesViewState extends State<SalesView> {
       floatingActionButton: LumenFab.extended(
         onPressed: () => _adicionarNotaFiscal(salesCubit),
         icon: Icons.add,
-        label: 'Nova Nota Fiscal',
+        label: context.l10n.salesNewInvoice,
       ),
     );
   }
@@ -210,7 +211,7 @@ class _SalesViewState extends State<SalesView> {
     if (viewData == null) {
       showLumenSnackBar(
         context: context,
-        message: 'Aguarde o carregamento completo dos dados para continuar.',
+        message: context.l10n.salesWaitForData,
         tone: LumenStatusTone.warning,
       );
       return;
@@ -219,7 +220,7 @@ class _SalesViewState extends State<SalesView> {
     if (viewData.customers.isEmpty && viewData.companies.isEmpty) {
       showLumenSnackBar(
         context: context,
-        message: 'Erro: Nenhum cliente ou empresa cadastrada!',
+        message: context.l10n.salesNoPeopleRegistered,
         tone: LumenStatusTone.danger,
       );
       return;
@@ -228,7 +229,7 @@ class _SalesViewState extends State<SalesView> {
     if (viewData.products.isEmpty) {
       showLumenSnackBar(
         context: context,
-        message: 'Erro: Nenhum produto cadastrado!',
+        message: context.l10n.salesNoProductsRegistered,
         tone: LumenStatusTone.danger,
       );
       return;

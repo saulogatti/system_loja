@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:system_loja/core/constants/app_constants.dart';
 import 'package:system_loja/core/models/product.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/products/widgets/product_category_widget.dart';
 import 'package:system_loja/screens/utils/input_formatters.dart';
 import 'package:system_loja/screens/utils/validators.dart';
@@ -73,19 +73,22 @@ class _ProductFormState extends State<ProductForm> {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('Novo Produto', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        Text(
+          context.l10n.productsNew,
+          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+        ),
         const SizedBox(height: 20),
         LumenTextField(
           enabled: !widget.isLoading,
           controller: widget.nomeController,
           textInputAction: TextInputAction.next,
           textCapitalization: TextCapitalization.words,
-          label: 'Nome do Produto *',
-          hint: 'Ex: Smartphone',
+          label: context.l10n.fieldRequiredMarker(context.l10n.productsFieldProductName),
+          hint: context.l10n.productsHintName,
           icon: Icons.inventory_2,
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
-              return 'Nome é obrigatório';
+              return context.l10n.validationRequired(context.l10n.fieldName);
             }
             return null;
           },
@@ -100,22 +103,19 @@ class _ProductFormState extends State<ProductForm> {
           enableSuggestions: false,
           textCapitalization: TextCapitalization.characters,
           inputFormatters: [ProductCodeInputFormatter()],
-          label: 'Código *',
-          hint: 'Ex: PROD-001',
+          label: context.l10n.fieldRequiredMarker(context.l10n.fieldCode),
+          hint: _generatedCode ? context.l10n.productsCodeAutoHint : context.l10n.hintProductCode,
           icon: Icons.qr_code,
           suffix: LumenIconButton.ghost(
             tooltip: _generatedCode
-                ? 'Desativar geração automática'
-                : 'Gerar código automaticamente',
+                ? context.l10n.productsCodeAutoOff
+                : context.l10n.productsCodeAutoOn,
             onPressed: widget.isLoading
                 ? null
                 : () {
                     setState(() {
                       _generatedCode = !_generatedCode;
-                      widget.codigoController.text = switch (_generatedCode) {
-                        true => kStringGenerate,
-                        _ => '',
-                      };
+                      widget.codigoController.clear();
                     });
                   },
             icon: Icons.generating_tokens_outlined,
@@ -123,8 +123,11 @@ class _ProductFormState extends State<ProductForm> {
             size: 36,
           ),
           validator: (value) {
+            if (_generatedCode) {
+              return null;
+            }
             if (value == null || value.trim().isEmpty) {
-              return 'Código é obrigatório';
+              return context.l10n.validationRequired(context.l10n.fieldCode);
             }
             return null;
           },
@@ -137,12 +140,12 @@ class _ProductFormState extends State<ProductForm> {
                 enabled: !widget.isLoading,
                 controller: widget.precoController,
                 textInputAction: TextInputAction.next,
-                label: 'Preço *',
+                label: context.l10n.fieldRequiredMarker(context.l10n.fieldPrice),
                 icon: Icons.attach_money,
-                hint: 'Ex: 10,50',
+                hint: context.l10n.hintPrice,
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: [PriceInputFormatter()],
-                validator: validatePrice,
+                validator: (value) => validatePrice(context.l10n, value),
               ),
             ),
             const SizedBox(width: 16),
@@ -151,12 +154,12 @@ class _ProductFormState extends State<ProductForm> {
                 enabled: !widget.isLoading,
                 controller: widget.estoqueController,
                 textInputAction: TextInputAction.next,
-                label: 'Estoque *',
+                label: context.l10n.fieldRequiredMarker(context.l10n.fieldStock),
                 icon: Icons.inventory,
-                hint: 'Ex: 10',
+                hint: context.l10n.hintStock,
                 keyboardType: TextInputType.number,
                 inputFormatters: [QuantityInputFormatter()],
-                validator: validateStock,
+                validator: (value) => validateStock(context.l10n, value),
               ),
             ),
           ],
@@ -174,8 +177,8 @@ class _ProductFormState extends State<ProductForm> {
           keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
           maxLength: Product.descriptionMaxLength,
-          label: 'Descrição',
-          hint: 'Ex: Smartphone com 128GB de armazenamento',
+          label: context.l10n.fieldDescription,
+          hint: context.l10n.productsHintDescription,
           icon: Icons.description,
           minLines: 3,
           maxLines: null,
@@ -185,7 +188,7 @@ class _ProductFormState extends State<ProductForm> {
           onPressed: widget.isLoading ? null : () => widget.onSubmit(_generatedCode),
           icon: Icons.add,
           busy: widget.isLoading,
-          label: widget.isLoading ? 'Adicionando...' : 'Adicionar Produto',
+          label: widget.isLoading ? context.l10n.productsAdding : context.l10n.productsAddButton,
           expand: true,
         ),
       ],
