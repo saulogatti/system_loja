@@ -1,4 +1,5 @@
 import 'package:system_loja/core/models/analytics_point.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 /// Contrato de dados agregados de vendas e compras.
@@ -13,11 +14,11 @@ abstract interface class IAnalyticsRepository {
   ///
   /// Cada ponto representa um dia com totais de vendas, compras e
   /// quantidade de produtos movimentados naquela data.
-  Future<ResultStatus<List<AnalyticsPoint>, String>> getAnalyticsByDate();
+  Future<ResultStatus<List<AnalyticsPoint>, RepositoryError>> getAnalyticsByDate();
 
   /// Retorna pontos de analytics agrupados por produto.
   ///
   /// Cada ponto representa um produto com totais de vendas, compras e
   /// quantidade total movimentada (soma das quantidades dos itens).
-  Future<ResultStatus<List<AnalyticsPoint>, String>> getAnalyticsByProduct();
+  Future<ResultStatus<List<AnalyticsPoint>, RepositoryError>> getAnalyticsByProduct();
 }

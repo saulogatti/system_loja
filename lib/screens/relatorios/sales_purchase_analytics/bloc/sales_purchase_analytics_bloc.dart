@@ -10,10 +10,8 @@ import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sal
 /// estados de UI para exibição em gráficos comparativos.
 class SalesPurchaseAnalyticsBloc
     extends Bloc<SalesPurchaseAnalyticsEvent, SalesPurchaseAnalyticsState> {
-
-  SalesPurchaseAnalyticsBloc({
-    required this._analyticsRepository,
-  }) : super(const SalesPurchaseAnalyticsInitial()) {
+  SalesPurchaseAnalyticsBloc({required this._analyticsRepository})
+    : super(const SalesPurchaseAnalyticsInitial()) {
     on<LoadSalesPurchaseAnalytics>(_onLoadAnalytics);
     on<ChangeSalesPurchaseGrouping>(_onChangeGrouping);
   }
@@ -26,10 +24,8 @@ class SalesPurchaseAnalyticsBloc
     emit(const SalesPurchaseAnalyticsLoading());
 
     final result = switch (event.grouping) {
-      SalesPurchaseGrouping.byDate =>
-        await _analyticsRepository.getAnalyticsByDate(),
-      SalesPurchaseGrouping.byProduct =>
-        await _analyticsRepository.getAnalyticsByProduct(),
+      SalesPurchaseGrouping.byDate => await _analyticsRepository.getAnalyticsByDate(),
+      SalesPurchaseGrouping.byProduct => await _analyticsRepository.getAnalyticsByProduct(),
     };
 
     result.when(
@@ -37,15 +33,10 @@ class SalesPurchaseAnalyticsBloc
         if (points.isEmpty) {
           emit(SalesPurchaseAnalyticsEmpty(grouping: event.grouping));
         } else {
-          emit(
-            SalesPurchaseAnalyticsLoaded(
-              grouping: event.grouping,
-              points: points,
-            ),
-          );
+          emit(SalesPurchaseAnalyticsLoaded(grouping: event.grouping, points: points));
         }
       },
-      onError: (message) => emit(SalesPurchaseAnalyticsError(message: message)),
+      onError: (error) => emit(SalesPurchaseAnalyticsError(error: error)),
     );
   }
 
@@ -60,21 +51,14 @@ class SalesPurchaseAnalyticsBloc
     result.when(
       onSuccess: (points) {
         if (points.isEmpty) {
-          emit(
-            const SalesPurchaseAnalyticsEmpty(
-              grouping: SalesPurchaseGrouping.byDate,
-            ),
-          );
+          emit(const SalesPurchaseAnalyticsEmpty(grouping: SalesPurchaseGrouping.byDate));
         } else {
           emit(
-            SalesPurchaseAnalyticsLoaded(
-              grouping: SalesPurchaseGrouping.byDate,
-              points: points,
-            ),
+            SalesPurchaseAnalyticsLoaded(grouping: SalesPurchaseGrouping.byDate, points: points),
           );
         }
       },
-      onError: (message) => emit(SalesPurchaseAnalyticsError(message: message)),
+      onError: (error) => emit(SalesPurchaseAnalyticsError(error: error)),
     );
   }
 }

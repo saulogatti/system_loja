@@ -59,11 +59,11 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
       bloc: context.read<UserCubit>(),
       listener: (context, state) {
         state.when(
-          loadFailure: (failure, detail) {
+          loadFailure: (failure, error) {
             _overlayLoader.removeHighlightOverlay();
             showLumenSnackBar(
               context: context,
-              message: userFailureMessage(context.l10n, failure, detail),
+              message: userFailureMessage(context.l10n, failure, error),
               tone: LumenStatusTone.danger,
             );
           },

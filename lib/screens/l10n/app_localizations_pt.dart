@@ -303,11 +303,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String logsLoadError(String message) {
-    return 'Erro ao carregar logs: $message\nToque para tentar novamente';
-  }
-
-  @override
   String get logsSystemTitle => 'Logs do Sistema';
 
   @override
@@ -539,11 +534,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get usersTitle => 'Gestão de Usuários';
-
-  @override
-  String usersLoadError(String message) {
-    return 'Erro ao carregar usuários: $message';
-  }
 
   @override
   String usersDeleted(String name) {
@@ -1747,25 +1737,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get usersAddFailed => 'Não foi possível adicionar o usuário.';
 
   @override
-  String usersAddError(String detail) {
-    return 'Falha ao adicionar usuário: $detail';
-  }
-
-  @override
   String get usersRemoveFailed => 'Falha ao remover usuário.';
 
   @override
-  String usersRemoveError(String detail) {
-    return 'Falha ao remover usuário: $detail';
-  }
-
-  @override
   String get usersUpdateFailed => 'Falha ao atualizar usuário.';
-
-  @override
-  String usersUpdateError(String detail) {
-    return 'Falha ao atualizar usuário: $detail';
-  }
 
   @override
   String get logsSystemClearFailed => 'Falha ao limpar logs do sistema.';
@@ -1868,4 +1843,146 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get systemConfigAddAtLeastOneUnit => 'Adicione pelo menos uma unidade de medida.';
+
+  @override
+  String repositoryLoadFailed(String entity) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'analytics': 'análises',
+      'category': 'categorias',
+      'company': 'empresas',
+      'configuration': 'configurações',
+      'customer': 'clientes',
+      'entryInvoice': 'notas de entrada',
+      'exitInvoice': 'notas de saída',
+      'log': 'logs',
+      'product': 'produtos',
+      'sale': 'vendas',
+      'user': 'usuários',
+      'other': 'dados',
+    });
+    return 'Erro ao carregar $_temp0';
+  }
+
+  @override
+  String repositoryRecordFailed(String operation, String entity) {
+    String _temp0 = intl.Intl.selectLogic(operation, {
+      'find': 'buscar',
+      'create': 'salvar',
+      'update': 'atualizar',
+      'delete': 'excluir',
+      'other': 'processar',
+    });
+    String _temp1 = intl.Intl.selectLogic(entity, {
+      'analytics': 'análise',
+      'category': 'categoria',
+      'company': 'empresa',
+      'configuration': 'configurações',
+      'customer': 'cliente',
+      'entryInvoice': 'nota de entrada',
+      'exitInvoice': 'nota de saída',
+      'log': 'log',
+      'product': 'produto',
+      'sale': 'venda',
+      'user': 'usuário',
+      'other': 'registro',
+    });
+    return 'Erro ao $_temp0 $_temp1';
+  }
+
+  @override
+  String repositoryOperationFailed(String operation) {
+    String _temp0 = intl.Intl.selectLogic(operation, {
+      'clearData': 'Erro ao limpar todos os dados do sistema',
+      'clearOldLogs': 'Erro ao limpar os logs antigos',
+      'backup': 'Erro ao realizar o backup',
+      'restoreBackup': 'Erro ao restaurar o backup',
+      'restoreDefaults': 'Erro ao restaurar as configurações padrão',
+      'exportConfiguration': 'Erro ao exportar a configuração',
+      'importConfiguration': 'Erro ao importar a configuração',
+      'generateInvoiceNumber': 'Erro ao gerar o número da nota fiscal',
+      'nextId': 'Erro ao obter o próximo ID',
+      'other': 'Erro ao concluir a operação',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repositoryErrorDetail(String message, String detail) {
+    return '$message: $detail';
+  }
+
+  @override
+  String repositoryNotFound(String entity) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'analytics': 'Análise não encontrada',
+      'category': 'Categoria não encontrada',
+      'company': 'Empresa não encontrada',
+      'configuration': 'Configuração não encontrada',
+      'customer': 'Cliente não encontrado',
+      'entryInvoice': 'Nota de entrada não encontrada',
+      'exitInvoice': 'Nota de saída não encontrada',
+      'log': 'Log não encontrado',
+      'product': 'Produto não encontrado',
+      'sale': 'Venda não encontrada',
+      'user': 'Usuário não encontrado',
+      'other': 'Registro não encontrado',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repositoryNotFoundWithKey(String entity, String key) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'analytics': 'Análise $key não encontrada',
+      'category': 'Categoria $key não encontrada',
+      'company': 'Empresa $key não encontrada',
+      'configuration': 'Configuração $key não encontrada',
+      'customer': 'Cliente $key não encontrado',
+      'entryInvoice': 'Nota de entrada $key não encontrada',
+      'exitInvoice': 'Nota de saída $key não encontrada',
+      'log': 'Log $key não encontrado',
+      'product': 'Produto $key não encontrado',
+      'sale': 'Venda $key não encontrada',
+      'user': 'Usuário $key não encontrado',
+      'other': 'Registro $key não encontrado',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repositoryAlreadyExists(String entity, String key) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'category': 'Já existe uma categoria com o nome $key',
+      'company': 'Já existe uma empresa com o CNPJ $key',
+      'customer': 'Já existe um cliente com o CPF $key',
+      'product': 'Já existe um produto com o código $key',
+      'user': 'Já existe um usuário com $key',
+      'other': 'Já existe um registro com $key',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get repositoryCategoryInUse =>
+      'Não é possível remover esta categoria porque há produtos associados a ela';
+
+  @override
+  String repositoryInsufficientStock(String product) {
+    return 'Estoque insuficiente para o produto $product';
+  }
+
+  @override
+  String get repositoryBackupFailed =>
+      'Não foi possível concluir o backup no diretório selecionado';
+
+  @override
+  String get repositoryInvalidData => 'Dados inválidos ou em formato não suportado';
+
+  @override
+  String get repositoryCancelled => 'Operação cancelada';
+
+  @override
+  String logsRetryMessage(String message) {
+    return '$message\nToque para tentar novamente';
+  }
 }

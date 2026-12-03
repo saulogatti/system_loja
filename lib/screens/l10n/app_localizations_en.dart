@@ -303,11 +303,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String logsLoadError(String message) {
-    return 'Error loading logs: $message\nTap to try again';
-  }
-
-  @override
   String get logsSystemTitle => 'System Logs';
 
   @override
@@ -539,11 +534,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get usersTitle => 'User Management';
-
-  @override
-  String usersLoadError(String message) {
-    return 'Error loading users: $message';
-  }
 
   @override
   String usersDeleted(String name) {
@@ -1742,25 +1732,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get usersAddFailed => 'Could not add the user.';
 
   @override
-  String usersAddError(String detail) {
-    return 'Failed to add user: $detail';
-  }
-
-  @override
   String get usersRemoveFailed => 'Failed to remove user.';
 
   @override
-  String usersRemoveError(String detail) {
-    return 'Failed to remove user: $detail';
-  }
-
-  @override
   String get usersUpdateFailed => 'Failed to update user.';
-
-  @override
-  String usersUpdateError(String detail) {
-    return 'Failed to update user: $detail';
-  }
 
   @override
   String get logsSystemClearFailed => 'Failed to clear system logs.';
@@ -1863,4 +1838,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get systemConfigAddAtLeastOneUnit => 'Add at least one unit of measure.';
+
+  @override
+  String repositoryLoadFailed(String entity) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'analytics': 'analytics',
+      'category': 'categories',
+      'company': 'companies',
+      'configuration': 'settings',
+      'customer': 'customers',
+      'entryInvoice': 'entry invoices',
+      'exitInvoice': 'exit invoices',
+      'log': 'logs',
+      'product': 'products',
+      'sale': 'sales',
+      'user': 'users',
+      'other': 'data',
+    });
+    return 'Error loading $_temp0';
+  }
+
+  @override
+  String repositoryRecordFailed(String operation, String entity) {
+    String _temp0 = intl.Intl.selectLogic(operation, {
+      'find': 'finding',
+      'create': 'saving',
+      'update': 'updating',
+      'delete': 'deleting',
+      'other': 'processing',
+    });
+    String _temp1 = intl.Intl.selectLogic(entity, {
+      'analytics': 'analytics',
+      'category': 'category',
+      'company': 'company',
+      'configuration': 'settings',
+      'customer': 'customer',
+      'entryInvoice': 'entry invoice',
+      'exitInvoice': 'exit invoice',
+      'log': 'log',
+      'product': 'product',
+      'sale': 'sale',
+      'user': 'user',
+      'other': 'record',
+    });
+    return 'Error $_temp0 $_temp1';
+  }
+
+  @override
+  String repositoryOperationFailed(String operation) {
+    String _temp0 = intl.Intl.selectLogic(operation, {
+      'clearData': 'Error clearing all system data',
+      'clearOldLogs': 'Error clearing old logs',
+      'backup': 'Error creating the backup',
+      'restoreBackup': 'Error restoring the backup',
+      'restoreDefaults': 'Error restoring the default settings',
+      'exportConfiguration': 'Error exporting the settings',
+      'importConfiguration': 'Error importing the settings',
+      'generateInvoiceNumber': 'Error generating the invoice number',
+      'nextId': 'Error getting the next ID',
+      'other': 'Error completing the operation',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repositoryErrorDetail(String message, String detail) {
+    return '$message: $detail';
+  }
+
+  @override
+  String repositoryNotFound(String entity) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'analytics': 'Analytics not found',
+      'category': 'Category not found',
+      'company': 'Company not found',
+      'configuration': 'Settings not found',
+      'customer': 'Customer not found',
+      'entryInvoice': 'Entry invoice not found',
+      'exitInvoice': 'Exit invoice not found',
+      'log': 'Log not found',
+      'product': 'Product not found',
+      'sale': 'Sale not found',
+      'user': 'User not found',
+      'other': 'Record not found',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repositoryNotFoundWithKey(String entity, String key) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'analytics': 'Analytics $key not found',
+      'category': 'Category $key not found',
+      'company': 'Company $key not found',
+      'configuration': 'Settings $key not found',
+      'customer': 'Customer $key not found',
+      'entryInvoice': 'Entry invoice $key not found',
+      'exitInvoice': 'Exit invoice $key not found',
+      'log': 'Log $key not found',
+      'product': 'Product $key not found',
+      'sale': 'Sale $key not found',
+      'user': 'User $key not found',
+      'other': 'Record $key not found',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String repositoryAlreadyExists(String entity, String key) {
+    String _temp0 = intl.Intl.selectLogic(entity, {
+      'category': 'A category named $key already exists',
+      'company': 'A company with CNPJ $key already exists',
+      'customer': 'A customer with CPF $key already exists',
+      'product': 'A product with code $key already exists',
+      'user': 'A user with $key already exists',
+      'other': 'A record with $key already exists',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get repositoryCategoryInUse => 'This category cannot be removed because it has products';
+
+  @override
+  String repositoryInsufficientStock(String product) {
+    return 'Insufficient stock for product $product';
+  }
+
+  @override
+  String get repositoryBackupFailed => 'Could not complete the backup in the selected directory';
+
+  @override
+  String get repositoryInvalidData => 'Invalid data or unsupported format';
+
+  @override
+  String get repositoryCancelled => 'Operation cancelled';
+
+  @override
+  String logsRetryMessage(String message) {
+    return '$message\nTap to try again';
+  }
 }

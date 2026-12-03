@@ -32,7 +32,7 @@ class UserCubit extends Cubit<UsuarioState> {
         }
       },
       onError: (resultError) {
-        emit(UsuarioState.loadFailure(failure: UserFailure.add, detail: resultError));
+        emit(UsuarioState.loadFailure(failure: UserFailure.add, error: resultError));
       },
     );
   }
@@ -44,7 +44,7 @@ class UserCubit extends Cubit<UsuarioState> {
         emit(UsuarioState.loadSuccess(usuarios: usuarios));
       },
       onError: (message) {
-        emit(UsuarioState.loadFailure(failure: UserFailure.load, detail: message));
+        emit(UsuarioState.loadFailure(failure: UserFailure.load, error: message));
       },
     );
   }
@@ -60,7 +60,7 @@ class UserCubit extends Cubit<UsuarioState> {
         }
       },
       onError: (message) {
-        emit(UsuarioState.loadFailure(failure: UserFailure.remove, detail: message));
+        emit(UsuarioState.loadFailure(failure: UserFailure.remove, error: message));
       },
     );
   }
@@ -76,7 +76,7 @@ class UserCubit extends Cubit<UsuarioState> {
         }
       },
       onError: (resultError) {
-        emit(UsuarioState.loadFailure(failure: UserFailure.update, detail: resultError));
+        emit(UsuarioState.loadFailure(failure: UserFailure.update, error: resultError));
       },
     );
   }

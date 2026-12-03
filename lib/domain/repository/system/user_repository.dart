@@ -3,7 +3,7 @@ import 'package:system_loja/core/interface/i_log_repository.dart';
 import 'package:system_loja/core/interface/i_user_repository.dart';
 import 'package:system_loja/core/models/activity_log.dart';
 import 'package:system_loja/core/models/user.dart';
-import 'package:system_loja/core/utils/repository_error_mapper.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/database/dao/users_dao.dart';
 
@@ -14,7 +14,7 @@ import 'package:system_loja/data/database/dao/users_dao.dart';
 ///
 /// Coordena operações CRUD sobre [User] via [UsersDao] e registra eventos
 /// de auditoria via [ILogRepository]. Todos os erros são capturados
-/// internamente e devolvidos como [ResultStatus.error] com mensagem amigável.
+/// internamente e devolvidos como [ResultStatus.error] com [RepositoryError].
 ///
 /// Resolver com `appInjection.get<IUserRepository>()`.
 ///
@@ -36,7 +36,7 @@ class UserRepository with LoggerClassMixin implements IUserRepository {
   final UsersDao _usersDao;
 
   @override
-  Future<ResultStatus<bool, String>> createUser(User user) async {
+  Future<ResultStatus<bool, RepositoryError>> createUser(User user) async {
     try {
       final result = await _usersDao.insertUser(user);
       await _logRepository.createAndLogEntry(
@@ -48,12 +48,18 @@ class UserRepository with LoggerClassMixin implements IUserRepository {
       );
       return ResultStatus.success(result != null);
     } catch (e) {
-      return ResultStatus.error(mensagemErroRepositorio(e, contexto: 'Falha ao adicionar usuário'));
+      return ResultStatus.error(
+        RepositoryError.fromException(
+          e,
+          operation: RepositoryOperation.create,
+          entity: RepositoryEntity.user,
+        ),
+      );
     }
   }
 
   @override
-  Future<ResultStatus<bool, String>> deleteUser(int id) async {
+  Future<ResultStatus<bool, RepositoryError>> deleteUser(int id) async {
     try {
       final resultado = await _usersDao.deleteUser(id);
       if (resultado > 0) {
@@ -67,14 +73,20 @@ class UserRepository with LoggerClassMixin implements IUserRepository {
         );
         return ResultStatus.success(true);
       }
-      return ResultStatus.error('Usuário com ID $id não encontrado.');
+      return ResultStatus.error(NotFound(RepositoryEntity.user, key: '$id'));
     } catch (e) {
-      return ResultStatus.error(mensagemErroRepositorio(e, contexto: 'Falha ao remover usuário'));
+      return ResultStatus.error(
+        RepositoryError.fromException(
+          e,
+          operation: RepositoryOperation.delete,
+          entity: RepositoryEntity.user,
+        ),
+      );
     }
   }
 
   @override
-  Future<ResultStatus<List<User>, String>> fetchAllUsers() async {
+  Future<ResultStatus<List<User>, RepositoryError>> fetchAllUsers() async {
     try {
       final res = await _usersDao.getAll();
       if (res.isEmpty) {
@@ -83,12 +95,18 @@ class UserRepository with LoggerClassMixin implements IUserRepository {
       }
       return ResultStatus.success(res);
     } catch (e) {
-      return ResultStatus.error(mensagemErroRepositorio(e, contexto: 'Falha ao listar usuários'));
+      return ResultStatus.error(
+        RepositoryError.fromException(
+          e,
+          operation: RepositoryOperation.load,
+          entity: RepositoryEntity.user,
+        ),
+      );
     }
   }
 
   @override
-  Future<ResultStatus<User?, String>> fetchUserById(int id) async {
+  Future<ResultStatus<User?, RepositoryError>> fetchUserById(int id) async {
     try {
       final dados = await _usersDao.getById(id);
       if (dados != null) {
@@ -104,27 +122,37 @@ class UserRepository with LoggerClassMixin implements IUserRepository {
       return ResultStatus.success(null);
     } catch (e) {
       return ResultStatus.error(
-        mensagemErroRepositorio(e, contexto: 'Falha ao buscar usuário por id'),
+        RepositoryError.fromException(
+          e,
+          operation: RepositoryOperation.find,
+          entity: RepositoryEntity.user,
+        ),
       );
     }
   }
 
   @override
-  Future<ResultStatus<User?, String>> getUserByEmail(String email) async {
+  Future<ResultStatus<User?, RepositoryError>> getUserByEmail(String email) async {
     try {
       final user = await _usersDao.findByEmail(email);
       return ResultStatus.success(user);
     } catch (e) {
-      return ResultStatus.error(mensagemErroRepositorio(e, contexto: 'Falha ao buscar usuário por email'));
+      return ResultStatus.error(
+        RepositoryError.fromException(
+          e,
+          operation: RepositoryOperation.find,
+          entity: RepositoryEntity.user,
+        ),
+      );
     }
   }
 
   @override
-  Future<ResultStatus<bool, String>> updateUser(User usuario) async {
+  Future<ResultStatus<bool, RepositoryError>> updateUser(User usuario) async {
     try {
       final exists = await _usersDao.getById(usuario.id);
       if (exists == null) {
-        return ResultStatus.error('Usuário com ID ${usuario.id} não encontrado.');
+        return ResultStatus.error(NotFound(RepositoryEntity.user, key: '${usuario.id}'));
       }
       await _logRepository.createAndLogEntry(
         logActionType: ActionType.atualizar,
@@ -135,7 +163,13 @@ class UserRepository with LoggerClassMixin implements IUserRepository {
       final result = await _usersDao.updateUser(usuario);
       return ResultStatus.success(result);
     } catch (e) {
-      return ResultStatus.error(mensagemErroRepositorio(e, contexto: 'Falha ao atualizar usuário'));
+      return ResultStatus.error(
+        RepositoryError.fromException(
+          e,
+          operation: RepositoryOperation.update,
+          entity: RepositoryEntity.user,
+        ),
+      );
     }
   }
 }

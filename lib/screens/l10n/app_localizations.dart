@@ -628,12 +628,6 @@ abstract class AppLocalizations {
     String createdAt,
   );
 
-  /// Botão de erro da lista de logs, com a mensagem do erro.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar logs: {message}\nToque para tentar novamente'**
-  String logsLoadError(String message);
-
   /// Título da tela de logs de erro do sistema.
   ///
   /// In pt, this message translates to:
@@ -1047,12 +1041,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Gestão de Usuários'**
   String get usersTitle;
-
-  /// Aviso de erro ao carregar os usuários.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar usuários: {message}'**
-  String usersLoadError(String message);
 
   /// Aviso de usuário excluído.
   ///
@@ -3047,35 +3035,17 @@ abstract class AppLocalizations {
   /// **'Não foi possível adicionar o usuário.'**
   String get usersAddFailed;
 
-  /// Falha ao adicionar usuário, com o detalhe do repositório.
-  ///
-  /// In pt, this message translates to:
-  /// **'Falha ao adicionar usuário: {detail}'**
-  String usersAddError(String detail);
-
   /// Falha ao remover usuário, sem detalhe do repositório.
   ///
   /// In pt, this message translates to:
   /// **'Falha ao remover usuário.'**
   String get usersRemoveFailed;
 
-  /// Falha ao remover usuário, com o detalhe do repositório.
-  ///
-  /// In pt, this message translates to:
-  /// **'Falha ao remover usuário: {detail}'**
-  String usersRemoveError(String detail);
-
   /// Falha ao atualizar usuário, sem detalhe do repositório.
   ///
   /// In pt, this message translates to:
   /// **'Falha ao atualizar usuário.'**
   String get usersUpdateFailed;
-
-  /// Falha ao atualizar usuário, com o detalhe do repositório.
-  ///
-  /// In pt, this message translates to:
-  /// **'Falha ao atualizar usuário: {detail}'**
-  String usersUpdateError(String detail);
 
   /// Falha ao limpar os logs do sistema.
   ///
@@ -3214,6 +3184,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Adicione pelo menos uma unidade de medida.'**
   String get systemConfigAddAtLeastOneUnit;
+
+  /// Erro de um repositório ao carregar uma lista (RepositoryOperation.load). entity é o nome de RepositoryEntity.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar {entity, select, analytics{análises} category{categorias} company{empresas} configuration{configurações} customer{clientes} entryInvoice{notas de entrada} exitInvoice{notas de saída} log{logs} product{produtos} sale{vendas} user{usuários} other{dados}}'**
+  String repositoryLoadFailed(String entity);
+
+  /// Erro de um repositório numa operação de cadastro (find, create, update, delete) sobre uma entidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao {operation, select, find{buscar} create{salvar} update{atualizar} delete{excluir} other{processar}} {entity, select, analytics{análise} category{categoria} company{empresa} configuration{configurações} customer{cliente} entryInvoice{nota de entrada} exitInvoice{nota de saída} log{log} product{produto} sale{venda} user{usuário} other{registro}}'**
+  String repositoryRecordFailed(String operation, String entity);
+
+  /// Erro de um repositório numa operação que não é de cadastro (RepositoryOperation).
+  ///
+  /// In pt, this message translates to:
+  /// **'{operation, select, clearData{Erro ao limpar todos os dados do sistema} clearOldLogs{Erro ao limpar os logs antigos} backup{Erro ao realizar o backup} restoreBackup{Erro ao restaurar o backup} restoreDefaults{Erro ao restaurar as configurações padrão} exportConfiguration{Erro ao exportar a configuração} importConfiguration{Erro ao importar a configuração} generateInvoiceNumber{Erro ao gerar o número da nota fiscal} nextId{Erro ao obter o próximo ID} other{Erro ao concluir a operação}}'**
+  String repositoryOperationFailed(String operation);
+
+  /// Junta a frase do erro com o registro afetado ou com o texto técnico da exceção.
+  ///
+  /// In pt, this message translates to:
+  /// **'{message}: {detail}'**
+  String repositoryErrorDetail(String message, String detail);
+
+  /// O registro procurado não existe. entity é o nome de RepositoryEntity.
+  ///
+  /// In pt, this message translates to:
+  /// **'{entity, select, analytics{Análise não encontrada} category{Categoria não encontrada} company{Empresa não encontrada} configuration{Configuração não encontrada} customer{Cliente não encontrado} entryInvoice{Nota de entrada não encontrada} exitInvoice{Nota de saída não encontrada} log{Log não encontrado} product{Produto não encontrado} sale{Venda não encontrada} user{Usuário não encontrado} other{Registro não encontrado}}'**
+  String repositoryNotFound(String entity);
+
+  /// O registro procurado não existe; key é o id, código ou nome procurado.
+  ///
+  /// In pt, this message translates to:
+  /// **'{entity, select, analytics{Análise {key} não encontrada} category{Categoria {key} não encontrada} company{Empresa {key} não encontrada} configuration{Configuração {key} não encontrada} customer{Cliente {key} não encontrado} entryInvoice{Nota de entrada {key} não encontrada} exitInvoice{Nota de saída {key} não encontrada} log{Log {key} não encontrado} product{Produto {key} não encontrado} sale{Venda {key} não encontrada} user{Usuário {key} não encontrado} other{Registro {key} não encontrado}}'**
+  String repositoryNotFoundWithKey(String entity, String key);
+
+  /// Já existe um registro com a mesma chave única; key é o valor repetido.
+  ///
+  /// In pt, this message translates to:
+  /// **'{entity, select, category{Já existe uma categoria com o nome {key}} company{Já existe uma empresa com o CNPJ {key}} customer{Já existe um cliente com o CPF {key}} product{Já existe um produto com o código {key}} user{Já existe um usuário com {key}} other{Já existe um registro com {key}}}'**
+  String repositoryAlreadyExists(String entity, String key);
+
+  /// Tentativa de remover uma categoria que ainda tem produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não é possível remover esta categoria porque há produtos associados a ela'**
+  String get repositoryCategoryInUse;
+
+  /// A venda pede mais do que há em estoque.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estoque insuficiente para o produto {product}'**
+  String repositoryInsufficientStock(String product);
+
+  /// O backup não foi gravado no diretório escolhido.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível concluir o backup no diretório selecionado'**
+  String get repositoryBackupFailed;
+
+  /// Dados (JSON, tipos) em formato inválido.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados inválidos ou em formato não suportado'**
+  String get repositoryInvalidData;
+
+  /// O usuário cancelou a operação; em geral a tela não mostra nada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Operação cancelada'**
+  String get repositoryCancelled;
+
+  /// Botão de erro da lista de logs: texto do erro e convite para tentar de novo.
+  ///
+  /// In pt, this message translates to:
+  /// **'{message}\nToque para tentar novamente'**
+  String logsRetryMessage(String message);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

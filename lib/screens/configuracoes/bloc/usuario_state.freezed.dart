@@ -132,11 +132,11 @@ return usuarioRemovido(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( UserFailure failure,  String? detail)?  loadFailure,TResult Function()?  loading,TResult Function( List<User> usuarios)?  loadSuccess,TResult Function( User usuario,  bool novoUsuario)?  usuarioAdicionado,TResult Function( int id)?  usuarioRemovido,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  initial,TResult Function( UserFailure failure,  RepositoryError? error)?  loadFailure,TResult Function()?  loading,TResult Function( List<User> usuarios)?  loadSuccess,TResult Function( User usuario,  bool novoUsuario)?  usuarioAdicionado,TResult Function( int id)?  usuarioRemovido,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case UsuarioStateInitial() when initial != null:
 return initial();case UsuarioStateLoadFailure() when loadFailure != null:
-return loadFailure(_that.failure,_that.detail);case UsuarioStateLoading() when loading != null:
+return loadFailure(_that.failure,_that.error);case UsuarioStateLoading() when loading != null:
 return loading();case UsuarioStateLoadSuccess() when loadSuccess != null:
 return loadSuccess(_that.usuarios);case UsuarioStateUsuarioAdicionado() when usuarioAdicionado != null:
 return usuarioAdicionado(_that.usuario,_that.novoUsuario);case UsuarioStateUsuarioRemovido() when usuarioRemovido != null:
@@ -158,11 +158,11 @@ return usuarioRemovido(_that.id);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( UserFailure failure,  String? detail)  loadFailure,required TResult Function()  loading,required TResult Function( List<User> usuarios)  loadSuccess,required TResult Function( User usuario,  bool novoUsuario)  usuarioAdicionado,required TResult Function( int id)  usuarioRemovido,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  initial,required TResult Function( UserFailure failure,  RepositoryError? error)  loadFailure,required TResult Function()  loading,required TResult Function( List<User> usuarios)  loadSuccess,required TResult Function( User usuario,  bool novoUsuario)  usuarioAdicionado,required TResult Function( int id)  usuarioRemovido,}) {final _that = this;
 switch (_that) {
 case UsuarioStateInitial():
 return initial();case UsuarioStateLoadFailure():
-return loadFailure(_that.failure,_that.detail);case UsuarioStateLoading():
+return loadFailure(_that.failure,_that.error);case UsuarioStateLoading():
 return loading();case UsuarioStateLoadSuccess():
 return loadSuccess(_that.usuarios);case UsuarioStateUsuarioAdicionado():
 return usuarioAdicionado(_that.usuario,_that.novoUsuario);case UsuarioStateUsuarioRemovido():
@@ -180,11 +180,11 @@ return usuarioRemovido(_that.id);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( UserFailure failure,  String? detail)?  loadFailure,TResult? Function()?  loading,TResult? Function( List<User> usuarios)?  loadSuccess,TResult? Function( User usuario,  bool novoUsuario)?  usuarioAdicionado,TResult? Function( int id)?  usuarioRemovido,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  initial,TResult? Function( UserFailure failure,  RepositoryError? error)?  loadFailure,TResult? Function()?  loading,TResult? Function( List<User> usuarios)?  loadSuccess,TResult? Function( User usuario,  bool novoUsuario)?  usuarioAdicionado,TResult? Function( int id)?  usuarioRemovido,}) {final _that = this;
 switch (_that) {
 case UsuarioStateInitial() when initial != null:
 return initial();case UsuarioStateLoadFailure() when loadFailure != null:
-return loadFailure(_that.failure,_that.detail);case UsuarioStateLoading() when loading != null:
+return loadFailure(_that.failure,_that.error);case UsuarioStateLoading() when loading != null:
 return loading();case UsuarioStateLoadSuccess() when loadSuccess != null:
 return loadSuccess(_that.usuarios);case UsuarioStateUsuarioAdicionado() when usuarioAdicionado != null:
 return usuarioAdicionado(_that.usuario,_that.novoUsuario);case UsuarioStateUsuarioRemovido() when usuarioRemovido != null:
@@ -232,11 +232,11 @@ String toString() {
 
 
 class UsuarioStateLoadFailure implements UsuarioState {
-  const UsuarioStateLoadFailure({required this.failure, this.detail});
+  const UsuarioStateLoadFailure({required this.failure, this.error});
   
 
  final  UserFailure failure;
- final  String? detail;
+ final  RepositoryError? error;
 
 /// Create a copy of UsuarioState
 /// with the given fields replaced by the non-null parameter values.
@@ -248,18 +248,18 @@ $UsuarioStateLoadFailureCopyWith<UsuarioStateLoadFailure> get copyWith => _$Usua
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is UsuarioStateLoadFailure&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.detail, detail) || other.detail == detail));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is UsuarioStateLoadFailure&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,failure,detail);
+    return Object.hash(runtimeType,failure,error);
 }
 
 @override
 String toString() {
-    return 'UsuarioState.loadFailure(failure: $failure, detail: $detail)';
+    return 'UsuarioState.loadFailure(failure: $failure, error: $error)';
 }
 
 
@@ -270,7 +270,7 @@ abstract mixin class $UsuarioStateLoadFailureCopyWith<$Res> implements $UsuarioS
   factory $UsuarioStateLoadFailureCopyWith(UsuarioStateLoadFailure value, $Res Function(UsuarioStateLoadFailure) _then) = _$UsuarioStateLoadFailureCopyWithImpl;
 @useResult
 $Res call({
- UserFailure failure, String? detail
+ UserFailure failure, RepositoryError? error
 });
 
 
@@ -287,11 +287,11 @@ class _$UsuarioStateLoadFailureCopyWithImpl<$Res>
 
 /// Create a copy of UsuarioState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? failure = null,Object? detail = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,Object? error = freezed,}) {
   return _then(UsuarioStateLoadFailure(
 failure: null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
-as UserFailure,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
-as String?,
+as UserFailure,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError?,
   ));
 }
 
