@@ -7,7 +7,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// {@category contratos}
 /// {@subCategory Cadastros}
 ///
-/// CRUD de [Product] via Drift, com geração e validação de código único.
+/// CRUD de [Product] via Drift, com geração de código único.
 /// Erros voltam como [ResultStatus.error] com um [RepositoryError].
 ///
 /// Resolver com `appInjection.get<IProductRepository>()`.
