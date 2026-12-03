@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
 
 /// Roteador raiz do app (`auto_route`).
@@ -17,40 +18,40 @@ class RouteApp extends RootStackRouter {
       children: [
         AutoRoute(
           page: SalesPurchaseAnalyticsRoute.page,
-          title: (context, data) => 'Gráficos de Vendas e Compras',
+          title: (context, data) => context.l10n.routeSalesPurchaseCharts,
         ),
         AutoRoute(
           page: CadastroGroupRoute.page,
-          title: (context, data) => 'Cadastro',
+          title: (context, data) => context.l10n.navRegister,
           maintainState: false,
           children: [
             AutoRoute(
               page: PersonListRoute.page,
-              title: (context, data) => 'Lista de Pessoas',
+              title: (context, data) => context.l10n.routePersonList,
               initial: true,
               maintainState: false,
             ),
 
             AutoRoute(
               page: ProductListRoute.page,
-              title: (context, data) => 'Lista de Produtos',
+              title: (context, data) => context.l10n.routeProductList,
               maintainState: false,
             ),
           ],
         ),
         AutoRoute(
           page: SalesRoute.page,
-          title: (context, data) => 'Vendas',
+          title: (context, data) => context.l10n.navSales,
           maintainState: false,
         ),
         AutoRoute(
           page: RelatoriosRoute.page,
-          title: (context, data) => 'Relatórios',
+          title: (context, data) => context.l10n.navReports,
           maintainState: false,
         ),
         AutoRoute(
           page: SettingsRoute.page,
-          title: (context, data) => 'Configurações',
+          title: (context, data) => context.l10n.navSettings,
           maintainState: false,
         ),
       ],
@@ -58,54 +59,48 @@ class RouteApp extends RootStackRouter {
 
     AutoRoute(
       page: SalesInvoiceRoute.page,
-      title: (context, data) => 'Sales Invoice',
+      title: (context, data) => context.l10n.routeSalesInvoice,
     ),
     AutoRoute(
       page: PersonRegistrationRoute.page,
-      title: (context, data) => 'Cadastro de Pessoa',
+      title: (context, data) => context.l10n.routePersonRegistration,
     ),
     AutoRoute(
       page: CustomerEditRoute.page,
-      title: (context, data) => 'Editar Pessoa Física',
+      title: (context, data) => context.l10n.routeCustomerEdit,
     ),
-    AutoRoute(
-      page: CompanyEditRoute.page,
-      title: (context, data) => 'Editar Pessoa Jurídica',
-    ),
+    AutoRoute(page: CompanyEditRoute.page, title: (context, data) => context.l10n.routeCompanyEdit),
     AutoRoute(
       page: ProductInfoRoute.page,
-      title: (context, data) => 'Cadastro de Produto',
+      title: (context, data) => context.l10n.routeProductRegistration,
     ),
     AutoRoute(
       page: ProductDetailRoute.page,
-      title: (context, data) => 'Product Detail',
+      title: (context, data) => context.l10n.routeProductDetail,
     ),
     AutoRoute(
       page: CategoryManagementRoute.page,
-      title: (context, data) => 'Category Management',
+      title: (context, data) => context.l10n.routeCategoryManagement,
     ),
-    AutoRoute(
-      page: LogSystemRoute.page,
-      title: (context, data) => 'System Logs',
-    ),
+    AutoRoute(page: LogSystemRoute.page, title: (context, data) => context.l10n.routeSystemLogs),
     AutoRoute(
       page: LogsAnalyticsRoute.page,
-      title: (context, data) => 'Logs Analytics',
+      title: (context, data) => context.l10n.routeLogsAnalytics,
     ),
 
     AutoRoute(
       page: SystemConfigRoute.page,
-      title: (context, data) => 'System Config',
+      title: (context, data) => context.l10n.routeSystemConfig,
     ),
     AutoRoute(
       page: UsuarioRoute.page,
-      title: (context, data) => 'Usuários',
+      title: (context, data) => context.l10n.routeUsers,
       maintainState: false,
     ),
     AutoRoute(
       page: IssuerConfigRoute.page,
-      title: (context, data) => 'Empresa Emitente',
+      title: (context, data) => context.l10n.routeIssuerConfig,
     ),
-    AutoRoute(page: HomeRoute.page, title: (context, data) => 'Home'),
+    AutoRoute(page: HomeRoute.page, title: (context, data) => context.l10n.navHome),
   ];
 }

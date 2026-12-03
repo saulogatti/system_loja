@@ -14,6 +14,7 @@ import 'package:system_loja/core/models/report/product_movement_summary.dart';
 import 'package:system_loja/core/models/report/relatorio_overview_data.dart';
 import 'package:system_loja/core/services/product_movement_report_service.dart';
 import 'package:system_loja/core/services/relatorio_overview_service.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_cubit.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_state.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_overview_bottom_sheet.dart';
@@ -83,9 +84,9 @@ class _RelatoriosBodyState extends State<_RelatoriosBody> {
     return Column(
       children: [
         LumenTabs(
-          items: const [
-            LumenTabItem(label: 'Notas Fiscais', icon: Icons.receipt_long),
-            LumenTabItem(label: 'Estoque', icon: Icons.inventory_2),
+          items: [
+            LumenTabItem(label: context.l10n.reportsTabInvoices, icon: Icons.receipt_long),
+            LumenTabItem(label: context.l10n.fieldStock, icon: Icons.inventory_2),
           ],
           selectedIndex: _selectedTab,
           onChanged: (index) => setState(() => _selectedTab = index),
@@ -110,7 +111,7 @@ class _RelatoriosBodyState extends State<_RelatoriosBody> {
                     LumenButton(
                       onPressed: () => context.read<RelatorioCubit>().carregarRelatorios(),
                       icon: Icons.refresh,
-                      label: 'Tentar novamente',
+                      label: context.l10n.actionRetry,
                     ),
                   ],
                 ),
@@ -159,6 +160,7 @@ class _EstoqueTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final sorted = estoqueOverview.produtosOrdenadosPorEstoque;
 
     return Column(
@@ -174,7 +176,7 @@ class _EstoqueTab extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: _SectionHeader(
-            title: 'Produtos (${products.length})',
+            title: l10n.reportsProductsCount(products.length),
             icon: Icons.inventory_2,
             color: LumenThemeExt.of(context).palette.primary,
           ),
@@ -186,12 +188,12 @@ class _EstoqueTab extends StatelessWidget {
                 ? ListView(
                     physics: const AlwaysScrollableScrollPhysics(),
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                    children: const [
+                    children: [
                       EmptyWidget(
-                        message: 'Nenhum produto cadastrado',
-                        subMessage: 'Lista de produtos vazia.',
+                        message: l10n.reportsNoProducts,
+                        subMessage: l10n.reportsProductListEmpty,
                         icon: Icons.inventory_2_outlined,
-                        semanticLabel: 'Lista de produtos vazia. Nenhum produto cadastrado.',
+                        semanticLabel: l10n.reportsProductListEmptySemantic,
                       ),
                     ],
                   )
@@ -205,7 +207,7 @@ class _EstoqueTab extends StatelessWidget {
                       final product = sorted[index];
                       return _ProdutoTile(
                         product: product,
-                        categoryName: _resolveCategoryName(product, categoryNamesById),
+                        categoryName: _resolveCategoryName(context, product, categoryNamesById),
                         onTap: () => _openProductDetails(context, product),
                       );
                     },
@@ -246,12 +248,16 @@ class _EstoqueTab extends StatelessWidget {
     );
   }
 
-  String _resolveCategoryName(Product product, Map<int, String> categoryNamesById) {
+  String _resolveCategoryName(
+    BuildContext context,
+    Product product,
+    Map<int, String> categoryNamesById,
+  ) {
     final categoryId = product.categoryId;
     if (categoryId == null) {
-      return 'Sem categoria';
+      return context.l10n.reportsNoCategory;
     }
-    return categoryNamesById[categoryId] ?? 'Categoria #$categoryId';
+    return categoryNamesById[categoryId] ?? context.l10n.reportsCategoryNumber(categoryId);
   }
 }
 
@@ -268,17 +274,19 @@ class _InvoiceTile extends StatelessWidget {
     final data = invoice.data;
     final destino = data.personDisplayName;
     final formattedValue = data.totalValue.toStringAsFixed(2);
-    final semanticLabel =
-        'Nota Fiscal ${data.invoiceNumber}, '
-        'Destino: $destino, '
-        'Data: ${data.issueDate.toFormattedDate()}, '
-        'Valor total: R\$ $formattedValue';
+    final l10n = context.l10n;
+    final semanticLabel = l10n.reportsInvoiceSemantic(
+      data.invoiceNumber,
+      destino,
+      data.issueDate.toFormattedDate(),
+      'R\$ $formattedValue',
+    );
 
     return Semantics(
       button: true,
       label: semanticLabel,
       onTap: () => InvoiceOverviewBottomSheet.show(context, invoice),
-      onTapHint: 'Ver detalhes da nota fiscal',
+      onTapHint: l10n.reportsViewInvoiceDetails,
       excludeSemantics: true,
       child: LumenCard(
         accent: color,
@@ -297,7 +305,7 @@ class _InvoiceTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'NF ${data.invoiceNumber}',
+                    l10n.reportsInvoiceShort(data.invoiceNumber),
                     style: const TextStyle(fontWeight: FontWeight.w600),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -345,6 +353,7 @@ class _MovementSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
 
     return LumenCard(
       accent: color,
@@ -358,7 +367,7 @@ class _MovementSection extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '$title (${movements.length})',
+                  l10n.reportsSectionCount(title, movements.length),
                   style: TextStyle(fontWeight: FontWeight.w700, color: color),
                 ),
               ),
@@ -366,32 +375,45 @@ class _MovementSection extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           if (movements.isEmpty)
-            const EmptyWidget(
-              message: 'Nenhum registro encontrado.',
-              subMessage: 'Nenhuma movimentação registrada.',
+            EmptyWidget(
+              message: l10n.noRecordsFound,
+              subMessage: l10n.reportsNoMovements,
               icon: Icons.search_off,
-              semanticLabel: 'Nenhuma movimentação registrada. Nenhum registro encontrado.',
+              semanticLabel: l10n.reportsNoMovementsSemantic,
             )
           else
             ...movements.map((movement) {
               final invoice = movement.invoice;
               final item = movement.item;
               Future<void> onTap() => InvoiceOverviewBottomSheet.show(context, invoice);
-              final semanticLabel =
-                  'Nota Fiscal ${invoice.data.invoiceNumber}, Cliente ${invoice.data.personDisplayName}, Data ${invoice.data.issueDate.toFormattedDate()}, Quantidade ${item.quantity}, Preço unitário R\$ ${item.unitPrice.toStringAsFixed(2)}, Valor total R\$ ${item.totalValue.toStringAsFixed(2)}';
+              final unitPrice = 'R\$ ${item.unitPrice.toStringAsFixed(2)}';
+              final semanticLabel = l10n.reportsMovementSemantic(
+                invoice.data.invoiceNumber,
+                invoice.data.personDisplayName,
+                invoice.data.issueDate.toFormattedDate(),
+                item.quantity,
+                unitPrice,
+                'R\$ ${item.totalValue.toStringAsFixed(2)}',
+              );
               return Semantics(
                 button: true,
                 label: semanticLabel,
                 excludeSemantics: true,
                 onTap: onTap,
-                onTapHint: 'Ver detalhes da nota fiscal',
+                onTapHint: l10n.reportsViewInvoiceDetails,
                 child: LumenListTile(
                   onTap: onTap,
                   dense: true,
                   accentColor: color,
-                  title: 'NF ${invoice.data.invoiceNumber} • ${invoice.data.personDisplayName}',
-                  subtitle:
-                      '${invoice.data.issueDate.toFormattedDate()} • Qtd: ${item.quantity} • Unit: R\$ ${item.unitPrice.toStringAsFixed(2)}',
+                  title: l10n.reportsMovementTitle(
+                    invoice.data.invoiceNumber,
+                    invoice.data.personDisplayName,
+                  ),
+                  subtitle: l10n.reportsMovementSubtitle(
+                    invoice.data.issueDate.toFormattedDate(),
+                    item.quantity,
+                    unitPrice,
+                  ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -449,17 +471,18 @@ class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     final isShowingEntries = _selectedFilter == _InvoiceFilterType.entrada;
     final invoices = (isShowingEntries ? widget.entryInvoices.values : widget.exitInvoices.values)
         .toList();
 
-    final sectionTitle = isShowingEntries
-        ? 'Notas de Entrada (${widget.entryInvoices.length})'
-        : 'Notas de Saída (${widget.exitInvoices.length})';
+    final entryTitle = l10n.reportsEntryInvoices(widget.entryInvoices.length);
+    final exitTitle = l10n.reportsExitInvoices(widget.exitInvoices.length);
+    final sectionTitle = isShowingEntries ? entryTitle : exitTitle;
     final sectionColor = isShowingEntries ? palette.success : palette.warning;
     final emptyMessage = isShowingEntries
-        ? 'Nenhuma nota de entrada cadastrada'
-        : 'Nenhuma nota de saída cadastrada';
+        ? l10n.reportsNoEntryInvoices
+        : l10n.reportsNoExitInvoices;
 
     return Material(
       type: MaterialType.transparency,
@@ -480,7 +503,7 @@ class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
               children: [
                 Expanded(
                   child: _SectionHeader(
-                    title: 'Notas de Entrada (${widget.entryInvoices.length})',
+                    title: entryTitle,
                     icon: Icons.arrow_downward,
                     color: palette.success,
                     isSelected: isShowingEntries,
@@ -494,7 +517,7 @@ class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
                 const SizedBox(width: 8),
                 Expanded(
                   child: _SectionHeader(
-                    title: 'Notas de Saída (${widget.exitInvoices.length})',
+                    title: exitTitle,
                     icon: Icons.arrow_upward,
                     color: palette.warning,
                     isSelected: !isShowingEntries,
@@ -526,9 +549,9 @@ class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
                       children: [
                         EmptyWidget(
                           message: emptyMessage,
-                          subMessage: 'Lista vazia.',
+                          subMessage: l10n.reportsListEmpty,
                           icon: Icons.receipt_long_outlined,
-                          semanticLabel: 'Lista vazia. $emptyMessage',
+                          semanticLabel: l10n.reportsListEmptySemantic(emptyMessage),
                         ),
                       ],
                     )
@@ -566,6 +589,7 @@ class _ProductDetailsBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
 
     return ListView(
       shrinkWrap: true,
@@ -573,16 +597,20 @@ class _ProductDetailsBottomSheet extends StatelessWidget {
       children: [
         Text(product.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
         const SizedBox(height: 4),
-        Text('Código: ${product.code}'),
-        Text('Categoria: $categoryName'),
-        Text('Preço: R\$ ${product.price.toStringAsFixed(2)}'),
-        Text('Estoque atual: ${product.stockQuantity} unidade(s)'),
+        Text(l10n.reportsProductCode(product.code)),
+        Text(l10n.reportsProductCategory(categoryName)),
+        Text(l10n.reportsProductPrice('R\$ ${product.price.toStringAsFixed(2)}')),
+        Text(l10n.reportsCurrentStock(product.stockQuantity)),
         const SizedBox(height: 12),
         _ProductMovementSummaryCard(summary: summary),
         const SizedBox(height: 16),
-        _MovementSection(title: 'Entradas do produto', color: palette.success, movements: entries),
+        _MovementSection(
+          title: l10n.reportsProductEntries,
+          color: palette.success,
+          movements: entries,
+        ),
         const SizedBox(height: 12),
-        _MovementSection(title: 'Saídas do produto', color: palette.warning, movements: exits),
+        _MovementSection(title: l10n.reportsProductExits, color: palette.warning, movements: exits),
       ],
     );
   }
@@ -623,30 +651,31 @@ class _ProductMovementSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     final saldoColor = summary.balanceQuantity >= 0 ? palette.success : palette.danger;
     return LumenCard(
       padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Resumo de Movimentação', style: TextStyle(fontWeight: FontWeight.w700)),
+          Text(l10n.reportsMovementSummary, style: const TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           _SummaryLine(
-            label: 'Entradas',
-            quantityText: '${summary.totalEntryQuantity} un.',
+            label: l10n.reportsEntries,
+            quantityText: l10n.reportsUnitsShort(summary.totalEntryQuantity),
             valueText: 'R\$ ${summary.totalEntryValue.toStringAsFixed(2)}',
             color: palette.success,
           ),
           _SummaryLine(
-            label: 'Saídas',
-            quantityText: '${summary.totalExitQuantity} un.',
+            label: l10n.reportsExits,
+            quantityText: l10n.reportsUnitsShort(summary.totalExitQuantity),
             valueText: 'R\$ ${summary.totalExitValue.toStringAsFixed(2)}',
             color: palette.warning,
           ),
           const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: LumenDivider()),
           _SummaryLine(
-            label: 'Saldo',
-            quantityText: '${summary.balanceQuantity} un.',
+            label: l10n.reportsBalance,
+            quantityText: l10n.reportsUnitsShort(summary.balanceQuantity),
             valueText: 'R\$ ${summary.balanceValue.toStringAsFixed(2)}',
             color: saldoColor,
             isBold: true,
@@ -673,6 +702,7 @@ class _ProdutoTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     final Color stockColor;
     final IconData stockIcon;
 
@@ -687,15 +717,20 @@ class _ProdutoTile extends StatelessWidget {
       stockIcon = Icons.check_circle_outline;
     }
 
-    final semanticLabel =
-        'Produto: ${product.name}, Código: ${product.code}, Categoria: $categoryName, Estoque: ${product.stockQuantity} ${product.stockQuantity == 1 ? 'unidade' : 'unidades'}, Preço: R\$ ${product.price.toStringAsFixed(2)}';
+    final semanticLabel = l10n.reportsProductSemantic(
+      product.name,
+      product.code,
+      categoryName,
+      product.stockQuantity,
+      'R\$ ${product.price.toStringAsFixed(2)}',
+    );
 
     return Semantics(
       button: true,
       label: semanticLabel,
       excludeSemantics: true,
       onTap: onTap,
-      onTapHint: 'Ver detalhes do produto',
+      onTapHint: l10n.reportsViewProductDetails,
       child: LumenCard(
         accent: stockColor,
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -708,7 +743,7 @@ class _ProdutoTile extends StatelessWidget {
               child: Icon(stockIcon, color: stockColor, size: 20),
             ),
             title: product.name,
-            subtitle: 'Código: ${product.code}\nCategoria: $categoryName',
+            subtitle: l10n.reportsProductSubtitle(product.code, categoryName),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -717,7 +752,7 @@ class _ProdutoTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      '${product.stockQuantity} un.',
+                      l10n.reportsUnitsShort(product.stockQuantity),
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         fontSize: 16,
@@ -768,8 +803,11 @@ class _ResumoCard extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     container: true,
     excludeSemantics: true,
-    label:
-        '$titulo: R\$ ${valor.toStringAsFixed(2)}. $quantidade ${quantidade == 1 ? 'nota' : 'notas'}',
+    label: context.l10n.reportsSummaryCardSemantic(
+      titulo,
+      'R\$ ${valor.toStringAsFixed(2)}',
+      quantidade,
+    ),
     child: LumenCard(
       accent: color,
       padding: const EdgeInsets.all(16),
@@ -792,7 +830,7 @@ class _ResumoCard extends StatelessWidget {
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           Text(
-            '$quantidade ${quantidade == 1 ? 'nota' : 'notas'}',
+            context.l10n.reportsInvoiceCount(quantidade),
             style: TextStyle(fontSize: 12, color: LumenThemeExt.of(context).palette.textMuted),
           ),
         ],
@@ -828,7 +866,7 @@ class _ResumoEstoqueCard extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
     container: true,
     excludeSemantics: true,
-    label: '$label: $valor',
+    label: context.l10n.labelWithValue(label, '$valor'),
     child: LumenCard(
       accent: color,
       padding: const EdgeInsets.all(12),
@@ -874,11 +912,12 @@ class _ResumoEstoqueRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
           child: _ResumoEstoqueCard(
-            label: 'Total',
+            label: l10n.fieldTotal,
             valor: total,
             icon: Icons.inventory_2,
             color: palette.primary,
@@ -887,7 +926,7 @@ class _ResumoEstoqueRow extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: _ResumoEstoqueCard(
-            label: 'Estoque baixo',
+            label: l10n.reportsLowStock,
             valor: estoqueBaixo,
             icon: Icons.warning_amber,
             color: palette.warning,
@@ -896,7 +935,7 @@ class _ResumoEstoqueRow extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: _ResumoEstoqueCard(
-            label: 'Sem estoque',
+            label: l10n.reportsOutOfStock,
             valor: semEstoque,
             icon: Icons.remove_shopping_cart,
             color: palette.danger,
@@ -931,11 +970,12 @@ class _ResumoNotasRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
           child: _ResumoCard(
-            titulo: 'Entradas',
+            titulo: l10n.reportsEntries,
             valor: totalEntrada,
             quantidade: countEntrada,
             icon: Icons.arrow_downward,
@@ -945,7 +985,7 @@ class _ResumoNotasRow extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: _ResumoCard(
-            titulo: 'Saídas',
+            titulo: l10n.reportsExits,
             valor: totalSaida,
             quantidade: countSaida,
             icon: Icons.arrow_upward,
@@ -1005,10 +1045,10 @@ class _SectionHeader extends StatelessWidget {
 
     return Semantics(
       button: true,
-      label: 'Filtro: $title',
+      label: context.l10n.reportsFilterSemantic(title),
       selected: isSelected,
       onTap: onTap,
-      onTapHint: 'Aplicar filtro',
+      onTapHint: context.l10n.reportsApplyFilter,
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
@@ -1059,7 +1099,7 @@ class _SummaryLine extends StatelessWidget {
     return Semantics(
       container: true,
       excludeSemantics: true,
-      label: '$label. $quantityText. $valueText',
+      label: context.l10n.reportsSummaryLineSemantic(label, quantityText, valueText),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Row(

@@ -1273,4 +1273,418 @@ class AppLocalizationsPt extends AppLocalizations {
   String salesItemSemantic(int quantity, String product, String total) {
     return '$quantity vezes $product, $total';
   }
+
+  @override
+  String get fieldTotal => 'Total';
+
+  @override
+  String get noRecordsFound => 'Nenhum registro encontrado.';
+
+  @override
+  String get notInformed => 'Não informado';
+
+  @override
+  String labelWithValue(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navRegister => 'Cadastro';
+
+  @override
+  String get navSales => 'Vendas';
+
+  @override
+  String get navReports => 'Relatórios';
+
+  @override
+  String get navSettings => 'Configurações';
+
+  @override
+  String get routeSalesPurchaseCharts => 'Gráficos de Vendas e Compras';
+
+  @override
+  String get routePersonList => 'Lista de Pessoas';
+
+  @override
+  String get routeProductList => 'Lista de Produtos';
+
+  @override
+  String get routeSalesInvoice => 'Nota de Venda';
+
+  @override
+  String get routePersonRegistration => 'Cadastro de Pessoa';
+
+  @override
+  String get routeCustomerEdit => 'Editar Pessoa Física';
+
+  @override
+  String get routeCompanyEdit => 'Editar Pessoa Jurídica';
+
+  @override
+  String get routeProductRegistration => 'Cadastro de Produto';
+
+  @override
+  String get routeProductDetail => 'Detalhes do Produto';
+
+  @override
+  String get routeCategoryManagement => 'Gerenciar Categorias';
+
+  @override
+  String get routeSystemLogs => 'Logs do Sistema';
+
+  @override
+  String get routeLogsAnalytics => 'Análise de Logs';
+
+  @override
+  String get routeSystemConfig => 'Configurações do Sistema';
+
+  @override
+  String get routeUsers => 'Usuários';
+
+  @override
+  String get routeIssuerConfig => 'Empresa Emitente';
+
+  @override
+  String get hostTabPeople => 'Pessoas';
+
+  @override
+  String get hostTabProducts => 'Produtos';
+
+  @override
+  String get hostRegisterPerson => 'Cadastrar Pessoa';
+
+  @override
+  String get hostRegisterProduct => 'Cadastrar Produto';
+
+  @override
+  String get homeWelcome => 'Bem-vindo!';
+
+  @override
+  String get homeLicenseTitle => 'Licença do Sistema';
+
+  @override
+  String get homeActivationKey => 'Chave de Ativação';
+
+  @override
+  String get homeActivationKeyHint => 'Ex: ABCD-1234-WXYZ-5678';
+
+  @override
+  String get homeActivate => 'Ativar';
+
+  @override
+  String homeValidUntil(String date) {
+    return 'Válido até: $date';
+  }
+
+  @override
+  String get homeKeyRequired => 'Por favor, insira uma chave válida.';
+
+  @override
+  String get homeKeyActivated => 'Chave ativada com sucesso!';
+
+  @override
+  String get reportsExportTitle => 'Exportar Relatório';
+
+  @override
+  String get reportsTabInvoices => 'Notas Fiscais';
+
+  @override
+  String reportsProductsCount(int count) {
+    return 'Produtos ($count)';
+  }
+
+  @override
+  String get reportsNoProducts => 'Nenhum produto cadastrado';
+
+  @override
+  String get reportsProductListEmpty => 'Lista de produtos vazia.';
+
+  @override
+  String get reportsProductListEmptySemantic =>
+      'Lista de produtos vazia. Nenhum produto cadastrado.';
+
+  @override
+  String get reportsNoCategory => 'Sem categoria';
+
+  @override
+  String reportsCategoryNumber(int id) {
+    return 'Categoria #$id';
+  }
+
+  @override
+  String reportsInvoiceSemantic(String number, String destination, String date, String total) {
+    return 'Nota Fiscal $number, Destino: $destination, Data: $date, Valor total: $total';
+  }
+
+  @override
+  String get reportsViewInvoiceDetails => 'Ver detalhes da nota fiscal';
+
+  @override
+  String reportsInvoiceShort(String number) {
+    return 'NF $number';
+  }
+
+  @override
+  String reportsSectionCount(String title, int count) {
+    return '$title ($count)';
+  }
+
+  @override
+  String get reportsNoMovements => 'Nenhuma movimentação registrada.';
+
+  @override
+  String get reportsNoMovementsSemantic =>
+      'Nenhuma movimentação registrada. Nenhum registro encontrado.';
+
+  @override
+  String reportsMovementSemantic(
+    String number,
+    String customer,
+    String date,
+    int quantity,
+    String unitPrice,
+    String total,
+  ) {
+    return 'Nota Fiscal $number, Cliente $customer, Data $date, Quantidade $quantity, Preço unitário $unitPrice, Valor total $total';
+  }
+
+  @override
+  String reportsMovementTitle(String number, String person) {
+    return 'NF $number • $person';
+  }
+
+  @override
+  String reportsMovementSubtitle(String date, int quantity, String unitPrice) {
+    return '$date • Qtd: $quantity • Unit: $unitPrice';
+  }
+
+  @override
+  String reportsEntryInvoices(int count) {
+    return 'Notas de Entrada ($count)';
+  }
+
+  @override
+  String reportsExitInvoices(int count) {
+    return 'Notas de Saída ($count)';
+  }
+
+  @override
+  String get reportsNoEntryInvoices => 'Nenhuma nota de entrada cadastrada';
+
+  @override
+  String get reportsNoExitInvoices => 'Nenhuma nota de saída cadastrada';
+
+  @override
+  String get reportsListEmpty => 'Lista vazia.';
+
+  @override
+  String reportsListEmptySemantic(String message) {
+    return 'Lista vazia. $message';
+  }
+
+  @override
+  String reportsProductCode(String code) {
+    return 'Código: $code';
+  }
+
+  @override
+  String reportsProductCategory(String category) {
+    return 'Categoria: $category';
+  }
+
+  @override
+  String reportsProductPrice(String price) {
+    return 'Preço: $price';
+  }
+
+  @override
+  String reportsCurrentStock(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unidades',
+      one: '1 unidade',
+    );
+    return 'Estoque atual: $_temp0';
+  }
+
+  @override
+  String get reportsProductEntries => 'Entradas do produto';
+
+  @override
+  String get reportsProductExits => 'Saídas do produto';
+
+  @override
+  String get reportsMovementSummary => 'Resumo de Movimentação';
+
+  @override
+  String get reportsEntries => 'Entradas';
+
+  @override
+  String get reportsExits => 'Saídas';
+
+  @override
+  String get reportsBalance => 'Saldo';
+
+  @override
+  String reportsUnitsShort(int count) {
+    return '$count un.';
+  }
+
+  @override
+  String reportsProductSemantic(
+    String name,
+    String code,
+    String category,
+    int stock,
+    String price,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      stock,
+      locale: localeName,
+      other: '$stock unidades',
+      one: '1 unidade',
+    );
+    return 'Produto: $name, Código: $code, Categoria: $category, Estoque: $_temp0, Preço: $price';
+  }
+
+  @override
+  String get reportsViewProductDetails => 'Ver detalhes do produto';
+
+  @override
+  String reportsProductSubtitle(String code, String category) {
+    return 'Código: $code\nCategoria: $category';
+  }
+
+  @override
+  String reportsSummaryCardSemantic(String title, String value, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notas',
+      one: '1 nota',
+    );
+    return '$title: $value. $_temp0';
+  }
+
+  @override
+  String reportsInvoiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notas',
+      one: '1 nota',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reportsLowStock => 'Estoque baixo';
+
+  @override
+  String get reportsOutOfStock => 'Sem estoque';
+
+  @override
+  String reportsFilterSemantic(String title) {
+    return 'Filtro: $title';
+  }
+
+  @override
+  String get reportsApplyFilter => 'Aplicar filtro';
+
+  @override
+  String reportsSummaryLineSemantic(String label, String quantity, String value) {
+    return '$label. $quantity. $value';
+  }
+
+  @override
+  String get analyticsSale => 'Venda';
+
+  @override
+  String get analyticsPurchase => 'Compra';
+
+  @override
+  String get analyticsSales => 'Vendas';
+
+  @override
+  String get analyticsPurchases => 'Compras';
+
+  @override
+  String get analyticsProducts => 'Produtos';
+
+  @override
+  String analyticsPointSemantic(String date, String sales, String purchases, int count) {
+    return 'Data: $date. Vendas: $sales. Compras: $purchases. Produtos movimentados: $count';
+  }
+
+  @override
+  String analyticsProductsMoved(int count) {
+    return 'Produtos movimentados: $count';
+  }
+
+  @override
+  String get analyticsChartNoValues => 'Sem valores para exibir no gráfico.';
+
+  @override
+  String get analyticsDonutTitle => 'Distribuição: Vendas x Compras';
+
+  @override
+  String analyticsDonutSemanticEmpty(String message) {
+    return 'Gráfico de distribuição: $message';
+  }
+
+  @override
+  String analyticsDonutSemantic(
+    String total,
+    String sales,
+    String salesPercent,
+    String purchases,
+    String purchasesPercent,
+  ) {
+    return 'Gráfico de distribuição de vendas e compras. Total: $total. Vendas: $sales ($salesPercent%). Compras: $purchases ($purchasesPercent%).';
+  }
+
+  @override
+  String get analyticsDonutZoom => 'Ampliar gráfico de distribuição';
+
+  @override
+  String analyticsValueWithPercent(String value, String percent) {
+    return '$value • $percent%';
+  }
+
+  @override
+  String get analyticsSortRecent => 'Recentes';
+
+  @override
+  String get analyticsSortOldest => 'Antigos';
+
+  @override
+  String get analyticsGroupByDate => 'Por Data';
+
+  @override
+  String get analyticsGroupByProduct => 'Por Produto';
+
+  @override
+  String get analyticsItemsByDate => 'Itens movimentados por data';
+
+  @override
+  String get analyticsNoData => 'Sem dados para exibir.';
+
+  @override
+  String analyticsBarSemantic(String date, int count) {
+    return 'Data: $date. Produtos movimentados: $count';
+  }
+
+  @override
+  String get analyticsEmptyByDate => 'Nenhum dado encontrado por data.';
+
+  @override
+  String get analyticsEmptyByProduct => 'Nenhum dado encontrado por produto.';
+
+  @override
+  String get analyticsReload => 'Recarregar';
 }

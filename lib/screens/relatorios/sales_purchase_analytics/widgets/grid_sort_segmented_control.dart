@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 enum GridSortOrder { recentes, antigos }
 
@@ -11,9 +12,9 @@ class GridSortSegmentedControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LumenSegmentedControl(
-    items: const [
-      LumenTabItem(label: 'Recentes', icon: Icons.schedule),
-      LumenTabItem(label: 'Antigos', icon: Icons.history),
+    items: [
+      LumenTabItem(label: context.l10n.analyticsSortRecent, icon: Icons.schedule),
+      LumenTabItem(label: context.l10n.analyticsSortOldest, icon: Icons.history),
     ],
     selectedIndex: GridSortOrder.values.indexOf(current),
     onChanged: (index) => onChanged(GridSortOrder.values[index]),

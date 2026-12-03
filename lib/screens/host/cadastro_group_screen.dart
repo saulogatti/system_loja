@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/person_list_screen.dart';
 import 'package:system_loja/screens/products/product_list_screen.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
@@ -36,9 +37,9 @@ class _CadastroGroupScreenState extends State<CadastroGroupScreen> {
             LumenTabs(
               selectedIndex: tabsRouter.activeIndex,
               onChanged: tabsRouter.setActiveIndex,
-              items: const [
-                LumenTabItem(label: 'Pessoas', icon: Icons.people),
-                LumenTabItem(label: 'Produtos', icon: Icons.inventory),
+              items: [
+                LumenTabItem(label: context.l10n.hostTabPeople, icon: Icons.people),
+                LumenTabItem(label: context.l10n.hostTabProducts, icon: Icons.inventory),
               ],
             ),
             Expanded(child: child),
@@ -47,7 +48,7 @@ class _CadastroGroupScreenState extends State<CadastroGroupScreen> {
         floatingActionButton: LumenFab.extended(
           onPressed: () => _handleFabAction(isPersonTab: isPersonTab),
           icon: isPersonTab ? Icons.person_add : Icons.add_box,
-          label: isPersonTab ? 'Cadastrar Pessoa' : 'Cadastrar Produto',
+          label: isPersonTab ? context.l10n.hostRegisterPerson : context.l10n.hostRegisterProduct,
         ),
       );
     },
