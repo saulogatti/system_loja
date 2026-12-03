@@ -3,6 +3,12 @@
 Texto que o usuário vê numa tela vem de `context.l10n` (`import 'package:system_loja/screens/l10n/l10n.dart'`),
 não de literal no widget. Idiomas: português (base) e inglês.
 
+O usuário escolhe o idioma em Configurações → Aparência (`AppSettings.idioma`). O
+`ConfigurationRepository` repassa a escolha ao `SettingsService.currentLocaleNotifier`, que alimenta
+o `locale` do `MaterialApp` em `lib/main.dart`. "Idioma do sistema" (`AppLanguage.system`) passa
+`null` e segue o sistema operacional; idioma fora da lista cai no primeiro de `supportedLocales` (pt).
+Idioma novo entra no ARB, em `AppL10n.supportedLocales` e no enum `AppLanguage`.
+
 ## Arquivos
 
 - `app_pt.arb`: base. Toda chave nasce aqui, com `@chave.description`.

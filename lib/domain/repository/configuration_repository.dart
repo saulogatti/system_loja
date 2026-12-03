@@ -16,7 +16,7 @@ import 'package:system_loja/data/entry/configuration_cache_entry.dart';
 /// {@subCategory Sistema}
 ///
 /// Persiste e recupera [AppSettings] via [CacheManager] e aplica o tema
-/// (cor primária e modo escuro) em tempo real via [ISettingsService].
+/// (cor primária e modo escuro) e o idioma em tempo real via [ISettingsService].
 /// Todos os erros são capturados internamente e devolvidos como
 /// [ResultStatus.error] com [RepositoryError].
 ///
@@ -165,10 +165,9 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
     try {
       _configuration = novaConfiguracao;
       await _salvarDados();
-      _settingsService.updateSettings(
-        novaConfiguracao.corPrimaria,
-        temaEscuro: novaConfiguracao.temaEscuro,
-      );
+      _settingsService
+        ..updateSettings(novaConfiguracao.corPrimaria, temaEscuro: novaConfiguracao.temaEscuro)
+        ..updateLanguage(novaConfiguracao.idioma);
       logInfo('Configuração atualizada com sucesso');
       return ResultStatus.success(_configuration);
     } catch (e, stackTrace) {
@@ -191,10 +190,9 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
     } else {
       _configuration = AppSettings.createDefaultSettings();
     }
-    _settingsService.updateSettings(
-      _configuration.corPrimaria,
-      temaEscuro: _configuration.temaEscuro,
-    );
+    _settingsService
+      ..updateSettings(_configuration.corPrimaria, temaEscuro: _configuration.temaEscuro)
+      ..updateLanguage(_configuration.idioma);
   }
 
   Future<void> _salvarDados() async {

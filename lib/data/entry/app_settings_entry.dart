@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:system_loja/core/settings/app_language.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
 import 'package:system_loja/core/settings/enum_color_app_theme_settings.dart';
 
@@ -13,7 +14,6 @@ part 'app_settings_entry.g.dart';
 /// sendo a persistência principal da loja.
 @JsonSerializable()
 class AppSettingsEntry {
-
   const AppSettingsEntry({
     this.notificacoesAtivadas = true,
     this.notificarVendas = true,
@@ -24,6 +24,7 @@ class AppSettingsEntry {
     this.backupAutomatico = false,
     this.frequenciaBackup = 'semanal',
     this.localBackup = '',
+    this.idioma = AppLanguage.system,
   });
 
   factory AppSettingsEntry.fromAppSettings(AppSettings configuracao) => AppSettingsEntry(
@@ -36,6 +37,7 @@ class AppSettingsEntry {
     backupAutomatico: configuracao.backupAutomatico,
     frequenciaBackup: configuracao.frequenciaBackup,
     localBackup: configuracao.localBackup,
+    idioma: configuracao.idioma,
   );
 
   factory AppSettingsEntry.fromJson(Map<String, dynamic> json) => _$AppSettingsEntryFromJson(json);
@@ -49,6 +51,10 @@ class AppSettingsEntry {
   final String frequenciaBackup;
   final String localBackup;
 
+  /// Idioma do app; valor ausente ou desconhecido no JSON vira [AppLanguage.system].
+  @JsonKey(unknownEnumValue: AppLanguage.system)
+  final AppLanguage idioma;
+
   /// Converte o DTO para o modelo de domínio [AppSettings].
   AppSettings toAppSettings() => AppSettings(
     notificacoesAtivadas: notificacoesAtivadas,
@@ -60,6 +66,7 @@ class AppSettingsEntry {
     backupAutomatico: backupAutomatico,
     frequenciaBackup: frequenciaBackup,
     localBackup: localBackup,
+    idioma: idioma,
   );
 
   Map<String, dynamic> toJson() => _$AppSettingsEntryToJson(this);

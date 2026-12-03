@@ -25,6 +25,13 @@ AppSettingsEntry _$AppSettingsEntryFromJson(Map<String, dynamic> json) =>
       backupAutomatico: json['backupAutomatico'] as bool? ?? false,
       frequenciaBackup: json['frequenciaBackup'] as String? ?? 'semanal',
       localBackup: json['localBackup'] as String? ?? '',
+      idioma:
+          $enumDecodeNullable(
+            _$AppLanguageEnumMap,
+            json['idioma'],
+            unknownValue: AppLanguage.system,
+          ) ??
+          AppLanguage.system,
     );
 
 Map<String, dynamic> _$AppSettingsEntryToJson(AppSettingsEntry instance) =>
@@ -38,6 +45,7 @@ Map<String, dynamic> _$AppSettingsEntryToJson(AppSettingsEntry instance) =>
       'backupAutomatico': instance.backupAutomatico,
       'frequenciaBackup': instance.frequenciaBackup,
       'localBackup': instance.localBackup,
+      'idioma': _$AppLanguageEnumMap[instance.idioma]!,
     };
 
 const _$EnumColorAppThemeSettingsEnumMap = {
@@ -49,4 +57,10 @@ const _$EnumColorAppThemeSettingsEnumMap = {
   EnumColorAppThemeSettings.rosa: 'rosa',
   EnumColorAppThemeSettings.ciano: 'ciano',
   EnumColorAppThemeSettings.indigo: 'indigo',
+};
+
+const _$AppLanguageEnumMap = {
+  AppLanguage.system: 'system',
+  AppLanguage.portuguese: 'portuguese',
+  AppLanguage.english: 'english',
 };

@@ -33,6 +33,7 @@ class SystemLojaApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final settings = appInjection.get<SettingsService>();
     //sem add event aqui, apeans o bloc provider
     return MultiBlocProvider(
       providers: [
@@ -59,16 +60,19 @@ class SystemLojaApp extends StatelessWidget {
           create: (context) => HomeBloc(appInjection.get<ISystemRepository>()),
         ),
       ],
-      child: ValueListenableBuilder(
-        valueListenable: appInjection.get<SettingsService>().currentThemeNotifier,
-        builder: (context, value, child) => MaterialApp.router(
+      child: ListenableBuilder(
+        listenable: Listenable.merge([
+          settings.currentThemeNotifier,
+          settings.currentLocaleNotifier,
+        ]),
+        builder: (context, child) => MaterialApp.router(
           onGenerateTitle: (context) => context.l10n.appTitle,
           localizationsDelegates: AppL10n.delegates,
           supportedLocales: AppL10n.supportedLocales,
-          theme: value,
-          themeMode: appInjection.get<SettingsService>().temaEscuro
-              ? ThemeMode.dark
-              : ThemeMode.light,
+          // `null` segue o idioma do sistema; fora da lista, vale o primeiro (pt).
+          locale: settings.currentLocaleNotifier.value,
+          theme: settings.currentTheme,
+          themeMode: settings.temaEscuro ? ThemeMode.dark : ThemeMode.light,
           routerConfig: appInjection.get<RouteApp>().config(),
         ),
       ),

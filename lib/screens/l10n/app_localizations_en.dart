@@ -487,6 +487,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPrimaryColorHint => 'Main color of the app';
 
   @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System language';
+
+  @override
+  String get settingsLanguagePortuguese => 'Português';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
   String get settingsDataCleanupTitle => 'Data Cleanup';
 
   @override
