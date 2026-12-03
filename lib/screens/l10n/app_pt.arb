@@ -564,16 +564,6 @@
       }
     }
   },
-  "logsSystemError": "Erro: {message}",
-  "@logsSystemError": {
-    "description": "Texto de erro da tela de logs.",
-    "placeholders": {
-      "message": {
-        "type": "String",
-        "example": "Falha de leitura"
-      }
-    }
-  },
   "settingsRestoreData": "Restaurar Dados",
   "@settingsRestoreData": {
     "description": "Botão do rodapé que abre as opções de restauração."

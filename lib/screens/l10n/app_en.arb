@@ -112,7 +112,6 @@
   "logsSystemErrorSemantics": "Error code {code}. Message: {message}",
   "logsSystemViewDetailsHint": "View error details",
   "logsSystemErrorCode": "Error Code: {code}",
-  "logsSystemError": "Error: {message}",
   "settingsRestoreData": "Restore Data",
   "settingsSystemSettings": "System Settings",
   "settingsUsers": "Users",

@@ -148,7 +148,7 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
                 },
               );
             },
-            error: (failure) => Text(l10n.logsSystemError(failure.message(l10n))),
+            error: (failure) => Text(failure.message(l10n)),
           ),
         ),
       );

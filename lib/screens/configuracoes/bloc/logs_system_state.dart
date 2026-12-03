@@ -11,5 +11,5 @@ sealed class LogsSystemState with _$LogsSystemState {
   const factory LogsSystemState.deleted() = LogsSystemDeleted;
 }
 
-/// Operação de logs que falhou; a tela traduz em texto (ver `logs_system_messages.dart`).
+/// Operação de logs que falhou; a tela traduz em texto (ver `configuracoes_messages.dart`).
 enum LogsSystemFailure { clear, load }

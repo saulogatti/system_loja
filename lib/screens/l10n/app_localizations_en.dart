@@ -369,11 +369,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String logsSystemError(String message) {
-    return 'Error: $message';
-  }
-
-  @override
   String get settingsRestoreData => 'Restore Data';
 
   @override

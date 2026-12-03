@@ -369,11 +369,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String logsSystemError(String message) {
-    return 'Erro: $message';
-  }
-
-  @override
   String get settingsRestoreData => 'Restaurar Dados';
 
   @override

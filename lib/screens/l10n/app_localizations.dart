@@ -742,12 +742,6 @@ abstract class AppLocalizations {
   /// **'Código do Erro: {code}'**
   String logsSystemErrorCode(String code);
 
-  /// Texto de erro da tela de logs.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro: {message}'**
-  String logsSystemError(String message);
-
   /// Botão do rodapé que abre as opções de restauração.
   ///
   /// In pt, this message translates to:

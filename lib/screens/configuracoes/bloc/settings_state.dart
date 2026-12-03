@@ -13,10 +13,10 @@ sealed class SettingsState with _$SettingsState {
   const factory SettingsState.loading() = SettingsLoadingState;
 }
 
-/// O que deu certo; a tela traduz em texto (ver `settings_messages.dart`).
+/// O que deu certo; a tela traduz em texto (ver `configuracoes_messages.dart`).
 enum SettingsSuccessStatus { loaded, updated, backupDone, restoredToDefault, backupRestored }
 
-/// O que deu errado; a tela traduz em texto (ver `settings_messages.dart`).
+/// O que deu errado; a tela traduz em texto (ver `configuracoes_messages.dart`).
 enum SettingsFailure {
   /// Nenhum diretório escolhido para o backup.
   noBackupDirectory,

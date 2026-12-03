@@ -18,7 +18,7 @@ sealed class UsuarioState with _$UsuarioState {
   const factory UsuarioState.usuarioRemovido(int id) = UsuarioStateUsuarioRemovido;
 }
 
-/// Operação de usuário que falhou; a tela traduz em texto (ver `user_messages.dart`).
+/// Operação de usuário que falhou; a tela traduz em texto (ver `configuracoes_messages.dart`).
 ///
 /// `detail` é o texto do repositório; nulo quando o repositório só respondeu `false`.
 enum UserFailure { load, add, remove, update }

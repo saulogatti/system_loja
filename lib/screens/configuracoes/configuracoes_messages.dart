@@ -3,10 +3,10 @@ import 'package:system_loja/screens/configuracoes/bloc/settings_state.dart';
 import 'package:system_loja/screens/configuracoes/bloc/usuario_state.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 
-/// Textos dos estados de configurações, usuários e logs.
-///
-/// Os cubits emitem o que aconteceu; a tela traduz aqui. O `detail` vem do
-/// repositório ou da plataforma e é mostrado como chegou.
+// Textos dos estados de configurações, usuários e logs.
+//
+// Os cubits emitem o que aconteceu; a tela traduz aqui. O `detail` vem do
+// repositório ou da plataforma e é mostrado como chegou.
 
 /// Texto de sucesso de [SettingsSuccessStatus], ou `null` quando não há aviso.
 extension SettingsSuccessStatusMessage on SettingsSuccessStatus {
