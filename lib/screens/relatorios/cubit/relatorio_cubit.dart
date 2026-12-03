@@ -50,7 +50,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         categoryNamesById = _toCategoryMap(data);
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(kind: RelatorioErrorKind.categories, detail: error));
+        emit(RelatorioState.error(kind: RelatorioErrorKind.categories, detail: '$error'));
         return;
     }
 
@@ -74,7 +74,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         products = data;
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(kind: RelatorioErrorKind.products, detail: error));
+        emit(RelatorioState.error(kind: RelatorioErrorKind.products, detail: '$error'));
         return;
     }
 

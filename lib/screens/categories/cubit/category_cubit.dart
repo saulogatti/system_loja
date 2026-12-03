@@ -8,9 +8,7 @@ import 'package:system_loja/screens/categories/cubit/category_state.dart';
 /// Este Cubit coordena operações de criação, leitura, atualização
 /// e exclusão de categorias através do CategoryRepository.
 class CategoryCubit extends Cubit<CategoryState> {
-
-  CategoryCubit({required this._repository})
-    : super(const CategoryState.initial()) {
+  CategoryCubit({required this._repository}) : super(const CategoryState.initial()) {
     loadCategories();
   }
   final ICategoryRepository _repository;
@@ -19,16 +17,10 @@ class CategoryCubit extends Cubit<CategoryState> {
   ///
   /// [name] Nome da categoria (obrigatório).
   /// [description] Descrição opcional da categoria.
-  Future<void> createCategory({
-    required String name,
-    String? description,
-  }) async {
+  Future<void> createCategory({required String name, String? description}) async {
     emit(const CategoryState.loading());
 
-    final result = await _repository.createCategory(
-      name: name,
-      description: description,
-    );
+    final result = await _repository.createCategory(name: name, description: description);
 
     switch (result) {
       case ResultSuccess():
@@ -37,10 +29,10 @@ class CategoryCubit extends Cubit<CategoryState> {
           case ResultSuccess(result: final categories):
             emit(CategoryState.created(categories: categories));
           case ResultError(resultError: final error):
-            emit(CategoryState.error(message: error));
+            emit(CategoryState.error(error: error));
         }
       case ResultError(resultError: final error):
-        emit(CategoryState.error(message: error));
+        emit(CategoryState.error(error: error));
     }
   }
 
@@ -59,10 +51,10 @@ class CategoryCubit extends Cubit<CategoryState> {
           case ResultSuccess(result: final categories):
             emit(CategoryState.deleted(categories: categories));
           case ResultError(resultError: final error):
-            emit(CategoryState.error(message: error));
+            emit(CategoryState.error(error: error));
         }
       case ResultError(resultError: final error):
-        emit(CategoryState.error(message: error));
+        emit(CategoryState.error(error: error));
     }
   }
 
@@ -75,7 +67,7 @@ class CategoryCubit extends Cubit<CategoryState> {
       case ResultSuccess(result: final categories):
         emit(CategoryState.loaded(categories: categories));
       case ResultError(resultError: final error):
-        emit(CategoryState.error(message: error));
+        emit(CategoryState.error(error: error));
     }
   }
 
@@ -84,18 +76,10 @@ class CategoryCubit extends Cubit<CategoryState> {
   /// [id] Identificador da categoria.
   /// [name] Novo nome da categoria.
   /// [description] Nova descrição da categoria.
-  Future<void> updateCategory({
-    required int id,
-    required String name,
-    String? description,
-  }) async {
+  Future<void> updateCategory({required int id, required String name, String? description}) async {
     emit(const CategoryState.loading());
 
-    final result = await _repository.updateCategory(
-      id: id,
-      name: name,
-      description: description,
-    );
+    final result = await _repository.updateCategory(id: id, name: name, description: description);
 
     switch (result) {
       case ResultSuccess():
@@ -104,10 +88,10 @@ class CategoryCubit extends Cubit<CategoryState> {
           case ResultSuccess(result: final categories):
             emit(CategoryState.updated(categories: categories));
           case ResultError(resultError: final error):
-            emit(CategoryState.error(message: error));
+            emit(CategoryState.error(error: error));
         }
       case ResultError(resultError: final error):
-        emit(CategoryState.error(message: error));
+        emit(CategoryState.error(error: error));
     }
   }
 }

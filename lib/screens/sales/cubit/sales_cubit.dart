@@ -118,7 +118,7 @@ class SalesCubit extends Cubit<SalesState> {
         );
       case ResultError(:final resultError):
         emit(
-          SalesState.loadProductsFailure(kind: SalesErrorKind.loadProducts, detail: resultError),
+          SalesState.loadProductsFailure(kind: SalesErrorKind.loadProducts, detail: '$resultError'),
         );
     }
   }

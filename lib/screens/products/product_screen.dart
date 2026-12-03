@@ -47,7 +47,7 @@ class _ProductInfoScreenState extends State<ProductInfoScreen> {
         context.router.maybePop(true);
       }
       if (state is ProductStateError) {
-        _showError(state.kind.message(context.l10n, state.detail));
+        _showError(state.kind.message(context.l10n, error: state.error, detail: state.detail));
       }
     },
     child: Scaffold(

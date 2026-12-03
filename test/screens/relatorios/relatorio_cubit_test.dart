@@ -8,6 +8,7 @@ import 'package:system_loja/core/models/product.dart';
 import 'package:system_loja/core/models/product_category.dart';
 import 'package:system_loja/core/services/product_movement_report_service.dart';
 import 'package:system_loja/core/services/relatorio_overview_service.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_cubit.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_state.dart';
@@ -16,9 +17,11 @@ import 'package:system_loja/screens/relatorios/relatorio_messages.dart';
 import '../../support/localized_app.dart';
 
 class _Categories extends Fake implements ICategoryRepository {
-  ResultStatus<List<ProductCategory>, String> result = ResultStatus.success(<ProductCategory>[]);
+  ResultStatus<List<ProductCategory>, RepositoryError> result = ResultStatus.success(
+    <ProductCategory>[],
+  );
   @override
-  Future<ResultStatus<List<ProductCategory>, String>> getAllCategories() async => result;
+  Future<ResultStatus<List<ProductCategory>, RepositoryError>> getAllCategories() async => result;
 }
 
 class _Sales extends Fake implements ISalesRepository {
@@ -31,9 +34,9 @@ class _Sales extends Fake implements ISalesRepository {
 }
 
 class _Products extends Fake implements IProductRepository {
-  ResultStatus<List<Product>, String> result = ResultStatus.success(<Product>[]);
+  ResultStatus<List<Product>, RepositoryError> result = ResultStatus.success(<Product>[]);
   @override
-  Future<ResultStatus<List<Product>, String>> fetchProducts() async => result;
+  Future<ResultStatus<List<Product>, RepositoryError>> fetchProducts() async => result;
 }
 
 class _Movements extends Fake implements ProductMovementReportService {}
@@ -59,11 +62,14 @@ void main() {
   }
 
   test('categories failure', () async {
-    categories.result = ResultStatus.error('falha');
+    categories.result = ResultStatus.error(const InvalidData(cause: 'falha'));
     final error = await load();
     expect(error.kind, RelatorioErrorKind.categories);
-    expect(error.detail, 'falha');
-    expect(error.kind.message(l10n, error.detail), 'Erro ao carregar categorias: falha');
+    expect(error.detail, 'InvalidData(cause: falha)');
+    expect(
+      error.kind.message(l10n, error.detail),
+      'Erro ao carregar categorias: InvalidData(cause: falha)',
+    );
   });
 
   test('entry invoices failure', () async {
@@ -81,13 +87,16 @@ void main() {
   });
 
   test('products failure, in english too', () async {
-    products.result = ResultStatus.error('falha');
+    products.result = ResultStatus.error(const InvalidData(cause: 'falha'));
     final error = await load();
     expect(error.kind, RelatorioErrorKind.products);
-    expect(error.kind.message(l10n, error.detail), 'Erro ao carregar produtos: falha');
+    expect(
+      error.kind.message(l10n, error.detail),
+      'Erro ao carregar produtos: InvalidData(cause: falha)',
+    );
     expect(
       error.kind.message(testL10n(const Locale('en')), error.detail),
-      'Error loading products: falha',
+      'Error loading products: InvalidData(cause: falha)',
     );
   });
 }

@@ -75,10 +75,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           );
           ProductListScreen.requestReload();
           context.router.maybePop(true);
-        case ProductStateError(:final kind, :final detail):
+        case ProductStateError(:final kind, :final error, :final detail):
           showLumenSnackBar(
             context: context,
-            message: kind.message(context.l10n, detail),
+            message: kind.message(context.l10n, error: error, detail: detail),
             tone: LumenStatusTone.danger,
           );
         default:

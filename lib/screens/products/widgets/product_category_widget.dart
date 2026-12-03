@@ -6,9 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_category_repository.dart';
 import 'package:system_loja/core/models/product_category.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/screens/categories/cubit/category_cubit.dart';
 import 'package:system_loja/screens/categories/cubit/category_state.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 
 /// Widget de seleção e criação de categorias de produto.
 ///
@@ -74,7 +76,7 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
         created: (categories) => _buildDropdown(context, categories),
         updated: (categories) => _buildDropdown(context, categories),
         deleted: (categories) => _buildDropdown(context, categories),
-        error: (message) => _buildErrorWidget(context, message),
+        error: (error) => _buildErrorWidget(context, error),
       ),
     ),
   );
@@ -124,11 +126,11 @@ class _ProductCategoryWidgetState extends State<ProductCategoryWidget> {
     ],
   );
 
-  Widget _buildErrorWidget(BuildContext context, String message) => Column(
+  Widget _buildErrorWidget(BuildContext context, RepositoryError error) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       Text(
-        context.l10n.categoriesLoadErrorWithMessage(message),
+        error.text(context.l10n),
         style: TextStyle(color: LumenThemeExt.of(context).palette.danger),
       ),
       const SizedBox(height: 8),

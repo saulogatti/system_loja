@@ -1,4 +1,5 @@
 import 'package:system_loja/core/models/product.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 /// Contrato de persistência de produtos exposto à UI.
@@ -7,7 +8,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// {@subCategory Cadastros}
 ///
 /// CRUD de [Product] via Drift, com geração e validação de código único.
-/// Erros voltam como [ResultStatus.error].
+/// Erros voltam como [ResultStatus.error] com um [RepositoryError].
 ///
 /// Resolver com `appInjection.get<IProductRepository>()`.
 ///
@@ -25,7 +26,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// );
 /// resultado.when(
 ///   onSuccess: (_) => print('Produto salvo'),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -39,14 +40,14 @@ abstract interface class IProductRepository {
   /// - [id]: ID único do produto a ser removido
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se removido com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> deleteProduct(int id);
+  /// - [ResultStatus] com true se removido com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> deleteProduct(int id);
 
   /// Retorna todos os produtos cadastrados no sistema.
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de produtos ou mensagem de erro
-  Future<ResultStatus<List<Product>, String>> fetchProducts();
+  /// - [ResultStatus] com lista de produtos ou [RepositoryError]
+  Future<ResultStatus<List<Product>, RepositoryError>> fetchProducts();
 
   /// Busca um produto específico pelo código.
   ///
@@ -54,8 +55,8 @@ abstract interface class IProductRepository {
   /// - [codigo]: Código único do produto
   ///
   /// Retorna:
-  /// - [ResultStatus] com o produto encontrado ou mensagem de erro
-  Future<ResultStatus<Product, String>> findByCode(int codigo);
+  /// - [ResultStatus] com o produto encontrado ou [RepositoryError]
+  Future<ResultStatus<Product, RepositoryError>> findByCode(int codigo);
 
   /// Gera um novo código de produto único.
   ///
@@ -75,8 +76,8 @@ abstract interface class IProductRepository {
   /// - [product]: Objeto Product a ser salvo
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se salvo com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> saveProduct(Product product);
+  /// - [ResultStatus] com true se salvo com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> saveProduct(Product product);
 
   /// Atualiza os dados de um produto existente.
   ///
@@ -86,6 +87,6 @@ abstract interface class IProductRepository {
   /// - [product]: Objeto Product com dados atualizados
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se atualizado com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> updateProduct(Product product);
+  /// - [ResultStatus] com true se atualizado com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> updateProduct(Product product);
 }
