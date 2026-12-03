@@ -242,7 +242,8 @@ class _EstoqueTab extends StatelessWidget {
     _ProductDetailsBottomSheet.show(
       context,
       product: product,
-      categoryName: details.categoryName,
+      // O nome vem do resolvedor da tela, que traduz "sem categoria"; o do cubit fica em pt.
+      categoryName: _resolveCategoryName(context, product, currentState.categoryNamesById),
       entries: details.entries,
       exits: details.exits,
       summary: details.summary,
