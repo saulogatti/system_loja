@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Widget de overlay de loading que bloqueia interações com a tela.
 ///
-/// Exibe um [CircularProgressIndicator] centralizado com uma mensagem opcional.
+/// Exibe um [LumenLoadingPanel] centralizado com uma mensagem opcional.
 /// Utiliza [ModalBarrier] para bloquear todas as interações do usuário
 /// durante o carregamento.
 ///
@@ -31,55 +32,25 @@ class LoadingOverlay extends StatelessWidget {
   /// Mensagem opcional a ser exibida abaixo do indicador de progresso.
   final String? message;
 
-  /// Cor de fundo do overlay. Padrão: preto com 50% de opacidade.
+  /// Cor de fundo do overlay. Padrão: fundo da paleta do kit, translúcido.
   final Color? backgroundColor;
 
-  /// Cor do indicador de progresso. Se não especificado, usa a cor primária do tema.
+  /// Cor de destaque do painel. Se não especificado, usa a cor primária da paleta.
   final Color? progressIndicatorColor;
 
   @override
   Widget build(BuildContext context) {
-    final indicatorColor = progressIndicatorColor ?? Theme.of(context).colorScheme.primary;
-    final colorAnimation = AlwaysStoppedAnimation<Color>(indicatorColor);
+    final palette = LumenThemeExt.of(context).palette;
 
     return Stack(
       children: [
         // Modal barrier para bloquear interações
         ModalBarrier(
           dismissible: false,
-          color: backgroundColor ?? Colors.black.withValues(alpha: 0.5),
+          color: backgroundColor ?? palette.backgroundDeep.withValues(alpha: 0.6),
         ),
-        // Indicador de progresso centralizado
         Center(
-          child: Container(
-            padding: const EdgeInsets.all(24),
-            decoration: BoxDecoration(
-              color: Theme.of(context).colorScheme.surface,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.2),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                CircularProgressIndicator(valueColor: colorAnimation),
-                if (message != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: Text(
-                      message!,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-              ],
-            ),
-          ),
+          child: LumenLoadingPanel(message: message, accentColor: progressIndicatorColor),
         ),
       ],
     );

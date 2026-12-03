@@ -1,20 +1,28 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
+/// Item de lista em card: avatar com a inicial do [title], título, subtítulo,
+/// botão de excluir opcional e seta de navegação.
+///
+/// Usa [LumenCard] e [LumenAvatar] do `lumen_kit`. A linha é montada aqui (e
+/// não com `LumenListTile`) para manter [titleMaxLines] e [subTitleMaxLines].
 class CardListItem extends StatelessWidget {
   const CardListItem({
-    required this.colorAvatar,
     required this.title,
     required this.subTitle,
     required this.onTap,
     super.key,
+    this.colorAvatar,
     this.onDelete,
     this.margin = const EdgeInsets.only(bottom: 12),
-    this.contentPadding = const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+    this.contentPadding = const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
     this.titleMaxLines = 2,
     this.subTitleMaxLines = 2,
   });
-  final Color colorAvatar;
+
+  /// Cor de destaque do avatar. Padrão: `palette.primary` do kit.
+  final Color? colorAvatar;
 
   final String title;
 
@@ -29,53 +37,64 @@ class CardListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+    final textTheme = Theme.of(context).textTheme;
     final semanticLabel = subTitle.isNotEmpty ? '$title, $subTitle' : title;
 
-    return Card(
-      elevation: 2,
-      margin: margin,
-      child: Center(
-        child: ListTile(
-          minLeadingWidth: 0,
-          contentPadding: contentPadding,
-          minVerticalPadding: 4,
-          titleAlignment: ListTileTitleAlignment.center,
-
-          leading: ExcludeSemantics(
-            child: CircleAvatar(
-              backgroundColor: colorAvatar,
-              child: Text(switch (title.isNotEmpty) {
-                true => title[0].toUpperCase(),
-                _ => '',
-              }, style: const TextStyle(color: Colors.white)),
+    return Padding(
+      padding: margin,
+      child: LumenCard(
+        padding: contentPadding,
+        onTap: onTap,
+        child: Row(
+          children: [
+            ExcludeSemantics(
+              child: LumenAvatar(
+                initials: title.isNotEmpty ? title[0] : '',
+                accentColor: colorAvatar,
+                radius: 20,
+              ),
             ),
-          ),
-          title: Semantics(
-            label: semanticLabel,
-            child: Text(
-              title,
-              maxLines: titleMaxLines,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-          ),
-          subtitle: ExcludeSemantics(
-            child: Text(subTitle, maxLines: subTitleMaxLines, overflow: TextOverflow.ellipsis),
-          ),
-          isThreeLine: subTitleMaxLines > 1,
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (onDelete != null)
-                IconButton(
-                  icon: Icon(Icons.delete, color: Theme.of(context).colorScheme.error),
-                  onPressed: onDelete,
-                  tooltip: 'Excluir $title',
+            const SizedBox(width: 16),
+            Expanded(
+              child: Semantics(
+                label: semanticLabel,
+                excludeSemantics: true,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      title,
+                      maxLines: titleMaxLines,
+                      overflow: TextOverflow.ellipsis,
+                      style: textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: palette.textPrimary,
+                      ),
+                    ),
+                    if (subTitle.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        subTitle,
+                        maxLines: subTitleMaxLines,
+                        overflow: TextOverflow.ellipsis,
+                        style: textTheme.bodyMedium?.copyWith(color: palette.textSecondary),
+                      ),
+                    ],
+                  ],
                 ),
-              const Icon(Icons.chevron_right),
-            ],
-          ),
-          onTap: onTap,
+              ),
+            ),
+            if (onDelete != null)
+              LumenIconButton.ghost(
+                icon: Icons.delete,
+                onPressed: onDelete,
+                tooltip: 'Excluir $title',
+                accentColor: palette.danger,
+              ),
+            Icon(Icons.chevron_right, color: palette.textMuted),
+          ],
         ),
       ),
     );
