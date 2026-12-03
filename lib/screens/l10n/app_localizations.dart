@@ -742,12 +742,6 @@ abstract class AppLocalizations {
   /// **'Código do Erro: {code}'**
   String logsSystemErrorCode(String code);
 
-  /// Texto de erro da tela de logs.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro: {message}'**
-  String logsSystemError(String message);
-
   /// Botão do rodapé que abre as opções de restauração.
   ///
   /// In pt, this message translates to:
@@ -3004,6 +2998,96 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Não foi possível atualizar a pessoa jurídica.'**
   String get companyUpdateFailed;
+
+  /// Erro quando o usuário não escolhe um diretório para o backup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum diretório selecionado para backup.'**
+  String get settingsBackupNoDirectory;
+
+  /// Erro quando o usuário não escolhe um diretório para restaurar o backup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum diretório selecionado para restaurar o backup.'**
+  String get settingsRestoreNoDirectory;
+
+  /// Erro da plataforma ao abrir o seletor de diretório de backup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao selecionar diretório de backup: {detail}'**
+  String settingsDirectoryPickError(String detail);
+
+  /// Aviso de configurações atualizadas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações atualizadas com sucesso!'**
+  String get settingsUpdatedSuccess;
+
+  /// Aviso de backup concluído.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup realizado com sucesso!'**
+  String get settingsBackupSuccess;
+
+  /// Aviso de configurações restauradas para o padrão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações restauradas para o padrão com sucesso!'**
+  String get settingsRestoredToDefaultSuccess;
+
+  /// Aviso de backup restaurado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup restaurado com sucesso!'**
+  String get settingsBackupRestoredSuccess;
+
+  /// Falha ao adicionar usuário, sem detalhe do repositório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível adicionar o usuário.'**
+  String get usersAddFailed;
+
+  /// Falha ao adicionar usuário, com o detalhe do repositório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao adicionar usuário: {detail}'**
+  String usersAddError(String detail);
+
+  /// Falha ao remover usuário, sem detalhe do repositório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao remover usuário.'**
+  String get usersRemoveFailed;
+
+  /// Falha ao remover usuário, com o detalhe do repositório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao remover usuário: {detail}'**
+  String usersRemoveError(String detail);
+
+  /// Falha ao atualizar usuário, sem detalhe do repositório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao atualizar usuário.'**
+  String get usersUpdateFailed;
+
+  /// Falha ao atualizar usuário, com o detalhe do repositório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao atualizar usuário: {detail}'**
+  String usersUpdateError(String detail);
+
+  /// Falha ao limpar os logs do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao limpar logs do sistema.'**
+  String get logsSystemClearFailed;
+
+  /// Falha ao carregar os logs do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Falha ao carregar logs do sistema.'**
+  String get logsSystemLoadFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

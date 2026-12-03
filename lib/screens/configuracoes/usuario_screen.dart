@@ -9,6 +9,7 @@ import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/core/utils/string_extensions.dart';
 import 'package:system_loja/screens/configuracoes/bloc/user_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/usuario_state.dart';
+import 'package:system_loja/screens/configuracoes/configuracoes_messages.dart';
 import 'package:system_loja/screens/configuracoes/widgets/usuario_delete_confirm_dialog.dart';
 import 'package:system_loja/screens/configuracoes/widgets/usuario_details_dialog.dart';
 import 'package:system_loja/screens/configuracoes/widgets/usuario_form.dart';
@@ -58,11 +59,11 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
       bloc: context.read<UserCubit>(),
       listener: (context, state) {
         state.when(
-          loadFailure: (errorMessage) {
+          loadFailure: (failure, detail) {
             _overlayLoader.removeHighlightOverlay();
             showLumenSnackBar(
               context: context,
-              message: context.l10n.usersLoadError(errorMessage),
+              message: userFailureMessage(context.l10n, failure, detail),
               tone: LumenStatusTone.danger,
             );
           },
@@ -81,9 +82,6 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
           },
           initial: () {
             // Estado inicial, nada a fazer
-          },
-          senhaInvalida: (mensagem) {
-            showLumenSnackBar(context: context, message: mensagem, tone: LumenStatusTone.danger);
           },
           usuarioRemovido: (id) {
             final usuario = _users.firstWhere((usuario) => usuario.id == id);

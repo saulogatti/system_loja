@@ -9,6 +9,7 @@ import 'package:system_loja/core/settings/enum_color_app_theme_settings.dart';
 import 'package:system_loja/screens/configuracoes/bloc/settings_bloc.dart';
 import 'package:system_loja/screens/configuracoes/bloc/settings_event.dart';
 import 'package:system_loja/screens/configuracoes/bloc/settings_state.dart';
+import 'package:system_loja/screens/configuracoes/configuracoes_messages.dart';
 import 'package:system_loja/screens/configuracoes/widgets/secao_backup.dart';
 import 'package:system_loja/screens/configuracoes/widgets/secao_notificacoes.dart';
 import 'package:system_loja/screens/configuracoes/widgets/theme_settings.dart';
@@ -94,17 +95,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
         listener: (context, state) {
           if (state is SettingsLoadedState) {
             _draftConfig = state.appSettings;
-            if (state.status != SettingsSuccessStatus.loaded) {
-              showLumenSnackBar(
-                context: context,
-                message: state.status.mensagem,
-                tone: LumenStatusTone.success,
-              );
+            final message = state.status.message(context.l10n);
+            if (message != null) {
+              showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.success);
             }
           } else if (state is SettingsError) {
             showLumenSnackBar(
               context: context,
-              message: state.mensagem,
+              message: state.message(context.l10n),
               tone: LumenStatusTone.danger,
             );
           }
@@ -119,7 +117,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     Icon(Icons.error, size: 64, color: palette.danger),
                     const SizedBox(height: 16),
-                    Text(state.mensagem),
+                    Text(state.message(l10n)),
                     const SizedBox(height: 16),
                     LumenButton(
                       onPressed: () => context.read<SettingsBloc>().add(const LoadSettingsEvent()),

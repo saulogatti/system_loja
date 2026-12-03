@@ -112,7 +112,6 @@
   "logsSystemErrorSemantics": "Error code {code}. Message: {message}",
   "logsSystemViewDetailsHint": "View error details",
   "logsSystemErrorCode": "Error Code: {code}",
-  "logsSystemError": "Error: {message}",
   "settingsRestoreData": "Restore Data",
   "settingsSystemSettings": "System Settings",
   "settingsUsers": "Users",
@@ -489,5 +488,21 @@
   "companyDeleteSuccess": "Company deleted successfully.",
   "companyUpdateSuccess": "Company updated successfully.",
   "companyDeleteFailed": "Could not delete the company.",
-  "companyUpdateFailed": "Could not update the company."
+  "companyUpdateFailed": "Could not update the company.",
+
+  "settingsBackupNoDirectory": "No directory selected for backup.",
+  "settingsRestoreNoDirectory": "No directory selected to restore the backup.",
+  "settingsDirectoryPickError": "Error selecting backup directory: {detail}",
+  "settingsUpdatedSuccess": "Settings updated successfully!",
+  "settingsBackupSuccess": "Backup completed successfully!",
+  "settingsRestoredToDefaultSuccess": "Settings restored to defaults successfully!",
+  "settingsBackupRestoredSuccess": "Backup restored successfully!",
+  "usersAddFailed": "Could not add the user.",
+  "usersAddError": "Failed to add user: {detail}",
+  "usersRemoveFailed": "Failed to remove user.",
+  "usersRemoveError": "Failed to remove user: {detail}",
+  "usersUpdateFailed": "Failed to update user.",
+  "usersUpdateError": "Failed to update user: {detail}",
+  "logsSystemClearFailed": "Failed to clear system logs.",
+  "logsSystemLoadFailed": "Failed to load system logs."
 }

@@ -7,6 +7,7 @@ import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_system_error_manager.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_system_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_system_state.dart';
+import 'package:system_loja/screens/configuracoes/configuracoes_messages.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
@@ -33,8 +34,12 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
   Widget build(BuildContext context) => BlocConsumer<LogsSystemCubit, LogsSystemState>(
     listener: (context, state) {
       state.whenOrNull(
-        error: (message) {
-          showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
+        error: (failure) {
+          showLumenSnackBar(
+            context: context,
+            message: failure.message(context.l10n),
+            tone: LumenStatusTone.danger,
+          );
         },
         deleted: () {
           showLumenSnackBar(
@@ -143,7 +148,7 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
                 },
               );
             },
-            error: (message) => Text(l10n.logsSystemError(message)),
+            error: (failure) => Text(failure.message(l10n)),
           ),
         ),
       );

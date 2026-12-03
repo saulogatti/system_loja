@@ -6,46 +6,27 @@ part 'settings_state.freezed.dart';
 /// Estados do BLoC de Configurações
 @freezed
 sealed class SettingsState with _$SettingsState {
-  const factory SettingsState.error(String mensagem) = SettingsError;
+  const factory SettingsState.error(SettingsFailure failure, {String? detail}) = SettingsError;
   const factory SettingsState.initial() = SettingsInitialState;
-  const factory SettingsState.loaded(
-    AppSettings appSettings,
-    SettingsSuccessStatus status,
-  ) = SettingsLoadedState;
+  const factory SettingsState.loaded(AppSettings appSettings, SettingsSuccessStatus status) =
+      SettingsLoadedState;
   const factory SettingsState.loading() = SettingsLoadingState;
 }
 
-enum SettingsSuccessStatus {
-  deleted,
-  saved,
-  loaded,
-  cleared,
-  updated,
-  backupDone,
-  restoredToDefault,
-  clearedOldLogs,
-  backupRestored;
+/// O que deu certo; a tela traduz em texto (ver `configuracoes_messages.dart`).
+enum SettingsSuccessStatus { loaded, updated, backupDone, restoredToDefault, backupRestored }
 
-  String get mensagem {
-    switch (this) {
-      case SettingsSuccessStatus.deleted:
-        return 'Dados excluídos com sucesso!';
-      case SettingsSuccessStatus.saved:
-        return 'Configurações salvas com sucesso!';
-      case SettingsSuccessStatus.loaded:
-        return 'Configurações carregadas com sucesso!';
-      case SettingsSuccessStatus.cleared:
-        return 'Todos os dados foram limpos com sucesso!';
-      case SettingsSuccessStatus.updated:
-        return 'Configurações atualizadas com sucesso!';
-      case SettingsSuccessStatus.clearedOldLogs:
-        return 'Logs antigos limpos com sucesso!';
-      case SettingsSuccessStatus.backupDone:
-        return 'Backup realizado com sucesso!';
-      case SettingsSuccessStatus.restoredToDefault:
-        return 'Configurações restauradas para o padrão com sucesso!';
-      case SettingsSuccessStatus.backupRestored:
-        return 'Backup restaurado com sucesso!';
-    }
-  }
+/// O que deu errado; a tela traduz em texto (ver `configuracoes_messages.dart`).
+enum SettingsFailure {
+  /// Nenhum diretório escolhido para o backup.
+  noBackupDirectory,
+
+  /// Nenhum diretório escolhido para restaurar o backup.
+  noRestoreDirectory,
+
+  /// A plataforma falhou ao abrir o seletor de diretório; `detail` traz a exceção.
+  directoryPickFailed,
+
+  /// Erro do repositório; `detail` traz o texto dele.
+  repository,
 }
