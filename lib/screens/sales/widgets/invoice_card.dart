@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/utils/extension_date_time.dart';
 
 class InvoiceCard extends StatelessWidget {
@@ -11,14 +12,16 @@ class InvoiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final itemCount = invoice.data.items.length;
-    final itemText = itemCount == 1 ? '1 item' : '$itemCount itens';
+    final l10n = context.l10n;
+    final itemText = l10n.salesItemCount(invoice.data.items.length);
     final formattedValue = invoice.data.totalValue.toStringAsFixed(2);
-    final semanticLabel =
-        'Nota Fiscal ${invoice.data.invoiceNumber}, '
-        'Cliente: ${invoice.data.personDisplayName}, '
-        'Data: ${invoice.registrationDate.toFormattedDate()}, '
-        '$itemText, Valor total: R\$ $formattedValue';
+    final semanticLabel = l10n.salesCardSemantic(
+      invoice.data.invoiceNumber,
+      invoice.data.personDisplayName,
+      invoice.registrationDate.toFormattedDate(),
+      itemText,
+      'R\$ $formattedValue',
+    );
 
     final palette = LumenThemeExt.of(context).palette;
 
@@ -27,7 +30,7 @@ class InvoiceCard extends StatelessWidget {
       button: true,
       label: semanticLabel,
       onTap: onTap,
-      onTapHint: 'Ver detalhes da nota fiscal',
+      onTapHint: l10n.salesViewDetailsHint,
       excludeSemantics: true,
       child: LumenCard(
         onTap: onTap,
@@ -52,7 +55,7 @@ class InvoiceCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'NF ${invoice.data.invoiceNumber}',
+                        l10n.salesInvoiceShort(invoice.data.invoiceNumber),
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
@@ -61,7 +64,7 @@ class InvoiceCard extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
-                        'ID: ${invoice.id}',
+                        l10n.salesInvoiceId('${invoice.id}'),
                         style: TextStyle(fontSize: 12, color: palette.textSecondary),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -112,7 +115,7 @@ class InvoiceCard extends StatelessWidget {
                         Icon(Icons.shopping_cart_outlined, size: 16, color: palette.textSecondary),
                         const SizedBox(width: 4),
                         Text(
-                          '${invoice.data.items.length} ${invoice.data.items.length == 1 ? 'item' : 'itens'}',
+                          itemText,
                           style: TextStyle(fontSize: 13, color: palette.textSecondary),
                           overflow: TextOverflow.ellipsis,
                           maxLines: 1,

@@ -60,10 +60,14 @@ class _CompanyEditViewState extends State<CompanyEditView> {
     listener: _onStateChanged,
     child: Scaffold(
       appBar: LumenAppBar(
-        title: 'Editar Pessoa Jurídica',
+        title: context.l10n.companyEditTitle,
         leading: const AutoLeadingButton(),
         actions: [
-          LumenIconButton.ghost(tooltip: 'Excluir', onPressed: _confirmDelete, icon: Icons.delete),
+          LumenIconButton.ghost(
+            tooltip: context.l10n.actionDelete,
+            onPressed: _confirmDelete,
+            icon: Icons.delete,
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -80,18 +84,18 @@ class _CompanyEditViewState extends State<CompanyEditView> {
                 textCapitalization: TextCapitalization.words,
                 autofillHints: const [AutofillHints.organizationName],
                 textInputAction: TextInputAction.next,
-                label: 'Razão Social *',
-                hint: 'Ex: Loja de Departamentos S.A.',
+                label: '${context.l10n.fieldCompanyName} *',
+                hint: context.l10n.companyEditNameHint,
                 validator: (value) => combineValidators([
-                  (v) => validateRequired(context.l10n, v, 'Razão Social'),
-                  (v) => validateMinLength(context.l10n, v, 3, 'Razão Social'),
+                  (v) => validateRequired(context.l10n, v, context.l10n.fieldCompanyName),
+                  (v) => validateMinLength(context.l10n, v, 3, context.l10n.fieldCompanyName),
                 ])(value),
               ),
               const SizedBox(height: 16),
               LumenTextField(
                 controller: _cnpjController,
-                label: 'CNPJ',
-                hint: 'Ex: 00.000.000/0000-00',
+                label: context.l10n.fieldCnpj,
+                hint: context.l10n.hintCnpj,
                 icon: Icons.badge,
                 readOnly: true,
                 enabled: false,
@@ -110,12 +114,12 @@ class _CompanyEditViewState extends State<CompanyEditView> {
               ),
               const SizedBox(height: 16),
               _buildReadOnlyDateField(
-                label: 'Data de Cadastro',
+                label: context.l10n.fieldRegistrationDate,
                 value: widget.company.registrationDate.toFormattedDate(),
               ),
               const SizedBox(height: 16),
               _buildReadOnlyDateField(
-                label: 'Última Atualização',
+                label: context.l10n.fieldLastUpdate,
                 value: widget.company.lastUpdatedDate.toFormattedDate(),
               ),
               const SizedBox(height: 24),
@@ -124,12 +128,15 @@ class _CompanyEditViewState extends State<CompanyEditView> {
                   Expanded(
                     child: LumenButton.outline(
                       onPressed: () => context.router.maybePop(false),
-                      label: 'Voltar',
+                      label: context.l10n.actionBack,
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: LumenButton(onPressed: _saveChanges, label: 'Salvar Alterações'),
+                    child: LumenButton(
+                      onPressed: _saveChanges,
+                      label: context.l10n.actionSaveChanges,
+                    ),
                   ),
                 ],
               ),
@@ -172,15 +179,15 @@ class _CompanyEditViewState extends State<CompanyEditView> {
   Future<void> _confirmDelete() async {
     final shouldDelete = await showLumenDialog<bool>(
       context: context,
-      title: 'Excluir pessoa jurídica',
-      content: Text('Deseja realmente excluir "${widget.company.name}"?'),
+      title: context.l10n.companyDeleteTitle,
+      content: Text(context.l10n.personDeleteConfirm(widget.company.name)),
       actions: [
         LumenButton.outline(
-          label: 'Cancelar',
+          label: context.l10n.actionCancel,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
         ),
         LumenButton.danger(
-          label: 'Excluir',
+          label: context.l10n.actionDelete,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
         ),
       ],
@@ -276,7 +283,7 @@ class _CompanyEditViewState extends State<CompanyEditView> {
   Widget _buildReadOnlyDateField({required String label, required String value}) => LumenTextField(
     initialValue: value,
     label: label,
-    hint: 'Ex: 01/01/2023',
+    hint: context.l10n.hintDate,
     icon: Icons.event_note,
     readOnly: true,
     enabled: false,

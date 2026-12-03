@@ -922,4 +922,353 @@ class AppLocalizationsEn extends AppLocalizations {
   String categoriesDeleteConfirm(String name) {
     return 'Are you sure you want to delete the category \"$name\"?\n\nThis action cannot be undone and will fail if there are associated products.';
   }
+
+  @override
+  String get actionSaveChanges => 'Save changes';
+
+  @override
+  String get actionOk => 'OK';
+
+  @override
+  String actionRemoveItem(String item) {
+    return 'Remove $item';
+  }
+
+  @override
+  String get fieldFullName => 'Full name';
+
+  @override
+  String get fieldCompanyName => 'Company name';
+
+  @override
+  String get fieldRegistrationDate => 'Registration date';
+
+  @override
+  String get fieldLastUpdate => 'Last update';
+
+  @override
+  String get hintFullName => 'E.g.: John Smith';
+
+  @override
+  String get hintCnpj => 'E.g.: 00.000.000/0000-00';
+
+  @override
+  String get hintDate => 'E.g.: 01/01/2023';
+
+  @override
+  String get hintCompanyName => 'E.g.: Smith Trading Ltd.';
+
+  @override
+  String get listEmptySubMessage => 'Empty list.';
+
+  @override
+  String listEmptySemantic(String message) {
+    return 'Empty list. $message';
+  }
+
+  @override
+  String errorWithMessage(String error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get personTypeIndividual => 'Individual';
+
+  @override
+  String get personTypeCompany => 'Company';
+
+  @override
+  String get personRegistrationTitle => 'Person registration';
+
+  @override
+  String get personRegistrationSuccess => 'Registration completed successfully!';
+
+  @override
+  String get personValidateData => 'Validate data';
+
+  @override
+  String personDeleteConfirm(String name) {
+    return 'Do you really want to delete \"$name\"?';
+  }
+
+  @override
+  String get customerEditTitle => 'Edit individual';
+
+  @override
+  String get customerDeleteTitle => 'Delete individual';
+
+  @override
+  String get companyEditTitle => 'Edit company';
+
+  @override
+  String get companyDeleteTitle => 'Delete company';
+
+  @override
+  String get companyEditNameHint => 'E.g.: Department Store Inc.';
+
+  @override
+  String get customerListEmpty => 'No individuals registered.';
+
+  @override
+  String get companyListEmpty => 'No companies registered.';
+
+  @override
+  String customerListSubtitle(String cpf, String email, String phone) {
+    return 'CPF: $cpf • Email: $email • Phone: $phone';
+  }
+
+  @override
+  String companyListSubtitle(String cnpj, String email, String phone) {
+    return 'CNPJ: $cnpj • Email: $email • Phone: $phone';
+  }
+
+  @override
+  String get salesInvoiceTitle => 'Invoice registration';
+
+  @override
+  String get salesInvoiceNumberLabel => 'Invoice number';
+
+  @override
+  String get salesInvoiceNumberFieldName => 'Invoice number';
+
+  @override
+  String get salesInvoiceNumberHint => 'E.g.: 123456';
+
+  @override
+  String get salesAutoNumberDisable => 'Turn off automatic numbering';
+
+  @override
+  String get salesAutoNumberEnable => 'Generate number automatically';
+
+  @override
+  String get salesTypeExit => 'Outgoing (Sale)';
+
+  @override
+  String get salesTypeEntry => 'Incoming (Purchase)';
+
+  @override
+  String get salesPersonLabel => 'Customer or company';
+
+  @override
+  String get salesPersonRequired => 'Select a customer or company';
+
+  @override
+  String get salesPaymentMethodLabel => 'Payment method';
+
+  @override
+  String get salesPaymentMethodHint => 'E.g.: Cash, Card, Pix';
+
+  @override
+  String get salesPaymentMethodRequired => 'Select a payment method';
+
+  @override
+  String get salesItemsTitle => 'Items';
+
+  @override
+  String get salesAddItem => 'Add item';
+
+  @override
+  String get salesNoItems => 'No items added';
+
+  @override
+  String get salesNoItemsSub => 'Item list is empty.';
+
+  @override
+  String get salesNoItemsSemantic => 'Item list is empty. No items added.';
+
+  @override
+  String get salesSaveInvoice => 'Save invoice';
+
+  @override
+  String get salesRemoveItemTitle => 'Remove item';
+
+  @override
+  String salesRemoveItemConfirm(String product) {
+    return 'Are you sure you want to remove the item \"$product\" from the invoice?';
+  }
+
+  @override
+  String get salesConfirmRemovalTitle => 'Confirm removal';
+
+  @override
+  String salesConfirmRemovalMessage(String product) {
+    return 'Are you sure you want to remove $product from the invoice?';
+  }
+
+  @override
+  String salesLineSemantic(String product, int quantity, String price) {
+    return '$product, $quantity times $price';
+  }
+
+  @override
+  String salesLineSubtitle(int quantity, String price) {
+    return '${quantity}x $price';
+  }
+
+  @override
+  String salesQuantityTitle(String product) {
+    return 'Quantity of $product';
+  }
+
+  @override
+  String get salesQuantityLabel => 'Quantity';
+
+  @override
+  String salesStockAvailable(int count) {
+    return 'Available stock: $count';
+  }
+
+  @override
+  String salesStockCurrent(int count) {
+    return 'Current stock: $count';
+  }
+
+  @override
+  String get salesNoStockAvailable => 'No stock available';
+
+  @override
+  String get salesTotalValue => 'Total value';
+
+  @override
+  String get salesTotalValueColon => 'Total value:';
+
+  @override
+  String salesTotalSemantic(String total) {
+    return 'Total value: $total';
+  }
+
+  @override
+  String get salesSelectProductTitle => 'Select product';
+
+  @override
+  String get salesNoProductsAvailable => 'No products available';
+
+  @override
+  String get salesNoProductsToAdd => 'There are no products to add.';
+
+  @override
+  String get salesNoProductsSemantic => 'There are no products to add. No products available.';
+
+  @override
+  String salesAddProductSemantic(String product, String price, int stock) {
+    return 'Add product: $product, price: $price, stock: $stock';
+  }
+
+  @override
+  String get salesAddProductHint => 'Add product to the invoice';
+
+  @override
+  String salesProductSubtitle(String price, int stock) {
+    return '$price - Stock: $stock';
+  }
+
+  @override
+  String salesLoadInvoicesError(String message) {
+    return 'Error loading invoices! $message';
+  }
+
+  @override
+  String salesLoadProductsError(String message) {
+    return 'Error loading products! $message';
+  }
+
+  @override
+  String salesSavedSuccess(String number) {
+    return 'Invoice \"$number\" registered successfully!';
+  }
+
+  @override
+  String get salesTotalSalesValue => 'Total sales value';
+
+  @override
+  String salesInvoiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices',
+      one: '1 invoice',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get salesEmptyInvoices => 'No invoices registered';
+
+  @override
+  String get salesEmptyInvoicesSub => 'Invoice list is empty.';
+
+  @override
+  String get salesEmptyInvoicesSemantic => 'Invoice list is empty. No invoices registered.';
+
+  @override
+  String get salesLoadingSales => 'Loading sales...';
+
+  @override
+  String get salesLoadingProducts => 'Loading products...';
+
+  @override
+  String get salesNewInvoice => 'New invoice';
+
+  @override
+  String get salesWaitForData => 'Wait for the data to finish loading to continue.';
+
+  @override
+  String get salesNoPeopleRegistered => 'Error: No customer or company registered!';
+
+  @override
+  String get salesNoProductsRegistered => 'Error: No product registered!';
+
+  @override
+  String salesInvoiceShort(String number) {
+    return 'Invoice $number';
+  }
+
+  @override
+  String salesInvoiceId(String id) {
+    return 'ID: $id';
+  }
+
+  @override
+  String salesItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String salesCardSemantic(
+    String number,
+    String customer,
+    String date,
+    String items,
+    String total,
+  ) {
+    return 'Invoice $number, Customer: $customer, Date: $date, $items, Total value: $total';
+  }
+
+  @override
+  String get salesViewDetailsHint => 'View invoice details';
+
+  @override
+  String get salesCustomer => 'Customer';
+
+  @override
+  String get salesCompany => 'Company';
+
+  @override
+  String get salesIssueDate => 'Issue date';
+
+  @override
+  String salesItemsWithCount(int count) {
+    return 'Items ($count)';
+  }
+
+  @override
+  String salesItemSemantic(int quantity, String product, String total) {
+    return '$quantity times $product, $total';
+  }
 }

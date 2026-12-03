@@ -1743,6 +1743,564 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Tem certeza que deseja excluir a categoria \"{name}\"?\n\nEsta ação não poderá ser desfeita e falhará se houver produtos associados.'**
   String categoriesDeleteConfirm(String name);
+
+  /// Botão que salva as alterações de um cadastro em edição.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Alterações'**
+  String get actionSaveChanges;
+
+  /// Botão de confirmação simples de diálogo.
+  ///
+  /// In pt, this message translates to:
+  /// **'OK'**
+  String get actionOk;
+
+  /// Dica do botão que remove um item nomeado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover {item}'**
+  String actionRemoveItem(String item);
+
+  /// Rótulo do campo nome completo de pessoa física.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome Completo'**
+  String get fieldFullName;
+
+  /// Rótulo do campo razão social de pessoa jurídica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Razão Social'**
+  String get fieldCompanyName;
+
+  /// Rótulo da data em que o cadastro foi criado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Cadastro'**
+  String get fieldRegistrationDate;
+
+  /// Rótulo da data da última atualização do cadastro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Última Atualização'**
+  String get fieldLastUpdate;
+
+  /// Exemplo no campo nome completo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: João da Silva'**
+  String get hintFullName;
+
+  /// Exemplo no campo CNPJ.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 00.000.000/0000-00'**
+  String get hintCnpj;
+
+  /// Exemplo em campo de data somente leitura.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 01/01/2023'**
+  String get hintDate;
+
+  /// Exemplo no campo razão social do cadastro de pessoa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Empresa Silva LTDA'**
+  String get hintCompanyName;
+
+  /// Texto secundário de estado vazio de uma lista.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista vazia.'**
+  String get listEmptySubMessage;
+
+  /// Descrição de acessibilidade do estado vazio de uma lista.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista vazia. {message}'**
+  String listEmptySemantic(String message);
+
+  /// Mensagem de erro genérica seguida do detalhe vindo do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro: {error}'**
+  String errorWithMessage(String error);
+
+  /// Tipo de pessoa: pessoa física.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoa Física'**
+  String get personTypeIndividual;
+
+  /// Tipo de pessoa: pessoa jurídica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoa Jurídica'**
+  String get personTypeCompany;
+
+  /// Título da tela de cadastro de pessoa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro de Pessoa'**
+  String get personRegistrationTitle;
+
+  /// Aviso de cadastro de pessoa concluído.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro realizado com sucesso!'**
+  String get personRegistrationSuccess;
+
+  /// Botão que valida o formulário de cadastro de pessoa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Validar Dados'**
+  String get personValidateData;
+
+  /// Pergunta de confirmação para excluir uma pessoa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja realmente excluir \"{name}\"?'**
+  String personDeleteConfirm(String name);
+
+  /// Título da tela de edição de pessoa física.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Pessoa Física'**
+  String get customerEditTitle;
+
+  /// Título do diálogo de exclusão de pessoa física.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir pessoa física'**
+  String get customerDeleteTitle;
+
+  /// Título da tela de edição de pessoa jurídica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Pessoa Jurídica'**
+  String get companyEditTitle;
+
+  /// Título do diálogo de exclusão de pessoa jurídica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir pessoa jurídica'**
+  String get companyDeleteTitle;
+
+  /// Exemplo no campo razão social da edição de pessoa jurídica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Loja de Departamentos S.A.'**
+  String get companyEditNameHint;
+
+  /// Estado vazio da lista de pessoas físicas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma pessoa física cadastrada.'**
+  String get customerListEmpty;
+
+  /// Estado vazio da lista de pessoas jurídicas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma pessoa jurídica cadastrada.'**
+  String get companyListEmpty;
+
+  /// Subtítulo do cartão de pessoa física na lista.
+  ///
+  /// In pt, this message translates to:
+  /// **'CPF: {cpf} • E-mail: {email} • Telefone: {phone}'**
+  String customerListSubtitle(String cpf, String email, String phone);
+
+  /// Subtítulo do cartão de pessoa jurídica na lista.
+  ///
+  /// In pt, this message translates to:
+  /// **'CNPJ: {cnpj} • E-mail: {email} • Telefone: {phone}'**
+  String companyListSubtitle(String cnpj, String email, String phone);
+
+  /// Título da tela de cadastro de nota fiscal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro de Nota Fiscal'**
+  String get salesInvoiceTitle;
+
+  /// Rótulo do campo número da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Número da Nota'**
+  String get salesInvoiceNumberLabel;
+
+  /// Nome do campo número da nota usado em mensagens de validação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Número da nota'**
+  String get salesInvoiceNumberFieldName;
+
+  /// Exemplo no campo número da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 123456'**
+  String get salesInvoiceNumberHint;
+
+  /// Dica do botão que desliga a geração automática do número da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desativar geração automática'**
+  String get salesAutoNumberDisable;
+
+  /// Dica do botão que liga a geração automática do número da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar número automaticamente'**
+  String get salesAutoNumberEnable;
+
+  /// Tipo de nota de saída, uma venda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saída (Venda)'**
+  String get salesTypeExit;
+
+  /// Tipo de nota de entrada, uma compra.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entrada (Compra)'**
+  String get salesTypeEntry;
+
+  /// Rótulo do seletor de cliente ou empresa da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cliente ou Empresa'**
+  String get salesPersonLabel;
+
+  /// Erro do seletor de cliente ou empresa vazio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione um cliente ou empresa'**
+  String get salesPersonRequired;
+
+  /// Rótulo da forma de pagamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Forma de Pagamento'**
+  String get salesPaymentMethodLabel;
+
+  /// Exemplo no seletor de forma de pagamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Dinheiro, Cartão, Pix'**
+  String get salesPaymentMethodHint;
+
+  /// Erro do seletor de forma de pagamento vazio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione uma forma de pagamento'**
+  String get salesPaymentMethodRequired;
+
+  /// Título da seção de itens da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Itens'**
+  String get salesItemsTitle;
+
+  /// Botão que adiciona um item à nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Item'**
+  String get salesAddItem;
+
+  /// Estado vazio da lista de itens da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum item adicionado'**
+  String get salesNoItems;
+
+  /// Texto secundário do estado vazio da lista de itens.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de itens vazia.'**
+  String get salesNoItemsSub;
+
+  /// Descrição de acessibilidade do estado vazio da lista de itens.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de itens vazia. Nenhum item adicionado.'**
+  String get salesNoItemsSemantic;
+
+  /// Botão que salva a nota fiscal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Nota Fiscal'**
+  String get salesSaveInvoice;
+
+  /// Título do diálogo de remoção de item da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover Item'**
+  String get salesRemoveItemTitle;
+
+  /// Confirmação de remoção de item da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja remover o item \"{product}\" da nota?'**
+  String salesRemoveItemConfirm(String product);
+
+  /// Título do diálogo de confirmação de remoção de linha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar Remoção'**
+  String get salesConfirmRemovalTitle;
+
+  /// Confirmação de remoção de linha da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja remover {product} da nota?'**
+  String salesConfirmRemovalMessage(String product);
+
+  /// Descrição de acessibilidade de uma linha da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'{product}, {quantity} vezes {price}'**
+  String salesLineSemantic(String product, int quantity, String price);
+
+  /// Subtítulo de uma linha da nota com quantidade e preço.
+  ///
+  /// In pt, this message translates to:
+  /// **'{quantity}x {price}'**
+  String salesLineSubtitle(int quantity, String price);
+
+  /// Título do diálogo de quantidade de um produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quantidade de {product}'**
+  String salesQuantityTitle(String product);
+
+  /// Descrição de acessibilidade do seletor de quantidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quantidade'**
+  String get salesQuantityLabel;
+
+  /// Estoque disponível numa nota de saída.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estoque disponível: {count}'**
+  String salesStockAvailable(int count);
+
+  /// Estoque atual numa nota de entrada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estoque atual: {count}'**
+  String salesStockCurrent(int count);
+
+  /// Aviso de produto sem estoque para saída.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem estoque disponível'**
+  String get salesNoStockAvailable;
+
+  /// Rótulo do valor total da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor Total'**
+  String get salesTotalValue;
+
+  /// Rótulo do valor total na faixa de total da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor Total:'**
+  String get salesTotalValueColon;
+
+  /// Descrição de acessibilidade da faixa de total da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor Total: {total}'**
+  String salesTotalSemantic(String total);
+
+  /// Título do diálogo de escolha de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar Produto'**
+  String get salesSelectProductTitle;
+
+  /// Estado vazio do diálogo de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum produto disponível'**
+  String get salesNoProductsAvailable;
+
+  /// Texto secundário do estado vazio do diálogo de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não há produtos para adicionar.'**
+  String get salesNoProductsToAdd;
+
+  /// Descrição de acessibilidade do estado vazio do diálogo de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não há produtos para adicionar. Nenhum produto disponível.'**
+  String get salesNoProductsSemantic;
+
+  /// Descrição de acessibilidade de um produto no diálogo de escolha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar produto: {product}, preço: {price}, estoque: {stock}'**
+  String salesAddProductSemantic(String product, String price, int stock);
+
+  /// Dica de acessibilidade ao tocar num produto do diálogo de escolha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar produto à nota'**
+  String get salesAddProductHint;
+
+  /// Subtítulo de um produto no diálogo de escolha.
+  ///
+  /// In pt, this message translates to:
+  /// **'{price} - Estoque: {stock}'**
+  String salesProductSubtitle(String price, int stock);
+
+  /// Erro ao carregar a lista de notas, seguido do detalhe do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar notas fiscais! {message}'**
+  String salesLoadInvoicesError(String message);
+
+  /// Erro ao carregar os produtos, seguido do detalhe do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar produtos! {message}'**
+  String salesLoadProductsError(String message);
+
+  /// Aviso de nota fiscal cadastrada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota Fiscal \"{number}\" cadastrada com sucesso!'**
+  String salesSavedSuccess(String number);
+
+  /// Rótulo do total de todas as notas da lista.
+  ///
+  /// In pt, this message translates to:
+  /// **'Valor Total das Vendas'**
+  String get salesTotalSalesValue;
+
+  /// Quantidade de notas fiscais na lista.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 nota fiscal} other{{count} notas fiscais}}'**
+  String salesInvoiceCount(int count);
+
+  /// Estado vazio da lista de notas fiscais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma nota fiscal cadastrada'**
+  String get salesEmptyInvoices;
+
+  /// Texto secundário do estado vazio da lista de notas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de notas fiscais vazia.'**
+  String get salesEmptyInvoicesSub;
+
+  /// Descrição de acessibilidade do estado vazio da lista de notas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de notas fiscais vazia. Nenhuma nota fiscal cadastrada.'**
+  String get salesEmptyInvoicesSemantic;
+
+  /// Mensagem de carregamento da lista de notas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando vendas...'**
+  String get salesLoadingSales;
+
+  /// Mensagem de carregamento dos produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando produtos...'**
+  String get salesLoadingProducts;
+
+  /// Botão flutuante que abre o cadastro de nota fiscal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Nota Fiscal'**
+  String get salesNewInvoice;
+
+  /// Aviso ao tentar criar nota antes de os dados carregarem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aguarde o carregamento completo dos dados para continuar.'**
+  String get salesWaitForData;
+
+  /// Erro ao criar nota sem clientes nem empresas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro: Nenhum cliente ou empresa cadastrada!'**
+  String get salesNoPeopleRegistered;
+
+  /// Erro ao criar nota sem produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro: Nenhum produto cadastrado!'**
+  String get salesNoProductsRegistered;
+
+  /// Título curto da nota no cartão.
+  ///
+  /// In pt, this message translates to:
+  /// **'NF {number}'**
+  String salesInvoiceShort(String number);
+
+  /// Identificador da nota no cartão.
+  ///
+  /// In pt, this message translates to:
+  /// **'ID: {id}'**
+  String salesInvoiceId(String id);
+
+  /// Quantidade de itens de uma nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} itens}}'**
+  String salesItemCount(int count);
+
+  /// Descrição de acessibilidade do cartão da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota Fiscal {number}, Cliente: {customer}, Data: {date}, {items}, Valor total: {total}'**
+  String salesCardSemantic(String number, String customer, String date, String items, String total);
+
+  /// Dica de acessibilidade ao tocar no cartão da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver detalhes da nota fiscal'**
+  String get salesViewDetailsHint;
+
+  /// Rótulo do cliente da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cliente'**
+  String get salesCustomer;
+
+  /// Rótulo da empresa da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Empresa'**
+  String get salesCompany;
+
+  /// Rótulo da data de emissão da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Emissão'**
+  String get salesIssueDate;
+
+  /// Título da lista de itens com a contagem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Itens ({count})'**
+  String salesItemsWithCount(int count);
+
+  /// Descrição de acessibilidade de um item da nota.
+  ///
+  /// In pt, this message translates to:
+  /// **'{quantity} vezes {product}, {total}'**
+  String salesItemSemantic(int quantity, String product, String total);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

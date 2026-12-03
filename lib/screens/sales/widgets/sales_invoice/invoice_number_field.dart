@@ -48,8 +48,8 @@ class _InvoiceNumberFieldState extends State<InvoiceNumberField> {
       final form = state.form;
       final palette = LumenThemeExt.of(context).palette;
       return LumenTextField(
-        label: 'Número da Nota *',
-        hint: 'Ex: 123456',
+        label: '${context.l10n.salesInvoiceNumberLabel} *',
+        hint: context.l10n.salesInvoiceNumberHint,
         icon: Icons.numbers,
         readOnly: form.enableCodeGeneration,
         controller: _controller,
@@ -57,13 +57,14 @@ class _InvoiceNumberFieldState extends State<InvoiceNumberField> {
         onChanged: context.read<SalesInvoiceCubit>().updateInvoiceNumber,
         suffix: LumenIconButton.ghost(
           tooltip: form.enableCodeGeneration
-              ? 'Desativar geração automática'
-              : 'Gerar número automaticamente',
+              ? context.l10n.salesAutoNumberDisable
+              : context.l10n.salesAutoNumberEnable,
           onPressed: () => context.read<SalesInvoiceCubit>().toggleAutoInvoiceNumber(),
           icon: Icons.generating_tokens_outlined,
           accentColor: form.enableCodeGeneration ? palette.primary : palette.textMuted,
         ),
-        validator: (value) => validateRequired(context.l10n, value, 'Número da nota'),
+        validator: (value) =>
+            validateRequired(context.l10n, value, context.l10n.salesInvoiceNumberFieldName),
       );
     },
   );

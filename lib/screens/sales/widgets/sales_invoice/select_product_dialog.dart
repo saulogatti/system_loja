@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/product.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 /// Diálogo para escolher um produto na nota fiscal.
@@ -16,15 +17,15 @@ class SelectProductDialog extends StatelessWidget {
     final palette = LumenThemeExt.of(context).palette;
 
     return LumenDialog(
-      title: 'Selecionar Produto',
+      title: context.l10n.salesSelectProductTitle,
       content: SizedBox(
         width: double.maxFinite,
         child: products.isEmpty
-            ? const EmptyWidget(
-                message: 'Nenhum produto disponível',
-                subMessage: 'Não há produtos para adicionar.',
+            ? EmptyWidget(
+                message: context.l10n.salesNoProductsAvailable,
+                subMessage: context.l10n.salesNoProductsToAdd,
                 icon: Icons.inventory_2_outlined,
-                semanticLabel: 'Não há produtos para adicionar. Nenhum produto disponível.',
+                semanticLabel: context.l10n.salesNoProductsSemantic,
               )
             : Column(
                 mainAxisSize: MainAxisSize.min,
@@ -33,7 +34,12 @@ class SelectProductDialog extends StatelessWidget {
                 ],
               ),
       ),
-      actions: [LumenButton.outline(label: 'Cancelar', onPressed: () => context.router.maybePop())],
+      actions: [
+        LumenButton.outline(
+          label: context.l10n.actionCancel,
+          onPressed: () => context.router.maybePop(),
+        ),
+      ],
     );
   }
 
@@ -52,16 +58,18 @@ class SelectProductDialog extends StatelessWidget {
       stockIcon = Icons.add_circle_outline;
     }
 
+    final l10n = context.l10n;
+    final price = 'R\$ ${product.price.toStringAsFixed(2)}';
+
     return Semantics(
       button: true,
-      label:
-          'Adicionar produto: ${product.name}, preço: R\$ ${product.price.toStringAsFixed(2)}, estoque: ${product.stockQuantity}',
-      onTapHint: 'Adicionar produto à nota',
+      label: l10n.salesAddProductSemantic(product.name, price, product.stockQuantity),
+      onTapHint: l10n.salesAddProductHint,
       onTap: () => context.router.maybePop(product),
       excludeSemantics: true,
       child: LumenListTile(
         title: product.name,
-        subtitle: 'R\$ ${product.price.toStringAsFixed(2)} - Estoque: ${product.stockQuantity}',
+        subtitle: l10n.salesProductSubtitle(price, product.stockQuantity),
         trailing: Row(
           mainAxisSize: MainAxisSize.min,
           children: [

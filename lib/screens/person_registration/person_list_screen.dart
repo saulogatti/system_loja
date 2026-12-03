@@ -8,6 +8,7 @@ import 'package:system_loja/core/interface/i_company_repository.dart';
 import 'package:system_loja/core/interface/i_customer_repository.dart';
 import 'package:system_loja/core/models/company.dart';
 import 'package:system_loja/core/models/customer.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/person_list_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/person_list_state.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
@@ -60,9 +61,9 @@ class PersonListScreenState extends State<PersonListScreen> {
           LumenTabs(
             selectedIndex: _tabIndex,
             onChanged: (index) => setState(() => _tabIndex = index),
-            items: const [
-              LumenTabItem(label: 'Pessoa Física', icon: Icons.badge),
-              LumenTabItem(label: 'Pessoa Jurídica', icon: Icons.business),
+            items: [
+              LumenTabItem(label: context.l10n.personTypeIndividual, icon: Icons.badge),
+              LumenTabItem(label: context.l10n.personTypeCompany, icon: Icons.business),
             ],
           ),
           if (state.errorMessage != null)
@@ -71,7 +72,7 @@ class PersonListScreenState extends State<PersonListScreen> {
               child: LumenBanner(
                 message: state.errorMessage!,
                 tone: LumenStatusTone.danger,
-                actionLabel: 'Tentar novamente',
+                actionLabel: context.l10n.actionRetry,
                 onAction: _reloadPeople,
               ),
             ),
@@ -80,11 +81,14 @@ class PersonListScreenState extends State<PersonListScreen> {
               index: _tabIndex,
               children: [
                 _PersonSectionList<Customer>(
-                  emptyMessage: 'Nenhuma pessoa física cadastrada.',
+                  emptyMessage: context.l10n.customerListEmpty,
                   entries: state.customers,
                   titleBuilder: (customer) => customer.name,
-                  subtitleBuilder: (customer) =>
-                      'CPF: ${customer.cpf} • E-mail: ${customer.email ?? '-'} • Telefone: ${customer.phone ?? '-'}',
+                  subtitleBuilder: (customer) => context.l10n.customerListSubtitle(
+                    customer.cpf,
+                    customer.email ?? '-',
+                    customer.phone ?? '-',
+                  ),
                   onTap: (customer) async {
                     final changed = await context.router.push<bool>(
                       CustomerEditRoute(customer: customer),
@@ -95,11 +99,14 @@ class PersonListScreenState extends State<PersonListScreen> {
                   },
                 ),
                 _PersonSectionList<Company>(
-                  emptyMessage: 'Nenhuma pessoa jurídica cadastrada.',
+                  emptyMessage: context.l10n.companyListEmpty,
                   entries: state.companies,
                   titleBuilder: (company) => company.name,
-                  subtitleBuilder: (company) =>
-                      'CNPJ: ${company.cnpj} • E-mail: ${company.email ?? '-'} • Telefone: ${company.phone ?? '-'}',
+                  subtitleBuilder: (company) => context.l10n.companyListSubtitle(
+                    company.cnpj,
+                    company.email ?? '-',
+                    company.phone ?? '-',
+                  ),
                   onTap: (company) async {
                     final changed = await context.router.push<bool>(
                       CompanyEditRoute(company: company),
@@ -163,9 +170,9 @@ class _PersonSectionList<T> extends StatelessWidget {
     if (entries.isEmpty) {
       return EmptyWidget(
         message: emptyMessage,
-        subMessage: 'Lista vazia.',
+        subMessage: context.l10n.listEmptySubMessage,
         icon: Icons.person_off_outlined,
-        semanticLabel: 'Lista vazia. $emptyMessage',
+        semanticLabel: context.l10n.listEmptySemantic(emptyMessage),
       );
     }
 

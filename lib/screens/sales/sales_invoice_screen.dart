@@ -8,6 +8,7 @@ import 'package:system_loja/core/models/customer.dart';
 import 'package:system_loja/core/models/invoice_type.dart';
 import 'package:system_loja/core/models/product.dart';
 import 'package:system_loja/core/models/system_config/price_configuration.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/sales/cubit/sales_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_state.dart';
@@ -113,7 +114,10 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
       }
     },
     child: Scaffold(
-      appBar: const LumenAppBar(title: 'Cadastro de Nota Fiscal', leading: AutoLeadingButton()),
+      appBar: LumenAppBar(
+        title: context.l10n.salesInvoiceTitle,
+        leading: const AutoLeadingButton(),
+      ),
       body: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -140,8 +144,8 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                       selector: (state) => state.form.person,
                       builder: (context, person) => LumenDropdown<PersonSelection>(
                         value: person,
-                        label: 'Cliente ou Empresa *',
-                        hint: 'Ex: João da Silva',
+                        label: '${context.l10n.salesPersonLabel} *',
+                        hint: context.l10n.hintFullName,
                         icon: person?.icon ?? Icons.person_search,
                         items: _personOptions
                             .map(
@@ -154,7 +158,7 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                         onChanged: (value) => context.read<SalesInvoiceCubit>().setPerson(value),
                         validator: (value) {
                           if (value == null) {
-                            return 'Selecione um cliente ou empresa';
+                            return context.l10n.salesPersonRequired;
                           }
                           return null;
                         },
@@ -167,8 +171,8 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                       selector: (state) => state.form.paymentMethod,
                       builder: (context, paymentMethod) => LumenDropdown<PaymentMethodType>(
                         value: paymentMethod,
-                        label: 'Forma de Pagamento *',
-                        hint: 'Ex: Dinheiro, Cartão, Pix',
+                        label: '${context.l10n.salesPaymentMethodLabel} *',
+                        hint: context.l10n.salesPaymentMethodHint,
                         icon: Icons.payment,
                         items: widget.paymentMethods
                             .map(
@@ -184,7 +188,7 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                         },
                         validator: (value) {
                           if (value == null) {
-                            return 'Selecione uma forma de pagamento';
+                            return context.l10n.salesPaymentMethodRequired;
                           }
                           return null;
                         },
@@ -197,7 +201,7 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Itens',
+                          context.l10n.salesItemsTitle,
                           style: TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
@@ -205,7 +209,7 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                           ),
                         ),
                         LumenButton(
-                          label: 'Adicionar Item',
+                          label: context.l10n.salesAddItem,
                           icon: Icons.add,
                           onPressed: _onAddItem,
                         ),
@@ -220,12 +224,12 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                     builder: (context, state) {
                       final orderedLines = state.form.buildOrderedLines();
                       if (orderedLines.isEmpty) {
-                        return const SliverToBoxAdapter(
+                        return SliverToBoxAdapter(
                           child: EmptyWidget(
-                            message: 'Nenhum item adicionado',
-                            subMessage: 'Lista de itens vazia.',
+                            message: context.l10n.salesNoItems,
+                            subMessage: context.l10n.salesNoItemsSub,
                             icon: Icons.remove_shopping_cart,
-                            semanticLabel: 'Lista de itens vazia. Nenhum item adicionado.',
+                            semanticLabel: context.l10n.salesNoItemsSemantic,
                           ),
                         );
                       }
@@ -253,7 +257,7 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                     child: BlocSelector<SalesInvoiceCubit, SalesInvoiceState, bool>(
                       selector: (state) => state.form.isSubmitting,
                       builder: (context, isSubmitting) => LumenButton(
-                        label: 'Salvar Nota Fiscal',
+                        label: context.l10n.salesSaveInvoice,
                         busy: isSubmitting,
                         expand: true,
                         onPressed: _onSave,
@@ -298,11 +302,17 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
   Future<void> _confirmDelete(BuildContext context, Product product) async {
     final confirmed = await showLumenDialog<bool>(
       context: context,
-      title: 'Remover Item',
-      content: Text('Tem certeza que deseja remover o item "${product.name}" da nota?'),
+      title: context.l10n.salesRemoveItemTitle,
+      content: Text(context.l10n.salesRemoveItemConfirm(product.name)),
       actions: [
-        LumenButton.outline(label: 'Cancelar', onPressed: () => Navigator.of(context).pop(false)),
-        LumenButton.danger(label: 'Remover', onPressed: () => Navigator.of(context).pop(true)),
+        LumenButton.outline(
+          label: context.l10n.actionCancel,
+          onPressed: () => Navigator.of(context).pop(false),
+        ),
+        LumenButton.danger(
+          label: context.l10n.actionRemove,
+          onPressed: () => Navigator.of(context).pop(true),
+        ),
       ],
     );
 

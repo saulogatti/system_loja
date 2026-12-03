@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice_type.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Controle segmentado para tipo de nota (saída / entrada).
 /// [invoiceType] - Tipo de nota atual.
@@ -15,9 +16,9 @@ class InvoiceTypeSegmented extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => LumenSegmentedControl(
-    items: const [
-      LumenTabItem(label: 'Saída (Venda)', icon: Icons.arrow_upward),
-      LumenTabItem(label: 'Entrada (Compra)', icon: Icons.arrow_downward),
+    items: [
+      LumenTabItem(label: context.l10n.salesTypeExit, icon: Icons.arrow_upward),
+      LumenTabItem(label: context.l10n.salesTypeEntry, icon: Icons.arrow_downward),
     ],
     selectedIndex: _types.indexOf(invoiceType),
     onChanged: (index) => onChanged(_types[index]),

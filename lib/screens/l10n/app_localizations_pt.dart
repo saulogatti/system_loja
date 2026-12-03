@@ -922,4 +922,355 @@ class AppLocalizationsPt extends AppLocalizations {
   String categoriesDeleteConfirm(String name) {
     return 'Tem certeza que deseja excluir a categoria \"$name\"?\n\nEsta ação não poderá ser desfeita e falhará se houver produtos associados.';
   }
+
+  @override
+  String get actionSaveChanges => 'Salvar Alterações';
+
+  @override
+  String get actionOk => 'OK';
+
+  @override
+  String actionRemoveItem(String item) {
+    return 'Remover $item';
+  }
+
+  @override
+  String get fieldFullName => 'Nome Completo';
+
+  @override
+  String get fieldCompanyName => 'Razão Social';
+
+  @override
+  String get fieldRegistrationDate => 'Data de Cadastro';
+
+  @override
+  String get fieldLastUpdate => 'Última Atualização';
+
+  @override
+  String get hintFullName => 'Ex: João da Silva';
+
+  @override
+  String get hintCnpj => 'Ex: 00.000.000/0000-00';
+
+  @override
+  String get hintDate => 'Ex: 01/01/2023';
+
+  @override
+  String get hintCompanyName => 'Ex: Empresa Silva LTDA';
+
+  @override
+  String get listEmptySubMessage => 'Lista vazia.';
+
+  @override
+  String listEmptySemantic(String message) {
+    return 'Lista vazia. $message';
+  }
+
+  @override
+  String errorWithMessage(String error) {
+    return 'Erro: $error';
+  }
+
+  @override
+  String get personTypeIndividual => 'Pessoa Física';
+
+  @override
+  String get personTypeCompany => 'Pessoa Jurídica';
+
+  @override
+  String get personRegistrationTitle => 'Cadastro de Pessoa';
+
+  @override
+  String get personRegistrationSuccess => 'Cadastro realizado com sucesso!';
+
+  @override
+  String get personValidateData => 'Validar Dados';
+
+  @override
+  String personDeleteConfirm(String name) {
+    return 'Deseja realmente excluir \"$name\"?';
+  }
+
+  @override
+  String get customerEditTitle => 'Editar Pessoa Física';
+
+  @override
+  String get customerDeleteTitle => 'Excluir pessoa física';
+
+  @override
+  String get companyEditTitle => 'Editar Pessoa Jurídica';
+
+  @override
+  String get companyDeleteTitle => 'Excluir pessoa jurídica';
+
+  @override
+  String get companyEditNameHint => 'Ex: Loja de Departamentos S.A.';
+
+  @override
+  String get customerListEmpty => 'Nenhuma pessoa física cadastrada.';
+
+  @override
+  String get companyListEmpty => 'Nenhuma pessoa jurídica cadastrada.';
+
+  @override
+  String customerListSubtitle(String cpf, String email, String phone) {
+    return 'CPF: $cpf • E-mail: $email • Telefone: $phone';
+  }
+
+  @override
+  String companyListSubtitle(String cnpj, String email, String phone) {
+    return 'CNPJ: $cnpj • E-mail: $email • Telefone: $phone';
+  }
+
+  @override
+  String get salesInvoiceTitle => 'Cadastro de Nota Fiscal';
+
+  @override
+  String get salesInvoiceNumberLabel => 'Número da Nota';
+
+  @override
+  String get salesInvoiceNumberFieldName => 'Número da nota';
+
+  @override
+  String get salesInvoiceNumberHint => 'Ex: 123456';
+
+  @override
+  String get salesAutoNumberDisable => 'Desativar geração automática';
+
+  @override
+  String get salesAutoNumberEnable => 'Gerar número automaticamente';
+
+  @override
+  String get salesTypeExit => 'Saída (Venda)';
+
+  @override
+  String get salesTypeEntry => 'Entrada (Compra)';
+
+  @override
+  String get salesPersonLabel => 'Cliente ou Empresa';
+
+  @override
+  String get salesPersonRequired => 'Selecione um cliente ou empresa';
+
+  @override
+  String get salesPaymentMethodLabel => 'Forma de Pagamento';
+
+  @override
+  String get salesPaymentMethodHint => 'Ex: Dinheiro, Cartão, Pix';
+
+  @override
+  String get salesPaymentMethodRequired => 'Selecione uma forma de pagamento';
+
+  @override
+  String get salesItemsTitle => 'Itens';
+
+  @override
+  String get salesAddItem => 'Adicionar Item';
+
+  @override
+  String get salesNoItems => 'Nenhum item adicionado';
+
+  @override
+  String get salesNoItemsSub => 'Lista de itens vazia.';
+
+  @override
+  String get salesNoItemsSemantic => 'Lista de itens vazia. Nenhum item adicionado.';
+
+  @override
+  String get salesSaveInvoice => 'Salvar Nota Fiscal';
+
+  @override
+  String get salesRemoveItemTitle => 'Remover Item';
+
+  @override
+  String salesRemoveItemConfirm(String product) {
+    return 'Tem certeza que deseja remover o item \"$product\" da nota?';
+  }
+
+  @override
+  String get salesConfirmRemovalTitle => 'Confirmar Remoção';
+
+  @override
+  String salesConfirmRemovalMessage(String product) {
+    return 'Tem certeza que deseja remover $product da nota?';
+  }
+
+  @override
+  String salesLineSemantic(String product, int quantity, String price) {
+    return '$product, $quantity vezes $price';
+  }
+
+  @override
+  String salesLineSubtitle(int quantity, String price) {
+    return '${quantity}x $price';
+  }
+
+  @override
+  String salesQuantityTitle(String product) {
+    return 'Quantidade de $product';
+  }
+
+  @override
+  String get salesQuantityLabel => 'Quantidade';
+
+  @override
+  String salesStockAvailable(int count) {
+    return 'Estoque disponível: $count';
+  }
+
+  @override
+  String salesStockCurrent(int count) {
+    return 'Estoque atual: $count';
+  }
+
+  @override
+  String get salesNoStockAvailable => 'Sem estoque disponível';
+
+  @override
+  String get salesTotalValue => 'Valor Total';
+
+  @override
+  String get salesTotalValueColon => 'Valor Total:';
+
+  @override
+  String salesTotalSemantic(String total) {
+    return 'Valor Total: $total';
+  }
+
+  @override
+  String get salesSelectProductTitle => 'Selecionar Produto';
+
+  @override
+  String get salesNoProductsAvailable => 'Nenhum produto disponível';
+
+  @override
+  String get salesNoProductsToAdd => 'Não há produtos para adicionar.';
+
+  @override
+  String get salesNoProductsSemantic =>
+      'Não há produtos para adicionar. Nenhum produto disponível.';
+
+  @override
+  String salesAddProductSemantic(String product, String price, int stock) {
+    return 'Adicionar produto: $product, preço: $price, estoque: $stock';
+  }
+
+  @override
+  String get salesAddProductHint => 'Adicionar produto à nota';
+
+  @override
+  String salesProductSubtitle(String price, int stock) {
+    return '$price - Estoque: $stock';
+  }
+
+  @override
+  String salesLoadInvoicesError(String message) {
+    return 'Erro ao carregar notas fiscais! $message';
+  }
+
+  @override
+  String salesLoadProductsError(String message) {
+    return 'Erro ao carregar produtos! $message';
+  }
+
+  @override
+  String salesSavedSuccess(String number) {
+    return 'Nota Fiscal \"$number\" cadastrada com sucesso!';
+  }
+
+  @override
+  String get salesTotalSalesValue => 'Valor Total das Vendas';
+
+  @override
+  String salesInvoiceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notas fiscais',
+      one: '1 nota fiscal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get salesEmptyInvoices => 'Nenhuma nota fiscal cadastrada';
+
+  @override
+  String get salesEmptyInvoicesSub => 'Lista de notas fiscais vazia.';
+
+  @override
+  String get salesEmptyInvoicesSemantic =>
+      'Lista de notas fiscais vazia. Nenhuma nota fiscal cadastrada.';
+
+  @override
+  String get salesLoadingSales => 'Carregando vendas...';
+
+  @override
+  String get salesLoadingProducts => 'Carregando produtos...';
+
+  @override
+  String get salesNewInvoice => 'Nova Nota Fiscal';
+
+  @override
+  String get salesWaitForData => 'Aguarde o carregamento completo dos dados para continuar.';
+
+  @override
+  String get salesNoPeopleRegistered => 'Erro: Nenhum cliente ou empresa cadastrada!';
+
+  @override
+  String get salesNoProductsRegistered => 'Erro: Nenhum produto cadastrado!';
+
+  @override
+  String salesInvoiceShort(String number) {
+    return 'NF $number';
+  }
+
+  @override
+  String salesInvoiceId(String id) {
+    return 'ID: $id';
+  }
+
+  @override
+  String salesItemCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count itens',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String salesCardSemantic(
+    String number,
+    String customer,
+    String date,
+    String items,
+    String total,
+  ) {
+    return 'Nota Fiscal $number, Cliente: $customer, Data: $date, $items, Valor total: $total';
+  }
+
+  @override
+  String get salesViewDetailsHint => 'Ver detalhes da nota fiscal';
+
+  @override
+  String get salesCustomer => 'Cliente';
+
+  @override
+  String get salesCompany => 'Empresa';
+
+  @override
+  String get salesIssueDate => 'Data de Emissão';
+
+  @override
+  String salesItemsWithCount(int count) {
+    return 'Itens ($count)';
+  }
+
+  @override
+  String salesItemSemantic(int quantity, String product, String total) {
+    return '$quantity vezes $product, $total';
+  }
 }
