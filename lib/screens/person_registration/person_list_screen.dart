@@ -12,6 +12,7 @@ import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/person_list_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/person_list_state.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 import 'package:system_loja/screens/widgets/card_list_item.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
@@ -66,11 +67,11 @@ class PersonListScreenState extends State<PersonListScreen> {
               LumenTabItem(label: context.l10n.personTypeCompany, icon: Icons.business),
             ],
           ),
-          if (state.errorMessage != null)
+          if (state.errors.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: LumenBanner(
-                message: state.errorMessage!,
+                message: state.errors.map((e) => e.text(context.l10n)).join(' | '),
                 tone: LumenStatusTone.danger,
                 actionLabel: context.l10n.actionRetry,
                 onAction: _reloadPeople,

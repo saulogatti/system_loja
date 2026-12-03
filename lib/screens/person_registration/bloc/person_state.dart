@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'package:system_loja/core/utils/repository_error.dart';
+
 part 'person_state.freezed.dart';
 
 /// Por que o cadastro falhou; a tela traduz com `PersonFailureMessage`.
@@ -16,7 +18,7 @@ enum PersonFailureReason {
   /// O repositório respondeu sem erro, mas não salvou a empresa.
   saveCompanyFailed,
 
-  /// O repositório devolveu erro; o texto cru vem em `detail`.
+  /// O repositório devolveu erro; o erro vem em `error`.
   repository,
 }
 
@@ -25,5 +27,6 @@ sealed class PersonState with _$PersonState {
   const factory PersonState.initial() = PersonInitial;
   const factory PersonState.loading() = PersonLoading;
   const factory PersonState.success() = PersonSuccess;
-  const factory PersonState.failure(PersonFailureReason reason, {String? detail}) = PersonFailure;
+  const factory PersonState.failure(PersonFailureReason reason, {RepositoryError? error}) =
+      PersonFailure;
 }
