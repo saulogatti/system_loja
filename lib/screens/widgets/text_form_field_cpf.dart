@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 
@@ -14,14 +15,11 @@ class TextFormFieldCpf extends StatelessWidget {
   final String? Function(String?)? validatorOptions;
 
   @override
-  Widget build(BuildContext context) => TextFormField(
+  Widget build(BuildContext context) => LumenTextField(
     controller: cpfController,
-    decoration: const InputDecoration(
-      labelText: 'CPF',
-      hintText: 'Ex: 000.000.000-00',
-      border: OutlineInputBorder(),
-      prefixIcon: Icon(Icons.badge),
-    ),
+    label: 'CPF',
+    hint: 'Ex: 000.000.000-00',
+    icon: Icons.badge,
     enabled: enable, // CPF cannot be changed
     keyboardType: TextInputType.number,
     textInputAction: TextInputAction.next,
