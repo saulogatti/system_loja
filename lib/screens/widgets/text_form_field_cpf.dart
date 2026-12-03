@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 
 class TextFormFieldCpf extends StatelessWidget {
@@ -17,8 +18,8 @@ class TextFormFieldCpf extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LumenTextField(
     controller: cpfController,
-    label: 'CPF',
-    hint: 'Ex: 000.000.000-00',
+    label: context.l10n.fieldCpf,
+    hint: context.l10n.hintCpf,
     icon: Icons.badge,
     enabled: enable, // CPF cannot be changed
     keyboardType: TextInputType.number,

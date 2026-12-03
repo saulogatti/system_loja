@@ -11,6 +11,9 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    # Gerado pelo gen-l10n: a constante localizationsDelegates dele usa os delegates
+    # depreciados do flutter_localizations; o app usa AppL10n.delegates (material_ui).
+    - lib/screens/l10n/app_localizations*.dart
   errors:
     missing_override_of_must_be_overridden: error
     inference_failure_on_function_invocation: error

@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_state.dart';
 import 'package:system_loja/screens/utils/validators.dart';
@@ -62,7 +63,7 @@ class _InvoiceNumberFieldState extends State<InvoiceNumberField> {
           icon: Icons.generating_tokens_outlined,
           accentColor: form.enableCodeGeneration ? palette.primary : palette.textMuted,
         ),
-        validator: (value) => validateRequired(value, 'Número da nota'),
+        validator: (value) => validateRequired(context.l10n, value, 'Número da nota'),
       );
     },
   );

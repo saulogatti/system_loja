@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 
 class TextFormFieldPhone extends StatelessWidget {
@@ -12,8 +13,8 @@ class TextFormFieldPhone extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LumenTextField(
     controller: telefoneController,
-    label: 'Telefone',
-    hint: 'Ex: (11) 99999-9999',
+    label: context.l10n.fieldPhone,
+    hint: context.l10n.hintPhone,
     icon: Icons.phone,
     enabled: isEditing,
     keyboardType: TextInputType.phone,

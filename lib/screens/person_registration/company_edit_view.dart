@@ -7,6 +7,7 @@ import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_company_repository.dart';
 import 'package:system_loja/core/models/address.dart';
 import 'package:system_loja/core/models/company.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_state.dart';
 import 'package:system_loja/screens/utils/extension_date_time.dart';
@@ -82,8 +83,8 @@ class _CompanyEditViewState extends State<CompanyEditView> {
                 label: 'Razão Social *',
                 hint: 'Ex: Loja de Departamentos S.A.',
                 validator: (value) => combineValidators([
-                  (v) => validateRequired(v, 'Razão Social'),
-                  (v) => validateMinLength(v, 3, 'Razão Social'),
+                  (v) => validateRequired(context.l10n, v, 'Razão Social'),
+                  (v) => validateMinLength(context.l10n, v, 3, 'Razão Social'),
                 ])(value),
               ),
               const SizedBox(height: 16),

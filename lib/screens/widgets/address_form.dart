@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 
 class AddressForm extends StatelessWidget {
@@ -30,87 +31,90 @@ class AddressForm extends StatelessWidget {
         );
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      Text(
-        'Endereço',
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.bold,
-          color: LumenThemeExt.of(context).palette.textPrimary,
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      children: [
+        Text(
+          l10n.fieldAddress,
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.bold,
+            color: LumenThemeExt.of(context).palette.textPrimary,
+          ),
         ),
-      ),
-      const SizedBox(height: 12),
-      LumenTextField(
-        controller: streetController,
-        label: 'Rua',
-        hint: 'Ex: Rua das Flores, 123',
-        icon: Icons.location_on,
-        keyboardType: TextInputType.streetAddress,
-        textCapitalization: TextCapitalization.words,
-        autofillHints: const [AutofillHints.streetAddressLine1],
-        textInputAction: TextInputAction.next,
-      ),
-      const SizedBox(height: 16),
-      Row(
-        children: [
-          Expanded(
-            child: LumenTextField(
-              controller: zipCodeController,
-              label: 'CEP',
-              hint: '00000-000',
-              icon: Icons.markunread_mailbox,
-              keyboardType: TextInputType.number,
-              autofillHints: const [AutofillHints.postalCode],
-              textInputAction: TextInputAction.next,
-              inputFormatters: [CepTextInputFormatter()],
+        const SizedBox(height: 12),
+        LumenTextField(
+          controller: streetController,
+          label: l10n.fieldStreet,
+          hint: l10n.hintStreet,
+          icon: Icons.location_on,
+          keyboardType: TextInputType.streetAddress,
+          textCapitalization: TextCapitalization.words,
+          autofillHints: const [AutofillHints.streetAddressLine1],
+          textInputAction: TextInputAction.next,
+        ),
+        const SizedBox(height: 16),
+        Row(
+          children: [
+            Expanded(
+              child: LumenTextField(
+                controller: zipCodeController,
+                label: l10n.fieldZipCode,
+                hint: '00000-000',
+                icon: Icons.markunread_mailbox,
+                keyboardType: TextInputType.number,
+                autofillHints: const [AutofillHints.postalCode],
+                textInputAction: TextInputAction.next,
+                inputFormatters: [CepTextInputFormatter()],
+              ),
             ),
-          ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: LumenTextField(
-              controller: neighborhoodController,
-              label: 'Bairro',
-              hint: 'Ex: Centro',
-              icon: Icons.map,
-              textCapitalization: TextCapitalization.words,
-              autofillHints: const [AutofillHints.sublocality],
-              textInputAction: TextInputAction.next,
+            const SizedBox(width: 16),
+            Expanded(
+              child: LumenTextField(
+                controller: neighborhoodController,
+                label: l10n.fieldNeighborhood,
+                hint: l10n.hintNeighborhood,
+                icon: Icons.map,
+                textCapitalization: TextCapitalization.words,
+                autofillHints: const [AutofillHints.sublocality],
+                textInputAction: TextInputAction.next,
+              ),
             ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 16),
-      LumenTextField(
-        controller: cityController,
-        label: 'Cidade',
-        hint: 'Ex: São Paulo',
-        icon: Icons.location_city,
-        textCapitalization: TextCapitalization.words,
-        autofillHints: const [AutofillHints.addressCity],
-        textInputAction: TextInputAction.next,
-      ),
-      const SizedBox(height: 16),
-      // LumenDropdown é controlado: reconstrói quando o texto do estado muda.
-      ValueListenableBuilder<TextEditingValue>(
-        valueListenable: stateController,
-        builder: (context, stateValue, _) => LumenDropdown<BrazilianState>(
-          value: stateFromText(stateValue.text),
-          label: 'Estado',
-          hint: 'Ex: SP',
-          icon: Icons.map,
-          items: [
-            for (final state in brazilianStates)
-              LumenDropdownItem<BrazilianState>(value: state, label: state.displayName),
           ],
-          onChanged: (newValue) {
-            if (newValue != null) {
-              stateController.text = newValue.displayName;
-            }
-          },
         ),
-      ),
-    ],
-  );
+        const SizedBox(height: 16),
+        LumenTextField(
+          controller: cityController,
+          label: l10n.fieldCity,
+          hint: l10n.hintCity,
+          icon: Icons.location_city,
+          textCapitalization: TextCapitalization.words,
+          autofillHints: const [AutofillHints.addressCity],
+          textInputAction: TextInputAction.next,
+        ),
+        const SizedBox(height: 16),
+        // LumenDropdown é controlado: reconstrói quando o texto do estado muda.
+        ValueListenableBuilder<TextEditingValue>(
+          valueListenable: stateController,
+          builder: (context, stateValue, _) => LumenDropdown<BrazilianState>(
+            value: stateFromText(stateValue.text),
+            label: l10n.fieldState,
+            hint: l10n.hintState,
+            icon: Icons.map,
+            items: [
+              for (final state in brazilianStates)
+                LumenDropdownItem<BrazilianState>(value: state, label: state.displayName),
+            ],
+            onChanged: (newValue) {
+              if (newValue != null) {
+                stateController.text = newValue.displayName;
+              }
+            },
+          ),
+        ),
+      ],
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

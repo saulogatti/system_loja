@@ -3,6 +3,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/constants/app_constants.dart';
 import 'package:system_loja/core/models/product.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/products/widgets/product_category_widget.dart';
 import 'package:system_loja/screens/utils/input_formatters.dart';
 import 'package:system_loja/screens/utils/validators.dart';
@@ -142,7 +143,7 @@ class _ProductFormState extends State<ProductForm> {
                 hint: 'Ex: 10,50',
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: [PriceInputFormatter()],
-                validator: validatePrice,
+                validator: (value) => validatePrice(context.l10n, value),
               ),
             ),
             const SizedBox(width: 16),
@@ -156,7 +157,7 @@ class _ProductFormState extends State<ProductForm> {
                 hint: 'Ex: 10',
                 keyboardType: TextInputType.number,
                 inputFormatters: [QuantityInputFormatter()],
-                validator: validateStock,
+                validator: (value) => validateStock(context.l10n, value),
               ),
             ),
           ],

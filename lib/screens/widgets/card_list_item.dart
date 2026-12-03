@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Item de lista em card: avatar com a inicial do [title], título, subtítulo,
 /// botão de excluir opcional e seta de navegação.
@@ -90,7 +91,7 @@ class CardListItem extends StatelessWidget {
               LumenIconButton.ghost(
                 icon: Icons.delete,
                 onPressed: onDelete,
-                tooltip: 'Excluir $title',
+                tooltip: context.l10n.actionDeleteItem(title),
                 accentColor: palette.danger,
               ),
             Icon(Icons.chevron_right, color: palette.textMuted),

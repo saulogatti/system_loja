@@ -7,6 +7,7 @@ import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_customer_repository.dart';
 import 'package:system_loja/core/models/address.dart';
 import 'package:system_loja/core/models/customer.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_state.dart';
 import 'package:system_loja/screens/utils/extension_date_time.dart';
@@ -83,8 +84,8 @@ class _CustomerEditViewState extends State<CustomerEditView> {
                 label: 'Nome Completo *',
                 hint: 'Ex: João da Silva',
                 validator: (value) => combineValidators([
-                  (v) => validateRequired(v, 'Nome Completo'),
-                  (v) => validateMinLength(v, 3, 'Nome Completo'),
+                  (v) => validateRequired(context.l10n, v, 'Nome Completo'),
+                  (v) => validateMinLength(context.l10n, v, 3, 'Nome Completo'),
                 ])(value),
               ),
               const SizedBox(height: 16),

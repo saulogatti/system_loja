@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/default/authorization_level.dart';
 import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/core/utils/string_extensions.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 
 /// Widget do formulário de cadastro e edição de usuário
@@ -82,8 +83,8 @@ class _UsuarioFormState extends State<UsuarioForm> {
           hint: 'Ex: João da Silva',
           icon: Icons.person,
           validator: (value) => combineValidators([
-            (v) => validateRequired(v, 'Nome'),
-            (v) => validateMinLength(v, 3, 'Nome'),
+            (v) => validateRequired(context.l10n, v, context.l10n.fieldName),
+            (v) => validateMinLength(context.l10n, v, 3, context.l10n.fieldName),
           ])(value),
         ),
         const SizedBox(height: 16),
