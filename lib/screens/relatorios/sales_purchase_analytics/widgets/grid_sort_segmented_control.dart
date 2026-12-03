@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum GridSortOrder { recentes, antigos }
@@ -9,23 +10,13 @@ class GridSortSegmentedControl extends StatelessWidget {
   final ValueChanged<GridSortOrder> onChanged;
 
   @override
-  Widget build(BuildContext context) => SegmentedButton<GridSortOrder>(
-    segments: const [
-      ButtonSegment(
-        value: GridSortOrder.recentes,
-        label: Text('Recentes'),
-        icon: Icon(Icons.schedule),
-        tooltip: 'Ordenar do mais recente para o mais antigo',
-      ),
-      ButtonSegment(
-        value: GridSortOrder.antigos,
-        label: Text('Antigos'),
-        icon: Icon(Icons.history),
-        tooltip: 'Ordenar do mais antigo para o mais recente',
-      ),
+  Widget build(BuildContext context) => LumenSegmentedControl(
+    items: const [
+      LumenTabItem(label: 'Recentes', icon: Icons.schedule),
+      LumenTabItem(label: 'Antigos', icon: Icons.history),
     ],
-    selected: {current},
-    onSelectionChanged: (selection) => onChanged(selection.first),
+    selectedIndex: GridSortOrder.values.indexOf(current),
+    onChanged: (index) => onChanged(GridSortOrder.values[index]),
   );
 
   @override

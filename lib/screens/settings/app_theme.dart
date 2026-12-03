@@ -1,31 +1,40 @@
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Constrói [ThemeData] Material 3 a partir de uma cor-semente.
 ///
+/// Também registra [LumenThemeExt] com a mesma cor-semente e brilho, para que
+/// os widgets do `lumen_kit` sigam a cor escolhida em Configurações em vez da
+/// paleta padrão do kit.
+///
 /// {@category apresentacao}
 /// {@subCategory Sistema}
 class AppTheme {
-  static ThemeData dark({required Color seedColor}) {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: seedColor,
-      brightness: Brightness.dark,
-    );
+  /// Estilo visual dos widgets do `lumen_kit` no app inteiro.
+  static const LumenStyle lumenStyle = LumenStyle.soft;
 
-    return _buildTheme(colorScheme);
+  static ThemeData dark({required Color seedColor}) {
+    final colorScheme = ColorScheme.fromSeed(seedColor: seedColor, brightness: Brightness.dark);
+
+    return _buildTheme(colorScheme, seedColor);
   }
 
   static ThemeData light({required Color seedColor}) {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: seedColor,
-    );
+    final colorScheme = ColorScheme.fromSeed(seedColor: seedColor);
 
-    return _buildTheme(colorScheme);
+    return _buildTheme(colorScheme, seedColor);
   }
 
-  static ThemeData _buildTheme(ColorScheme colorScheme) {
+  static ThemeData _buildTheme(ColorScheme colorScheme, Color seedColor) {
     final theme = ThemeData(
       useMaterial3: true,
       colorScheme: colorScheme,
+      extensions: [
+        LumenThemeExt(
+          palette: LumenPalette.fromSeed(primary: seedColor, brightness: colorScheme.brightness),
+          style: lumenStyle,
+        ),
+      ],
       scaffoldBackgroundColor: colorScheme.surface,
       appBarTheme: AppBarTheme(
         backgroundColor: colorScheme.surface,
@@ -78,10 +87,7 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: colorScheme.error, width: 2),
         ),
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 16,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: colorScheme.inverseSurface,

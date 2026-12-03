@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/default/authorization_level.dart';
 import 'package:system_loja/core/models/user.dart';
@@ -71,37 +72,31 @@ class _UsuarioFormState extends State<UsuarioForm> {
           style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 20),
-        TextFormField(
+        LumenTextField(
           controller: widget.nomeController,
           keyboardType: TextInputType.name,
           textCapitalization: TextCapitalization.words,
           textInputAction: TextInputAction.next,
           autofillHints: const [AutofillHints.name],
-          decoration: const InputDecoration(
-            labelText: 'Nome *',
-            hintText: 'Ex: João da Silva',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.person),
-          ),
+          label: 'Nome *',
+          hint: 'Ex: João da Silva',
+          icon: Icons.person,
           validator: (value) => combineValidators([
             (v) => validateRequired(v, 'Nome'),
             (v) => validateMinLength(v, 3, 'Nome'),
           ])(value),
         ),
         const SizedBox(height: 16),
-        TextFormField(
+        LumenTextField(
           controller: widget.emailController,
           keyboardType: TextInputType.emailAddress,
           autocorrect: false,
           enableSuggestions: false,
           textInputAction: TextInputAction.next,
           autofillHints: const [AutofillHints.email],
-          decoration: const InputDecoration(
-            labelText: 'Email *',
-            hintText: 'Ex: nome@exemplo.com',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.email),
-          ),
+          label: 'Email *',
+          hint: 'Ex: nome@exemplo.com',
+          icon: Icons.email,
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
               return 'Email é obrigatório';
@@ -113,32 +108,30 @@ class _UsuarioFormState extends State<UsuarioForm> {
           },
         ),
         const SizedBox(height: 16),
-        TextFormField(
+        LumenTextField(
           controller: widget.senhaController,
           keyboardType: TextInputType.visiblePassword,
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.newPassword],
-          decoration: InputDecoration(
-            labelText: widget.usuarioEditando == null
-                ? 'Senha *'
-                : 'Nova Senha (deixe vazio para manter)',
-            hintText: 'Ex: S3nh@F0rt3',
-            border: const OutlineInputBorder(),
-            prefixIcon: const Icon(Icons.lock),
-            suffixIcon: IconButton(
-              tooltip: _senhaVisivel ? 'Ocultar senha' : 'Mostrar senha',
-              icon: Icon(_senhaVisivel ? Icons.visibility_off : Icons.visibility),
-              onPressed: () {
-                setState(() {
-                  _senhaVisivel = !_senhaVisivel;
-                });
-              },
-            ),
-            helperText: 'Mínimo 8 caracteres, com maiúscula, minúscula e número',
-            helperMaxLines: 2,
+          autocorrect: false,
+          enableSuggestions: false,
+          label: widget.usuarioEditando == null
+              ? 'Senha *'
+              : 'Nova Senha (deixe vazio para manter)',
+          hint: 'Ex: S3nh@F0rt3',
+          icon: Icons.lock,
+          suffix: LumenIconButton.ghost(
+            tooltip: _senhaVisivel ? 'Ocultar senha' : 'Mostrar senha',
+            icon: _senhaVisivel ? Icons.visibility_off : Icons.visibility,
+            onPressed: () {
+              setState(() {
+                _senhaVisivel = !_senhaVisivel;
+              });
+            },
           ),
-          obscureText: !_senhaVisivel,
-          onFieldSubmitted: (_) => widget.onSubmit(),
+          helperText: 'Mínimo 8 caracteres, com maiúscula, minúscula e número',
+          obscure: !_senhaVisivel,
+          onSubmitted: (_) => widget.onSubmit(),
           validator: (value) {
             // Se está editando e senha está vazia, não valida
             if (widget.usuarioEditando != null && (value == null || value.isEmpty)) {
@@ -159,17 +152,14 @@ class _UsuarioFormState extends State<UsuarioForm> {
           },
         ),
         const SizedBox(height: 16),
-        DropdownButtonFormField<AuthorizationLevel>(
-          initialValue: widget.nivelPermissaoSelecionado,
-          decoration: const InputDecoration(
-            labelText: 'Nível de Permissão *',
-            hintText: 'Ex: Usuário Comum',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.security),
-          ),
+        LumenDropdown<AuthorizationLevel>(
+          value: widget.nivelPermissaoSelecionado,
+          label: 'Nível de Permissão *',
+          hint: 'Ex: Usuário Comum',
+          icon: Icons.security,
           items: const [
-            DropdownMenuItem(value: AuthorizationLevel.usuarioComum, child: Text('Usuário Comum')),
-            DropdownMenuItem(value: AuthorizationLevel.administrador, child: Text('Administrador')),
+            LumenDropdownItem(value: AuthorizationLevel.usuarioComum, label: 'Usuário Comum'),
+            LumenDropdownItem(value: AuthorizationLevel.administrador, label: 'Administrador'),
           ],
           onChanged: (value) {
             if (value != null) {
@@ -181,29 +171,21 @@ class _UsuarioFormState extends State<UsuarioForm> {
         Row(
           children: [
             Expanded(
-              child: ElevatedButton.icon(
+              child: LumenButton(
                 onPressed: widget.onSubmit,
-                icon: Icon(widget.usuarioEditando == null ? Icons.add : Icons.save),
-                label: Text(
-                  widget.usuarioEditando == null ? 'Adicionar Usuário' : 'Salvar Alterações',
-                ),
-                style: ElevatedButton.styleFrom(
-                  padding: const EdgeInsets.all(16),
-                  textStyle: const TextStyle(fontSize: 16),
-                ),
+                icon: widget.usuarioEditando == null ? Icons.add : Icons.save,
+                label: widget.usuarioEditando == null ? 'Adicionar Usuário' : 'Salvar Alterações',
+                expand: true,
               ),
             ),
             if (widget.usuarioEditando != null && widget.onCancel != null) ...[
               const SizedBox(width: 8),
               Expanded(
-                child: OutlinedButton.icon(
+                child: LumenButton.outline(
                   onPressed: widget.onCancel,
-                  icon: const Icon(Icons.cancel),
-                  label: const Text('Cancelar'),
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.all(16),
-                    textStyle: const TextStyle(fontSize: 16),
-                  ),
+                  icon: Icons.cancel,
+                  label: 'Cancelar',
+                  expand: true,
                 ),
               ),
             ],

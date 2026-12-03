@@ -1,4 +1,5 @@
 import 'package:auto_route/auto_route.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/person_registration/person_list_screen.dart';
 import 'package:system_loja/screens/products/product_list_screen.dart';
@@ -29,24 +30,24 @@ class _CadastroGroupScreenState extends State<CadastroGroupScreen> {
       final tabsRouter = AutoTabsRouter.of(context);
       final isPersonTab = tabsRouter.activeIndex == 0;
 
-      return DefaultTabController(
-        length: 2,
-        initialIndex: tabsRouter.activeIndex,
-        child: Scaffold(
-          appBar: TabBar(
-            onTap: tabsRouter.setActiveIndex,
-            tabs: const [
-              Tab(icon: Icon(Icons.people), text: 'Pessoas'),
-              Tab(icon: Icon(Icons.inventory), text: 'Produtos'),
-            ],
-          ),
-          body: child,
-          floatingActionButton: FloatingActionButton.extended(
-            onPressed: () => _handleFabAction(isPersonTab: isPersonTab),
-            icon: Icon(isPersonTab ? Icons.person_add : Icons.add_box),
-            tooltip: isPersonTab ? 'Cadastrar Pessoa' : 'Cadastrar Produto',
-            label: Text(isPersonTab ? 'Cadastrar Pessoa' : 'Cadastrar Produto'),
-          ),
+      return Scaffold(
+        body: Column(
+          children: [
+            LumenTabs(
+              selectedIndex: tabsRouter.activeIndex,
+              onChanged: tabsRouter.setActiveIndex,
+              items: const [
+                LumenTabItem(label: 'Pessoas', icon: Icons.people),
+                LumenTabItem(label: 'Produtos', icon: Icons.inventory),
+              ],
+            ),
+            Expanded(child: child),
+          ],
+        ),
+        floatingActionButton: LumenFab.extended(
+          onPressed: () => _handleFabAction(isPersonTab: isPersonTab),
+          icon: isPersonTab ? Icons.person_add : Icons.add_box,
+          label: isPersonTab ? 'Cadastrar Pessoa' : 'Cadastrar Produto',
         ),
       );
     },

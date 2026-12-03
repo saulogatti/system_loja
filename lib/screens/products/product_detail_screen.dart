@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_product_repository.dart';
@@ -57,21 +58,23 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     listener: (context, state) {
       switch (state) {
         case ProductStateUpdateSuccess():
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('Produto atualizado com sucesso!')));
+          showLumenSnackBar(
+            context: context,
+            message: 'Produto atualizado com sucesso!',
+            tone: LumenStatusTone.success,
+          );
           ProductListScreen.requestReload();
           context.router.maybePop(true);
         case ProductStateDeleteSuccess():
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(const SnackBar(content: Text('Produto deletado com sucesso!')));
+          showLumenSnackBar(
+            context: context,
+            message: 'Produto deletado com sucesso!',
+            tone: LumenStatusTone.success,
+          );
           ProductListScreen.requestReload();
           context.router.maybePop(true);
         case ProductStateError(:final message):
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message), backgroundColor: Theme.of(context).colorScheme.error),
-          );
+          showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
         default:
           break;
       }
@@ -79,16 +82,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     builder: (context, state) {
       final isLoading = state is ProductStateLoading;
       return Scaffold(
-        appBar: AppBar(
+        appBar: LumenAppBar(
+          title: 'Detalhes do Produto',
+          leading: const AutoLeadingButton(),
           actions: [
-            IconButton(
-              icon: isLoading
-                  ? const SizedBox(
-                      width: 20,
-                      height: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Icon(Icons.delete, color: Theme.of(context).colorScheme.error),
+            LumenIconButton.ghost(
+              icon: Icons.delete,
+              accentColor: LumenThemeExt.of(context).palette.danger,
+              busy: isLoading,
               onPressed: isLoading ? null : _confirmarExclusao,
               tooltip: 'Deletar ${widget.product.name}',
             ),
@@ -104,178 +105,152 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               children: [
                 // Ícone e nome do produto
                 Center(
-                  child: CircleAvatar(
+                  child: LumenAvatar(
                     radius: 50,
-                    backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                    child: Icon(
-                      Icons.inventory_2,
-                      size: 50,
-                      color: Theme.of(context).colorScheme.onPrimaryContainer,
-                    ),
+                    initials: widget.product.name.trim().isEmpty
+                        ? '?'
+                        : widget.product.name.trim().substring(0, 1).toUpperCase(),
                   ),
                 ),
                 const SizedBox(height: 24),
 
                 // Informações principais do produto
-                Card(
-                  elevation: 2,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Informações do Produto',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(height: 16),
-                        TextFormField(
-                          controller: _nomeController,
-                          textInputAction: TextInputAction.next,
-                          textCapitalization: TextCapitalization.words,
-                          decoration: const InputDecoration(
-                            labelText: 'Nome *',
-                            hintText: 'Ex: Smartphone',
-                            border: OutlineInputBorder(),
-                            prefixIcon: Icon(Icons.inventory_2),
-                          ),
-                          enabled: !isLoading,
-                          validator: (value) {
-                            if (value == null || value.trim().isEmpty) {
-                              return 'Nome é obrigatório';
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 16),
-                        TextFormField(
-                          controller: _codigoController,
-                          decoration: const InputDecoration(
-                            labelText: 'Código *',
-                            hintText: 'Ex: PROD-001',
-                            border: OutlineInputBorder(),
-                            prefixIcon: Icon(Icons.qr_code),
-                          ),
-                          enabled: false,
-                          readOnly: true,
-                        ),
-                        const SizedBox(height: 16),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: TextFormField(
-                                controller: _precoController,
-                                textInputAction: TextInputAction.next,
-                                decoration: const InputDecoration(
-                                  labelText: r'Preço (R$) *',
-                                  hintText: 'Ex: 10,50',
-                                  border: OutlineInputBorder(),
-                                  prefixIcon: Icon(Icons.attach_money),
-                                ),
-                                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                                enabled: !isLoading,
-                                validator: (value) {
-                                  if (value == null || value.trim().isEmpty) {
-                                    return 'Preço é obrigatório';
-                                  }
-                                  final preco = double.tryParse(value.trim().replaceAll(',', '.'));
-                                  if (preco == null || preco < 0) {
-                                    return 'Preço inválido';
-                                  }
-                                  return null;
-                                },
-                              ),
+                LumenCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Informações do Produto',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 16),
+                      LumenTextField(
+                        controller: _nomeController,
+                        textInputAction: TextInputAction.next,
+                        textCapitalization: TextCapitalization.words,
+                        label: 'Nome *',
+                        hint: 'Ex: Smartphone',
+                        icon: Icons.inventory_2,
+                        enabled: !isLoading,
+                        validator: (value) {
+                          if (value == null || value.trim().isEmpty) {
+                            return 'Nome é obrigatório';
+                          }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      LumenTextField(
+                        controller: _codigoController,
+                        label: 'Código *',
+                        hint: 'Ex: PROD-001',
+                        icon: Icons.qr_code,
+                        enabled: false,
+                        readOnly: true,
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: LumenTextField(
+                              controller: _precoController,
+                              textInputAction: TextInputAction.next,
+                              label: r'Preço (R$) *',
+                              hint: 'Ex: 10,50',
+                              icon: Icons.attach_money,
+                              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                              enabled: !isLoading,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return 'Preço é obrigatório';
+                                }
+                                final preco = double.tryParse(value.trim().replaceAll(',', '.'));
+                                if (preco == null || preco < 0) {
+                                  return 'Preço inválido';
+                                }
+                                return null;
+                              },
                             ),
-                            const SizedBox(width: 16),
-                            Expanded(
-                              child: TextFormField(
-                                controller: _estoqueController,
-                                textInputAction: TextInputAction.next,
-                                decoration: const InputDecoration(
-                                  labelText: 'Estoque *',
-                                  hintText: 'Ex: 10',
-                                  border: OutlineInputBorder(),
-                                  prefixIcon: Icon(Icons.inventory),
-                                ),
-                                keyboardType: TextInputType.number,
-                                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                                enabled: !isLoading,
-                                validator: (value) {
-                                  if (value == null || value.trim().isEmpty) {
-                                    return 'Estoque é obrigatório';
-                                  }
-                                  final estoque = int.tryParse(value.trim());
-                                  if (estoque == null || estoque < 0) {
-                                    return 'Estoque inválido';
-                                  }
-                                  return null;
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 16),
-                        ProductCategoryWidget(
-                          selectedCategoryId: _selectedCategoryId,
-                          enabled: !isLoading,
-                          onChanged: (categoryId) {
-                            setState(() {
-                              _selectedCategoryId = categoryId;
-                            });
-                          },
-                        ),
-                        const SizedBox(height: 16),
-                        TextFormField(
-                          controller: _descricaoController,
-                          keyboardType: TextInputType.multiline,
-                          textCapitalization: TextCapitalization.sentences,
-                          maxLength: Product.descriptionMaxLength,
-                          decoration: const InputDecoration(
-                            labelText: 'Descrição',
-                            hintText: 'Ex: Smartphone com 128GB de armazenamento',
-                            border: OutlineInputBorder(),
-                            prefixIcon: Icon(Icons.description),
                           ),
-                          enabled: !isLoading,
-                          minLines: 3,
-                          maxLines: null,
-                        ),
-                      ],
-                    ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: LumenTextField(
+                              controller: _estoqueController,
+                              textInputAction: TextInputAction.next,
+                              label: 'Estoque *',
+                              hint: 'Ex: 10',
+                              icon: Icons.inventory,
+                              keyboardType: TextInputType.number,
+                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                              enabled: !isLoading,
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return 'Estoque é obrigatório';
+                                }
+                                final estoque = int.tryParse(value.trim());
+                                if (estoque == null || estoque < 0) {
+                                  return 'Estoque inválido';
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      ProductCategoryWidget(
+                        selectedCategoryId: _selectedCategoryId,
+                        enabled: !isLoading,
+                        onChanged: (categoryId) {
+                          setState(() {
+                            _selectedCategoryId = categoryId;
+                          });
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      LumenTextField(
+                        controller: _descricaoController,
+                        keyboardType: TextInputType.multiline,
+                        textCapitalization: TextCapitalization.sentences,
+                        maxLength: Product.descriptionMaxLength,
+                        label: 'Descrição',
+                        hint: 'Ex: Smartphone com 128GB de armazenamento',
+                        icon: Icons.description,
+                        enabled: !isLoading,
+                        minLines: 3,
+                        maxLines: null,
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 16),
 
                 // Card com informações do sistema
-                Card(
-                  elevation: 2,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          'Informações do Sistema',
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(height: 16),
-                        _buildInfoRow(context, 'ID', widget.product.code, Icons.numbers),
-                        const Divider(),
-                        _buildInfoRow(
-                          context,
-                          'Data de Cadastro',
-                          widget.product.registrationDate.toFormattedDate(),
-                          Icons.calendar_today,
-                        ),
-                        const Divider(),
-                        _buildInfoRow(
-                          context,
-                          'Data de Atualização',
-                          widget.product.lastUpdatedDate.toFormattedDate(),
-                          Icons.calendar_today,
-                        ),
-                      ],
-                    ),
+                LumenCard(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Informações do Sistema',
+                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 16),
+                      _buildInfoRow(context, 'ID', widget.product.code, Icons.numbers),
+                      const LumenDivider(),
+                      _buildInfoRow(
+                        context,
+                        'Data de Cadastro',
+                        widget.product.registrationDate.toFormattedDate(),
+                        Icons.calendar_today,
+                      ),
+                      const LumenDivider(),
+                      _buildInfoRow(
+                        context,
+                        'Data de Atualização',
+                        widget.product.lastUpdatedDate.toFormattedDate(),
+                        Icons.calendar_today,
+                      ),
+                    ],
                   ),
                 ),
 
@@ -284,22 +259,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 Row(
                   children: [
                     Expanded(
-                      child: OutlinedButton(
+                      child: LumenButton.outline(
                         onPressed: isLoading ? null : () => context.router.maybePop(false),
-                        child: const Text('Voltar'),
+                        label: 'Voltar',
                       ),
                     ),
                     const SizedBox(width: 16),
                     Expanded(
-                      child: ElevatedButton(
+                      child: LumenButton(
                         onPressed: isLoading ? null : _salvarAlteracoes,
-                        child: isLoading
-                            ? const SizedBox(
-                                width: 20,
-                                height: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Text('Salvar Alterações'),
+                        busy: isLoading,
+                        label: 'Salvar Alterações',
                       ),
                     ),
                   ],
@@ -340,7 +310,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       excludeSemantics: true,
       child: Row(
         children: [
-          Icon(icon, size: 20, color: Theme.of(context).colorScheme.onSurfaceVariant),
+          Icon(icon, size: 20, color: LumenThemeExt.of(context).palette.textSecondary),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -350,7 +320,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   label,
                   style: TextStyle(
                     fontSize: 12,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    color: LumenThemeExt.of(context).palette.textSecondary,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -365,41 +335,20 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   );
 
   void _confirmarExclusao() {
-    showDialog(
+    showLumenDialog<void>(
       context: context,
-      builder: (_) => AlertDialog(
-        title: const Text('Confirmar Exclusão'),
-        content: const Text('Tem certeza que deseja excluir este produto?'),
-        actions: [
-          SizedBox(
-            width: double.maxFinite,
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => context.router.maybePop(),
-                    child: const Text('Cancelar'),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () {
-                      context.router.maybePop(); // Fecha o diálogo
-                      context.read<ProductCubit>().deleteProduct(widget.product.id);
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.error,
-                      foregroundColor: Theme.of(context).colorScheme.onError,
-                    ),
-                    child: const Text('Deletar'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      title: 'Confirmar Exclusão',
+      content: const Text('Tem certeza que deseja excluir este produto?'),
+      actions: [
+        LumenButton.outline(label: 'Cancelar', onPressed: () => context.router.maybePop()),
+        LumenButton.danger(
+          label: 'Deletar',
+          onPressed: () {
+            context.router.maybePop(); // Fecha o diálogo
+            context.read<ProductCubit>().deleteProduct(widget.product.id);
+          },
+        ),
+      ],
     );
   }
 

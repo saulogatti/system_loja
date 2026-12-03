@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/widgets/loading_overlay.dart';
 
@@ -8,21 +9,16 @@ import 'package:system_loja/screens/widgets/loading_overlay.dart';
 /// indicador de progresso e mensagem opcional.
 void main() {
   group('LoadingOverlay Widget Tests', () {
-    testWidgets('deve exibir CircularProgressIndicator', (
-      tester,
-    ) async {
+    testWidgets('deve exibir o indicador de progresso do kit', (tester) async {
       // Arrange & Act
-      await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: LoadingOverlay())),
-      );
+      await tester.pumpWidget(const MaterialApp(home: Scaffold(body: LoadingOverlay())));
 
       // Assert
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(LumenLoadingPanel), findsOneWidget);
+      expect(find.byType(LumenCircularProgress), findsOneWidget);
     });
 
-    testWidgets('deve exibir mensagem quando fornecida', (
-      tester,
-    ) async {
+    testWidgets('deve exibir mensagem quando fornecida', (tester) async {
       // Arrange
       const testMessage = 'Carregando dados...';
 
@@ -35,42 +31,31 @@ void main() {
 
       // Assert
       expect(find.text(testMessage), findsOneWidget);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(LumenCircularProgress), findsOneWidget);
     });
 
-    testWidgets('não deve exibir mensagem quando não fornecida', (
-      tester,
-    ) async {
+    testWidgets('não deve exibir mensagem quando não fornecida', (tester) async {
       // Arrange & Act
-      await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(body: LoadingOverlay())),
-      );
+      await tester.pumpWidget(const MaterialApp(home: Scaffold(body: LoadingOverlay())));
 
       // Assert
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(LumenCircularProgress), findsOneWidget);
       // Não deve haver nenhum Text widget visível além dos do Scaffold
       expect(
-        find.descendant(
-          of: find.byType(LoadingOverlay),
-          matching: find.byType(Text),
-        ),
+        find.descendant(of: find.byType(LoadingOverlay), matching: find.byType(Text)),
         findsNothing,
       );
     });
 
-    testWidgets('deve bloquear interações com ModalBarrier', (
-      tester,
-    ) async {
+    testWidgets('deve bloquear interações com ModalBarrier', (tester) async {
       // Arrange
+      var tapped = false;
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: Stack(
               children: [
-                ElevatedButton(
-                  onPressed: () {},
-                  child: const Text('Test Button'),
-                ),
+                ElevatedButton(onPressed: () => tapped = true, child: const Text('Test Button')),
                 const LoadingOverlay(),
               ],
             ),
@@ -81,6 +66,7 @@ void main() {
       await tester.tap(find.byType(ElevatedButton), warnIfMissed: false);
       await tester.pump();
       expect(find.byType(ModalBarrier), findsWidgets);
+      expect(tapped, isFalse);
     });
   });
 }

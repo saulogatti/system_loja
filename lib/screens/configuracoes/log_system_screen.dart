@@ -1,6 +1,7 @@
 //SystemErrorModel
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_system_error_manager.dart';
@@ -32,16 +33,13 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
     listener: (context, state) {
       state.whenOrNull(
         error: (message) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(message), backgroundColor: Theme.of(context).colorScheme.error),
-          );
+          showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
         },
         deleted: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Logs do sistema limpos com sucesso.'),
-              backgroundColor: Colors.green,
-            ),
+          showLumenSnackBar(
+            context: context,
+            message: 'Logs do sistema limpos com sucesso.',
+            tone: LumenStatusTone.success,
           );
         },
       );
@@ -50,49 +48,31 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
       final hasLogs = state.maybeWhen(loaded: (logs) => logs.isNotEmpty, orElse: () => false);
 
       return Scaffold(
-        appBar: AppBar(
-          title: const Text('Logs do Sistema'),
+        appBar: LumenAppBar(
+          title: 'Logs do Sistema',
           leading: const AutoLeadingButton(),
           actions: [
-            IconButton(
+            LumenIconButton.ghost(
               tooltip: 'Limpar todos os logs',
-              icon: const Icon(Icons.delete),
+              icon: Icons.delete,
               onPressed: hasLogs
                   ? () async {
-                      final confirmar = await showDialog<bool>(
+                      final confirmar = await showLumenDialog<bool>(
                         context: context,
-                        builder: (context) => AlertDialog(
-                          title: const Text('Limpar Logs'),
-                          content: const Text(
-                            'Tem certeza que deseja limpar todos os logs do sistema? Esta ação não poderá ser desfeita.',
-                          ),
-                          actions: [
-                            SizedBox(
-                              width: double.maxFinite,
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: OutlinedButton(
-                                      onPressed: () => Navigator.of(context).pop(false),
-                                      child: const Text('Cancelar'),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 16),
-                                  Expanded(
-                                    child: ElevatedButton(
-                                      onPressed: () => Navigator.of(context).pop(true),
-                                      style: ElevatedButton.styleFrom(
-                                        backgroundColor: Theme.of(context).colorScheme.error,
-                                        foregroundColor: Theme.of(context).colorScheme.onError,
-                                      ),
-                                      child: const Text('Limpar'),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                        title: 'Limpar Logs',
+                        content: const Text(
+                          'Tem certeza que deseja limpar todos os logs do sistema? Esta ação não poderá ser desfeita.',
                         ),
+                        actions: [
+                          LumenButton.outline(
+                            label: 'Cancelar',
+                            onPressed: () => Navigator.of(context).pop(false),
+                          ),
+                          LumenButton.danger(
+                            label: 'Limpar',
+                            onPressed: () => Navigator.of(context).pop(true),
+                          ),
+                        ],
                       );
 
                       if (confirmar == true && context.mounted) {
@@ -112,7 +92,7 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
               semanticLabel: 'Logs limpos. Nenhum log registrado.',
             ),
             initial: () => const Text('Por favor, carregue os logs.'),
-            loading: () => const CircularProgressIndicator(),
+            loading: () => const LumenCircularProgress(),
             loaded: (logs) {
               if (logs.isEmpty) {
                 return const EmptyWidget(
@@ -128,30 +108,18 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
                 itemBuilder: (context, index) {
                   final log = logs[index];
                   void showLogDialog() {
-                    showDialog(
+                    showLumenDialog<void>(
                       context: context,
-                      builder: (context) => AlertDialog(
-                        scrollable: true,
-                        title: const Text('Detalhes do Erro'),
-                        content: Text(
-                          'Código: ${log.code}\nMensagem: ${log.message}\nDetalhes: ${log.stackTrace}',
-                        ),
-                        actions: [
-                          SizedBox(
-                            width: double.maxFinite,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: OutlinedButton(
-                                    onPressed: () => Navigator.of(context).pop(),
-                                    child: const Text('Fechar'),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                      title: 'Detalhes do Erro',
+                      content: Text(
+                        'Código: ${log.code}\nMensagem: ${log.message}\nDetalhes: ${log.stackTrace}',
                       ),
+                      actions: [
+                        LumenButton.outline(
+                          label: 'Fechar',
+                          onPressed: () => Navigator.of(context).pop(),
+                        ),
+                      ],
                     );
                   }
 
@@ -161,9 +129,9 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
                     label: 'Erro código ${log.code}. Mensagem: ${log.message}',
                     onTapHint: 'Ver detalhes do erro',
                     onTap: showLogDialog,
-                    child: ListTile(
-                      title: Text('Código do Erro: ${log.code}'),
-                      subtitle: Text(log.message),
+                    child: LumenListTile(
+                      title: 'Código do Erro: ${log.code}',
+                      subtitle: log.message,
                       trailing: const Icon(Icons.chevron_right),
                       onTap: showLogDialog,
                     ),

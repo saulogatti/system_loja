@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_bloc.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_event.dart';
@@ -20,11 +21,11 @@ class EmptyStateView extends StatelessWidget {
       message: 'Nenhum dado encontrado $groupingText.',
       icon: Icons.bar_chart,
       semanticLabel: 'Nenhum dado encontrado $groupingText.',
-      action: OutlinedButton.icon(
+      action: LumenButton.outline(
         onPressed: () =>
             context.read<SalesPurchaseAnalyticsBloc>().add(const LoadSalesPurchaseAnalytics()),
-        icon: const Icon(Icons.refresh),
-        label: const Text('Recarregar'),
+        icon: Icons.refresh,
+        label: 'Recarregar',
       ),
     );
   }
@@ -47,15 +48,15 @@ class ErrorStateView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.error_outline, color: Theme.of(context).colorScheme.error, size: 48),
+          Icon(Icons.error_outline, color: LumenThemeExt.of(context).palette.danger, size: 48),
           const SizedBox(height: 12),
           Text(message, textAlign: TextAlign.center),
           const SizedBox(height: 16),
-          FilledButton.icon(
+          LumenButton(
             onPressed: () =>
                 context.read<SalesPurchaseAnalyticsBloc>().add(const LoadSalesPurchaseAnalytics()),
-            icon: const Icon(Icons.refresh),
-            label: const Text('Tentar novamente'),
+            icon: Icons.refresh,
+            label: 'Tentar novamente',
           ),
         ],
       ),

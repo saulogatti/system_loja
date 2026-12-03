@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/sales/models/invoice_line_entry.dart';
 
@@ -14,57 +15,42 @@ class InvoiceLineTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final product = entry.product;
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
-        title: Semantics(
+    final palette = LumenThemeExt.of(context).palette;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: LumenCard(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Semantics(
           label: '${product.name}, ${entry.quantity} vezes R\$ ${product.price.toStringAsFixed(2)}',
-          child: Text(product.name),
-        ),
-        subtitle: ExcludeSemantics(
-          child: Text('${entry.quantity}x R\$ ${product.price.toStringAsFixed(2)}'),
-        ),
-        trailing: IconButton(
-          tooltip: 'Remover ${product.name}',
-          icon: Icon(Icons.delete, color: Theme.of(context).colorScheme.error),
-          onPressed: () {
-            showDialog<void>(
-              context: context,
-              builder: (dialogContext) => AlertDialog(
-                title: const Text('Confirmar Remoção'),
-                content: Text('Tem certeza que deseja remover ${product.name} da nota?'),
-                actions: [
-                  SizedBox(
-                    width: double.maxFinite,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
-                            onPressed: () => Navigator.of(dialogContext).pop(),
-                            child: const Text('Cancelar'),
-                          ),
-                        ),
-                        const SizedBox(width: 16),
-                        Expanded(
-                          child: ElevatedButton(
-                            onPressed: () {
-                              Navigator.of(dialogContext).pop();
-                              onDelete();
-                            },
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Theme.of(context).colorScheme.error,
-                              foregroundColor: Theme.of(context).colorScheme.onError,
-                            ),
-                            child: const Text('Remover'),
-                          ),
-                        ),
-                      ],
+          child: LumenListTile(
+            title: product.name,
+            subtitle: '${entry.quantity}x R\$ ${product.price.toStringAsFixed(2)}',
+            trailing: LumenIconButton.ghost(
+              tooltip: 'Remover ${product.name}',
+              icon: Icons.delete,
+              accentColor: palette.danger,
+              onPressed: () {
+                showLumenDialog<void>(
+                  context: context,
+                  title: 'Confirmar Remoção',
+                  content: Text('Tem certeza que deseja remover ${product.name} da nota?'),
+                  actions: [
+                    LumenButton.outline(
+                      label: 'Cancelar',
+                      onPressed: () => Navigator.of(context).pop(),
                     ),
-                  ),
-                ],
-              ),
-            );
-          },
+                    LumenButton.danger(
+                      label: 'Remover',
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                        onDelete();
+                      },
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
         ),
       ),
     );

@@ -1,3 +1,4 @@
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
 class OverlayApp {
@@ -13,28 +14,18 @@ class OverlayApp {
     removeHighlightOverlay();
 
     _overlayEntry = OverlayEntry(
-      // Create a new OverlayEntry.
-      builder: (context) {
-        // Align is used to position the highlight overlay
-        // relative to the NavigationBar destination.
-        return ColoredBox(
-          color: color.withValues(alpha: 0.3),
-
-          child: Column(
-            children: <Widget>[
-              Text(
-                label,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
-              ),
-              const CircularProgressIndicator(color: Colors.white),
-            ],
-          ),
-        );
-      },
+      // Véu translúcido em [color] com o painel de loading do kit no centro.
+      // O Material transparente dá ao texto do painel o estilo padrão, já que
+      // a entrada do Overlay não fica dentro de um Scaffold.
+      builder: (context) => Material(
+        type: MaterialType.transparency,
+        child: Stack(
+          children: <Widget>[
+            ModalBarrier(dismissible: false, color: color.withValues(alpha: 0.3)),
+            Center(child: LumenLoadingPanel(message: label)),
+          ],
+        ),
+      ),
     );
 
     // Add the OverlayEntry to the Overlay.

@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_state.dart';
 
@@ -7,39 +8,42 @@ class SummaryCards extends StatelessWidget {
   final SalesPurchaseAnalyticsLoaded state;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: _SummaryCard(
-          title: 'Vendas',
-          value: state.totalSales,
-          color: Colors.green,
-          icon: Icons.trending_up,
-          suffix: r'R$',
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+    return Row(
+      children: [
+        Expanded(
+          child: _SummaryCard(
+            title: 'Vendas',
+            value: state.totalSales,
+            color: palette.success,
+            icon: Icons.trending_up,
+            suffix: r'R$',
+          ),
         ),
-      ),
-      const SizedBox(width: 10),
-      Expanded(
-        child: _SummaryCard(
-          title: 'Compras',
-          value: state.totalPurchases,
-          color: Colors.orange,
-          icon: Icons.shopping_cart,
-          suffix: r'R$',
+        const SizedBox(width: 10),
+        Expanded(
+          child: _SummaryCard(
+            title: 'Compras',
+            value: state.totalPurchases,
+            color: palette.warning,
+            icon: Icons.shopping_cart,
+            suffix: r'R$',
+          ),
         ),
-      ),
-      const SizedBox(width: 10),
-      Expanded(
-        child: _SummaryCard(
-          title: 'Produtos',
-          value: state.totalProducts.toDouble(),
-          color: Theme.of(context).colorScheme.primary,
-          icon: Icons.inventory,
-          suffix: '',
+        const SizedBox(width: 10),
+        Expanded(
+          child: _SummaryCard(
+            title: 'Produtos',
+            value: state.totalProducts.toDouble(),
+            color: palette.primary,
+            icon: Icons.inventory,
+            suffix: '',
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -72,22 +76,21 @@ class _SummaryCard extends StatelessWidget {
       container: true,
       excludeSemantics: true,
       label: '$title: $textValue',
-      child: Card(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Icon(icon, color: color),
-              const SizedBox(height: 8),
-              Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
-              const SizedBox(height: 4),
-              Text(
-                textValue,
-                style: TextStyle(fontWeight: FontWeight.bold, color: color),
-              ),
-            ],
-          ),
+      child: LumenCard(
+        accent: color,
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, color: color),
+            const SizedBox(height: 8),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w600)),
+            const SizedBox(height: 4),
+            Text(
+              textValue,
+              style: TextStyle(fontWeight: FontWeight.bold, color: color),
+            ),
+          ],
         ),
       ),
     );

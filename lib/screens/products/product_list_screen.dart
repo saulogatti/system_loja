@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_product_repository.dart';
@@ -15,7 +16,6 @@ import 'package:system_loja/screens/route/route_app.gr.dart';
 /// {@subCategory Cadastros}
 @RoutePage()
 class ProductListScreen extends StatefulWidget implements AutoRouteWrapper {
-
   const ProductListScreen({super.key});
   static final ValueNotifier<int> _reloadSignal = ValueNotifier<int>(0);
 
@@ -24,9 +24,9 @@ class ProductListScreen extends StatefulWidget implements AutoRouteWrapper {
 
   @override
   Widget wrappedRoute(BuildContext context) => BlocProvider<ProductCubit>(
-      create: (_) => ProductCubit(appInjection.get<IProductRepository>()),
-      child: this,
-    );
+    create: (_) => ProductCubit(appInjection.get<IProductRepository>()),
+    child: this,
+  );
 
   static void requestReload() {
     _reloadSignal.value++;
@@ -36,30 +36,25 @@ class ProductListScreen extends StatefulWidget implements AutoRouteWrapper {
 class ProductListScreenState extends State<ProductListScreen> {
   @override
   Widget build(BuildContext context) => BlocListener<ProductCubit, ProductState>(
-      listener: (context, state) {
-        if (state is ProductStateError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(state.message),
-              backgroundColor: Theme.of(context).colorScheme.error,
-            ),
-          );
+    listener: (context, state) {
+      if (state is ProductStateError) {
+        showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
+      }
+    },
+    child: BlocBuilder<ProductCubit, ProductState>(
+      builder: (context, state) {
+        if (state is ProductStateLoading) {
+          return const Center(child: LumenCircularProgress());
         }
-      },
-      child: BlocBuilder<ProductCubit, ProductState>(
-        builder: (context, state) {
-          if (state is ProductStateLoading) {
-            return const Center(child: CircularProgressIndicator());
-          }
 
-          final produtos = _extractProducts(state);
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: ProductList(products: produtos, onProductTap: _abrirEdicaoProduto),
-          );
-        },
-      ),
-    );
+        final produtos = _extractProducts(state);
+        return Padding(
+          padding: const EdgeInsets.all(16),
+          child: ProductList(products: produtos, onProductTap: _abrirEdicaoProduto),
+        );
+      },
+    ),
+  );
 
   @override
   void dispose() {
@@ -82,12 +77,12 @@ class ProductListScreenState extends State<ProductListScreen> {
   }
 
   List<Product> _extractProducts(ProductState state) => switch (state) {
-      ProductStateInsertSuccess(:final produtos) => produtos,
-      ProductStateUpdateSuccess(:final produtos) => produtos,
-      ProductStateDeleteSuccess(:final produtos) => produtos,
-      ProductStateLoaded(:final produtos) => produtos,
-      _ => <Product>[],
-    };
+    ProductStateInsertSuccess(:final produtos) => produtos,
+    ProductStateUpdateSuccess(:final produtos) => produtos,
+    ProductStateDeleteSuccess(:final produtos) => produtos,
+    ProductStateLoaded(:final produtos) => produtos,
+    _ => <Product>[],
+  };
 
   void _reloadProducts() {
     if (!mounted) {

@@ -1,12 +1,15 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice_type.dart';
 import 'package:system_loja/core/models/product.dart';
-import 'package:system_loja/screens/utils/input_formatters.dart';
-import 'package:system_loja/screens/utils/validators.dart';
 
-/// Diálogo para informar a quantidade de um produto; faz [State.dispose] do controller.
+/// Diálogo para informar a quantidade de um produto.
+///
+/// A quantidade começa em 1 e é ajustada com um [LumenQuantityStepper]. Em
+/// notas de saída ([InvoiceType.exit]) ela não pode passar do estoque.
+/// Devolve a quantidade escolhida via `context.router.maybePop`.
 class InvoiceQuantityDialog extends StatefulWidget {
   const InvoiceQuantityDialog({required this.product, required this.invoiceType, super.key});
   final Product product;
@@ -25,83 +28,57 @@ class InvoiceQuantityDialog extends StatefulWidget {
 }
 
 class _InvoiceQuantityDialogState extends State<InvoiceQuantityDialog> {
-  final _controller = TextEditingController();
-  final _formKey = GlobalKey<FormState>();
+  static const int _minQuantity = 1;
+
+  int _quantity = _minQuantity;
+
+  bool get _isExit => widget.invoiceType == InvoiceType.exit;
+
+  /// Em saída o limite é o estoque; em entrada não há limite.
+  int? get _maxQuantity => _isExit ? widget.product.stockQuantity : null;
+
+  bool get _hasAvailableQuantity => _maxQuantity == null || _maxQuantity! >= _minQuantity;
 
   @override
   Widget build(BuildContext context) {
     final product = widget.product;
-    return AlertDialog(
-      title: Text('Quantidade de ${product.name}'),
-      content: Form(
-        key: _formKey,
-        autovalidateMode: AutovalidateMode.onUserInteraction,
-        child: TextFormField(
-          controller: _controller,
-          keyboardType: TextInputType.number,
-          inputFormatters: [QuantityInputFormatter()],
-          textInputAction: TextInputAction.done,
-          onFieldSubmitted: (_) {
-            if (_formKey.currentState!.validate()) {
-              final quantity = int.parse(_controller.text.trim());
-              context.router.maybePop(quantity);
-            }
-          },
-          decoration: InputDecoration(
-            labelText: 'Quantidade *',
-            hintText: 'Ex: 1',
-            helperText: widget.invoiceType == InvoiceType.exit
-                ? 'Estoque disponível: ${product.stockQuantity}'
-                : 'Estoque atual: ${product.stockQuantity}',
-            border: const OutlineInputBorder(),
+    final palette = LumenThemeExt.of(context).palette;
+    final stockText = _isExit
+        ? 'Estoque disponível: ${product.stockQuantity}'
+        : 'Estoque atual: ${product.stockQuantity}';
+
+    return LumenDialog(
+      title: 'Quantidade de ${product.name}',
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Center(
+            child: LumenQuantityStepper(
+              value: _quantity,
+              min: _minQuantity,
+              max: _maxQuantity,
+              semanticLabel: 'Quantidade',
+              onChanged: _hasAvailableQuantity
+                  ? (value) => setState(() => _quantity = value)
+                  : null,
+            ),
           ),
-          autofocus: true,
-          validator: (value) {
-            final error = validateQuantity(value);
-            if (error != null) return error;
-
-            final qtd = int.parse(value!.trim());
-            if (widget.invoiceType == InvoiceType.exit && qtd > product.stockQuantity) {
-              return 'Quantidade maior que o estoque disponível';
-            }
-
-            return null;
-          },
-        ),
+          const SizedBox(height: 12),
+          Text(
+            _hasAvailableQuantity ? stockText : 'Sem estoque disponível',
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: _hasAvailableQuantity ? palette.textSecondary : palette.danger),
+          ),
+        ],
       ),
       actions: [
-        SizedBox(
-          width: double.maxFinite,
-          child: Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () => context.router.maybePop(),
-                  child: const Text('Cancelar'),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      final qtd = int.parse(_controller.text.trim());
-                      context.router.maybePop(qtd);
-                    }
-                  },
-                  child: const Text('OK'),
-                ),
-              ),
-            ],
-          ),
+        LumenButton.outline(label: 'Cancelar', onPressed: () => context.router.maybePop()),
+        LumenButton(
+          label: 'OK',
+          onPressed: _hasAvailableQuantity ? () => context.router.maybePop(_quantity) : null,
         ),
       ],
     );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 }

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/constants/app_constants.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_bloc.dart';
@@ -38,54 +39,55 @@ class _PersonRegistrationViewState extends State<PersonRegistrationView> {
 
   @override
   Widget build(BuildContext context) => BlocListener<PersonBloc, PersonState>(
-      listener: (context, state) {
-        state.when(
-          initial: () {},
-          loading: () => showDialog(
-            context: context,
-            barrierDismissible: false,
-            builder: (_) => const Center(child: CircularProgressIndicator()),
-          ),
-          success: () {
-            Navigator.of(context).pop();
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Cadastro realizado com sucesso!')),
-            );
-            context.router.maybePop(true);
-          },
-          failure: (error) {
-            Navigator.of(context).pop(); // Fecha o dialog de loading
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text('Erro: $error')));
-          },
-        );
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Cadastro de Pessoa'),
-          leading: const AutoLeadingButton(),
+    listener: (context, state) {
+      state.when(
+        initial: () {},
+        loading: () => showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (_) => const Center(child: LumenCircularProgress()),
         ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: PersonRegistrationForm(
-            formKey: _formKey,
-            selectedPersonType: _selectedPersonType,
-            onPersonTypeChanged: _onPersonTypeChanged,
-            nameController: _nameController,
-            documentController: _documentController,
-            emailController: _emailController,
-            phoneController: _phoneController,
-            streetController: _streetController,
-            zipCodeController: _zipCodeController,
-            neighborhoodController: _neighborhoodController,
-            cityController: _cityController,
-            stateController: _stateController,
-            onSubmit: _validateAndEmit,
-          ),
+        success: () {
+          Navigator.of(context).pop();
+          showLumenSnackBar(
+            context: context,
+            message: 'Cadastro realizado com sucesso!',
+            tone: LumenStatusTone.success,
+          );
+          context.router.maybePop(true);
+        },
+        failure: (error) {
+          Navigator.of(context).pop(); // Fecha o dialog de loading
+          showLumenSnackBar(
+            context: context,
+            message: 'Erro: $error',
+            tone: LumenStatusTone.danger,
+          );
+        },
+      );
+    },
+    child: Scaffold(
+      appBar: const LumenAppBar(title: 'Cadastro de Pessoa', leading: AutoLeadingButton()),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: PersonRegistrationForm(
+          formKey: _formKey,
+          selectedPersonType: _selectedPersonType,
+          onPersonTypeChanged: _onPersonTypeChanged,
+          nameController: _nameController,
+          documentController: _documentController,
+          emailController: _emailController,
+          phoneController: _phoneController,
+          streetController: _streetController,
+          zipCodeController: _zipCodeController,
+          neighborhoodController: _neighborhoodController,
+          cityController: _cityController,
+          stateController: _stateController,
+          onSubmit: _validateAndEmit,
         ),
       ),
-    );
+    ),
+  );
 
   @override
   void dispose() {
@@ -122,10 +124,7 @@ class _PersonRegistrationViewState extends State<PersonRegistrationView> {
     final formData = PersonRegistrationFormData(
       personType: _selectedPersonType,
       name: _nameController.text.trim(),
-      document: _documentController.text.replaceAll(
-        Constants.nonNumericRegExp,
-        '',
-      ),
+      document: _documentController.text.replaceAll(Constants.nonNumericRegExp, ''),
       email: _emailController.text.trim(),
       phone: _phoneController.text.trim(),
       street: _streetController.text.trim(),

@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/company.dart';
 import 'package:system_loja/core/models/customer.dart';
@@ -62,18 +63,16 @@ class _SalesViewState extends State<SalesView> {
               break;
 
             case SalesError():
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Erro ao carregar notas fiscais! ${state.message}'),
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                ),
+              showLumenSnackBar(
+                context: context,
+                message: 'Erro ao carregar notas fiscais! ${state.message}',
+                tone: LumenStatusTone.danger,
               );
             case SalesLoadProductsFailure():
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text('Erro ao carregar produtos! ${state.message}'),
-                  backgroundColor: Theme.of(context).colorScheme.error,
-                ),
+              showLumenSnackBar(
+                context: context,
+                message: 'Erro ao carregar produtos! ${state.message}',
+                tone: LumenStatusTone.danger,
               );
             case SalesLoaded() || SalesLoadedCustomers() || SalesLoadedAll():
               break;
@@ -81,13 +80,11 @@ class _SalesViewState extends State<SalesView> {
               // Loading overlay é exibido através do builder
               break;
             case SalesSaved():
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
+              showLumenSnackBar(
+                context: context,
+                message:
                     'Nota Fiscal "${state.items.values.last.data.invoiceNumber}" cadastrada com sucesso!',
-                  ),
-                  backgroundColor: Colors.green,
-                ),
+                tone: LumenStatusTone.success,
               );
               salesCubit.loadProducts();
               // CORRIGIDO: Usar AutoRouter
@@ -98,6 +95,7 @@ class _SalesViewState extends State<SalesView> {
           }
         },
         builder: (context, state) {
+          final palette = LumenThemeExt.of(context).palette;
           final invoices = _extractInvoices(state);
           final totalValue = invoices.fold<double>(
             0,
@@ -109,65 +107,47 @@ class _SalesViewState extends State<SalesView> {
               Column(
                 children: [
                   if (invoices.isNotEmpty)
-                    Container(
-                      width: double.infinity,
+                    Padding(
                       padding: const EdgeInsets.all(16),
-                      margin: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          colors: [
-                            Theme.of(context).colorScheme.primary,
-                            Theme.of(context).colorScheme.primaryContainer,
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(12),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Theme.of(context).shadowColor.withValues(alpha: 0.1),
-                            blurRadius: 8,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: LumenCard(
+                          glow: true,
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
                             children: [
-                              Icon(
-                                Icons.analytics_outlined,
-                                color: Theme.of(context).colorScheme.onPrimary,
-                                size: 24,
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.analytics_outlined, color: palette.primary, size: 24),
+                                  const SizedBox(width: 8),
+                                  Text(
+                                    'Valor Total das Vendas',
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w500,
+                                      color: palette.textSecondary,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              const SizedBox(width: 8),
+                              const SizedBox(height: 8),
                               Text(
-                                'Valor Total das Vendas',
+                                'R\$ ${totalValue.toStringAsFixed(2)}',
                                 style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w500,
-                                  color: Theme.of(context).colorScheme.onPrimary,
+                                  fontSize: 32,
+                                  fontWeight: FontWeight.bold,
+                                  color: palette.textPrimary,
                                 ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${invoices.length} ${invoices.length == 1 ? 'nota fiscal' : 'notas fiscais'}',
+                                style: TextStyle(fontSize: 14, color: palette.textMuted),
                               ),
                             ],
                           ),
-                          const SizedBox(height: 8),
-                          Text(
-                            'R\$ ${totalValue.toStringAsFixed(2)}',
-                            style: TextStyle(
-                              fontSize: 32,
-                              fontWeight: FontWeight.bold,
-                              color: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            '${invoices.length} ${invoices.length == 1 ? 'nota fiscal' : 'notas fiscais'}',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: Theme.of(context).colorScheme.onPrimary.withValues(alpha: 0.9),
-                            ),
-                          ),
-                        ],
+                        ),
                       ),
                     ),
                   Expanded(
@@ -207,11 +187,10 @@ class _SalesViewState extends State<SalesView> {
           );
         },
       ),
-      floatingActionButton: FloatingActionButton.extended(
+      floatingActionButton: LumenFab.extended(
         onPressed: () => _adicionarNotaFiscal(salesCubit),
-        icon: const Icon(Icons.add),
-        tooltip: 'Nova Nota Fiscal',
-        label: const Text('Nova Nota Fiscal'),
+        icon: Icons.add,
+        label: 'Nova Nota Fiscal',
       ),
     );
   }
@@ -229,31 +208,28 @@ class _SalesViewState extends State<SalesView> {
   Future<void> _adicionarNotaFiscal(SalesCubit salesCubit) async {
     final viewData = _extractLoadedAll(salesCubit.state);
     if (viewData == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Aguarde o carregamento completo dos dados para continuar.'),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+      showLumenSnackBar(
+        context: context,
+        message: 'Aguarde o carregamento completo dos dados para continuar.',
+        tone: LumenStatusTone.warning,
       );
       return;
     }
 
     if (viewData.customers.isEmpty && viewData.companies.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Erro: Nenhum cliente ou empresa cadastrada!'),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+      showLumenSnackBar(
+        context: context,
+        message: 'Erro: Nenhum cliente ou empresa cadastrada!',
+        tone: LumenStatusTone.danger,
       );
       return;
     }
 
     if (viewData.products.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: const Text('Erro: Nenhum produto cadastrado!'),
-          backgroundColor: Theme.of(context).colorScheme.error,
-        ),
+      showLumenSnackBar(
+        context: context,
+        message: 'Erro: Nenhum produto cadastrado!',
+        tone: LumenStatusTone.danger,
       );
       return;
     }

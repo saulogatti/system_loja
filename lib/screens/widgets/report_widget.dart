@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widget_previews.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
 @Preview()
@@ -14,15 +15,27 @@ class ReportSelector extends StatelessWidget {
   final Future<void> Function(ReportAction action) onAction;
 
   @override
-  Widget build(BuildContext context) => PopupMenuButton<ReportAction>(
-    onSelected: onAction,
-    enabled: hasData,
-    itemBuilder: (context) => const [
-      PopupMenuItem(value: ReportAction.shareCsv, child: Text('Exportar CSV')),
-      PopupMenuItem(value: ReportAction.sharePdf, child: Text('Compartilhar PDF')),
-      PopupMenuItem(value: ReportAction.printPdf, child: Text('Imprimir PDF')),
+  Widget build(BuildContext context) => LumenMenuButton<ReportAction>(
+    // Sem dados, onSelected nulo desabilita o botão.
+    onSelected: hasData ? onAction : null,
+    items: const [
+      LumenMenuItem(
+        value: ReportAction.shareCsv,
+        label: 'Exportar CSV',
+        icon: Icons.table_chart_outlined,
+      ),
+      LumenMenuItem(
+        value: ReportAction.sharePdf,
+        label: 'Compartilhar PDF',
+        icon: Icons.share_outlined,
+      ),
+      LumenMenuItem(
+        value: ReportAction.printPdf,
+        label: 'Imprimir PDF',
+        icon: Icons.print_outlined,
+      ),
     ],
-    icon: const Icon(Icons.picture_as_pdf_outlined),
+    icon: Icons.picture_as_pdf_outlined,
     tooltip: hasData ? 'Exportar relatório' : 'Cadastre itens para habilitar o relatório',
   );
 
