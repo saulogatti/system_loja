@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_state.dart';
 
 class SummaryCards extends StatelessWidget {
@@ -10,11 +11,12 @@ class SummaryCards extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
           child: _SummaryCard(
-            title: 'Vendas',
+            title: l10n.analyticsSales,
             value: state.totalSales,
             color: palette.success,
             icon: Icons.trending_up,
@@ -24,7 +26,7 @@ class SummaryCards extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: _SummaryCard(
-            title: 'Compras',
+            title: l10n.analyticsPurchases,
             value: state.totalPurchases,
             color: palette.warning,
             icon: Icons.shopping_cart,
@@ -34,7 +36,7 @@ class SummaryCards extends StatelessWidget {
         const SizedBox(width: 10),
         Expanded(
           child: _SummaryCard(
-            title: 'Produtos',
+            title: l10n.analyticsProducts,
             value: state.totalProducts.toDouble(),
             color: palette.primary,
             icon: Icons.inventory,
@@ -75,7 +77,7 @@ class _SummaryCard extends StatelessWidget {
     return Semantics(
       container: true,
       excludeSemantics: true,
-      label: '$title: $textValue',
+      label: context.l10n.labelWithValue(title, textValue),
       child: LumenCard(
         accent: color,
         padding: const EdgeInsets.all(12),

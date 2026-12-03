@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_state.dart';
 
 class ComparisonBarTile extends StatelessWidget {
@@ -14,6 +14,7 @@ class ComparisonBarTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     final safeMax = maxValue <= 0 ? 1.0 : maxValue;
     final salesFactor = point.salesValue / safeMax;
     final purchaseFactor = point.purchaseValue / safeMax;
@@ -21,8 +22,12 @@ class ComparisonBarTile extends StatelessWidget {
     return Semantics(
       container: true,
       excludeSemantics: true,
-      label:
-          'Data: ${point.label}. Vendas: R\$ ${point.salesValue.toStringAsFixed(2)}. Compras: R\$ ${point.purchaseValue.toStringAsFixed(2)}. Produtos movimentados: ${point.productsCount}',
+      label: l10n.analyticsPointSemantic(
+        point.label,
+        'R\$ ${point.salesValue.toStringAsFixed(2)}',
+        'R\$ ${point.purchaseValue.toStringAsFixed(2)}',
+        point.productsCount,
+      ),
       child: LumenCard(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -49,7 +54,7 @@ class ComparisonBarTile extends StatelessWidget {
                 children: [
                   Expanded(
                     child: _VerticalValueBar(
-                      title: 'Venda',
+                      title: l10n.analyticsSale,
                       value: point.salesValue,
                       factor: salesFactor,
                       color: palette.success,
@@ -58,7 +63,7 @@ class ComparisonBarTile extends StatelessWidget {
                   const SizedBox(width: 10),
                   Expanded(
                     child: _VerticalValueBar(
-                      title: 'Compra',
+                      title: l10n.analyticsPurchase,
                       value: point.purchaseValue,
                       factor: purchaseFactor,
                       color: palette.warning,
@@ -69,7 +74,7 @@ class ComparisonBarTile extends StatelessWidget {
             ),
             const SizedBox(height: 10),
             Text(
-              'Produtos movimentados: ${point.productsCount}',
+              l10n.analyticsProductsMoved(point.productsCount),
               style: TextStyle(color: palette.textMuted, fontSize: 12),
             ),
           ],

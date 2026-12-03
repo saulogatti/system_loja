@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
-
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_state.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
@@ -24,20 +24,20 @@ class ProductsCountChartCard extends StatelessWidget {
             children: [
               Icon(Icons.stacked_bar_chart, color: palette.primary),
               const SizedBox(width: 8),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Itens movimentados por data',
-                  style: TextStyle(fontWeight: FontWeight.w700),
+                  context.l10n.analyticsItemsByDate,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 12),
           if (points.isEmpty || maxCount <= 0)
-            const EmptyWidget(
-              message: 'Sem dados para exibir.',
+            EmptyWidget(
+              message: context.l10n.analyticsNoData,
               icon: Icons.bar_chart_outlined,
-              semanticLabel: 'Sem dados para exibir.',
+              semanticLabel: context.l10n.analyticsNoData,
             )
           else
             SizedBox(
@@ -92,7 +92,7 @@ class _MiniBar extends StatelessWidget {
     return Semantics(
       container: true,
       excludeSemantics: true,
-      label: 'Data: $label. Produtos movimentados: $value',
+      label: context.l10n.analyticsBarSemantic(label, value),
       child: Padding(
         padding: const EdgeInsets.only(right: 10),
         child: Column(

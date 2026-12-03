@@ -2301,6 +2301,637 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{quantity} vezes {product}, {total}'**
   String salesItemSemantic(int quantity, String product, String total);
+
+  /// Rótulo de campo/cartão: total.
+  ///
+  /// In pt, this message translates to:
+  /// **'Total'**
+  String get fieldTotal;
+
+  /// Mensagem de lista vazia genérica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum registro encontrado.'**
+  String get noRecordsFound;
+
+  /// Valor exibido quando o dado não foi informado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não informado'**
+  String get notInformed;
+
+  /// Rótulo seguido do valor, usado em leitores de tela.
+  ///
+  /// In pt, this message translates to:
+  /// **'{label}: {value}'**
+  String labelWithValue(String label, String value);
+
+  /// Item de navegação e título de rota: início.
+  ///
+  /// In pt, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// Item de navegação e título de rota: cadastros.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro'**
+  String get navRegister;
+
+  /// Item de navegação e título de rota: vendas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vendas'**
+  String get navSales;
+
+  /// Item de navegação e título de rota: relatórios.
+  ///
+  /// In pt, this message translates to:
+  /// **'Relatórios'**
+  String get navReports;
+
+  /// Item de navegação e título de rota: configurações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações'**
+  String get navSettings;
+
+  /// Título da rota dos gráficos de vendas e compras.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gráficos de Vendas e Compras'**
+  String get routeSalesPurchaseCharts;
+
+  /// Título da rota da lista de pessoas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de Pessoas'**
+  String get routePersonList;
+
+  /// Título da rota da lista de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de Produtos'**
+  String get routeProductList;
+
+  /// Título da rota da nota fiscal de venda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota de Venda'**
+  String get routeSalesInvoice;
+
+  /// Título da rota de cadastro de pessoa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro de Pessoa'**
+  String get routePersonRegistration;
+
+  /// Título da rota de edição de pessoa física.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Pessoa Física'**
+  String get routeCustomerEdit;
+
+  /// Título da rota de edição de pessoa jurídica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Pessoa Jurídica'**
+  String get routeCompanyEdit;
+
+  /// Título da rota de cadastro de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro de Produto'**
+  String get routeProductRegistration;
+
+  /// Título da rota de detalhes do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes do Produto'**
+  String get routeProductDetail;
+
+  /// Título da rota de gerenciamento de categorias.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar Categorias'**
+  String get routeCategoryManagement;
+
+  /// Título da rota de logs do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Logs do Sistema'**
+  String get routeSystemLogs;
+
+  /// Título da rota de análise de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Análise de Logs'**
+  String get routeLogsAnalytics;
+
+  /// Título da rota de configurações do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações do Sistema'**
+  String get routeSystemConfig;
+
+  /// Título da rota de usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuários'**
+  String get routeUsers;
+
+  /// Título da rota de configuração da empresa emitente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Empresa Emitente'**
+  String get routeIssuerConfig;
+
+  /// Aba do grupo Cadastro: pessoas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoas'**
+  String get hostTabPeople;
+
+  /// Aba do grupo Cadastro: produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produtos'**
+  String get hostTabProducts;
+
+  /// Botão flutuante para cadastrar pessoa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Pessoa'**
+  String get hostRegisterPerson;
+
+  /// Botão flutuante para cadastrar produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastrar Produto'**
+  String get hostRegisterProduct;
+
+  /// Saudação na tela inicial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Bem-vindo!'**
+  String get homeWelcome;
+
+  /// Título do cartão de licença na tela inicial.
+  ///
+  /// In pt, this message translates to:
+  /// **'Licença do Sistema'**
+  String get homeLicenseTitle;
+
+  /// Rótulo do campo da chave de ativação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave de Ativação'**
+  String get homeActivationKey;
+
+  /// Exemplo dentro do campo da chave de ativação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: ABCD-1234-WXYZ-5678'**
+  String get homeActivationKeyHint;
+
+  /// Botão que ativa a chave de licença.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ativar'**
+  String get homeActivate;
+
+  /// Validade da licença.
+  ///
+  /// In pt, this message translates to:
+  /// **'Válido até: {date}'**
+  String homeValidUntil(String date);
+
+  /// Aviso quando a chave de ativação está vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por favor, insira uma chave válida.'**
+  String get homeKeyRequired;
+
+  /// Confirmação de ativação da chave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave ativada com sucesso!'**
+  String get homeKeyActivated;
+
+  /// Título da tela de exportação de relatório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar Relatório'**
+  String get reportsExportTitle;
+
+  /// Aba de notas fiscais na tela de relatórios.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas Fiscais'**
+  String get reportsTabInvoices;
+
+  /// Cabeçalho da lista de produtos com a quantidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produtos ({count})'**
+  String reportsProductsCount(int count);
+
+  /// Mensagem da lista de produtos vazia no relatório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum produto cadastrado'**
+  String get reportsNoProducts;
+
+  /// Submensagem da lista de produtos vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de produtos vazia.'**
+  String get reportsProductListEmpty;
+
+  /// Descrição para leitor de tela da lista de produtos vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de produtos vazia. Nenhum produto cadastrado.'**
+  String get reportsProductListEmptySemantic;
+
+  /// Texto quando o produto não tem categoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem categoria'**
+  String get reportsNoCategory;
+
+  /// Categoria sem nome conhecido, identificada pelo número.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria #{id}'**
+  String reportsCategoryNumber(int id);
+
+  /// Descrição para leitor de tela de uma nota fiscal na lista.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota Fiscal {number}, Destino: {destination}, Data: {date}, Valor total: {total}'**
+  String reportsInvoiceSemantic(String number, String destination, String date, String total);
+
+  /// Dica de acessibilidade do toque em uma nota fiscal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver detalhes da nota fiscal'**
+  String get reportsViewInvoiceDetails;
+
+  /// Número da nota fiscal abreviado.
+  ///
+  /// In pt, this message translates to:
+  /// **'NF {number}'**
+  String reportsInvoiceShort(String number);
+
+  /// Título de seção seguido da quantidade de itens.
+  ///
+  /// In pt, this message translates to:
+  /// **'{title} ({count})'**
+  String reportsSectionCount(String title, int count);
+
+  /// Submensagem quando o produto não tem movimentação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma movimentação registrada.'**
+  String get reportsNoMovements;
+
+  /// Descrição para leitor de tela quando não há movimentação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma movimentação registrada. Nenhum registro encontrado.'**
+  String get reportsNoMovementsSemantic;
+
+  /// Descrição para leitor de tela de uma movimentação de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nota Fiscal {number}, Cliente {customer}, Data {date}, Quantidade {quantity}, Preço unitário {unitPrice}, Valor total {total}'**
+  String reportsMovementSemantic(
+    String number,
+    String customer,
+    String date,
+    int quantity,
+    String unitPrice,
+    String total,
+  );
+
+  /// Título de uma movimentação: nota e pessoa.
+  ///
+  /// In pt, this message translates to:
+  /// **'NF {number} • {person}'**
+  String reportsMovementTitle(String number, String person);
+
+  /// Subtítulo de uma movimentação: data, quantidade e preço unitário.
+  ///
+  /// In pt, this message translates to:
+  /// **'{date} • Qtd: {quantity} • Unit: {unitPrice}'**
+  String reportsMovementSubtitle(String date, int quantity, String unitPrice);
+
+  /// Cabeçalho/filtro das notas de entrada com a quantidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas de Entrada ({count})'**
+  String reportsEntryInvoices(int count);
+
+  /// Cabeçalho/filtro das notas de saída com a quantidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notas de Saída ({count})'**
+  String reportsExitInvoices(int count);
+
+  /// Mensagem da lista de notas de entrada vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma nota de entrada cadastrada'**
+  String get reportsNoEntryInvoices;
+
+  /// Mensagem da lista de notas de saída vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma nota de saída cadastrada'**
+  String get reportsNoExitInvoices;
+
+  /// Submensagem de lista vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista vazia.'**
+  String get reportsListEmpty;
+
+  /// Descrição para leitor de tela de lista vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista vazia. {message}'**
+  String reportsListEmptySemantic(String message);
+
+  /// Código do produto nos detalhes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código: {code}'**
+  String reportsProductCode(String code);
+
+  /// Categoria do produto nos detalhes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria: {category}'**
+  String reportsProductCategory(String category);
+
+  /// Preço do produto nos detalhes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preço: {price}'**
+  String reportsProductPrice(String price);
+
+  /// Estoque atual do produto nos detalhes.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estoque atual: {count, plural, =1{1 unidade} other{{count} unidades}}'**
+  String reportsCurrentStock(int count);
+
+  /// Título da seção de entradas do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entradas do produto'**
+  String get reportsProductEntries;
+
+  /// Título da seção de saídas do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saídas do produto'**
+  String get reportsProductExits;
+
+  /// Título do cartão de resumo de movimentação.
+  ///
+  /// In pt, this message translates to:
+  /// **'Resumo de Movimentação'**
+  String get reportsMovementSummary;
+
+  /// Rótulo de entradas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Entradas'**
+  String get reportsEntries;
+
+  /// Rótulo de saídas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saídas'**
+  String get reportsExits;
+
+  /// Rótulo do saldo (entradas menos saídas).
+  ///
+  /// In pt, this message translates to:
+  /// **'Saldo'**
+  String get reportsBalance;
+
+  /// Quantidade abreviada em unidades.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} un.'**
+  String reportsUnitsShort(int count);
+
+  /// Descrição para leitor de tela de um produto na lista de estoque.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produto: {name}, Código: {code}, Categoria: {category}, Estoque: {stock, plural, =1{1 unidade} other{{stock} unidades}}, Preço: {price}'**
+  String reportsProductSemantic(String name, String code, String category, int stock, String price);
+
+  /// Dica de acessibilidade do toque em um produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver detalhes do produto'**
+  String get reportsViewProductDetails;
+
+  /// Subtítulo do produto na lista de estoque (duas linhas).
+  ///
+  /// In pt, this message translates to:
+  /// **'Código: {code}\nCategoria: {category}'**
+  String reportsProductSubtitle(String code, String category);
+
+  /// Descrição para leitor de tela do cartão de resumo de notas.
+  ///
+  /// In pt, this message translates to:
+  /// **'{title}: {value}. {count, plural, =1{1 nota} other{{count} notas}}'**
+  String reportsSummaryCardSemantic(String title, String value, int count);
+
+  /// Quantidade de notas fiscais.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 nota} other{{count} notas}}'**
+  String reportsInvoiceCount(int count);
+
+  /// Rótulo do cartão de produtos com estoque baixo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estoque baixo'**
+  String get reportsLowStock;
+
+  /// Rótulo do cartão de produtos sem estoque.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem estoque'**
+  String get reportsOutOfStock;
+
+  /// Descrição para leitor de tela de um filtro de notas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Filtro: {title}'**
+  String reportsFilterSemantic(String title);
+
+  /// Dica de acessibilidade do toque em um filtro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicar filtro'**
+  String get reportsApplyFilter;
+
+  /// Descrição para leitor de tela de uma linha do resumo de movimentação.
+  ///
+  /// In pt, this message translates to:
+  /// **'{label}. {quantity}. {value}'**
+  String reportsSummaryLineSemantic(String label, String quantity, String value);
+
+  /// Legenda singular de venda nos gráficos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Venda'**
+  String get analyticsSale;
+
+  /// Legenda singular de compra nos gráficos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compra'**
+  String get analyticsPurchase;
+
+  /// Rótulo plural de vendas nos gráficos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vendas'**
+  String get analyticsSales;
+
+  /// Rótulo plural de compras nos gráficos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Compras'**
+  String get analyticsPurchases;
+
+  /// Rótulo do cartão de total de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produtos'**
+  String get analyticsProducts;
+
+  /// Descrição para leitor de tela de um par de barras de vendas e compras.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data: {date}. Vendas: {sales}. Compras: {purchases}. Produtos movimentados: {count}'**
+  String analyticsPointSemantic(String date, String sales, String purchases, int count);
+
+  /// Quantidade de produtos movimentados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produtos movimentados: {count}'**
+  String analyticsProductsMoved(int count);
+
+  /// Mensagem do gráfico de distribuição sem valores.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem valores para exibir no gráfico.'**
+  String get analyticsChartNoValues;
+
+  /// Título do gráfico de distribuição de vendas e compras.
+  ///
+  /// In pt, this message translates to:
+  /// **'Distribuição: Vendas x Compras'**
+  String get analyticsDonutTitle;
+
+  /// Descrição para leitor de tela do gráfico de distribuição sem valores.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gráfico de distribuição: {message}'**
+  String analyticsDonutSemanticEmpty(String message);
+
+  /// Descrição para leitor de tela do gráfico de distribuição.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gráfico de distribuição de vendas e compras. Total: {total}. Vendas: {sales} ({salesPercent}%). Compras: {purchases} ({purchasesPercent}%).'**
+  String analyticsDonutSemantic(
+    String total,
+    String sales,
+    String salesPercent,
+    String purchases,
+    String purchasesPercent,
+  );
+
+  /// Dica/tooltip para ampliar o gráfico de distribuição.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ampliar gráfico de distribuição'**
+  String get analyticsDonutZoom;
+
+  /// Valor monetário seguido do percentual.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value} • {percent}%'**
+  String analyticsValueWithPercent(String value, String percent);
+
+  /// Ordenação: mais recentes primeiro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recentes'**
+  String get analyticsSortRecent;
+
+  /// Ordenação: mais antigos primeiro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Antigos'**
+  String get analyticsSortOldest;
+
+  /// Agrupamento por data.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por Data'**
+  String get analyticsGroupByDate;
+
+  /// Agrupamento por produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por Produto'**
+  String get analyticsGroupByProduct;
+
+  /// Título do gráfico de itens movimentados por data.
+  ///
+  /// In pt, this message translates to:
+  /// **'Itens movimentados por data'**
+  String get analyticsItemsByDate;
+
+  /// Mensagem de gráfico sem dados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sem dados para exibir.'**
+  String get analyticsNoData;
+
+  /// Descrição para leitor de tela de uma barra do gráfico de itens por data.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data: {date}. Produtos movimentados: {count}'**
+  String analyticsBarSemantic(String date, int count);
+
+  /// Mensagem sem dados no agrupamento por data.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum dado encontrado por data.'**
+  String get analyticsEmptyByDate;
+
+  /// Mensagem sem dados no agrupamento por produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum dado encontrado por produto.'**
+  String get analyticsEmptyByProduct;
+
+  /// Botão para recarregar os dados do gráfico.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recarregar'**
+  String get analyticsReload;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

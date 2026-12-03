@@ -1927,5 +1927,722 @@
         "example": "R$ 20.00"
       }
     }
+  },
+
+  "fieldTotal": "Total",
+  "@fieldTotal": {
+    "description": "Rótulo de campo/cartão: total."
+  },
+  "noRecordsFound": "Nenhum registro encontrado.",
+  "@noRecordsFound": {
+    "description": "Mensagem de lista vazia genérica."
+  },
+  "notInformed": "Não informado",
+  "@notInformed": {
+    "description": "Valor exibido quando o dado não foi informado."
+  },
+  "labelWithValue": "{label}: {value}",
+  "@labelWithValue": {
+    "description": "Rótulo seguido do valor, usado em leitores de tela.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Vendas"
+      },
+      "value": {
+        "type": "String",
+        "example": "10"
+      }
+    }
+  },
+  "navHome": "Home",
+  "@navHome": {
+    "description": "Item de navegação e título de rota: início."
+  },
+  "navRegister": "Cadastro",
+  "@navRegister": {
+    "description": "Item de navegação e título de rota: cadastros."
+  },
+  "navSales": "Vendas",
+  "@navSales": {
+    "description": "Item de navegação e título de rota: vendas."
+  },
+  "navReports": "Relatórios",
+  "@navReports": {
+    "description": "Item de navegação e título de rota: relatórios."
+  },
+  "navSettings": "Configurações",
+  "@navSettings": {
+    "description": "Item de navegação e título de rota: configurações."
+  },
+  "routeSalesPurchaseCharts": "Gráficos de Vendas e Compras",
+  "@routeSalesPurchaseCharts": {
+    "description": "Título da rota dos gráficos de vendas e compras."
+  },
+  "routePersonList": "Lista de Pessoas",
+  "@routePersonList": {
+    "description": "Título da rota da lista de pessoas."
+  },
+  "routeProductList": "Lista de Produtos",
+  "@routeProductList": {
+    "description": "Título da rota da lista de produtos."
+  },
+  "routeSalesInvoice": "Nota de Venda",
+  "@routeSalesInvoice": {
+    "description": "Título da rota da nota fiscal de venda."
+  },
+  "routePersonRegistration": "Cadastro de Pessoa",
+  "@routePersonRegistration": {
+    "description": "Título da rota de cadastro de pessoa."
+  },
+  "routeCustomerEdit": "Editar Pessoa Física",
+  "@routeCustomerEdit": {
+    "description": "Título da rota de edição de pessoa física."
+  },
+  "routeCompanyEdit": "Editar Pessoa Jurídica",
+  "@routeCompanyEdit": {
+    "description": "Título da rota de edição de pessoa jurídica."
+  },
+  "routeProductRegistration": "Cadastro de Produto",
+  "@routeProductRegistration": {
+    "description": "Título da rota de cadastro de produto."
+  },
+  "routeProductDetail": "Detalhes do Produto",
+  "@routeProductDetail": {
+    "description": "Título da rota de detalhes do produto."
+  },
+  "routeCategoryManagement": "Gerenciar Categorias",
+  "@routeCategoryManagement": {
+    "description": "Título da rota de gerenciamento de categorias."
+  },
+  "routeSystemLogs": "Logs do Sistema",
+  "@routeSystemLogs": {
+    "description": "Título da rota de logs do sistema."
+  },
+  "routeLogsAnalytics": "Análise de Logs",
+  "@routeLogsAnalytics": {
+    "description": "Título da rota de análise de logs."
+  },
+  "routeSystemConfig": "Configurações do Sistema",
+  "@routeSystemConfig": {
+    "description": "Título da rota de configurações do sistema."
+  },
+  "routeUsers": "Usuários",
+  "@routeUsers": {
+    "description": "Título da rota de usuários."
+  },
+  "routeIssuerConfig": "Empresa Emitente",
+  "@routeIssuerConfig": {
+    "description": "Título da rota de configuração da empresa emitente."
+  },
+  "hostTabPeople": "Pessoas",
+  "@hostTabPeople": {
+    "description": "Aba do grupo Cadastro: pessoas."
+  },
+  "hostTabProducts": "Produtos",
+  "@hostTabProducts": {
+    "description": "Aba do grupo Cadastro: produtos."
+  },
+  "hostRegisterPerson": "Cadastrar Pessoa",
+  "@hostRegisterPerson": {
+    "description": "Botão flutuante para cadastrar pessoa."
+  },
+  "hostRegisterProduct": "Cadastrar Produto",
+  "@hostRegisterProduct": {
+    "description": "Botão flutuante para cadastrar produto."
+  },
+  "homeWelcome": "Bem-vindo!",
+  "@homeWelcome": {
+    "description": "Saudação na tela inicial."
+  },
+  "homeLicenseTitle": "Licença do Sistema",
+  "@homeLicenseTitle": {
+    "description": "Título do cartão de licença na tela inicial."
+  },
+  "homeActivationKey": "Chave de Ativação",
+  "@homeActivationKey": {
+    "description": "Rótulo do campo da chave de ativação."
+  },
+  "homeActivationKeyHint": "Ex: ABCD-1234-WXYZ-5678",
+  "@homeActivationKeyHint": {
+    "description": "Exemplo dentro do campo da chave de ativação."
+  },
+  "homeActivate": "Ativar",
+  "@homeActivate": {
+    "description": "Botão que ativa a chave de licença."
+  },
+  "homeValidUntil": "Válido até: {date}",
+  "@homeValidUntil": {
+    "description": "Validade da licença.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "31/12/2025"
+      }
+    }
+  },
+  "homeKeyRequired": "Por favor, insira uma chave válida.",
+  "@homeKeyRequired": {
+    "description": "Aviso quando a chave de ativação está vazia."
+  },
+  "homeKeyActivated": "Chave ativada com sucesso!",
+  "@homeKeyActivated": {
+    "description": "Confirmação de ativação da chave."
+  },
+  "reportsExportTitle": "Exportar Relatório",
+  "@reportsExportTitle": {
+    "description": "Título da tela de exportação de relatório."
+  },
+  "reportsTabInvoices": "Notas Fiscais",
+  "@reportsTabInvoices": {
+    "description": "Aba de notas fiscais na tela de relatórios."
+  },
+  "reportsProductsCount": "Produtos ({count})",
+  "@reportsProductsCount": {
+    "description": "Cabeçalho da lista de produtos com a quantidade.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "reportsNoProducts": "Nenhum produto cadastrado",
+  "@reportsNoProducts": {
+    "description": "Mensagem da lista de produtos vazia no relatório."
+  },
+  "reportsProductListEmpty": "Lista de produtos vazia.",
+  "@reportsProductListEmpty": {
+    "description": "Submensagem da lista de produtos vazia."
+  },
+  "reportsProductListEmptySemantic": "Lista de produtos vazia. Nenhum produto cadastrado.",
+  "@reportsProductListEmptySemantic": {
+    "description": "Descrição para leitor de tela da lista de produtos vazia."
+  },
+  "reportsNoCategory": "Sem categoria",
+  "@reportsNoCategory": {
+    "description": "Texto quando o produto não tem categoria."
+  },
+  "reportsCategoryNumber": "Categoria #{id}",
+  "@reportsCategoryNumber": {
+    "description": "Categoria sem nome conhecido, identificada pelo número.",
+    "placeholders": {
+      "id": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "reportsInvoiceSemantic": "Nota Fiscal {number}, Destino: {destination}, Data: {date}, Valor total: {total}",
+  "@reportsInvoiceSemantic": {
+    "description": "Descrição para leitor de tela de uma nota fiscal na lista.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123"
+      },
+      "destination": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "date": {
+        "type": "String",
+        "example": "01/12/2025"
+      },
+      "total": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "reportsViewInvoiceDetails": "Ver detalhes da nota fiscal",
+  "@reportsViewInvoiceDetails": {
+    "description": "Dica de acessibilidade do toque em uma nota fiscal."
+  },
+  "reportsInvoiceShort": "NF {number}",
+  "@reportsInvoiceShort": {
+    "description": "Número da nota fiscal abreviado.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123"
+      }
+    }
+  },
+  "reportsSectionCount": "{title} ({count})",
+  "@reportsSectionCount": {
+    "description": "Título de seção seguido da quantidade de itens.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Entradas"
+      },
+      "count": {
+        "type": "int",
+        "example": "4"
+      }
+    }
+  },
+  "reportsNoMovements": "Nenhuma movimentação registrada.",
+  "@reportsNoMovements": {
+    "description": "Submensagem quando o produto não tem movimentação."
+  },
+  "reportsNoMovementsSemantic": "Nenhuma movimentação registrada. Nenhum registro encontrado.",
+  "@reportsNoMovementsSemantic": {
+    "description": "Descrição para leitor de tela quando não há movimentação."
+  },
+  "reportsMovementSemantic": "Nota Fiscal {number}, Cliente {customer}, Data {date}, Quantidade {quantity}, Preço unitário {unitPrice}, Valor total {total}",
+  "@reportsMovementSemantic": {
+    "description": "Descrição para leitor de tela de uma movimentação de produto.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123"
+      },
+      "customer": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "date": {
+        "type": "String",
+        "example": "01/12/2025"
+      },
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "unitPrice": {
+        "type": "String",
+        "example": "R$ 5,00"
+      },
+      "total": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "reportsMovementTitle": "NF {number} • {person}",
+  "@reportsMovementTitle": {
+    "description": "Título de uma movimentação: nota e pessoa.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123"
+      },
+      "person": {
+        "type": "String",
+        "example": "Maria"
+      }
+    }
+  },
+  "reportsMovementSubtitle": "{date} • Qtd: {quantity} • Unit: {unitPrice}",
+  "@reportsMovementSubtitle": {
+    "description": "Subtítulo de uma movimentação: data, quantidade e preço unitário.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12/2025"
+      },
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "unitPrice": {
+        "type": "String",
+        "example": "R$ 5,00"
+      }
+    }
+  },
+  "reportsEntryInvoices": "Notas de Entrada ({count})",
+  "@reportsEntryInvoices": {
+    "description": "Cabeçalho/filtro das notas de entrada com a quantidade.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "reportsExitInvoices": "Notas de Saída ({count})",
+  "@reportsExitInvoices": {
+    "description": "Cabeçalho/filtro das notas de saída com a quantidade.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "reportsNoEntryInvoices": "Nenhuma nota de entrada cadastrada",
+  "@reportsNoEntryInvoices": {
+    "description": "Mensagem da lista de notas de entrada vazia."
+  },
+  "reportsNoExitInvoices": "Nenhuma nota de saída cadastrada",
+  "@reportsNoExitInvoices": {
+    "description": "Mensagem da lista de notas de saída vazia."
+  },
+  "reportsListEmpty": "Lista vazia.",
+  "@reportsListEmpty": {
+    "description": "Submensagem de lista vazia."
+  },
+  "reportsListEmptySemantic": "Lista vazia. {message}",
+  "@reportsListEmptySemantic": {
+    "description": "Descrição para leitor de tela de lista vazia.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Nenhuma nota de entrada cadastrada"
+      }
+    }
+  },
+  "reportsProductCode": "Código: {code}",
+  "@reportsProductCode": {
+    "description": "Código do produto nos detalhes.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "ABC-1"
+      }
+    }
+  },
+  "reportsProductCategory": "Categoria: {category}",
+  "@reportsProductCategory": {
+    "description": "Categoria do produto nos detalhes.",
+    "placeholders": {
+      "category": {
+        "type": "String",
+        "example": "Bebidas"
+      }
+    }
+  },
+  "reportsProductPrice": "Preço: {price}",
+  "@reportsProductPrice": {
+    "description": "Preço do produto nos detalhes.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "reportsCurrentStock": "Estoque atual: {count, plural, =1{1 unidade} other{{count} unidades}}",
+  "@reportsCurrentStock": {
+    "description": "Estoque atual do produto nos detalhes.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "reportsProductEntries": "Entradas do produto",
+  "@reportsProductEntries": {
+    "description": "Título da seção de entradas do produto."
+  },
+  "reportsProductExits": "Saídas do produto",
+  "@reportsProductExits": {
+    "description": "Título da seção de saídas do produto."
+  },
+  "reportsMovementSummary": "Resumo de Movimentação",
+  "@reportsMovementSummary": {
+    "description": "Título do cartão de resumo de movimentação."
+  },
+  "reportsEntries": "Entradas",
+  "@reportsEntries": {
+    "description": "Rótulo de entradas."
+  },
+  "reportsExits": "Saídas",
+  "@reportsExits": {
+    "description": "Rótulo de saídas."
+  },
+  "reportsBalance": "Saldo",
+  "@reportsBalance": {
+    "description": "Rótulo do saldo (entradas menos saídas)."
+  },
+  "reportsUnitsShort": "{count} un.",
+  "@reportsUnitsShort": {
+    "description": "Quantidade abreviada em unidades.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "reportsProductSemantic": "Produto: {name}, Código: {code}, Categoria: {category}, Estoque: {stock, plural, =1{1 unidade} other{{stock} unidades}}, Preço: {price}",
+  "@reportsProductSemantic": {
+    "description": "Descrição para leitor de tela de um produto na lista de estoque.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Café"
+      },
+      "code": {
+        "type": "String",
+        "example": "ABC-1"
+      },
+      "category": {
+        "type": "String",
+        "example": "Bebidas"
+      },
+      "stock": {
+        "type": "int",
+        "example": "5"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "reportsViewProductDetails": "Ver detalhes do produto",
+  "@reportsViewProductDetails": {
+    "description": "Dica de acessibilidade do toque em um produto."
+  },
+  "reportsProductSubtitle": "Código: {code}\nCategoria: {category}",
+  "@reportsProductSubtitle": {
+    "description": "Subtítulo do produto na lista de estoque (duas linhas).",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "ABC-1"
+      },
+      "category": {
+        "type": "String",
+        "example": "Bebidas"
+      }
+    }
+  },
+  "reportsSummaryCardSemantic": "{title}: {value}. {count, plural, =1{1 nota} other{{count} notas}}",
+  "@reportsSummaryCardSemantic": {
+    "description": "Descrição para leitor de tela do cartão de resumo de notas.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Entradas"
+      },
+      "value": {
+        "type": "String",
+        "example": "R$ 10,00"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "reportsInvoiceCount": "{count, plural, =1{1 nota} other{{count} notas}}",
+  "@reportsInvoiceCount": {
+    "description": "Quantidade de notas fiscais.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "reportsLowStock": "Estoque baixo",
+  "@reportsLowStock": {
+    "description": "Rótulo do cartão de produtos com estoque baixo."
+  },
+  "reportsOutOfStock": "Sem estoque",
+  "@reportsOutOfStock": {
+    "description": "Rótulo do cartão de produtos sem estoque."
+  },
+  "reportsFilterSemantic": "Filtro: {title}",
+  "@reportsFilterSemantic": {
+    "description": "Descrição para leitor de tela de um filtro de notas.",
+    "placeholders": {
+      "title": {
+        "type": "String",
+        "example": "Notas de Entrada (5)"
+      }
+    }
+  },
+  "reportsApplyFilter": "Aplicar filtro",
+  "@reportsApplyFilter": {
+    "description": "Dica de acessibilidade do toque em um filtro."
+  },
+  "reportsSummaryLineSemantic": "{label}. {quantity}. {value}",
+  "@reportsSummaryLineSemantic": {
+    "description": "Descrição para leitor de tela de uma linha do resumo de movimentação.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Entradas"
+      },
+      "quantity": {
+        "type": "String",
+        "example": "5 un."
+      },
+      "value": {
+        "type": "String",
+        "example": "R$ 10,00"
+      }
+    }
+  },
+  "analyticsSale": "Venda",
+  "@analyticsSale": {
+    "description": "Legenda singular de venda nos gráficos."
+  },
+  "analyticsPurchase": "Compra",
+  "@analyticsPurchase": {
+    "description": "Legenda singular de compra nos gráficos."
+  },
+  "analyticsSales": "Vendas",
+  "@analyticsSales": {
+    "description": "Rótulo plural de vendas nos gráficos."
+  },
+  "analyticsPurchases": "Compras",
+  "@analyticsPurchases": {
+    "description": "Rótulo plural de compras nos gráficos."
+  },
+  "analyticsProducts": "Produtos",
+  "@analyticsProducts": {
+    "description": "Rótulo do cartão de total de produtos."
+  },
+  "analyticsPointSemantic": "Data: {date}. Vendas: {sales}. Compras: {purchases}. Produtos movimentados: {count}",
+  "@analyticsPointSemantic": {
+    "description": "Descrição para leitor de tela de um par de barras de vendas e compras.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12"
+      },
+      "sales": {
+        "type": "String",
+        "example": "R$ 10,00"
+      },
+      "purchases": {
+        "type": "String",
+        "example": "R$ 5,00"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "analyticsProductsMoved": "Produtos movimentados: {count}",
+  "@analyticsProductsMoved": {
+    "description": "Quantidade de produtos movimentados.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "analyticsChartNoValues": "Sem valores para exibir no gráfico.",
+  "@analyticsChartNoValues": {
+    "description": "Mensagem do gráfico de distribuição sem valores."
+  },
+  "analyticsDonutTitle": "Distribuição: Vendas x Compras",
+  "@analyticsDonutTitle": {
+    "description": "Título do gráfico de distribuição de vendas e compras."
+  },
+  "analyticsDonutSemanticEmpty": "Gráfico de distribuição: {message}",
+  "@analyticsDonutSemanticEmpty": {
+    "description": "Descrição para leitor de tela do gráfico de distribuição sem valores.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Sem valores para exibir no gráfico."
+      }
+    }
+  },
+  "analyticsDonutSemantic": "Gráfico de distribuição de vendas e compras. Total: {total}. Vendas: {sales} ({salesPercent}%). Compras: {purchases} ({purchasesPercent}%).",
+  "@analyticsDonutSemantic": {
+    "description": "Descrição para leitor de tela do gráfico de distribuição.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "R$ 15,00"
+      },
+      "sales": {
+        "type": "String",
+        "example": "R$ 10,00"
+      },
+      "salesPercent": {
+        "type": "String",
+        "example": "67"
+      },
+      "purchases": {
+        "type": "String",
+        "example": "R$ 5,00"
+      },
+      "purchasesPercent": {
+        "type": "String",
+        "example": "33"
+      }
+    }
+  },
+  "analyticsDonutZoom": "Ampliar gráfico de distribuição",
+  "@analyticsDonutZoom": {
+    "description": "Dica/tooltip para ampliar o gráfico de distribuição."
+  },
+  "analyticsValueWithPercent": "{value} • {percent}%",
+  "@analyticsValueWithPercent": {
+    "description": "Valor monetário seguido do percentual.",
+    "placeholders": {
+      "value": {
+        "type": "String",
+        "example": "R$ 10,00"
+      },
+      "percent": {
+        "type": "String",
+        "example": "67"
+      }
+    }
+  },
+  "analyticsSortRecent": "Recentes",
+  "@analyticsSortRecent": {
+    "description": "Ordenação: mais recentes primeiro."
+  },
+  "analyticsSortOldest": "Antigos",
+  "@analyticsSortOldest": {
+    "description": "Ordenação: mais antigos primeiro."
+  },
+  "analyticsGroupByDate": "Por Data",
+  "@analyticsGroupByDate": {
+    "description": "Agrupamento por data."
+  },
+  "analyticsGroupByProduct": "Por Produto",
+  "@analyticsGroupByProduct": {
+    "description": "Agrupamento por produto."
+  },
+  "analyticsItemsByDate": "Itens movimentados por data",
+  "@analyticsItemsByDate": {
+    "description": "Título do gráfico de itens movimentados por data."
+  },
+  "analyticsNoData": "Sem dados para exibir.",
+  "@analyticsNoData": {
+    "description": "Mensagem de gráfico sem dados."
+  },
+  "analyticsBarSemantic": "Data: {date}. Produtos movimentados: {count}",
+  "@analyticsBarSemantic": {
+    "description": "Descrição para leitor de tela de uma barra do gráfico de itens por data.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "01/12"
+      },
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "analyticsEmptyByDate": "Nenhum dado encontrado por data.",
+  "@analyticsEmptyByDate": {
+    "description": "Mensagem sem dados no agrupamento por data."
+  },
+  "analyticsEmptyByProduct": "Nenhum dado encontrado por produto.",
+  "@analyticsEmptyByProduct": {
+    "description": "Mensagem sem dados no agrupamento por produto."
+  },
+  "analyticsReload": "Recarregar",
+  "@analyticsReload": {
+    "description": "Botão para recarregar os dados do gráfico."
   }
 }

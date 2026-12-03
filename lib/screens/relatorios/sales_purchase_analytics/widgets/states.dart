@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_bloc.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_event.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
@@ -12,20 +13,21 @@ class EmptyStateView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final groupingText = switch (grouping) {
-      SalesPurchaseGrouping.byDate => 'por data',
-      SalesPurchaseGrouping.byProduct => 'por produto',
+    final l10n = context.l10n;
+    final emptyMessage = switch (grouping) {
+      SalesPurchaseGrouping.byDate => l10n.analyticsEmptyByDate,
+      SalesPurchaseGrouping.byProduct => l10n.analyticsEmptyByProduct,
     };
 
     return EmptyWidget(
-      message: 'Nenhum dado encontrado $groupingText.',
+      message: emptyMessage,
       icon: Icons.bar_chart,
-      semanticLabel: 'Nenhum dado encontrado $groupingText.',
+      semanticLabel: emptyMessage,
       action: LumenButton.outline(
         onPressed: () =>
             context.read<SalesPurchaseAnalyticsBloc>().add(const LoadSalesPurchaseAnalytics()),
         icon: Icons.refresh,
-        label: 'Recarregar',
+        label: l10n.analyticsReload,
       ),
     );
   }
@@ -56,7 +58,7 @@ class ErrorStateView extends StatelessWidget {
             onPressed: () =>
                 context.read<SalesPurchaseAnalyticsBloc>().add(const LoadSalesPurchaseAnalytics()),
             icon: Icons.refresh,
-            label: 'Tentar novamente',
+            label: context.l10n.actionRetry,
           ),
         ],
       ),

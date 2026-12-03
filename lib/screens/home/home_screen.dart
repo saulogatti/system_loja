@@ -4,6 +4,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/system_config/system_user_data.dart';
 import 'package:system_loja/screens/home/bloc/home_bloc.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Tela inicial do sistema de gerenciamento de loja.
 ///
@@ -34,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             Expanded(
               child: state.when(
-                initial: () => const Center(child: Text('Carregando...')),
+                initial: () => Center(child: Text(context.l10n.loading)),
                 loading: () => const Center(child: LumenCircularProgress()),
                 error: (message) => Center(child: Text(message)),
 
@@ -65,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (key.isEmpty) {
       showLumenSnackBar(
         context: context,
-        message: 'Por favor, insira uma chave válida.',
+        message: context.l10n.homeKeyRequired,
         tone: LumenStatusTone.warning,
       );
       return;
@@ -79,7 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
     showLumenSnackBar(
       context: context,
-      message: 'Chave ativada com sucesso!',
+      message: context.l10n.homeKeyActivated,
       tone: LumenStatusTone.success,
     );
   }
@@ -98,7 +99,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Icon(Icons.store, size: 100, color: palette.primary),
                   const SizedBox(height: 40),
                   Text(
-                    'Bem-vindo!',
+                    context.l10n.homeWelcome,
                     style: Theme.of(context).textTheme.headlineLarge
                         ?.copyWith(fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
@@ -118,7 +119,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Icon(Icons.email_outlined, size: 18, color: palette.textSecondary),
                         const SizedBox(width: 8),
                         Text(
-                          systemUserData.email ?? 'Não informado',
+                          systemUserData.email ?? context.l10n.notInformed,
                           style: Theme.of(context).textTheme.bodyMedium
                               ?.copyWith(color: palette.textSecondary),
                           textAlign: TextAlign.center,
@@ -136,7 +137,7 @@ class _HomeScreenState extends State<HomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Licença do Sistema',
+                  context.l10n.homeLicenseTitle,
                   style: Theme.of(context).textTheme.titleMedium,
                   textAlign: TextAlign.center,
                 ),
@@ -146,8 +147,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     Expanded(
                       child: LumenTextField(
                         controller: _keyController,
-                        label: 'Chave de Ativação',
-                        hint: 'Ex: ABCD-1234-WXYZ-5678',
+                        label: context.l10n.homeActivationKey,
+                        hint: context.l10n.homeActivationKeyHint,
                         textInputAction: TextInputAction.done,
                         onSubmitted: (_) => _activateKey(),
                         autocorrect: false,
@@ -155,13 +156,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    LumenButton(label: 'Ativar', onPressed: _activateKey),
+                    LumenButton(label: context.l10n.homeActivate, onPressed: _activateKey),
                   ],
                 ),
                 if (_expirationDate != null) ...[
                   const SizedBox(height: 12),
                   Text(
-                    'Válido até: $_expirationDate',
+                    context.l10n.homeValidUntil(_expirationDate!),
                     style: Theme.of(context).textTheme.bodyMedium
                         ?.copyWith(color: palette.success, fontWeight: FontWeight.bold),
                     textAlign: TextAlign.center,
