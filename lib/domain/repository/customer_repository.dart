@@ -5,7 +5,6 @@ import 'package:system_loja/core/models/activity_log.dart';
 import 'package:system_loja/core/models/customer.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/database/dao/customer_dao.dart';
-import 'package:system_loja/domain/repository/exceptions/customer_exception.dart';
 
 /// Repositório para gerenciamento de clientes usando Drift.
 ///
@@ -31,11 +30,7 @@ import 'package:system_loja/domain/repository/exceptions/customer_exception.dart
 /// - [ICustomerRepository] - contrato da interface
 /// - [CustomerDao] - DAO do Drift
 class CustomerRepository implements ICustomerRepository {
-
-  CustomerRepository({
-    required this._logRepository,
-    required this._customerDao,
-  });
+  CustomerRepository({required this._logRepository, required this._customerDao});
   final ILogRepository _logRepository;
   final CustomerDao _customerDao;
 
@@ -61,9 +56,6 @@ class CustomerRepository implements ICustomerRepository {
       );
 
       return ResultStatus.success(true);
-    } on CustomerException catch (e) {
-      await reportError(e, StackTrace.current);
-      return ResultStatus.error(e.message);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error('Erro ao deletar cliente.');
@@ -74,18 +66,12 @@ class CustomerRepository implements ICustomerRepository {
   ///
   /// Retorna [ResultStatus] com Map de clientes ou mensagem de erro.
   @override
-  Future<ResultStatus<Map<int, Customer>, String>>
-  fetchMappedCustomers() async {
+  Future<ResultStatus<Map<int, Customer>, String>> fetchMappedCustomers() async {
     try {
       final data = await _customerDao.getAll();
       final customers = data;
-      final mappedCustomers = {
-        for (final customer in customers) customer.id: customer,
-      };
+      final mappedCustomers = {for (final customer in customers) customer.id: customer};
       return ResultStatus.success(mappedCustomers);
-    } on CustomerException catch (e) {
-      await reportError(e, StackTrace.current);
-      return ResultStatus.error(e.message);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error('Erro ao buscar clientes mapeados.');
@@ -100,9 +86,6 @@ class CustomerRepository implements ICustomerRepository {
     try {
       final data = await _customerDao.getById(id);
       return ResultStatus.success(data);
-    } on CustomerException catch (e) {
-      await reportError(e, StackTrace.current);
-      return ResultStatus.error(e.message);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error('Erro ao buscar cliente por ID.');
@@ -113,15 +96,10 @@ class CustomerRepository implements ICustomerRepository {
   ///
   /// Retorna [ResultStatus] com o cliente encontrado ou mensagem de erro.
   @override
-  Future<ResultStatus<Customer?, String>> findWith({
-    required String cpf,
-  }) async {
+  Future<ResultStatus<Customer?, String>> findWith({required String cpf}) async {
     try {
       final customer = await _customerDao.getByCpf(cpf);
       return ResultStatus.success(customer);
-    } on CustomerException catch (e) {
-      await reportError(e, StackTrace.current);
-      return ResultStatus.error(e.message);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error('Erro ao buscar cliente por CPF.');
@@ -136,9 +114,6 @@ class CustomerRepository implements ICustomerRepository {
     try {
       final data = await _customerDao.getAll();
       return ResultStatus.success(data);
-    } on CustomerException catch (e) {
-      await reportError(e, StackTrace.current);
-      return ResultStatus.error(e.message);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error('Erro ao buscar todos os clientes.');
@@ -162,9 +137,6 @@ class CustomerRepository implements ICustomerRepository {
       );
 
       return ResultStatus.success(true);
-    } on CustomerException catch (e) {
-      await reportError(e, StackTrace.current);
-      return ResultStatus.error(e.message);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error('Erro ao salvar cliente.');
@@ -179,9 +151,7 @@ class CustomerRepository implements ICustomerRepository {
     try {
       final exists = await _customerDao.getById(customer.id);
       if (exists == null) {
-        return ResultStatus.error(
-          'Cliente com ID ${customer.id} não encontrado.',
-        );
+        return ResultStatus.error('Cliente com ID ${customer.id} não encontrado.');
       }
 
       await _customerDao.updateCustomer(customer);
@@ -195,9 +165,6 @@ class CustomerRepository implements ICustomerRepository {
       );
 
       return ResultStatus.success(true);
-    } on CustomerException catch (e) {
-      await reportError(e, StackTrace.current);
-      return ResultStatus.error(e.message);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error('Erro ao atualizar cliente.');

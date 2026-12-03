@@ -110,17 +110,4 @@ abstract interface class ISalesRepository {
   /// Retorna:
   /// - [ResultStatus] com true se atualizada com sucesso ou mensagem de erro
   Future<ResultStatus<bool, String>> updateSale(Invoice invoice);
-
-  /// Valida se um número de nota fiscal é único no sistema.
-  ///
-  /// Útil para verificação antes de criar ou atualizar vendas.
-  ///
-  /// Parâmetros:
-  /// - [invoiceNumber]: Número da nota fiscal a ser validado
-  ///
-  /// Retorna:
-  /// - [ResultStatus] com true se o número é válido (não existe) ou mensagem de erro
-  Future<ResultStatus<bool, String>> validateInvoiceNumber(
-    String invoiceNumber,
-  );
 }

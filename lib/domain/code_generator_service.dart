@@ -6,13 +6,12 @@ import 'package:system_loja/data/database/dao/product_dao.dart';
 /// {@category servicos}
 /// {@subCategory Cadastros}
 ///
-/// Consulta unicidade via [ProductDao] e [InvoiceDao] (Drift). Gera códigos
-/// sequenciais ou valida códigos informados pelo usuário.
+/// Consulta unicidade via [ProductDao] e [InvoiceDao] (Drift) e gera códigos
+/// sequenciais.
 ///
 /// Consumido pelos repositórios de produto e vendas; resolver com
 /// `appInjection.get<CodeGeneratorService>()`.
 class CodeGeneratorService {
-
   CodeGeneratorService({required this._productDao, required this._invoiceDao});
   final ProductDao _productDao;
   final InvoiceDao _invoiceDao;
@@ -89,101 +88,6 @@ class CodeGeneratorService {
     return '$datePrefix-${now.millisecondsSinceEpoch % 10000}';
   }
 
-  /// Valida um número de nota fiscal fornecido pelo usuário.
-  ///
-  /// [invoiceNumber] Número fornecido pelo usuário.
-  /// Retorna um [CodeValidationResult] com o status da validação.
-  ///
-  /// Regras de validação:
-  /// - Não pode ser vazio
-  /// - Deve ter entre 3 e 50 caracteres
-  /// - Não pode já existir no banco de dados
-  Future<CodeValidationResult> validateInvoiceNumber(String invoiceNumber) async {
-    // Verifica se está vazio
-    if (invoiceNumber.trim().isEmpty) {
-      return CodeValidationResult(isValid: false, message: 'Número da nota não pode ser vazio');
-    }
-
-    // Verifica tamanho
-    if (invoiceNumber.length < 3) {
-      return CodeValidationResult(
-        isValid: false,
-        message: 'Número da nota deve ter no mínimo 3 caracteres',
-      );
-    }
-
-    if (invoiceNumber.length > 50) {
-      return CodeValidationResult(
-        isValid: false,
-        message: 'Número da nota deve ter no máximo 50 caracteres',
-      );
-    }
-
-    // Verifica se já existe
-    final exists = await checkInvoiceNumberExists(invoiceNumber);
-    if (exists) {
-      return CodeValidationResult(
-        isValid: false,
-        message: 'Número da nota já existe no banco de dados',
-      );
-    }
-
-    return CodeValidationResult(isValid: true, message: 'Número da nota válido');
-  }
-
-  /// Valida um código de produto fornecido pelo usuário.
-  ///
-  /// [code] Código fornecido pelo usuário.
-  /// Retorna um [CodeValidationResult] com o status da validação.
-  ///
-  /// Regras de validação:
-  /// - Não pode ser vazio
-  /// - Deve ter entre 3 e 50 caracteres
-  /// - Não pode já existir no banco de dados
-  Future<CodeValidationResult> validateProductCode(String code) async {
-    // Verifica se está vazio
-    if (code.trim().isEmpty) {
-      return CodeValidationResult(isValid: false, message: 'Código não pode ser vazio');
-    }
-
-    // Verifica tamanho
-    if (code.length < 3) {
-      return CodeValidationResult(
-        isValid: false,
-        message: 'Código deve ter no mínimo 3 caracteres',
-      );
-    }
-
-    if (code.length > 50) {
-      return CodeValidationResult(
-        isValid: false,
-        message: 'Código deve ter no máximo 50 caracteres',
-      );
-    }
-
-    // Verifica se já existe
-    final exists = await checkProductCodeExists(code);
-    if (exists) {
-      return CodeValidationResult(isValid: false, message: 'Código já existe no banco de dados');
-    }
-
-    return CodeValidationResult(isValid: true, message: 'Código válido');
-  }
-
   /// Método auxiliar para adicionar zeros à esquerda.
   String _padLeft(int value, [int width = 2]) => value.toString().padLeft(width, '0');
-}
-
-/// Resultado da validação de código.
-///
-/// {@category servicos}
-/// {@subCategory Cadastros}
-class CodeValidationResult {
-
-  CodeValidationResult({required this.isValid, required this.message});
-  /// Indica se o código é válido.
-  final bool isValid;
-
-  /// Mensagem descritiva do resultado da validação.
-  final String message;
 }
