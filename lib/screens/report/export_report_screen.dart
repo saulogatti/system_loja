@@ -1,3 +1,5 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/widgets/report_widget.dart';
 
@@ -15,32 +17,26 @@ class ExportReportScreen extends StatefulWidget {
 class ExportReportScreenState extends State<ExportReportScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const Text('Exportar Relatório')),
-      body: Column(
-        children: [
-          Expanded(
-            child: ReportSelector(
-              hasData: true,
-              onAction: (action) async {
-                switch (action) {
-                  case ReportAction.shareCsv:
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(const SnackBar(content: Text('Exportar CSV')));
-                  case ReportAction.sharePdf:
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(const SnackBar(content: Text('Compartilhar PDF')));
-                  case ReportAction.printPdf:
-                    // Implementar impressão PDF
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(const SnackBar(content: Text('Imprimir PDF')));
-                }
-              },
-            ),
+    appBar: const LumenAppBar(title: 'Exportar Relatório', leading: AutoLeadingButton()),
+    body: Column(
+      children: [
+        Expanded(
+          child: ReportSelector(
+            hasData: true,
+            onAction: (action) async {
+              switch (action) {
+                case ReportAction.shareCsv:
+                  showLumenSnackBar(context: context, message: 'Exportar CSV');
+                case ReportAction.sharePdf:
+                  showLumenSnackBar(context: context, message: 'Compartilhar PDF');
+                case ReportAction.printPdf:
+                  // Implementar impressão PDF
+                  showLumenSnackBar(context: context, message: 'Imprimir PDF');
+              }
+            },
           ),
-        ],
-      ),
-    );
+        ),
+      ],
+    ),
+  );
 }

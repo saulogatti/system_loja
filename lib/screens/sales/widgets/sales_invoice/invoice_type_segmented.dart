@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice_type.dart';
 
-/// Um único [SegmentedButton] para tipo de nota (entrada / saída).
+/// Controle segmentado para tipo de nota (saída / entrada).
 /// [invoiceType] - Tipo de nota atual.
 /// [onChanged] - Callback para quando o tipo de nota mudar.
 class InvoiceTypeSegmented extends StatelessWidget {
@@ -10,24 +11,16 @@ class InvoiceTypeSegmented extends StatelessWidget {
   final InvoiceType invoiceType;
   final ValueChanged<InvoiceType> onChanged;
 
+  static const List<InvoiceType> _types = [InvoiceType.exit, InvoiceType.entry];
+
   @override
-  Widget build(BuildContext context) => SegmentedButton<InvoiceType>(
-    segments: const [
-      ButtonSegment<InvoiceType>(
-        value: InvoiceType.exit,
-        label: Text('Saída (Venda)'),
-        icon: Icon(Icons.arrow_upward),
-        tooltip: 'Registrar saída de mercadorias',
-      ),
-      ButtonSegment<InvoiceType>(
-        value: InvoiceType.entry,
-        label: Text('Entrada (Compra)'),
-        icon: Icon(Icons.arrow_downward),
-        tooltip: 'Registrar entrada de mercadorias',
-      ),
+  Widget build(BuildContext context) => LumenSegmentedControl(
+    items: const [
+      LumenTabItem(label: 'Saída (Venda)', icon: Icons.arrow_upward),
+      LumenTabItem(label: 'Entrada (Compra)', icon: Icons.arrow_downward),
     ],
-    selected: {invoiceType},
-    onSelectionChanged: (selection) => onChanged(selection.first),
+    selectedIndex: _types.indexOf(invoiceType),
+    onChanged: (index) => onChanged(_types[index]),
   );
 
   @override
