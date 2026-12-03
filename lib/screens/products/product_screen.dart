@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_product_repository.dart';
@@ -50,7 +51,7 @@ class _ProductInfoScreenState extends State<ProductInfoScreen> {
       }
     },
     child: Scaffold(
-      appBar: AppBar(title: const Text('Cadastro de Produto'), leading: const AutoLeadingButton()),
+      appBar: const LumenAppBar(title: 'Cadastro de Produto', leading: AutoLeadingButton()),
       body: BlocBuilder<ProductCubit, ProductState>(
         builder: (context, state) {
           final isLoading = state is ProductStateLoading;
@@ -122,13 +123,11 @@ class _ProductInfoScreenState extends State<ProductInfoScreen> {
 
   /// Exibe mensagem de erro em SnackBar.
   void _showError(String mensagem) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(mensagem), backgroundColor: Theme.of(context).colorScheme.error),
-    );
+    showLumenSnackBar(context: context, message: mensagem, tone: LumenStatusTone.danger);
   }
 
   /// Exibe mensagem de sucesso em SnackBar.
   void _showSuccess(String mensagem) {
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(mensagem)));
+    showLumenSnackBar(context: context, message: mensagem, tone: LumenStatusTone.success);
   }
 }

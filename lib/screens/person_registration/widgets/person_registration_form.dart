@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/person_registration/models/person_registration_form_data.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
@@ -53,29 +54,24 @@ class PersonRegistrationForm extends StatelessWidget {
         children: [
           Text(
             'Cadastro de Pessoa',
-            style: Theme.of(
-              context,
-            ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.headlineMedium
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 20),
-          SegmentedButton<PersonType>(
-            segments: PersonType.values
+          LumenSegmentedControl(
+            items: PersonType.values
                 .map(
-                  (type) => ButtonSegment<PersonType>(
-                    value: type,
-                    label: Text(type.displayName),
-                    icon: Icon(type == PersonType.individual ? Icons.person : Icons.business),
-                    tooltip: 'Cadastrar como ${type.displayName}',
+                  (type) => LumenTabItem(
+                    label: type.displayName,
+                    icon: type == PersonType.individual ? Icons.person : Icons.business,
                   ),
                 )
                 .toList(),
-            selected: {selectedPersonType},
-            onSelectionChanged: (selection) {
-              onPersonTypeChanged(selection.isEmpty ? null : selection.first);
-            },
+            selectedIndex: PersonType.values.indexOf(selectedPersonType),
+            onChanged: (index) => onPersonTypeChanged(PersonType.values[index]),
           ),
           const SizedBox(height: 16),
-          TextFormField(
+          LumenTextField(
             controller: nameController,
             keyboardType: TextInputType.name,
             textCapitalization: TextCapitalization.words,
@@ -86,31 +82,25 @@ class PersonRegistrationForm extends StatelessWidget {
               },
             ],
             textInputAction: TextInputAction.next,
-            decoration: InputDecoration(
-              labelText: '${selectedPersonType.nameLabel} *',
-              border: const OutlineInputBorder(),
-              hintText: isIndividual ? 'Ex: João da Silva' : 'Ex: Empresa Silva LTDA',
-              prefixIcon: Icon(isIndividual ? Icons.person : Icons.business),
-            ),
+            label: '${selectedPersonType.nameLabel} *',
+            hint: isIndividual ? 'Ex: João da Silva' : 'Ex: Empresa Silva LTDA',
+            icon: isIndividual ? Icons.person : Icons.business,
             validator: (value) => combineValidators([
               (v) => validateRequired(v, selectedPersonType.nameLabel),
               (v) => validateMinLength(v, 3, selectedPersonType.nameLabel),
             ])(value),
           ),
           const SizedBox(height: 16),
-          TextFormField(
+          LumenTextField(
             key: ValueKey<PersonType>(selectedPersonType),
             controller: documentController,
             keyboardType: TextInputType.number,
             textInputAction: TextInputAction.next,
             autocorrect: false,
             enableSuggestions: false,
-            decoration: InputDecoration(
-              labelText: '$documentLabel *',
-              border: const OutlineInputBorder(),
-              prefixIcon: const Icon(Icons.badge),
-              hintText: isIndividual ? '000.000.000-00' : '00.000.000/0000-00',
-            ),
+            label: '$documentLabel *',
+            icon: Icons.badge,
+            hint: isIndividual ? '000.000.000-00' : '00.000.000/0000-00',
             inputFormatters: _documentInputFormatters(selectedPersonType),
             validator: (value) => selectedPersonType.validateDocument(value: value),
           ),
@@ -127,14 +117,11 @@ class PersonRegistrationForm extends StatelessWidget {
             stateController: stateController,
           ),
           const SizedBox(height: 24),
-          ElevatedButton.icon(
+          LumenButton(
             onPressed: onSubmit,
-            icon: const Icon(Icons.check_circle_outline),
-            label: const Text('Validar Dados'),
-            style: ElevatedButton.styleFrom(
-              padding: const EdgeInsets.all(16),
-              textStyle: const TextStyle(fontSize: 16),
-            ),
+            icon: Icons.check_circle_outline,
+            label: 'Validar Dados',
+            expand: true,
           ),
         ],
       ),

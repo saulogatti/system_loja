@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_company_repository.dart';
@@ -57,11 +58,11 @@ class _CompanyEditViewState extends State<CompanyEditView> {
   Widget build(BuildContext context) => BlocListener<CompanyEditCubit, CompanyEditState>(
     listener: _onStateChanged,
     child: Scaffold(
-      appBar: AppBar(
-        title: const Text('Editar Pessoa Jurídica'),
+      appBar: LumenAppBar(
+        title: 'Editar Pessoa Jurídica',
         leading: const AutoLeadingButton(),
         actions: [
-          IconButton(tooltip: 'Excluir', onPressed: _confirmDelete, icon: const Icon(Icons.delete)),
+          LumenIconButton.ghost(tooltip: 'Excluir', onPressed: _confirmDelete, icon: Icons.delete),
         ],
       ),
       body: SingleChildScrollView(
@@ -72,31 +73,25 @@ class _CompanyEditViewState extends State<CompanyEditView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              TextFormField(
+              LumenTextField(
                 controller: _nameController,
                 keyboardType: TextInputType.name,
                 textCapitalization: TextCapitalization.words,
                 autofillHints: const [AutofillHints.organizationName],
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(
-                  labelText: 'Razão Social *',
-                  hintText: 'Ex: Loja de Departamentos S.A.',
-                  border: OutlineInputBorder(),
-                ),
+                label: 'Razão Social *',
+                hint: 'Ex: Loja de Departamentos S.A.',
                 validator: (value) => combineValidators([
                   (v) => validateRequired(v, 'Razão Social'),
                   (v) => validateMinLength(v, 3, 'Razão Social'),
                 ])(value),
               ),
               const SizedBox(height: 16),
-              TextFormField(
+              LumenTextField(
                 controller: _cnpjController,
-                decoration: const InputDecoration(
-                  labelText: 'CNPJ',
-                  hintText: 'Ex: 00.000.000/0000-00',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.badge),
-                ),
+                label: 'CNPJ',
+                hint: 'Ex: 00.000.000/0000-00',
+                icon: Icons.badge,
                 readOnly: true,
                 enabled: false,
               ),
@@ -126,17 +121,14 @@ class _CompanyEditViewState extends State<CompanyEditView> {
               Row(
                 children: [
                   Expanded(
-                    child: OutlinedButton(
+                    child: LumenButton.outline(
                       onPressed: () => context.router.maybePop(false),
-                      child: const Text('Voltar'),
+                      label: 'Voltar',
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: ElevatedButton(
-                      onPressed: _saveChanges,
-                      child: const Text('Salvar Alterações'),
-                    ),
+                    child: LumenButton(onPressed: _saveChanges, label: 'Salvar Alterações'),
                   ),
                 ],
               ),
@@ -177,38 +169,20 @@ class _CompanyEditViewState extends State<CompanyEditView> {
   }
 
   Future<void> _confirmDelete() async {
-    final shouldDelete = await showDialog<bool>(
+    final shouldDelete = await showLumenDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Excluir pessoa jurídica'),
-        content: Text('Deseja realmente excluir "${widget.company.name}"?'),
-        actions: [
-          SizedBox(
-            width: double.maxFinite,
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(false),
-                    child: const Text('Cancelar'),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(true),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.error,
-                      foregroundColor: Theme.of(context).colorScheme.onError,
-                    ),
-                    child: const Text('Excluir'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      title: 'Excluir pessoa jurídica',
+      content: Text('Deseja realmente excluir "${widget.company.name}"?'),
+      actions: [
+        LumenButton.outline(
+          label: 'Cancelar',
+          onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
+        ),
+        LumenButton.danger(
+          label: 'Excluir',
+          onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
+        ),
+      ],
     );
 
     if (!mounted) {
@@ -245,19 +219,19 @@ class _CompanyEditViewState extends State<CompanyEditView> {
     _hideLoadingIfNeeded();
 
     if (state is CompanyEditSaved) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
+      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
       context.router.maybePop(true);
       return;
     }
 
     if (state is CompanyEditDeleted) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
+      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
       context.router.maybePop(true);
       return;
     }
 
     if (state is CompanyEditError) {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(state.message)));
+      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
     }
   }
 
@@ -294,18 +268,15 @@ class _CompanyEditViewState extends State<CompanyEditView> {
     showDialog<void>(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const Center(child: CircularProgressIndicator()),
+      builder: (_) => const Center(child: LumenCircularProgress()),
     );
   }
 
-  Widget _buildReadOnlyDateField({required String label, required String value}) => TextFormField(
+  Widget _buildReadOnlyDateField({required String label, required String value}) => LumenTextField(
     initialValue: value,
-    decoration: InputDecoration(
-      labelText: label,
-      hintText: 'Ex: 01/01/2023',
-      border: const OutlineInputBorder(),
-      prefixIcon: const Icon(Icons.event_note),
-    ),
+    label: label,
+    hint: 'Ex: 01/01/2023',
+    icon: Icons.event_note,
     readOnly: true,
     enabled: false,
   );
