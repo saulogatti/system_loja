@@ -284,16 +284,6 @@
   "@issuerSavedSuccess": {
     "description": "Aviso de sucesso ao salvar a empresa emitente."
   },
-  "issuerSaveError": "Erro ao salvar dados da empresa emitente: {message}",
-  "@issuerSaveError": {
-    "description": "Aviso de erro ao salvar a empresa emitente.",
-    "placeholders": {
-      "message": {
-        "type": "String",
-        "example": "Falha de conexão"
-      }
-    }
-  },
   "issuerAccessTitle": "Acesso ao Sistema",
   "@issuerAccessTitle": {
     "description": "Título da seção de chave de acesso."
@@ -1708,26 +1698,6 @@
       }
     }
   },
-  "salesLoadInvoicesError": "Erro ao carregar notas fiscais! {message}",
-  "@salesLoadInvoicesError": {
-    "description": "Erro ao carregar a lista de notas, seguido do detalhe do sistema.",
-    "placeholders": {
-      "message": {
-        "type": "String",
-        "example": "Falha de conexão"
-      }
-    }
-  },
-  "salesLoadProductsError": "Erro ao carregar produtos! {message}",
-  "@salesLoadProductsError": {
-    "description": "Erro ao carregar os produtos, seguido do detalhe do sistema.",
-    "placeholders": {
-      "message": {
-        "type": "String",
-        "example": "Falha de conexão"
-      }
-    }
-  },
   "salesSavedSuccess": "Nota Fiscal \"{number}\" cadastrada com sucesso!",
   "@salesSavedSuccess": {
     "description": "Aviso de nota fiscal cadastrada.",
@@ -2722,42 +2692,6 @@
       }
     }
   },
-  "reportsLoadCategoriesError": "Erro ao carregar categorias: {detail}",
-  "@reportsLoadCategoriesError": {
-    "description": "Falha ao carregar categorias na tela de relatórios.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "reportsLoadEntryInvoicesError": "Erro ao carregar notas de entrada: {detail}",
-  "@reportsLoadEntryInvoicesError": {
-    "description": "Falha ao carregar notas de entrada nos relatórios.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "reportsLoadExitInvoicesError": "Erro ao carregar notas de saída: {detail}",
-  "@reportsLoadExitInvoicesError": {
-    "description": "Falha ao carregar notas de saída nos relatórios.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "reportsLoadProductsError": "Erro ao carregar produtos: {detail}",
-  "@reportsLoadProductsError": {
-    "description": "Falha ao carregar produtos nos relatórios.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
 
   "salesInsufficientStock": "Estoque insuficiente! Disponível: {available}",
   "@salesInsufficientStock": {
@@ -2772,36 +2706,6 @@
   "salesAddAtLeastOneItem": "Erro: Adicione pelo menos um item!",
   "@salesAddAtLeastOneItem": {
     "description": "Erro ao registrar nota sem nenhum item."
-  },
-  "salesLoadCustomersError": "Erro ao carregar clientes: {detail}",
-  "@salesLoadCustomersError": {
-    "description": "Erro ao carregar os clientes, seguido do detalhe do sistema.",
-    "placeholders": {
-      "detail": {
-        "type": "String",
-        "example": "Falha de conexão"
-      }
-    }
-  },
-  "salesLoadSalesError": "Erro ao carregar vendas: {detail}",
-  "@salesLoadSalesError": {
-    "description": "Erro ao carregar as vendas, seguido do detalhe do sistema.",
-    "placeholders": {
-      "detail": {
-        "type": "String",
-        "example": "Falha de conexão"
-      }
-    }
-  },
-  "salesLoadCompaniesError": "Erro ao carregar empresas: {detail}",
-  "@salesLoadCompaniesError": {
-    "description": "Erro ao carregar as empresas, seguido do detalhe do sistema.",
-    "placeholders": {
-      "detail": {
-        "type": "String",
-        "example": "Falha de conexão"
-      }
-    }
   },
   "systemConfigSelectPaymentMethod": "Selecione pelo menos um tipo de pagamento.",
   "@systemConfigSelectPaymentMethod": {

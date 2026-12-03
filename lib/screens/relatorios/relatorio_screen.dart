@@ -17,9 +17,9 @@ import 'package:system_loja/core/services/relatorio_overview_service.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_cubit.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_state.dart';
-import 'package:system_loja/screens/relatorios/relatorio_messages.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_overview_bottom_sheet.dart';
 import 'package:system_loja/screens/utils/locale_format.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 /// Tela de relatórios com abas para notas fiscais (entrada/saída) e estoque.
@@ -97,14 +97,14 @@ class _RelatoriosBodyState extends State<_RelatoriosBody> {
             builder: (context, state) => switch (state) {
               RelatorioInitial() ||
               RelatorioLoading() => const Center(child: LumenCircularProgress()),
-              RelatorioError(:final kind, :final detail) => Center(
+              RelatorioError(:final error) => Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(Icons.error_outline, size: 64, color: palette.danger),
                     const SizedBox(height: 16),
                     Text(
-                      kind.message(context.l10n, detail),
+                      error.text(context.l10n),
                       style: TextStyle(color: palette.danger),
                       textAlign: TextAlign.center,
                     ),

@@ -200,11 +200,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get issuerSavedSuccess => 'Dados da empresa emitente salvos com sucesso.';
 
   @override
-  String issuerSaveError(String message) {
-    return 'Erro ao salvar dados da empresa emitente: $message';
-  }
-
-  @override
   String get issuerAccessTitle => 'Acesso ao Sistema';
 
   @override
@@ -1144,16 +1139,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String salesLoadInvoicesError(String message) {
-    return 'Erro ao carregar notas fiscais! $message';
-  }
-
-  @override
-  String salesLoadProductsError(String message) {
-    return 'Erro ao carregar produtos! $message';
-  }
-
-  @override
   String salesSavedSuccess(String number) {
     return 'Nota Fiscal \"$number\" cadastrada com sucesso!';
   }
@@ -1752,47 +1737,12 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String reportsLoadCategoriesError(String detail) {
-    return 'Erro ao carregar categorias: $detail';
-  }
-
-  @override
-  String reportsLoadEntryInvoicesError(String detail) {
-    return 'Erro ao carregar notas de entrada: $detail';
-  }
-
-  @override
-  String reportsLoadExitInvoicesError(String detail) {
-    return 'Erro ao carregar notas de saída: $detail';
-  }
-
-  @override
-  String reportsLoadProductsError(String detail) {
-    return 'Erro ao carregar produtos: $detail';
-  }
-
-  @override
   String salesInsufficientStock(int available) {
     return 'Estoque insuficiente! Disponível: $available';
   }
 
   @override
   String get salesAddAtLeastOneItem => 'Erro: Adicione pelo menos um item!';
-
-  @override
-  String salesLoadCustomersError(String detail) {
-    return 'Erro ao carregar clientes: $detail';
-  }
-
-  @override
-  String salesLoadSalesError(String detail) {
-    return 'Erro ao carregar vendas: $detail';
-  }
-
-  @override
-  String salesLoadCompaniesError(String detail) {
-    return 'Erro ao carregar empresas: $detail';
-  }
 
   @override
   String get systemConfigSelectPaymentMethod => 'Selecione pelo menos um tipo de pagamento.';

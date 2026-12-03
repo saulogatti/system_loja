@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_state.dart';
-import 'package:system_loja/screens/sales/cubit/sales_state.dart';
 import 'package:system_loja/screens/sales/sales_messages.dart';
 
 import '../../support/localized_app.dart';
@@ -23,7 +23,16 @@ void main() {
         const SalesInvoiceMessage.paymentMethodRequired().text(l10n),
         'Selecione uma forma de pagamento',
       );
-      expect(const SalesInvoiceMessage.saveError(detail: 'Falha X').text(l10n), 'Falha X');
+      expect(
+        const SalesInvoiceMessage.saveError(error: InsufficientStock('Café')).text(l10n),
+        'Estoque insuficiente para o produto Café',
+      );
+      expect(
+        const SalesInvoiceMessage.saveError(
+          error: OperationFailed(RepositoryOperation.create, entity: RepositoryEntity.sale),
+        ).text(l10n),
+        'Erro ao salvar venda',
+      );
     });
 
     test('mensagens com os mesmos dados são iguais (evita snackbar duplicado)', () {
@@ -31,26 +40,6 @@ void main() {
         const SalesInvoiceMessage.insufficientStock(available: 3),
         const SalesInvoiceMessage.insufficientStock(available: 3),
       );
-    });
-  });
-
-  group('salesErrorText', () {
-    String text(SalesErrorKind kind) => salesErrorText(
-      l10n,
-      kind: kind,
-      detail: 'boom',
-      repositoryFallback: l10n.salesLoadInvoicesError,
-    );
-
-    test('erro do repositório usa o prefixo da tela', () {
-      expect(text(SalesErrorKind.repository), 'Erro ao carregar notas fiscais! boom');
-    });
-
-    test('erro específico não duplica o prefixo', () {
-      expect(text(SalesErrorKind.loadCustomers), 'Erro ao carregar clientes: boom');
-      expect(text(SalesErrorKind.loadSales), 'Erro ao carregar vendas: boom');
-      expect(text(SalesErrorKind.loadCompanies), 'Erro ao carregar empresas: boom');
-      expect(text(SalesErrorKind.loadProducts), 'Erro ao carregar produtos! boom');
     });
   });
 }

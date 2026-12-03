@@ -389,10 +389,10 @@ return saved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String message)?  error,TResult Function()?  initial,TResult Function( SystemUserData systemUserData)?  loaded,TResult Function()?  loading,TResult Function( SystemUserData systemUserData)?  saved,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( RepositoryError error)?  error,TResult Function()?  initial,TResult Function( SystemUserData systemUserData)?  loaded,TResult Function()?  loading,TResult Function( SystemUserData systemUserData)?  saved,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case HomeError() when error != null:
-return error(_that.message);case HomeInitial() when initial != null:
+return error(_that.error);case HomeInitial() when initial != null:
 return initial();case HomeLoaded() when loaded != null:
 return loaded(_that.systemUserData);case HomeLoading() when loading != null:
 return loading();case HomeSaved() when saved != null:
@@ -414,10 +414,10 @@ return saved(_that.systemUserData);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String message)  error,required TResult Function()  initial,required TResult Function( SystemUserData systemUserData)  loaded,required TResult Function()  loading,required TResult Function( SystemUserData systemUserData)  saved,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( RepositoryError error)  error,required TResult Function()  initial,required TResult Function( SystemUserData systemUserData)  loaded,required TResult Function()  loading,required TResult Function( SystemUserData systemUserData)  saved,}) {final _that = this;
 switch (_that) {
 case HomeError():
-return error(_that.message);case HomeInitial():
+return error(_that.error);case HomeInitial():
 return initial();case HomeLoaded():
 return loaded(_that.systemUserData);case HomeLoading():
 return loading();case HomeSaved():
@@ -435,10 +435,10 @@ return saved(_that.systemUserData);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String message)?  error,TResult? Function()?  initial,TResult? Function( SystemUserData systemUserData)?  loaded,TResult? Function()?  loading,TResult? Function( SystemUserData systemUserData)?  saved,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( RepositoryError error)?  error,TResult? Function()?  initial,TResult? Function( SystemUserData systemUserData)?  loaded,TResult? Function()?  loading,TResult? Function( SystemUserData systemUserData)?  saved,}) {final _that = this;
 switch (_that) {
 case HomeError() when error != null:
-return error(_that.message);case HomeInitial() when initial != null:
+return error(_that.error);case HomeInitial() when initial != null:
 return initial();case HomeLoaded() when loaded != null:
 return loaded(_that.systemUserData);case HomeLoading() when loading != null:
 return loading();case HomeSaved() when saved != null:
@@ -454,10 +454,10 @@ return saved(_that.systemUserData);case _:
 
 
 class HomeError implements HomeState {
-  const HomeError(this.message);
+  const HomeError(this.error);
   
 
- final  String message;
+ final  RepositoryError error;
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
@@ -469,18 +469,18 @@ $HomeErrorCopyWith<HomeError> get copyWith => _$HomeErrorCopyWithImpl<HomeError>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is HomeError&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,error);
 }
 
 @override
 String toString() {
-    return 'HomeState.error(message: $message)';
+    return 'HomeState.error(error: $error)';
 }
 
 
@@ -491,7 +491,7 @@ abstract mixin class $HomeErrorCopyWith<$Res> implements $HomeStateCopyWith<$Res
   factory $HomeErrorCopyWith(HomeError value, $Res Function(HomeError) _then) = _$HomeErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ RepositoryError error
 });
 
 
@@ -508,10 +508,10 @@ class _$HomeErrorCopyWithImpl<$Res>
 
 /// Create a copy of HomeState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? error = null,}) {
   return _then(HomeError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+null == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError,
   ));
 }
 
