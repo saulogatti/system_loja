@@ -527,5 +527,17 @@
   "salesLoadCompaniesError": "Error loading companies: {detail}",
   "systemConfigSelectPaymentMethod": "Select at least one payment type.",
   "systemConfigDuplicatePaymentMethods": "There are duplicate payment types in the selection.",
-  "systemConfigAddAtLeastOneUnit": "Add at least one unit of measure."
+  "systemConfigAddAtLeastOneUnit": "Add at least one unit of measure.",
+  "repositoryLoadFailed": "Error loading {entity, select, analytics{analytics} category{categories} company{companies} configuration{settings} customer{customers} entryInvoice{entry invoices} exitInvoice{exit invoices} log{logs} product{products} sale{sales} user{users} other{data}}",
+  "repositoryRecordFailed": "Error {operation, select, find{finding} create{saving} update{updating} delete{deleting} other{processing}} {entity, select, analytics{analytics} category{category} company{company} configuration{settings} customer{customer} entryInvoice{entry invoice} exitInvoice{exit invoice} log{log} product{product} sale{sale} user{user} other{record}}",
+  "repositoryOperationFailed": "{operation, select, clearData{Error clearing all system data} clearOldLogs{Error clearing old logs} backup{Error creating the backup} restoreBackup{Error restoring the backup} restoreDefaults{Error restoring the default settings} exportConfiguration{Error exporting the settings} importConfiguration{Error importing the settings} generateInvoiceNumber{Error generating the invoice number} nextId{Error getting the next ID} other{Error completing the operation}}",
+  "repositoryErrorDetail": "{message}: {detail}",
+  "repositoryNotFound": "{entity, select, analytics{Analytics not found} category{Category not found} company{Company not found} configuration{Settings not found} customer{Customer not found} entryInvoice{Entry invoice not found} exitInvoice{Exit invoice not found} log{Log not found} product{Product not found} sale{Sale not found} user{User not found} other{Record not found}}",
+  "repositoryNotFoundWithKey": "{entity, select, analytics{Analytics {key} not found} category{Category {key} not found} company{Company {key} not found} configuration{Settings {key} not found} customer{Customer {key} not found} entryInvoice{Entry invoice {key} not found} exitInvoice{Exit invoice {key} not found} log{Log {key} not found} product{Product {key} not found} sale{Sale {key} not found} user{User {key} not found} other{Record {key} not found}}",
+  "repositoryAlreadyExists": "{entity, select, category{A category named {key} already exists} company{A company with CNPJ {key} already exists} customer{A customer with CPF {key} already exists} product{A product with code {key} already exists} user{A user with {key} already exists} other{A record with {key} already exists}}",
+  "repositoryCategoryInUse": "This category cannot be removed because it has products",
+  "repositoryInsufficientStock": "Insufficient stock for product {product}",
+  "repositoryBackupFailed": "Could not complete the backup in the selected directory",
+  "repositoryInvalidData": "Invalid data or unsupported format",
+  "repositoryCancelled": "Operation cancelled"
 }
