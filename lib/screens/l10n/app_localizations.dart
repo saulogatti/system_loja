@@ -3166,6 +3166,54 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Erro ao carregar produtos: {detail}'**
   String reportsLoadProductsError(String detail);
+
+  /// Aviso ao adicionar item de saída acima do estoque.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estoque insuficiente! Disponível: {available}'**
+  String salesInsufficientStock(int available);
+
+  /// Erro ao registrar nota sem nenhum item.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro: Adicione pelo menos um item!'**
+  String get salesAddAtLeastOneItem;
+
+  /// Erro ao carregar os clientes, seguido do detalhe do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar clientes: {detail}'**
+  String salesLoadCustomersError(String detail);
+
+  /// Erro ao carregar as vendas, seguido do detalhe do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar vendas: {detail}'**
+  String salesLoadSalesError(String detail);
+
+  /// Erro ao carregar as empresas, seguido do detalhe do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar empresas: {detail}'**
+  String salesLoadCompaniesError(String detail);
+
+  /// Erro ao salvar a configuração sem nenhum tipo de pagamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione pelo menos um tipo de pagamento.'**
+  String get systemConfigSelectPaymentMethod;
+
+  /// Erro ao salvar a configuração com tipos de pagamento repetidos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Existem tipos de pagamento duplicados na seleção.'**
+  String get systemConfigDuplicatePaymentMethods;
+
+  /// Erro ao salvar a configuração sem nenhuma unidade de medida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicione pelo menos uma unidade de medida.'**
+  String get systemConfigAddAtLeastOneUnit;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

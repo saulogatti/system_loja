@@ -11,6 +11,7 @@ import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
 import 'package:system_loja/screens/sales/cubit/sales_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_state.dart';
+import 'package:system_loja/screens/sales/sales_messages.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_card.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_overview_bottom_sheet.dart';
 import 'package:system_loja/screens/utils/locale_format.dart';
@@ -67,13 +68,23 @@ class _SalesViewState extends State<SalesView> {
             case SalesError():
               showLumenSnackBar(
                 context: context,
-                message: context.l10n.salesLoadInvoicesError(state.message),
+                message: salesErrorText(
+                  context.l10n,
+                  kind: state.kind,
+                  detail: state.detail,
+                  repositoryFallback: context.l10n.salesLoadInvoicesError,
+                ),
                 tone: LumenStatusTone.danger,
               );
             case SalesLoadProductsFailure():
               showLumenSnackBar(
                 context: context,
-                message: context.l10n.salesLoadProductsError(state.message),
+                message: salesErrorText(
+                  context.l10n,
+                  kind: state.kind,
+                  detail: state.detail,
+                  repositoryFallback: context.l10n.salesLoadProductsError,
+                ),
                 tone: LumenStatusTone.danger,
               );
             case SalesLoaded() || SalesLoadedCustomers() || SalesLoadedAll():

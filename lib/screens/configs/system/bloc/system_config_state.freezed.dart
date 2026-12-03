@@ -126,12 +126,12 @@ return loading(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String message)?  error,TResult Function()?  initial,TResult Function( SystemConfiguration data,  String? feedbackMessage,  SystemConfigFeedbackType? feedbackType)?  loaded,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SystemConfigErrorKind kind,  String? detail)?  error,TResult Function()?  initial,TResult Function( SystemConfiguration data)?  loaded,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SystemConfigStateError() when error != null:
-return error(_that.message);case SystemConfigStateInitial() when initial != null:
+return error(_that.kind,_that.detail);case SystemConfigStateInitial() when initial != null:
 return initial();case SystemConfigStateLoaded() when loaded != null:
-return loaded(_that.data,_that.feedbackMessage,_that.feedbackType);case SystemConfigStateLoading() when loading != null:
+return loaded(_that.data);case SystemConfigStateLoading() when loading != null:
 return loading();case _:
   return orElse();
 
@@ -150,12 +150,12 @@ return loading();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String message)  error,required TResult Function()  initial,required TResult Function( SystemConfiguration data,  String? feedbackMessage,  SystemConfigFeedbackType? feedbackType)  loaded,required TResult Function()  loading,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SystemConfigErrorKind kind,  String? detail)  error,required TResult Function()  initial,required TResult Function( SystemConfiguration data)  loaded,required TResult Function()  loading,}) {final _that = this;
 switch (_that) {
 case SystemConfigStateError():
-return error(_that.message);case SystemConfigStateInitial():
+return error(_that.kind,_that.detail);case SystemConfigStateInitial():
 return initial();case SystemConfigStateLoaded():
-return loaded(_that.data,_that.feedbackMessage,_that.feedbackType);case SystemConfigStateLoading():
+return loaded(_that.data);case SystemConfigStateLoading():
 return loading();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -170,12 +170,12 @@ return loading();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String message)?  error,TResult? Function()?  initial,TResult? Function( SystemConfiguration data,  String? feedbackMessage,  SystemConfigFeedbackType? feedbackType)?  loaded,TResult? Function()?  loading,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SystemConfigErrorKind kind,  String? detail)?  error,TResult? Function()?  initial,TResult? Function( SystemConfiguration data)?  loaded,TResult? Function()?  loading,}) {final _that = this;
 switch (_that) {
 case SystemConfigStateError() when error != null:
-return error(_that.message);case SystemConfigStateInitial() when initial != null:
+return error(_that.kind,_that.detail);case SystemConfigStateInitial() when initial != null:
 return initial();case SystemConfigStateLoaded() when loaded != null:
-return loaded(_that.data,_that.feedbackMessage,_that.feedbackType);case SystemConfigStateLoading() when loading != null:
+return loaded(_that.data);case SystemConfigStateLoading() when loading != null:
 return loading();case _:
   return null;
 
@@ -188,10 +188,11 @@ return loading();case _:
 
 
 class SystemConfigStateError implements SystemConfigState {
-  const SystemConfigStateError(this.message);
+  const SystemConfigStateError({required this.kind, this.detail});
   
 
- final  String message;
+ final  SystemConfigErrorKind kind;
+ final  String? detail;
 
 /// Create a copy of SystemConfigState
 /// with the given fields replaced by the non-null parameter values.
@@ -203,18 +204,18 @@ $SystemConfigStateErrorCopyWith<SystemConfigStateError> get copyWith => _$System
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SystemConfigStateError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SystemConfigStateError&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.detail, detail) || other.detail == detail));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,kind,detail);
 }
 
 @override
 String toString() {
-    return 'SystemConfigState.error(message: $message)';
+    return 'SystemConfigState.error(kind: $kind, detail: $detail)';
 }
 
 
@@ -225,7 +226,7 @@ abstract mixin class $SystemConfigStateErrorCopyWith<$Res> implements $SystemCon
   factory $SystemConfigStateErrorCopyWith(SystemConfigStateError value, $Res Function(SystemConfigStateError) _then) = _$SystemConfigStateErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ SystemConfigErrorKind kind, String? detail
 });
 
 
@@ -242,10 +243,11 @@ class _$SystemConfigStateErrorCopyWithImpl<$Res>
 
 /// Create a copy of SystemConfigState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? detail = freezed,}) {
   return _then(SystemConfigStateError(
-null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
-as String,
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SystemConfigErrorKind,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -288,12 +290,10 @@ String toString() {
 
 
 class SystemConfigStateLoaded implements SystemConfigState {
-  const SystemConfigStateLoaded(this.data, {this.feedbackMessage, this.feedbackType});
+  const SystemConfigStateLoaded(this.data);
   
 
  final  SystemConfiguration data;
- final  String? feedbackMessage;
- final  SystemConfigFeedbackType? feedbackType;
 
 /// Create a copy of SystemConfigState
 /// with the given fields replaced by the non-null parameter values.
@@ -305,18 +305,18 @@ $SystemConfigStateLoadedCopyWith<SystemConfigStateLoaded> get copyWith => _$Syst
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SystemConfigStateLoaded&&(identical(other.data, data) || other.data == data)&&(identical(other.feedbackMessage, feedbackMessage) || other.feedbackMessage == feedbackMessage)&&(identical(other.feedbackType, feedbackType) || other.feedbackType == feedbackType));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SystemConfigStateLoaded&&(identical(other.data, data) || other.data == data));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,data,feedbackMessage,feedbackType);
+    return Object.hash(runtimeType,data);
 }
 
 @override
 String toString() {
-    return 'SystemConfigState.loaded(data: $data, feedbackMessage: $feedbackMessage, feedbackType: $feedbackType)';
+    return 'SystemConfigState.loaded(data: $data)';
 }
 
 
@@ -327,7 +327,7 @@ abstract mixin class $SystemConfigStateLoadedCopyWith<$Res> implements $SystemCo
   factory $SystemConfigStateLoadedCopyWith(SystemConfigStateLoaded value, $Res Function(SystemConfigStateLoaded) _then) = _$SystemConfigStateLoadedCopyWithImpl;
 @useResult
 $Res call({
- SystemConfiguration data, String? feedbackMessage, SystemConfigFeedbackType? feedbackType
+ SystemConfiguration data
 });
 
 
@@ -344,12 +344,10 @@ class _$SystemConfigStateLoadedCopyWithImpl<$Res>
 
 /// Create a copy of SystemConfigState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? data = null,Object? feedbackMessage = freezed,Object? feedbackType = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? data = null,}) {
   return _then(SystemConfigStateLoaded(
 null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as SystemConfiguration,feedbackMessage: freezed == feedbackMessage ? _self.feedbackMessage : feedbackMessage // ignore: cast_nullable_to_non_nullable
-as String?,feedbackType: freezed == feedbackType ? _self.feedbackType : feedbackType // ignore: cast_nullable_to_non_nullable
-as SystemConfigFeedbackType?,
+as SystemConfiguration,
   ));
 }
 

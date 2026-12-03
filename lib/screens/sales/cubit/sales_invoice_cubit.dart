@@ -13,16 +13,14 @@ import 'package:system_loja/screens/sales/models/person_selection_invoice_mappin
 
 /// Cubit do formulário de nova nota fiscal (delega persistência ao [SalesCubit]).
 class SalesInvoiceCubit extends Cubit<SalesInvoiceState> {
-  SalesInvoiceCubit({
-    required this._salesCubit,
-    required List<PaymentMethodType> paymentMethods,
-  }) : super(
-         SalesInvoiceState.editing(
-           form: SalesInvoiceFormData(
-             paymentMethod: paymentMethods.isEmpty ? null : paymentMethods.first,
-           ),
-         ),
-       );
+  SalesInvoiceCubit({required this._salesCubit, required List<PaymentMethodType> paymentMethods})
+    : super(
+        SalesInvoiceState.editing(
+          form: SalesInvoiceFormData(
+            paymentMethod: paymentMethods.isEmpty ? null : paymentMethods.first,
+          ),
+        ),
+      );
   final SalesCubit _salesCubit;
 
   /// Adiciona ou soma quantidade; em falta de estoque (saída), emite [SalesInvoiceState.feedback].
@@ -34,7 +32,7 @@ class SalesInvoiceCubit extends Cubit<SalesInvoiceState> {
     final mergedQty = (existing?.quantity ?? 0) + quantityToAdd;
 
     if (form.invoiceType == InvoiceType.exit && mergedQty > product.stockQuantity) {
-      _emitFeedback('Estoque insuficiente! Disponível: ${product.stockQuantity}');
+      _emitFeedback(SalesInvoiceMessage.insufficientStock(available: product.stockQuantity));
       return;
     }
 
@@ -82,15 +80,15 @@ class SalesInvoiceCubit extends Cubit<SalesInvoiceState> {
   Future<void> submit() async {
     final form = state.form;
     if (form.linesByProductId.isEmpty) {
-      _emitFeedback('Erro: Adicione pelo menos um item!');
+      _emitFeedback(const SalesInvoiceMessage.noItems());
       return;
     }
     if (form.person == null) {
-      _emitFeedback('Selecione um cliente ou empresa');
+      _emitFeedback(const SalesInvoiceMessage.personRequired());
       return;
     }
     if (form.paymentMethod == null) {
-      _emitFeedback('Selecione uma forma de pagamento');
+      _emitFeedback(const SalesInvoiceMessage.paymentMethodRequired());
       return;
     }
 
@@ -122,8 +120,8 @@ class SalesInvoiceCubit extends Cubit<SalesInvoiceState> {
       await _salesCubit.registerSale(notaFiscal, enableCodeGeneration: form.enableCodeGeneration);
       final registerResult = await registerFlow;
 
-      if (registerResult case SalesError(:final message)) {
-        _emitFeedback(message);
+      if (registerResult case SalesError(:final detail)) {
+        _emitFeedback(SalesInvoiceMessage.saveError(detail: detail));
       }
     } finally {
       if (!isClosed) {
@@ -148,7 +146,7 @@ class SalesInvoiceCubit extends Cubit<SalesInvoiceState> {
     emit(SalesInvoiceState.editing(form: form));
   }
 
-  void _emitFeedback(String message) {
+  void _emitFeedback(SalesInvoiceMessage message) {
     emit(SalesInvoiceState.feedback(form: state.form, message: message));
   }
 }

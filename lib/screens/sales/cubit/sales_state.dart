@@ -7,10 +7,20 @@ import 'package:system_loja/core/models/system_config/price_configuration.dart';
 
 part 'sales_state.freezed.dart';
 
+/// O que falhou ao carregar ou gravar vendas; a tela escolhe a frase traduzida.
+enum SalesErrorKind {
+  /// Erro repassado pelo repositório ou domínio, exibido como está em `detail`.
+  repository,
+  loadCustomers,
+  loadSales,
+  loadCompanies,
+  loadProducts,
+}
+
 @freezed
 @immutable
 sealed class SalesState with _$SalesState {
-  factory SalesState.error({required String message}) = SalesError;
+  factory SalesState.error({required SalesErrorKind kind, required String detail}) = SalesError;
   factory SalesState.initial() = SalesInitial;
   factory SalesState.loaded({required Map<int, Invoice> items}) = SalesLoaded;
   factory SalesState.loadedAll({
@@ -26,7 +36,7 @@ sealed class SalesState with _$SalesState {
 
   factory SalesState.loadingProducts() = SalesLoadingProducts;
 
-  factory SalesState.loadProductsFailure({required String message}) =
+  factory SalesState.loadProductsFailure({required SalesErrorKind kind, required String detail}) =
       SalesLoadProductsFailure;
 
   factory SalesState.saved({required Map<int, Invoice> items}) = SalesSaved;

@@ -49,7 +49,10 @@ void main() {
       final p = product(id: 1, stock: 5);
       cubit.addOrMergeLine(p, 10);
       expect(cubit.state, isA<SalesInvoiceFeedback>());
-      expect((cubit.state as SalesInvoiceFeedback).message, contains('Estoque insuficiente'));
+      expect(
+        (cubit.state as SalesInvoiceFeedback).message,
+        const SalesInvoiceMessage.insufficientStock(available: 5),
+      );
     });
 
     test('entrada permite quantidade acima do estoque', () {
@@ -96,7 +99,7 @@ void main() {
       cubit.setPerson(CustomerSelection(customer()));
       cubit.submit();
       expect(cubit.state, isA<SalesInvoiceFeedback>());
-      expect((cubit.state as SalesInvoiceFeedback).message, contains('item'));
+      expect((cubit.state as SalesInvoiceFeedback).message, const SalesInvoiceMessage.noItems());
       expect(salesCubit.registerSaleCalls, 0);
     });
 

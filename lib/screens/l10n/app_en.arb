@@ -518,5 +518,14 @@
   "reportsLoadCategoriesError": "Error loading categories: {detail}",
   "reportsLoadEntryInvoicesError": "Error loading entry invoices: {detail}",
   "reportsLoadExitInvoicesError": "Error loading exit invoices: {detail}",
-  "reportsLoadProductsError": "Error loading products: {detail}"
+  "reportsLoadProductsError": "Error loading products: {detail}",
+
+  "salesInsufficientStock": "Insufficient stock! Available: {available}",
+  "salesAddAtLeastOneItem": "Error: Add at least one item!",
+  "salesLoadCustomersError": "Error loading customers: {detail}",
+  "salesLoadSalesError": "Error loading sales: {detail}",
+  "salesLoadCompaniesError": "Error loading companies: {detail}",
+  "systemConfigSelectPaymentMethod": "Select at least one payment type.",
+  "systemConfigDuplicatePaymentMethods": "There are duplicate payment types in the selection.",
+  "systemConfigAddAtLeastOneUnit": "Add at least one unit of measure."
 }

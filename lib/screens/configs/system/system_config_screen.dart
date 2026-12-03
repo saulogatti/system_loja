@@ -11,6 +11,7 @@ import 'package:system_loja/core/models/system_config/system_configuration.dart'
 import 'package:system_loja/screens/configs/system/bloc/system_config_cubit.dart';
 import 'package:system_loja/screens/configs/system/bloc/system_config_state.dart';
 import 'package:system_loja/screens/configs/system/log_error_system_section.dart';
+import 'package:system_loja/screens/configs/system/system_config_messages.dart';
 import 'package:system_loja/screens/configuracoes/widgets/maintenance_section.dart';
 import 'package:system_loja/screens/configuracoes/widgets/security_section.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
@@ -54,7 +55,11 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
           _applyLoadedData(state.data);
           setState(() {});
         } else if (state is SystemConfigStateError) {
-          showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
+          showLumenSnackBar(
+            context: context,
+            message: state.text(context.l10n),
+            tone: LumenStatusTone.danger,
+          );
         }
       },
       builder: (context, state) {
@@ -62,7 +67,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
           case SystemConfigStateLoading():
             return const Center(child: LumenCircularProgress());
           case SystemConfigStateError():
-            return Center(child: Text(state.message));
+            return Center(child: Text(state.text(context.l10n)));
           case SystemConfigStateLoaded():
             return SingleChildScrollView(
               padding: const EdgeInsets.all(16),
