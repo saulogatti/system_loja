@@ -32,7 +32,7 @@ class CategoryManagementScreen extends StatefulWidget implements AutoRouteWrappe
 class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const LumenAppBar(title: 'Gerenciar Categorias'),
+    appBar: const LumenAppBar(title: 'Gerenciar Categorias', leading: AutoLeadingButton()),
     body: BlocConsumer<CategoryCubit, CategoryState>(
       listener: (context, state) {
         state.when(
