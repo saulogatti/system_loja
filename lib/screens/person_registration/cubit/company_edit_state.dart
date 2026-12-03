@@ -1,13 +1,26 @@
-class CompanyEditDeleted extends CompanyEditState {
+/// Por que a exclusão ou a atualização falhou; a tela traduz com
+/// `CompanyEditFailureMessage`.
+enum CompanyEditFailure {
+  /// O repositório respondeu sem erro, mas não excluiu.
+  deleteFailed,
 
-  const CompanyEditDeleted(this.message);
-  final String message;
+  /// O repositório respondeu sem erro, mas não atualizou.
+  updateFailed,
+
+  /// O repositório devolveu erro; o texto cru vem em `detail`.
+  repository,
+}
+
+class CompanyEditDeleted extends CompanyEditState {
+  const CompanyEditDeleted();
 }
 
 class CompanyEditError extends CompanyEditState {
+  const CompanyEditError(this.failure, {this.detail});
+  final CompanyEditFailure failure;
 
-  const CompanyEditError(this.message);
-  final String message;
+  /// Texto do repositório, preenchido quando `failure` é `repository`.
+  final String? detail;
 }
 
 class CompanyEditInitial extends CompanyEditState {
@@ -19,9 +32,7 @@ class CompanyEditLoading extends CompanyEditState {
 }
 
 class CompanyEditSaved extends CompanyEditState {
-
-  const CompanyEditSaved(this.message);
-  final String message;
+  const CompanyEditSaved();
 }
 
 sealed class CompanyEditState {

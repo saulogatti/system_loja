@@ -10,6 +10,7 @@ import 'package:system_loja/core/models/customer.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_state.dart';
+import 'package:system_loja/screens/person_registration/person_registration_messages.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 import 'package:system_loja/screens/widgets/address_form.dart';
 import 'package:system_loja/screens/widgets/read_only_date_field.dart';
@@ -221,19 +222,31 @@ class _CustomerEditViewState extends State<CustomerEditView> {
     _hideLoadingIfNeeded();
 
     if (state is CustomerEditSaved) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
+      showLumenSnackBar(
+        context: context,
+        message: context.l10n.customerUpdateSuccess,
+        tone: LumenStatusTone.success,
+      );
       context.router.maybePop(true);
       return;
     }
 
     if (state is CustomerEditDeleted) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
+      showLumenSnackBar(
+        context: context,
+        message: context.l10n.customerDeleteSuccess,
+        tone: LumenStatusTone.success,
+      );
       context.router.maybePop(true);
       return;
     }
 
     if (state is CustomerEditError) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
+      showLumenSnackBar(
+        context: context,
+        message: state.failure.message(context.l10n, state.detail),
+        tone: LumenStatusTone.danger,
+      );
     }
   }
 

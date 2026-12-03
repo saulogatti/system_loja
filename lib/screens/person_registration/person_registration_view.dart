@@ -8,6 +8,7 @@ import 'package:system_loja/screens/person_registration/bloc/person_bloc.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_event.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_state.dart';
 import 'package:system_loja/screens/person_registration/models/person_registration_form_data.dart';
+import 'package:system_loja/screens/person_registration/person_registration_messages.dart';
 import 'package:system_loja/screens/person_registration/widgets/person_registration_form.dart';
 
 /// Cadastro unificado de pessoa física e jurídica.
@@ -57,11 +58,11 @@ class _PersonRegistrationViewState extends State<PersonRegistrationView> {
           );
           context.router.maybePop(true);
         },
-        failure: (error) {
+        failure: (reason, detail) {
           Navigator.of(context).pop(); // Fecha o dialog de loading
           showLumenSnackBar(
             context: context,
-            message: context.l10n.errorWithMessage(error),
+            message: reason.message(context.l10n, detail),
             tone: LumenStatusTone.danger,
           );
         },

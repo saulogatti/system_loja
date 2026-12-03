@@ -16,53 +16,46 @@ class PersonBloc extends Bloc<PersonEvent, PersonState> {
   final ICustomerRepository _customerRepository;
   final ICompanyRepository _companyRepository;
 
-  FutureOr<void> _onSubmit(
-    PersonSubmit event,
-    Emitter<PersonState> emit,
-  ) async {
+  FutureOr<void> _onSubmit(PersonSubmit event, Emitter<PersonState> emit) async {
     emit(const PersonState.loading());
     final data = event.formData;
 
     if (data.personType == PersonType.individual) {
       // Validações específicas para pessoa física
       if (data.document.length != 11) {
-        emit(const PersonState.failure('CPF deve conter 11 dígitos'));
+        emit(const PersonState.failure(PersonFailureReason.invalidCpf));
         return;
       }
 
-      final result = await _customerRepository.saveCustomer(
-        data.retrieveCustomer(),
-      );
+      final result = await _customerRepository.saveCustomer(data.retrieveCustomer());
       switch (result) {
         case ResultSuccess(:final result):
           if (result) {
             emit(const PersonState.success());
           } else {
-            emit(const PersonState.failure('Erro ao salvar cliente.'));
+            emit(const PersonState.failure(PersonFailureReason.saveCustomerFailed));
           }
         case ResultError(:final resultError):
-          emit(PersonState.failure(resultError));
+          emit(PersonState.failure(PersonFailureReason.repository, detail: resultError));
           return;
       }
     } else {
       // Validações específicas para pessoa jurídica
       if (data.document.length != 14) {
-        emit(const PersonState.failure('CNPJ deve conter 14 dígitos'));
+        emit(const PersonState.failure(PersonFailureReason.invalidCnpj));
         return;
       }
 
-      final result = await _companyRepository.saveCompany(
-        data.retrieveCompany(),
-      );
+      final result = await _companyRepository.saveCompany(data.retrieveCompany());
       switch (result) {
         case ResultSuccess(:final result):
           if (result) {
             emit(const PersonState.success());
           } else {
-            emit(const PersonState.failure('Erro ao salvar empresa.'));
+            emit(const PersonState.failure(PersonFailureReason.saveCompanyFailed));
           }
         case ResultError(:final resultError):
-          emit(PersonState.failure(resultError));
+          emit(PersonState.failure(PersonFailureReason.repository, detail: resultError));
           return;
       }
     }

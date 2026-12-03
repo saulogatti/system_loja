@@ -1687,4 +1687,40 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get analyticsReload => 'Recarregar';
+
+  @override
+  String get personCpfInvalidLength => 'CPF deve conter 11 dígitos';
+
+  @override
+  String get personCnpjInvalidLength => 'CNPJ deve conter 14 dígitos';
+
+  @override
+  String get customerSaveError => 'Erro ao salvar cliente.';
+
+  @override
+  String get companySaveError => 'Erro ao salvar empresa.';
+
+  @override
+  String get customerDeleteSuccess => 'Pessoa física excluída com sucesso.';
+
+  @override
+  String get customerUpdateSuccess => 'Pessoa física atualizada com sucesso.';
+
+  @override
+  String get customerDeleteFailed => 'Não foi possível excluir a pessoa física.';
+
+  @override
+  String get customerUpdateFailed => 'Não foi possível atualizar a pessoa física.';
+
+  @override
+  String get companyDeleteSuccess => 'Pessoa jurídica excluída com sucesso.';
+
+  @override
+  String get companyUpdateSuccess => 'Pessoa jurídica atualizada com sucesso.';
+
+  @override
+  String get companyDeleteFailed => 'Não foi possível excluir a pessoa jurídica.';
+
+  @override
+  String get companyUpdateFailed => 'Não foi possível atualizar a pessoa jurídica.';
 }

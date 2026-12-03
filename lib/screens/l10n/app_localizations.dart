@@ -2932,6 +2932,78 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Recarregar'**
   String get analyticsReload;
+
+  /// Erro quando o CPF do cadastro de pessoa não tem 11 dígitos.
+  ///
+  /// In pt, this message translates to:
+  /// **'CPF deve conter 11 dígitos'**
+  String get personCpfInvalidLength;
+
+  /// Erro quando o CNPJ do cadastro de pessoa não tem 14 dígitos.
+  ///
+  /// In pt, this message translates to:
+  /// **'CNPJ deve conter 14 dígitos'**
+  String get personCnpjInvalidLength;
+
+  /// Erro quando o cadastro de pessoa física não é salvo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao salvar cliente.'**
+  String get customerSaveError;
+
+  /// Erro quando o cadastro de pessoa jurídica não é salvo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao salvar empresa.'**
+  String get companySaveError;
+
+  /// Aviso de sucesso ao excluir uma pessoa física.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoa física excluída com sucesso.'**
+  String get customerDeleteSuccess;
+
+  /// Aviso de sucesso ao atualizar uma pessoa física.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoa física atualizada com sucesso.'**
+  String get customerUpdateSuccess;
+
+  /// Erro quando a exclusão da pessoa física não é concluída.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível excluir a pessoa física.'**
+  String get customerDeleteFailed;
+
+  /// Erro quando a atualização da pessoa física não é concluída.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível atualizar a pessoa física.'**
+  String get customerUpdateFailed;
+
+  /// Aviso de sucesso ao excluir uma pessoa jurídica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoa jurídica excluída com sucesso.'**
+  String get companyDeleteSuccess;
+
+  /// Aviso de sucesso ao atualizar uma pessoa jurídica.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pessoa jurídica atualizada com sucesso.'**
+  String get companyUpdateSuccess;
+
+  /// Erro quando a exclusão da pessoa jurídica não é concluída.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível excluir a pessoa jurídica.'**
+  String get companyDeleteFailed;
+
+  /// Erro quando a atualização da pessoa jurídica não é concluída.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível atualizar a pessoa jurídica.'**
+  String get companyUpdateFailed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -10,6 +10,7 @@ import 'package:system_loja/core/models/company.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_state.dart';
+import 'package:system_loja/screens/person_registration/person_registration_messages.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 import 'package:system_loja/screens/widgets/address_form.dart';
 import 'package:system_loja/screens/widgets/read_only_date_field.dart';
@@ -227,19 +228,31 @@ class _CompanyEditViewState extends State<CompanyEditView> {
     _hideLoadingIfNeeded();
 
     if (state is CompanyEditSaved) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
+      showLumenSnackBar(
+        context: context,
+        message: context.l10n.companyUpdateSuccess,
+        tone: LumenStatusTone.success,
+      );
       context.router.maybePop(true);
       return;
     }
 
     if (state is CompanyEditDeleted) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.success);
+      showLumenSnackBar(
+        context: context,
+        message: context.l10n.companyDeleteSuccess,
+        tone: LumenStatusTone.success,
+      );
       context.router.maybePop(true);
       return;
     }
 
     if (state is CompanyEditError) {
-      showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
+      showLumenSnackBar(
+        context: context,
+        message: state.failure.message(context.l10n, state.detail),
+        tone: LumenStatusTone.danger,
+      );
     }
   }
 

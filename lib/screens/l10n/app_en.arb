@@ -477,5 +477,17 @@
   "analyticsBarSemantic": "Date: {date}. Products moved: {count}",
   "analyticsEmptyByDate": "No data found by date.",
   "analyticsEmptyByProduct": "No data found by product.",
-  "analyticsReload": "Reload"
+  "analyticsReload": "Reload",
+  "personCpfInvalidLength": "CPF must have 11 digits",
+  "personCnpjInvalidLength": "CNPJ must have 14 digits",
+  "customerSaveError": "Error saving customer.",
+  "companySaveError": "Error saving company.",
+  "customerDeleteSuccess": "Individual deleted successfully.",
+  "customerUpdateSuccess": "Individual updated successfully.",
+  "customerDeleteFailed": "Could not delete the individual.",
+  "customerUpdateFailed": "Could not update the individual.",
+  "companyDeleteSuccess": "Company deleted successfully.",
+  "companyUpdateSuccess": "Company updated successfully.",
+  "companyDeleteFailed": "Could not delete the company.",
+  "companyUpdateFailed": "Could not update the company."
 }
