@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_bloc.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_event.dart';
@@ -9,26 +10,15 @@ class GroupingSegmentedControl extends StatelessWidget {
   final SalesPurchaseGrouping current;
 
   @override
-  Widget build(BuildContext context) => SegmentedButton<SalesPurchaseGrouping>(
-    segments: const [
-      ButtonSegment(
-        value: SalesPurchaseGrouping.byDate,
-        label: Text('Por Data'),
-        icon: Icon(Icons.calendar_today),
-        tooltip: 'Agrupar por data',
-      ),
-      ButtonSegment(
-        value: SalesPurchaseGrouping.byProduct,
-        label: Text('Por Produto'),
-        icon: Icon(Icons.inventory_2),
-        tooltip: 'Agrupar por produto',
-      ),
+  Widget build(BuildContext context) => LumenSegmentedControl(
+    items: const [
+      LumenTabItem(label: 'Por Data', icon: Icons.calendar_today),
+      LumenTabItem(label: 'Por Produto', icon: Icons.inventory_2),
     ],
-    selected: {current},
-    onSelectionChanged: (selection) {
-      final selected = selection.first;
-      context.read<SalesPurchaseAnalyticsBloc>().add(ChangeSalesPurchaseGrouping(selected));
-    },
+    selectedIndex: SalesPurchaseGrouping.values.indexOf(current),
+    onChanged: (index) => context.read<SalesPurchaseAnalyticsBloc>().add(
+      ChangeSalesPurchaseGrouping(SalesPurchaseGrouping.values[index]),
+    ),
   );
 
   @override
