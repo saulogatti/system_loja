@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_category_repository.dart';
@@ -37,69 +38,7 @@ class RelatoriosScreen extends StatelessWidget implements AutoRouteWrapper {
   final ICategoryRepository? categoryRepository;
 
   @override
-  Widget build(BuildContext context) => DefaultTabController(
-    length: 2,
-    child: Column(
-      children: [
-        const TabBar(
-          tabs: [
-            Tab(icon: Icon(Icons.receipt_long), text: 'Notas Fiscais'),
-            Tab(icon: Icon(Icons.inventory_2), text: 'Estoque'),
-          ],
-        ),
-        Expanded(
-          child: BlocBuilder<RelatorioCubit, RelatorioState>(
-            builder: (context, state) => switch (state) {
-              RelatorioInitial() ||
-              RelatorioLoading() => const Center(child: CircularProgressIndicator()),
-              RelatorioError(:final message) => Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.error_outline, size: 64, color: Theme.of(context).colorScheme.error),
-                    const SizedBox(height: 16),
-                    Text(
-                      message,
-                      style: TextStyle(color: Theme.of(context).colorScheme.error),
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 16),
-                    ElevatedButton.icon(
-                      onPressed: () => context.read<RelatorioCubit>().carregarRelatorios(),
-                      icon: const Icon(Icons.refresh),
-                      label: const Text('Tentar novamente'),
-                    ),
-                  ],
-                ),
-              ),
-              RelatorioLoaded(
-                :final categoryNamesById,
-                :final entryInvoices,
-                :final exitInvoices,
-                :final estoqueOverview,
-                :final notasOverview,
-                :final products,
-              ) =>
-                TabBarView(
-                  children: [
-                    _NotasFiscaisTab(
-                      entryInvoices: entryInvoices,
-                      exitInvoices: exitInvoices,
-                      notasOverview: notasOverview,
-                    ),
-                    _EstoqueTab(
-                      categoryNamesById: categoryNamesById,
-                      products: products,
-                      estoqueOverview: estoqueOverview,
-                    ),
-                  ],
-                ),
-            },
-          ),
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) => const _RelatoriosBody();
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -126,6 +65,87 @@ class RelatoriosScreen extends StatelessWidget implements AutoRouteWrapper {
   );
 }
 
+/// Corpo da tela de relatórios: abas e conteúdo conforme o estado do cubit.
+class _RelatoriosBody extends StatefulWidget {
+  const _RelatoriosBody();
+
+  @override
+  State<_RelatoriosBody> createState() => _RelatoriosBodyState();
+}
+
+class _RelatoriosBodyState extends State<_RelatoriosBody> {
+  int _selectedTab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+
+    return Column(
+      children: [
+        LumenTabs(
+          items: const [
+            LumenTabItem(label: 'Notas Fiscais', icon: Icons.receipt_long),
+            LumenTabItem(label: 'Estoque', icon: Icons.inventory_2),
+          ],
+          selectedIndex: _selectedTab,
+          onChanged: (index) => setState(() => _selectedTab = index),
+        ),
+        Expanded(
+          child: BlocBuilder<RelatorioCubit, RelatorioState>(
+            builder: (context, state) => switch (state) {
+              RelatorioInitial() ||
+              RelatorioLoading() => const Center(child: LumenCircularProgress()),
+              RelatorioError(:final message) => Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.error_outline, size: 64, color: palette.danger),
+                    const SizedBox(height: 16),
+                    Text(
+                      message,
+                      style: TextStyle(color: palette.danger),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 16),
+                    LumenButton(
+                      onPressed: () => context.read<RelatorioCubit>().carregarRelatorios(),
+                      icon: Icons.refresh,
+                      label: 'Tentar novamente',
+                    ),
+                  ],
+                ),
+              ),
+              RelatorioLoaded(
+                :final categoryNamesById,
+                :final entryInvoices,
+                :final exitInvoices,
+                :final estoqueOverview,
+                :final notasOverview,
+                :final products,
+              ) =>
+                IndexedStack(
+                  index: _selectedTab,
+                  children: [
+                    _NotasFiscaisTab(
+                      entryInvoices: entryInvoices,
+                      exitInvoices: exitInvoices,
+                      notasOverview: notasOverview,
+                    ),
+                    _EstoqueTab(
+                      categoryNamesById: categoryNamesById,
+                      products: products,
+                      estoqueOverview: estoqueOverview,
+                    ),
+                  ],
+                ),
+            },
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 /// Aba de relatório de estoque de produtos.
 class _EstoqueTab extends StatelessWidget {
   const _EstoqueTab({
@@ -133,14 +153,6 @@ class _EstoqueTab extends StatelessWidget {
     required this.products,
     required this.estoqueOverview,
   });
-  static const SliverGridDelegateWithMaxCrossAxisExtent _productGridDelegate =
-      SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 420,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        mainAxisExtent: 128,
-      );
-
   final Map<int, String> categoryNamesById;
   final List<Product> products;
   final RelatorioEstoqueOverviewData estoqueOverview;
@@ -164,7 +176,7 @@ class _EstoqueTab extends StatelessWidget {
           child: _SectionHeader(
             title: 'Produtos (${products.length})',
             icon: Icons.inventory_2,
-            color: Theme.of(context).colorScheme.primary,
+            color: LumenThemeExt.of(context).palette.primary,
           ),
         ),
         Expanded(
@@ -183,10 +195,11 @@ class _EstoqueTab extends StatelessWidget {
                       ),
                     ],
                   )
-                : GridView.builder(
+                : LumenGrid.extent(
                     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                     physics: const AlwaysScrollableScrollPhysics(),
-                    gridDelegate: _EstoqueTab._productGridDelegate,
+                    maxCrossAxisExtent: 420,
+                    mainAxisExtent: 128,
                     itemCount: sorted.length,
                     itemBuilder: (context, index) {
                       final product = sorted[index];
@@ -261,60 +274,55 @@ class _InvoiceTile extends StatelessWidget {
         'Data: ${data.issueDate.toFormattedDate()}, '
         'Valor total: R\$ $formattedValue';
 
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Semantics(
-        button: true,
-        label: semanticLabel,
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      onTap: () => InvoiceOverviewBottomSheet.show(context, invoice),
+      onTapHint: 'Ver detalhes da nota fiscal',
+      excludeSemantics: true,
+      child: LumenCard(
+        accent: color,
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         onTap: () => InvoiceOverviewBottomSheet.show(context, invoice),
-        onTapHint: 'Ver detalhes da nota fiscal',
-        excludeSemantics: true,
-        child: InkWell(
-          onTap: () => InvoiceOverviewBottomSheet.show(context, invoice),
-          borderRadius: BorderRadius.circular(12),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Row(
-              children: [
-                CircleAvatar(
-                  backgroundColor: color.withValues(alpha: 0.15),
-                  child: Icon(Icons.receipt, color: color, size: 20),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'NF ${data.invoiceNumber}',
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                      Text(destino, maxLines: 1, overflow: TextOverflow.ellipsis),
-                      Text(
-                        data.issueDate.toFormattedDate(),
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Text(
-                  'R\$ $formattedValue',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: color, fontSize: 14),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
+        child: Row(
+          children: [
+            CircleAvatar(
+              backgroundColor: color.withValues(alpha: 0.15),
+              child: Icon(Icons.receipt, color: color, size: 20),
             ),
-          ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'NF ${data.invoiceNumber}',
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  Text(destino, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  Text(
+                    data.issueDate.toFormattedDate(),
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: LumenThemeExt.of(context).palette.textMuted,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Text(
+              'R\$ $formattedValue',
+              style: TextStyle(fontWeight: FontWeight.bold, color: color, fontSize: 14),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
         ),
       ),
     );
@@ -335,8 +343,11 @@ class _MovementSection extends StatelessWidget {
   final List<ProductInvoiceMovement> movements;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+
+    return LumenCard(
+      accent: color,
       padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -374,20 +385,13 @@ class _MovementSection extends StatelessWidget {
                 excludeSemantics: true,
                 onTap: onTap,
                 onTapHint: 'Ver detalhes da nota fiscal',
-                child: ListTile(
+                child: LumenListTile(
                   onTap: onTap,
                   dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    'NF ${invoice.data.invoiceNumber} • ${invoice.data.personDisplayName}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  subtitle: Text(
-                    '${invoice.data.issueDate.toFormattedDate()} • Qtd: ${item.quantity} • Unit: R\$ ${item.unitPrice.toStringAsFixed(2)}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  accentColor: color,
+                  title: 'NF ${invoice.data.invoiceNumber} • ${invoice.data.personDisplayName}',
+                  subtitle:
+                      '${invoice.data.issueDate.toFormattedDate()} • Qtd: ${item.quantity} • Unit: R\$ ${item.unitPrice.toStringAsFixed(2)}',
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -396,10 +400,7 @@ class _MovementSection extends StatelessWidget {
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(width: 8),
-                      Icon(
-                        Icons.chevron_right,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+                      Icon(Icons.chevron_right, color: palette.textMuted),
                     ],
                   ),
                 ),
@@ -407,8 +408,8 @@ class _MovementSection extends StatelessWidget {
             }),
         ],
       ),
-    ),
-  );
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -443,18 +444,11 @@ class _NotasFiscaisTab extends StatefulWidget {
 }
 
 class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
-  static const SliverGridDelegateWithMaxCrossAxisExtent _invoiceGridDelegate =
-      SliverGridDelegateWithMaxCrossAxisExtent(
-        maxCrossAxisExtent: 350,
-        mainAxisSpacing: 12,
-        crossAxisSpacing: 12,
-        mainAxisExtent: 132,
-      );
-
   _InvoiceFilterType _selectedFilter = _InvoiceFilterType.entrada;
 
   @override
   Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
     final isShowingEntries = _selectedFilter == _InvoiceFilterType.entrada;
     final invoices = (isShowingEntries ? widget.entryInvoices.values : widget.exitInvoices.values)
         .toList();
@@ -462,13 +456,13 @@ class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
     final sectionTitle = isShowingEntries
         ? 'Notas de Entrada (${widget.entryInvoices.length})'
         : 'Notas de Saída (${widget.exitInvoices.length})';
-    final sectionColor = isShowingEntries ? Colors.green : Colors.orange;
+    final sectionColor = isShowingEntries ? palette.success : palette.warning;
     final emptyMessage = isShowingEntries
         ? 'Nenhuma nota de entrada cadastrada'
         : 'Nenhuma nota de saída cadastrada';
 
     return Material(
-      color: Theme.of(context).colorScheme.surface,
+      type: MaterialType.transparency,
       child: Column(
         children: [
           Padding(
@@ -488,7 +482,7 @@ class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
                   child: _SectionHeader(
                     title: 'Notas de Entrada (${widget.entryInvoices.length})',
                     icon: Icons.arrow_downward,
-                    color: Colors.green,
+                    color: palette.success,
                     isSelected: isShowingEntries,
                     onTap: () {
                       setState(() {
@@ -502,7 +496,7 @@ class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
                   child: _SectionHeader(
                     title: 'Notas de Saída (${widget.exitInvoices.length})',
                     icon: Icons.arrow_upward,
-                    color: Colors.orange,
+                    color: palette.warning,
                     isSelected: !isShowingEntries,
                     onTap: () {
                       setState(() {
@@ -538,10 +532,11 @@ class _NotasFiscaisTabState extends State<_NotasFiscaisTab> {
                         ),
                       ],
                     )
-                  : GridView.builder(
+                  : LumenGrid.extent(
                       padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                       physics: const AlwaysScrollableScrollPhysics(),
-                      gridDelegate: _invoiceGridDelegate,
+                      maxCrossAxisExtent: 350,
+                      mainAxisExtent: 132,
                       itemCount: invoices.length,
                       itemBuilder: (context, index) =>
                           _InvoiceTile(invoice: invoices[index], color: sectionColor),
@@ -569,43 +564,28 @@ class _ProductDetailsBottomSheet extends StatelessWidget {
   final ProductMovementSummary summary;
 
   @override
-  Widget build(BuildContext context) => SafeArea(
-    child: DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.75,
-      minChildSize: 0.5,
-      maxChildSize: 0.95,
-      builder: (context, scrollController) => ListView(
-        controller: scrollController,
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-        children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.outlineVariant,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(product.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-          const SizedBox(height: 4),
-          Text('Código: ${product.code}'),
-          Text('Categoria: $categoryName'),
-          Text('Preço: R\$ ${product.price.toStringAsFixed(2)}'),
-          Text('Estoque atual: ${product.stockQuantity} unidade(s)'),
-          const SizedBox(height: 12),
-          _ProductMovementSummaryCard(summary: summary),
-          const SizedBox(height: 16),
-          _MovementSection(title: 'Entradas do produto', color: Colors.green, movements: entries),
-          const SizedBox(height: 12),
-          _MovementSection(title: 'Saídas do produto', color: Colors.orange, movements: exits),
-        ],
-      ),
-    ),
-  );
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+
+    return ListView(
+      shrinkWrap: true,
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      children: [
+        Text(product.name, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+        const SizedBox(height: 4),
+        Text('Código: ${product.code}'),
+        Text('Categoria: $categoryName'),
+        Text('Preço: R\$ ${product.price.toStringAsFixed(2)}'),
+        Text('Estoque atual: ${product.stockQuantity} unidade(s)'),
+        const SizedBox(height: 12),
+        _ProductMovementSummaryCard(summary: summary),
+        const SizedBox(height: 16),
+        _MovementSection(title: 'Entradas do produto', color: palette.success, movements: entries),
+        const SizedBox(height: 12),
+        _MovementSection(title: 'Saídas do produto', color: palette.warning, movements: exits),
+      ],
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -624,12 +604,8 @@ class _ProductDetailsBottomSheet extends StatelessWidget {
     required List<ProductInvoiceMovement> entries,
     required List<ProductInvoiceMovement> exits,
     required ProductMovementSummary summary,
-  }) => showModalBottomSheet<void>(
+  }) => showLumenBottomSheet<void>(
     context: context,
-    isScrollControlled: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-    ),
     builder: (_) => _ProductDetailsBottomSheet(
       product: product,
       categoryName: categoryName,
@@ -646,37 +622,36 @@ class _ProductMovementSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final saldoColor = summary.balanceQuantity >= 0 ? Colors.green : Colors.red;
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('Resumo de Movimentação', style: TextStyle(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            _SummaryLine(
-              label: 'Entradas',
-              quantityText: '${summary.totalEntryQuantity} un.',
-              valueText: 'R\$ ${summary.totalEntryValue.toStringAsFixed(2)}',
-              color: Colors.green,
-            ),
-            _SummaryLine(
-              label: 'Saídas',
-              quantityText: '${summary.totalExitQuantity} un.',
-              valueText: 'R\$ ${summary.totalExitValue.toStringAsFixed(2)}',
-              color: Colors.orange,
-            ),
-            const Divider(height: 16),
-            _SummaryLine(
-              label: 'Saldo',
-              quantityText: '${summary.balanceQuantity} un.',
-              valueText: 'R\$ ${summary.balanceValue.toStringAsFixed(2)}',
-              color: saldoColor,
-              isBold: true,
-            ),
-          ],
-        ),
+    final palette = LumenThemeExt.of(context).palette;
+    final saldoColor = summary.balanceQuantity >= 0 ? palette.success : palette.danger;
+    return LumenCard(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('Resumo de Movimentação', style: TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 8),
+          _SummaryLine(
+            label: 'Entradas',
+            quantityText: '${summary.totalEntryQuantity} un.',
+            valueText: 'R\$ ${summary.totalEntryValue.toStringAsFixed(2)}',
+            color: palette.success,
+          ),
+          _SummaryLine(
+            label: 'Saídas',
+            quantityText: '${summary.totalExitQuantity} un.',
+            valueText: 'R\$ ${summary.totalExitValue.toStringAsFixed(2)}',
+            color: palette.warning,
+          ),
+          const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: LumenDivider()),
+          _SummaryLine(
+            label: 'Saldo',
+            quantityText: '${summary.balanceQuantity} un.',
+            valueText: 'R\$ ${summary.balanceValue.toStringAsFixed(2)}',
+            color: saldoColor,
+            isBold: true,
+          ),
+        ],
       ),
     );
   }
@@ -697,50 +672,43 @@ class _ProdutoTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
     final Color stockColor;
     final IconData stockIcon;
 
     if (product.stockQuantity == 0) {
-      stockColor = Colors.red;
+      stockColor = palette.danger;
       stockIcon = Icons.remove_shopping_cart;
     } else if (product.stockQuantity <= 5) {
-      stockColor = Colors.orange;
+      stockColor = palette.warning;
       stockIcon = Icons.warning_amber;
     } else {
-      stockColor = Colors.green;
+      stockColor = palette.success;
       stockIcon = Icons.check_circle_outline;
     }
 
     final semanticLabel =
         'Produto: ${product.name}, Código: ${product.code}, Categoria: $categoryName, Estoque: ${product.stockQuantity} ${product.stockQuantity == 1 ? 'unidade' : 'unidades'}, Preço: R\$ ${product.price.toStringAsFixed(2)}';
 
-    return Card(
-      margin: EdgeInsets.zero,
-      child: Center(
-        child: Semantics(
-          button: true,
-          label: semanticLabel,
-          excludeSemantics: true,
-          onTap: onTap,
-          onTapHint: 'Ver detalhes do produto',
-          child: ListTile(
+    return Semantics(
+      button: true,
+      label: semanticLabel,
+      excludeSemantics: true,
+      onTap: onTap,
+      onTapHint: 'Ver detalhes do produto',
+      child: LumenCard(
+        accent: stockColor,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Center(
+          child: LumenListTile(
             onTap: onTap,
+            accentColor: stockColor,
             leading: CircleAvatar(
               backgroundColor: stockColor.withValues(alpha: 0.15),
               child: Icon(stockIcon, color: stockColor, size: 20),
             ),
-            title: Text(
-              product.name,
-              style: const TextStyle(fontWeight: FontWeight.w600),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            subtitle: Text(
-              'Código: ${product.code}\nCategoria: $categoryName',
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            isThreeLine: true,
+            title: product.name,
+            subtitle: 'Código: ${product.code}\nCategoria: $categoryName',
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -758,15 +726,12 @@ class _ProdutoTile extends StatelessWidget {
                     ),
                     Text(
                       'R\$ ${product.price.toStringAsFixed(2)}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
+                      style: TextStyle(fontSize: 12, color: palette.textMuted),
                     ),
                   ],
                 ),
                 const SizedBox(width: 8),
-                Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                Icon(Icons.chevron_right, color: palette.textMuted),
               ],
             ),
           ),
@@ -805,34 +770,32 @@ class _ResumoCard extends StatelessWidget {
     excludeSemantics: true,
     label:
         '$titulo: R\$ ${valor.toStringAsFixed(2)}. $quantidade ${quantidade == 1 ? 'nota' : 'notas'}',
-    child: Card(
-      elevation: 3,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, color: color, size: 20),
-                const SizedBox(width: 8),
-                Text(
-                  titulo,
-                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color),
-                ),
-              ],
-            ),
-            const SizedBox(height: 8),
-            Text(
-              'R\$ ${valor.toStringAsFixed(2)}',
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            Text(
-              '$quantidade ${quantidade == 1 ? 'nota' : 'notas'}',
-              style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant),
-            ),
-          ],
-        ),
+    child: LumenCard(
+      accent: color,
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: color, size: 20),
+              const SizedBox(width: 8),
+              Text(
+                titulo,
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: color),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            'R\$ ${valor.toStringAsFixed(2)}',
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          ),
+          Text(
+            '$quantidade ${quantidade == 1 ? 'nota' : 'notas'}',
+            style: TextStyle(fontSize: 12, color: LumenThemeExt.of(context).palette.textMuted),
+          ),
+        ],
       ),
     ),
   );
@@ -866,25 +829,23 @@ class _ResumoEstoqueCard extends StatelessWidget {
     container: true,
     excludeSemantics: true,
     label: '$label: $valor',
-    child: Card(
-      elevation: 3,
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          children: [
-            Icon(icon, color: color, size: 24),
-            const SizedBox(height: 4),
-            Text(
-              '$valor',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color),
-            ),
-            Text(
-              label,
-              style: TextStyle(fontSize: 11, color: Theme.of(context).colorScheme.onSurfaceVariant),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
+    child: LumenCard(
+      accent: color,
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        children: [
+          Icon(icon, color: color, size: 24),
+          const SizedBox(height: 4),
+          Text(
+            '$valor',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: color),
+          ),
+          Text(
+            label,
+            style: TextStyle(fontSize: 11, color: LumenThemeExt.of(context).palette.textMuted),
+            textAlign: TextAlign.center,
+          ),
+        ],
       ),
     ),
   );
@@ -911,36 +872,39 @@ class _ResumoEstoqueRow extends StatelessWidget {
   final int estoqueBaixo;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: _ResumoEstoqueCard(
-          label: 'Total',
-          valor: total,
-          icon: Icons.inventory_2,
-          color: Theme.of(context).colorScheme.primary,
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+    return Row(
+      children: [
+        Expanded(
+          child: _ResumoEstoqueCard(
+            label: 'Total',
+            valor: total,
+            icon: Icons.inventory_2,
+            color: palette.primary,
+          ),
         ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: _ResumoEstoqueCard(
-          label: 'Estoque baixo',
-          valor: estoqueBaixo,
-          icon: Icons.warning_amber,
-          color: Colors.orange,
+        const SizedBox(width: 8),
+        Expanded(
+          child: _ResumoEstoqueCard(
+            label: 'Estoque baixo',
+            valor: estoqueBaixo,
+            icon: Icons.warning_amber,
+            color: palette.warning,
+          ),
         ),
-      ),
-      const SizedBox(width: 8),
-      Expanded(
-        child: _ResumoEstoqueCard(
-          label: 'Sem estoque',
-          valor: semEstoque,
-          icon: Icons.remove_shopping_cart,
-          color: Colors.red,
+        const SizedBox(width: 8),
+        Expanded(
+          child: _ResumoEstoqueCard(
+            label: 'Sem estoque',
+            valor: semEstoque,
+            icon: Icons.remove_shopping_cart,
+            color: palette.danger,
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -965,29 +929,32 @@ class _ResumoNotasRow extends StatelessWidget {
   final int countSaida;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: _ResumoCard(
-          titulo: 'Entradas',
-          valor: totalEntrada,
-          quantidade: countEntrada,
-          icon: Icons.arrow_downward,
-          color: Colors.green,
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+    return Row(
+      children: [
+        Expanded(
+          child: _ResumoCard(
+            titulo: 'Entradas',
+            valor: totalEntrada,
+            quantidade: countEntrada,
+            icon: Icons.arrow_downward,
+            color: palette.success,
+          ),
         ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: _ResumoCard(
-          titulo: 'Saídas',
-          valor: totalSaida,
-          quantidade: countSaida,
-          icon: Icons.arrow_upward,
-          color: Colors.orange,
+        const SizedBox(width: 12),
+        Expanded(
+          child: _ResumoCard(
+            titulo: 'Saídas',
+            valor: totalSaida,
+            quantidade: countSaida,
+            icon: Icons.arrow_upward,
+            color: palette.warning,
+          ),
         ),
-      ),
-    ],
-  );
+      ],
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
@@ -1016,7 +983,8 @@ class _SectionHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = isSelected ? color : Theme.of(context).colorScheme.onSurfaceVariant;
+    final palette = LumenThemeExt.of(context).palette;
+    final textColor = isSelected ? color : palette.textMuted;
 
     final content = Row(
       children: [
@@ -1050,9 +1018,7 @@ class _SectionHeader extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             border: Border.all(
-              color: isSelected
-                  ? color.withValues(alpha: 0.55)
-                  : Theme.of(context).colorScheme.outlineVariant,
+              color: isSelected ? color.withValues(alpha: 0.55) : palette.surfaceOutline,
             ),
             color: isSelected ? color.withValues(alpha: 0.1) : Colors.transparent,
           ),
