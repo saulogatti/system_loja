@@ -61,10 +61,14 @@ class _CustomerEditViewState extends State<CustomerEditView> {
     listener: _onStateChanged,
     child: Scaffold(
       appBar: LumenAppBar(
-        title: 'Editar Pessoa Física',
+        title: context.l10n.customerEditTitle,
         leading: const AutoLeadingButton(),
         actions: [
-          LumenIconButton.ghost(tooltip: 'Excluir', onPressed: _confirmDelete, icon: Icons.delete),
+          LumenIconButton.ghost(
+            tooltip: context.l10n.actionDelete,
+            onPressed: _confirmDelete,
+            icon: Icons.delete,
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -81,11 +85,11 @@ class _CustomerEditViewState extends State<CustomerEditView> {
                 textCapitalization: TextCapitalization.words,
                 autofillHints: const [AutofillHints.name],
                 textInputAction: TextInputAction.next,
-                label: 'Nome Completo *',
-                hint: 'Ex: João da Silva',
+                label: '${context.l10n.fieldFullName} *',
+                hint: context.l10n.hintFullName,
                 validator: (value) => combineValidators([
-                  (v) => validateRequired(context.l10n, v, 'Nome Completo'),
-                  (v) => validateMinLength(context.l10n, v, 3, 'Nome Completo'),
+                  (v) => validateRequired(context.l10n, v, context.l10n.fieldFullName),
+                  (v) => validateMinLength(context.l10n, v, 3, context.l10n.fieldFullName),
                 ])(value),
               ),
               const SizedBox(height: 16),
@@ -104,12 +108,12 @@ class _CustomerEditViewState extends State<CustomerEditView> {
               ),
               const SizedBox(height: 16),
               _buildReadOnlyDateField(
-                label: 'Data de Cadastro',
+                label: context.l10n.fieldRegistrationDate,
                 value: widget.customer.registrationDate.toFormattedDate(),
               ),
               const SizedBox(height: 16),
               _buildReadOnlyDateField(
-                label: 'Última Atualização',
+                label: context.l10n.fieldLastUpdate,
                 value: widget.customer.lastUpdatedDate.toFormattedDate(),
               ),
               const SizedBox(height: 24),
@@ -118,12 +122,15 @@ class _CustomerEditViewState extends State<CustomerEditView> {
                   Expanded(
                     child: LumenButton.outline(
                       onPressed: () => context.router.maybePop(false),
-                      label: 'Voltar',
+                      label: context.l10n.actionBack,
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: LumenButton(onPressed: _saveChanges, label: 'Salvar Alterações'),
+                    child: LumenButton(
+                      onPressed: _saveChanges,
+                      label: context.l10n.actionSaveChanges,
+                    ),
                   ),
                 ],
               ),
@@ -166,15 +173,15 @@ class _CustomerEditViewState extends State<CustomerEditView> {
   Future<void> _confirmDelete() async {
     final shouldDelete = await showLumenDialog<bool>(
       context: context,
-      title: 'Excluir pessoa física',
-      content: Text('Deseja realmente excluir "${widget.customer.name}"?'),
+      title: context.l10n.customerDeleteTitle,
+      content: Text(context.l10n.personDeleteConfirm(widget.customer.name)),
       actions: [
         LumenButton.outline(
-          label: 'Cancelar',
+          label: context.l10n.actionCancel,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
         ),
         LumenButton.danger(
-          label: 'Excluir',
+          label: context.l10n.actionDelete,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
         ),
       ],
@@ -270,7 +277,7 @@ class _CustomerEditViewState extends State<CustomerEditView> {
   Widget _buildReadOnlyDateField({required String label, required String value}) => LumenTextField(
     initialValue: value,
     label: label,
-    hint: 'Ex: 01/01/2023',
+    hint: context.l10n.hintDate,
     icon: Icons.event_note,
     readOnly: true,
     enabled: false,

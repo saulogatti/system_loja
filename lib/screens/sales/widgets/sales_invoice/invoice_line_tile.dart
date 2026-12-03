@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/sales/models/invoice_line_entry.dart';
 
 /// Cartão de linha de item na lista da nota.
@@ -14,33 +15,35 @@ class InvoiceLineTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final product = entry.product;
+    final price = 'R\$ ${product.price.toStringAsFixed(2)}';
     final palette = LumenThemeExt.of(context).palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: LumenCard(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         child: Semantics(
-          label: '${product.name}, ${entry.quantity} vezes R\$ ${product.price.toStringAsFixed(2)}',
+          label: l10n.salesLineSemantic(product.name, entry.quantity, price),
           child: LumenListTile(
             title: product.name,
-            subtitle: '${entry.quantity}x R\$ ${product.price.toStringAsFixed(2)}',
+            subtitle: l10n.salesLineSubtitle(entry.quantity, price),
             trailing: LumenIconButton.ghost(
-              tooltip: 'Remover ${product.name}',
+              tooltip: l10n.actionRemoveItem(product.name),
               icon: Icons.delete,
               accentColor: palette.danger,
               onPressed: () {
                 showLumenDialog<void>(
                   context: context,
-                  title: 'Confirmar Remoção',
-                  content: Text('Tem certeza que deseja remover ${product.name} da nota?'),
+                  title: l10n.salesConfirmRemovalTitle,
+                  content: Text(l10n.salesConfirmRemovalMessage(product.name)),
                   actions: [
                     LumenButton.outline(
-                      label: 'Cancelar',
+                      label: l10n.actionCancel,
                       onPressed: () => Navigator.of(context).pop(),
                     ),
                     LumenButton.danger(
-                      label: 'Remover',
+                      label: l10n.actionRemove,
                       onPressed: () {
                         Navigator.of(context).pop();
                         onDelete();

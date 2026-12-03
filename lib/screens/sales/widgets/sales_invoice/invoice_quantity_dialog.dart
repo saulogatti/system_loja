@@ -4,6 +4,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice_type.dart';
 import 'package:system_loja/core/models/product.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Diálogo para informar a quantidade de um produto.
 ///
@@ -41,14 +42,15 @@ class _InvoiceQuantityDialogState extends State<InvoiceQuantityDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final product = widget.product;
     final palette = LumenThemeExt.of(context).palette;
     final stockText = _isExit
-        ? 'Estoque disponível: ${product.stockQuantity}'
-        : 'Estoque atual: ${product.stockQuantity}';
+        ? l10n.salesStockAvailable(product.stockQuantity)
+        : l10n.salesStockCurrent(product.stockQuantity);
 
     return LumenDialog(
-      title: 'Quantidade de ${product.name}',
+      title: l10n.salesQuantityTitle(product.name),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -58,7 +60,7 @@ class _InvoiceQuantityDialogState extends State<InvoiceQuantityDialog> {
               value: _quantity,
               min: _minQuantity,
               max: _maxQuantity,
-              semanticLabel: 'Quantidade',
+              semanticLabel: l10n.salesQuantityLabel,
               onChanged: _hasAvailableQuantity
                   ? (value) => setState(() => _quantity = value)
                   : null,
@@ -66,16 +68,16 @@ class _InvoiceQuantityDialogState extends State<InvoiceQuantityDialog> {
           ),
           const SizedBox(height: 12),
           Text(
-            _hasAvailableQuantity ? stockText : 'Sem estoque disponível',
+            _hasAvailableQuantity ? stockText : l10n.salesNoStockAvailable,
             style: Theme.of(context).textTheme.bodySmall
                 ?.copyWith(color: _hasAvailableQuantity ? palette.textSecondary : palette.danger),
           ),
         ],
       ),
       actions: [
-        LumenButton.outline(label: 'Cancelar', onPressed: () => context.router.maybePop()),
+        LumenButton.outline(label: l10n.actionCancel, onPressed: () => context.router.maybePop()),
         LumenButton(
-          label: 'OK',
+          label: l10n.actionOk,
           onPressed: _hasAvailableQuantity ? () => context.router.maybePop(_quantity) : null,
         ),
       ],

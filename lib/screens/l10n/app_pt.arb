@@ -1334,5 +1334,598 @@
         "example": "Eletrônicos"
       }
     }
+  },
+
+  "actionSaveChanges": "Salvar Alterações",
+  "@actionSaveChanges": {
+    "description": "Botão que salva as alterações de um cadastro em edição."
+  },
+  "actionOk": "OK",
+  "@actionOk": {
+    "description": "Botão de confirmação simples de diálogo."
+  },
+  "actionRemoveItem": "Remover {item}",
+  "@actionRemoveItem": {
+    "description": "Dica do botão que remove um item nomeado.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "Camiseta"
+      }
+    }
+  },
+  "fieldFullName": "Nome Completo",
+  "@fieldFullName": {
+    "description": "Rótulo do campo nome completo de pessoa física."
+  },
+  "fieldCompanyName": "Razão Social",
+  "@fieldCompanyName": {
+    "description": "Rótulo do campo razão social de pessoa jurídica."
+  },
+  "fieldRegistrationDate": "Data de Cadastro",
+  "@fieldRegistrationDate": {
+    "description": "Rótulo da data em que o cadastro foi criado."
+  },
+  "fieldLastUpdate": "Última Atualização",
+  "@fieldLastUpdate": {
+    "description": "Rótulo da data da última atualização do cadastro."
+  },
+  "hintFullName": "Ex: João da Silva",
+  "@hintFullName": {
+    "description": "Exemplo no campo nome completo."
+  },
+  "hintCnpj": "Ex: 00.000.000/0000-00",
+  "@hintCnpj": {
+    "description": "Exemplo no campo CNPJ."
+  },
+  "hintDate": "Ex: 01/01/2023",
+  "@hintDate": {
+    "description": "Exemplo em campo de data somente leitura."
+  },
+  "hintCompanyName": "Ex: Empresa Silva LTDA",
+  "@hintCompanyName": {
+    "description": "Exemplo no campo razão social do cadastro de pessoa."
+  },
+  "listEmptySubMessage": "Lista vazia.",
+  "@listEmptySubMessage": {
+    "description": "Texto secundário de estado vazio de uma lista."
+  },
+  "listEmptySemantic": "Lista vazia. {message}",
+  "@listEmptySemantic": {
+    "description": "Descrição de acessibilidade do estado vazio de uma lista.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Nenhum registro"
+      }
+    }
+  },
+  "errorWithMessage": "Erro: {error}",
+  "@errorWithMessage": {
+    "description": "Mensagem de erro genérica seguida do detalhe vindo do sistema.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Falha de conexão"
+      }
+    }
+  },
+  "personTypeIndividual": "Pessoa Física",
+  "@personTypeIndividual": {
+    "description": "Tipo de pessoa: pessoa física."
+  },
+  "personTypeCompany": "Pessoa Jurídica",
+  "@personTypeCompany": {
+    "description": "Tipo de pessoa: pessoa jurídica."
+  },
+  "personRegistrationTitle": "Cadastro de Pessoa",
+  "@personRegistrationTitle": {
+    "description": "Título da tela de cadastro de pessoa."
+  },
+  "personRegistrationSuccess": "Cadastro realizado com sucesso!",
+  "@personRegistrationSuccess": {
+    "description": "Aviso de cadastro de pessoa concluído."
+  },
+  "personValidateData": "Validar Dados",
+  "@personValidateData": {
+    "description": "Botão que valida o formulário de cadastro de pessoa."
+  },
+  "personDeleteConfirm": "Deseja realmente excluir \"{name}\"?",
+  "@personDeleteConfirm": {
+    "description": "Pergunta de confirmação para excluir uma pessoa.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Maria Silva"
+      }
+    }
+  },
+  "customerEditTitle": "Editar Pessoa Física",
+  "@customerEditTitle": {
+    "description": "Título da tela de edição de pessoa física."
+  },
+  "customerDeleteTitle": "Excluir pessoa física",
+  "@customerDeleteTitle": {
+    "description": "Título do diálogo de exclusão de pessoa física."
+  },
+  "companyEditTitle": "Editar Pessoa Jurídica",
+  "@companyEditTitle": {
+    "description": "Título da tela de edição de pessoa jurídica."
+  },
+  "companyDeleteTitle": "Excluir pessoa jurídica",
+  "@companyDeleteTitle": {
+    "description": "Título do diálogo de exclusão de pessoa jurídica."
+  },
+  "companyEditNameHint": "Ex: Loja de Departamentos S.A.",
+  "@companyEditNameHint": {
+    "description": "Exemplo no campo razão social da edição de pessoa jurídica."
+  },
+  "customerListEmpty": "Nenhuma pessoa física cadastrada.",
+  "@customerListEmpty": {
+    "description": "Estado vazio da lista de pessoas físicas."
+  },
+  "companyListEmpty": "Nenhuma pessoa jurídica cadastrada.",
+  "@companyListEmpty": {
+    "description": "Estado vazio da lista de pessoas jurídicas."
+  },
+  "customerListSubtitle": "CPF: {cpf} • E-mail: {email} • Telefone: {phone}",
+  "@customerListSubtitle": {
+    "description": "Subtítulo do cartão de pessoa física na lista.",
+    "placeholders": {
+      "cpf": {
+        "type": "String",
+        "example": "000.000.000-00"
+      },
+      "email": {
+        "type": "String",
+        "example": "nome@exemplo.com"
+      },
+      "phone": {
+        "type": "String",
+        "example": "(11) 99999-9999"
+      }
+    }
+  },
+  "companyListSubtitle": "CNPJ: {cnpj} • E-mail: {email} • Telefone: {phone}",
+  "@companyListSubtitle": {
+    "description": "Subtítulo do cartão de pessoa jurídica na lista.",
+    "placeholders": {
+      "cnpj": {
+        "type": "String",
+        "example": "00.000.000/0000-00"
+      },
+      "email": {
+        "type": "String",
+        "example": "contato@exemplo.com"
+      },
+      "phone": {
+        "type": "String",
+        "example": "(11) 99999-9999"
+      }
+    }
+  },
+  "salesInvoiceTitle": "Cadastro de Nota Fiscal",
+  "@salesInvoiceTitle": {
+    "description": "Título da tela de cadastro de nota fiscal."
+  },
+  "salesInvoiceNumberLabel": "Número da Nota",
+  "@salesInvoiceNumberLabel": {
+    "description": "Rótulo do campo número da nota."
+  },
+  "salesInvoiceNumberFieldName": "Número da nota",
+  "@salesInvoiceNumberFieldName": {
+    "description": "Nome do campo número da nota usado em mensagens de validação."
+  },
+  "salesInvoiceNumberHint": "Ex: 123456",
+  "@salesInvoiceNumberHint": {
+    "description": "Exemplo no campo número da nota."
+  },
+  "salesAutoNumberDisable": "Desativar geração automática",
+  "@salesAutoNumberDisable": {
+    "description": "Dica do botão que desliga a geração automática do número da nota."
+  },
+  "salesAutoNumberEnable": "Gerar número automaticamente",
+  "@salesAutoNumberEnable": {
+    "description": "Dica do botão que liga a geração automática do número da nota."
+  },
+  "salesTypeExit": "Saída (Venda)",
+  "@salesTypeExit": {
+    "description": "Tipo de nota de saída, uma venda."
+  },
+  "salesTypeEntry": "Entrada (Compra)",
+  "@salesTypeEntry": {
+    "description": "Tipo de nota de entrada, uma compra."
+  },
+  "salesPersonLabel": "Cliente ou Empresa",
+  "@salesPersonLabel": {
+    "description": "Rótulo do seletor de cliente ou empresa da nota."
+  },
+  "salesPersonRequired": "Selecione um cliente ou empresa",
+  "@salesPersonRequired": {
+    "description": "Erro do seletor de cliente ou empresa vazio."
+  },
+  "salesPaymentMethodLabel": "Forma de Pagamento",
+  "@salesPaymentMethodLabel": {
+    "description": "Rótulo da forma de pagamento."
+  },
+  "salesPaymentMethodHint": "Ex: Dinheiro, Cartão, Pix",
+  "@salesPaymentMethodHint": {
+    "description": "Exemplo no seletor de forma de pagamento."
+  },
+  "salesPaymentMethodRequired": "Selecione uma forma de pagamento",
+  "@salesPaymentMethodRequired": {
+    "description": "Erro do seletor de forma de pagamento vazio."
+  },
+  "salesItemsTitle": "Itens",
+  "@salesItemsTitle": {
+    "description": "Título da seção de itens da nota."
+  },
+  "salesAddItem": "Adicionar Item",
+  "@salesAddItem": {
+    "description": "Botão que adiciona um item à nota."
+  },
+  "salesNoItems": "Nenhum item adicionado",
+  "@salesNoItems": {
+    "description": "Estado vazio da lista de itens da nota."
+  },
+  "salesNoItemsSub": "Lista de itens vazia.",
+  "@salesNoItemsSub": {
+    "description": "Texto secundário do estado vazio da lista de itens."
+  },
+  "salesNoItemsSemantic": "Lista de itens vazia. Nenhum item adicionado.",
+  "@salesNoItemsSemantic": {
+    "description": "Descrição de acessibilidade do estado vazio da lista de itens."
+  },
+  "salesSaveInvoice": "Salvar Nota Fiscal",
+  "@salesSaveInvoice": {
+    "description": "Botão que salva a nota fiscal."
+  },
+  "salesRemoveItemTitle": "Remover Item",
+  "@salesRemoveItemTitle": {
+    "description": "Título do diálogo de remoção de item da nota."
+  },
+  "salesRemoveItemConfirm": "Tem certeza que deseja remover o item \"{product}\" da nota?",
+  "@salesRemoveItemConfirm": {
+    "description": "Confirmação de remoção de item da nota.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      }
+    }
+  },
+  "salesConfirmRemovalTitle": "Confirmar Remoção",
+  "@salesConfirmRemovalTitle": {
+    "description": "Título do diálogo de confirmação de remoção de linha."
+  },
+  "salesConfirmRemovalMessage": "Tem certeza que deseja remover {product} da nota?",
+  "@salesConfirmRemovalMessage": {
+    "description": "Confirmação de remoção de linha da nota.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      }
+    }
+  },
+  "salesLineSemantic": "{product}, {quantity} vezes {price}",
+  "@salesLineSemantic": {
+    "description": "Descrição de acessibilidade de uma linha da nota.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      },
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10.00"
+      }
+    }
+  },
+  "salesLineSubtitle": "{quantity}x {price}",
+  "@salesLineSubtitle": {
+    "description": "Subtítulo de uma linha da nota com quantidade e preço.",
+    "placeholders": {
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10.00"
+      }
+    }
+  },
+  "salesQuantityTitle": "Quantidade de {product}",
+  "@salesQuantityTitle": {
+    "description": "Título do diálogo de quantidade de um produto.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      }
+    }
+  },
+  "salesQuantityLabel": "Quantidade",
+  "@salesQuantityLabel": {
+    "description": "Descrição de acessibilidade do seletor de quantidade."
+  },
+  "salesStockAvailable": "Estoque disponível: {count}",
+  "@salesStockAvailable": {
+    "description": "Estoque disponível numa nota de saída.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesStockCurrent": "Estoque atual: {count}",
+  "@salesStockCurrent": {
+    "description": "Estoque atual numa nota de entrada.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesNoStockAvailable": "Sem estoque disponível",
+  "@salesNoStockAvailable": {
+    "description": "Aviso de produto sem estoque para saída."
+  },
+  "salesTotalValue": "Valor Total",
+  "@salesTotalValue": {
+    "description": "Rótulo do valor total da nota."
+  },
+  "salesTotalValueColon": "Valor Total:",
+  "@salesTotalValueColon": {
+    "description": "Rótulo do valor total na faixa de total da nota."
+  },
+  "salesTotalSemantic": "Valor Total: {total}",
+  "@salesTotalSemantic": {
+    "description": "Descrição de acessibilidade da faixa de total da nota.",
+    "placeholders": {
+      "total": {
+        "type": "String",
+        "example": "R$ 100.00"
+      }
+    }
+  },
+  "salesSelectProductTitle": "Selecionar Produto",
+  "@salesSelectProductTitle": {
+    "description": "Título do diálogo de escolha de produto."
+  },
+  "salesNoProductsAvailable": "Nenhum produto disponível",
+  "@salesNoProductsAvailable": {
+    "description": "Estado vazio do diálogo de produtos."
+  },
+  "salesNoProductsToAdd": "Não há produtos para adicionar.",
+  "@salesNoProductsToAdd": {
+    "description": "Texto secundário do estado vazio do diálogo de produtos."
+  },
+  "salesNoProductsSemantic": "Não há produtos para adicionar. Nenhum produto disponível.",
+  "@salesNoProductsSemantic": {
+    "description": "Descrição de acessibilidade do estado vazio do diálogo de produtos."
+  },
+  "salesAddProductSemantic": "Adicionar produto: {product}, preço: {price}, estoque: {stock}",
+  "@salesAddProductSemantic": {
+    "description": "Descrição de acessibilidade de um produto no diálogo de escolha.",
+    "placeholders": {
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10.00"
+      },
+      "stock": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesAddProductHint": "Adicionar produto à nota",
+  "@salesAddProductHint": {
+    "description": "Dica de acessibilidade ao tocar num produto do diálogo de escolha."
+  },
+  "salesProductSubtitle": "{price} - Estoque: {stock}",
+  "@salesProductSubtitle": {
+    "description": "Subtítulo de um produto no diálogo de escolha.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "R$ 10.00"
+      },
+      "stock": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesLoadInvoicesError": "Erro ao carregar notas fiscais! {message}",
+  "@salesLoadInvoicesError": {
+    "description": "Erro ao carregar a lista de notas, seguido do detalhe do sistema.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Falha de conexão"
+      }
+    }
+  },
+  "salesLoadProductsError": "Erro ao carregar produtos! {message}",
+  "@salesLoadProductsError": {
+    "description": "Erro ao carregar os produtos, seguido do detalhe do sistema.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Falha de conexão"
+      }
+    }
+  },
+  "salesSavedSuccess": "Nota Fiscal \"{number}\" cadastrada com sucesso!",
+  "@salesSavedSuccess": {
+    "description": "Aviso de nota fiscal cadastrada.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123456"
+      }
+    }
+  },
+  "salesTotalSalesValue": "Valor Total das Vendas",
+  "@salesTotalSalesValue": {
+    "description": "Rótulo do total de todas as notas da lista."
+  },
+  "salesInvoiceCount": "{count, plural, =1{1 nota fiscal} other{{count} notas fiscais}}",
+  "@salesInvoiceCount": {
+    "description": "Quantidade de notas fiscais na lista.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "salesEmptyInvoices": "Nenhuma nota fiscal cadastrada",
+  "@salesEmptyInvoices": {
+    "description": "Estado vazio da lista de notas fiscais."
+  },
+  "salesEmptyInvoicesSub": "Lista de notas fiscais vazia.",
+  "@salesEmptyInvoicesSub": {
+    "description": "Texto secundário do estado vazio da lista de notas."
+  },
+  "salesEmptyInvoicesSemantic": "Lista de notas fiscais vazia. Nenhuma nota fiscal cadastrada.",
+  "@salesEmptyInvoicesSemantic": {
+    "description": "Descrição de acessibilidade do estado vazio da lista de notas."
+  },
+  "salesLoadingSales": "Carregando vendas...",
+  "@salesLoadingSales": {
+    "description": "Mensagem de carregamento da lista de notas."
+  },
+  "salesLoadingProducts": "Carregando produtos...",
+  "@salesLoadingProducts": {
+    "description": "Mensagem de carregamento dos produtos."
+  },
+  "salesNewInvoice": "Nova Nota Fiscal",
+  "@salesNewInvoice": {
+    "description": "Botão flutuante que abre o cadastro de nota fiscal."
+  },
+  "salesWaitForData": "Aguarde o carregamento completo dos dados para continuar.",
+  "@salesWaitForData": {
+    "description": "Aviso ao tentar criar nota antes de os dados carregarem."
+  },
+  "salesNoPeopleRegistered": "Erro: Nenhum cliente ou empresa cadastrada!",
+  "@salesNoPeopleRegistered": {
+    "description": "Erro ao criar nota sem clientes nem empresas."
+  },
+  "salesNoProductsRegistered": "Erro: Nenhum produto cadastrado!",
+  "@salesNoProductsRegistered": {
+    "description": "Erro ao criar nota sem produtos."
+  },
+  "salesInvoiceShort": "NF {number}",
+  "@salesInvoiceShort": {
+    "description": "Título curto da nota no cartão.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123456"
+      }
+    }
+  },
+  "salesInvoiceId": "ID: {id}",
+  "@salesInvoiceId": {
+    "description": "Identificador da nota no cartão.",
+    "placeholders": {
+      "id": {
+        "type": "String",
+        "example": "42"
+      }
+    }
+  },
+  "salesItemCount": "{count, plural, =1{1 item} other{{count} itens}}",
+  "@salesItemCount": {
+    "description": "Quantidade de itens de uma nota.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "salesCardSemantic": "Nota Fiscal {number}, Cliente: {customer}, Data: {date}, {items}, Valor total: {total}",
+  "@salesCardSemantic": {
+    "description": "Descrição de acessibilidade do cartão da nota.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "123456"
+      },
+      "customer": {
+        "type": "String",
+        "example": "Maria Silva"
+      },
+      "date": {
+        "type": "String",
+        "example": "01/01/2023"
+      },
+      "items": {
+        "type": "String",
+        "example": "3 itens"
+      },
+      "total": {
+        "type": "String",
+        "example": "R$ 100.00"
+      }
+    }
+  },
+  "salesViewDetailsHint": "Ver detalhes da nota fiscal",
+  "@salesViewDetailsHint": {
+    "description": "Dica de acessibilidade ao tocar no cartão da nota."
+  },
+  "salesCustomer": "Cliente",
+  "@salesCustomer": {
+    "description": "Rótulo do cliente da nota."
+  },
+  "salesCompany": "Empresa",
+  "@salesCompany": {
+    "description": "Rótulo da empresa da nota."
+  },
+  "salesIssueDate": "Data de Emissão",
+  "@salesIssueDate": {
+    "description": "Rótulo da data de emissão da nota."
+  },
+  "salesItemsWithCount": "Itens ({count})",
+  "@salesItemsWithCount": {
+    "description": "Título da lista de itens com a contagem.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "salesItemSemantic": "{quantity} vezes {product}, {total}",
+  "@salesItemSemantic": {
+    "description": "Descrição de acessibilidade de um item da nota.",
+    "placeholders": {
+      "quantity": {
+        "type": "int",
+        "example": "2"
+      },
+      "product": {
+        "type": "String",
+        "example": "Camiseta"
+      },
+      "total": {
+        "type": "String",
+        "example": "R$ 20.00"
+      }
+    }
   }
 }

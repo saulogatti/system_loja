@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/constants/app_constants.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_bloc.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_event.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_state.dart';
@@ -51,7 +52,7 @@ class _PersonRegistrationViewState extends State<PersonRegistrationView> {
           Navigator.of(context).pop();
           showLumenSnackBar(
             context: context,
-            message: 'Cadastro realizado com sucesso!',
+            message: context.l10n.personRegistrationSuccess,
             tone: LumenStatusTone.success,
           );
           context.router.maybePop(true);
@@ -60,14 +61,17 @@ class _PersonRegistrationViewState extends State<PersonRegistrationView> {
           Navigator.of(context).pop(); // Fecha o dialog de loading
           showLumenSnackBar(
             context: context,
-            message: 'Erro: $error',
+            message: context.l10n.errorWithMessage(error),
             tone: LumenStatusTone.danger,
           );
         },
       );
     },
     child: Scaffold(
-      appBar: const LumenAppBar(title: 'Cadastro de Pessoa', leading: AutoLeadingButton()),
+      appBar: LumenAppBar(
+        title: context.l10n.personRegistrationTitle,
+        leading: const AutoLeadingButton(),
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: PersonRegistrationForm(
