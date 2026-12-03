@@ -6,12 +6,16 @@ import 'package:system_loja/core/models/report/relatorio_overview_data.dart';
 
 part 'relatorio_state.freezed.dart';
 
+/// Qual carga dos relatórios falhou. A tela traduz em `relatorio_messages.dart`.
+enum RelatorioErrorKind { categories, entryInvoices, exitInvoices, products }
+
 /// Estados para a tela de relatórios.
 @freezed
 @immutable
 sealed class RelatorioState with _$RelatorioState {
   /// Estado de erro ao carregar dados.
-  factory RelatorioState.error({required String message}) = RelatorioError;
+  factory RelatorioState.error({required RelatorioErrorKind kind, required String detail}) =
+      RelatorioError;
 
   /// Estado inicial antes de qualquer carregamento.
   factory RelatorioState.initial() = RelatorioInitial;

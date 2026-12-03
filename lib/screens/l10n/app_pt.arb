@@ -2767,5 +2767,118 @@
   "logsSystemLoadFailed": "Falha ao carregar logs do sistema.",
   "@logsSystemLoadFailed": {
     "description": "Falha ao carregar os logs do sistema."
+  },
+
+  "productsAddError": "Erro ao adicionar produto: {detail}",
+  "@productsAddError": {
+    "description": "Falha ao adicionar produto, com o detalhe vindo do repositório.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "productsAddFailed": "Erro ao adicionar produto: operação falhou",
+  "@productsAddFailed": {
+    "description": "Falha ao adicionar produto sem detalhe do repositório."
+  },
+  "productsLoadError": "Erro ao carregar produtos: {detail}",
+  "@productsLoadError": {
+    "description": "Falha ao carregar a lista de produtos.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "productsDeleteError": "Erro ao deletar produto: {detail}",
+  "@productsDeleteError": {
+    "description": "Falha ao excluir um produto.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "productsDeleteReloadError": "Erro ao carregar produtos após exclusão: {detail}",
+  "@productsDeleteReloadError": {
+    "description": "Falha ao recarregar a lista depois de excluir um produto.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "productsUpdateError": "Erro ao atualizar produto: {detail}",
+  "@productsUpdateError": {
+    "description": "Falha ao atualizar um produto.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "productsUpdateReloadError": "Erro ao carregar produtos após atualização: {detail}",
+  "@productsUpdateReloadError": {
+    "description": "Falha ao recarregar a lista depois de atualizar um produto.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "productsFindError": "Erro ao buscar produto: {detail}",
+  "@productsFindError": {
+    "description": "Falha ao buscar um produto pelo código.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "productsFindNotImplemented": "Funcionalidade não implementada: {name}",
+  "@productsFindNotImplemented": {
+    "description": "Busca por código ainda sem tela; {name} é o nome do produto achado.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsLoadCategoriesError": "Erro ao carregar categorias: {detail}",
+  "@reportsLoadCategoriesError": {
+    "description": "Falha ao carregar categorias na tela de relatórios.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsLoadEntryInvoicesError": "Erro ao carregar notas de entrada: {detail}",
+  "@reportsLoadEntryInvoicesError": {
+    "description": "Falha ao carregar notas de entrada nos relatórios.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsLoadExitInvoicesError": "Erro ao carregar notas de saída: {detail}",
+  "@reportsLoadExitInvoicesError": {
+    "description": "Falha ao carregar notas de saída nos relatórios.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "reportsLoadProductsError": "Erro ao carregar produtos: {detail}",
+  "@reportsLoadProductsError": {
+    "description": "Falha ao carregar produtos nos relatórios.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -5,8 +5,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_product_repository.dart';
 import 'package:system_loja/core/models/product.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/products/cubit/product_cubit.dart';
 import 'package:system_loja/screens/products/cubit/product_state.dart';
+import 'package:system_loja/screens/products/product_messages.dart';
 import 'package:system_loja/screens/products/widgets/product_list.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
 
@@ -38,7 +40,11 @@ class ProductListScreenState extends State<ProductListScreen> {
   Widget build(BuildContext context) => BlocListener<ProductCubit, ProductState>(
     listener: (context, state) {
       if (state is ProductStateError) {
-        showLumenSnackBar(context: context, message: state.message, tone: LumenStatusTone.danger);
+        showLumenSnackBar(
+          context: context,
+          message: state.kind.message(context.l10n, state.detail),
+          tone: LumenStatusTone.danger,
+        );
       }
     },
     child: BlocBuilder<ProductCubit, ProductState>(

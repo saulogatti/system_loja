@@ -1772,4 +1772,67 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get logsSystemLoadFailed => 'Falha ao carregar logs do sistema.';
+
+  @override
+  String productsAddError(String detail) {
+    return 'Erro ao adicionar produto: $detail';
+  }
+
+  @override
+  String get productsAddFailed => 'Erro ao adicionar produto: operação falhou';
+
+  @override
+  String productsLoadError(String detail) {
+    return 'Erro ao carregar produtos: $detail';
+  }
+
+  @override
+  String productsDeleteError(String detail) {
+    return 'Erro ao deletar produto: $detail';
+  }
+
+  @override
+  String productsDeleteReloadError(String detail) {
+    return 'Erro ao carregar produtos após exclusão: $detail';
+  }
+
+  @override
+  String productsUpdateError(String detail) {
+    return 'Erro ao atualizar produto: $detail';
+  }
+
+  @override
+  String productsUpdateReloadError(String detail) {
+    return 'Erro ao carregar produtos após atualização: $detail';
+  }
+
+  @override
+  String productsFindError(String detail) {
+    return 'Erro ao buscar produto: $detail';
+  }
+
+  @override
+  String productsFindNotImplemented(String name) {
+    return 'Funcionalidade não implementada: $name';
+  }
+
+  @override
+  String reportsLoadCategoriesError(String detail) {
+    return 'Erro ao carregar categorias: $detail';
+  }
+
+  @override
+  String reportsLoadEntryInvoicesError(String detail) {
+    return 'Erro ao carregar notas de entrada: $detail';
+  }
+
+  @override
+  String reportsLoadExitInvoicesError(String detail) {
+    return 'Erro ao carregar notas de saída: $detail';
+  }
+
+  @override
+  String reportsLoadProductsError(String detail) {
+    return 'Erro ao carregar produtos: $detail';
+  }
 }

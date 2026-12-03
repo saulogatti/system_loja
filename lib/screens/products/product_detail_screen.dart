@@ -11,6 +11,7 @@ import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/products/cubit/product_cubit.dart';
 import 'package:system_loja/screens/products/cubit/product_state.dart';
 import 'package:system_loja/screens/products/product_list_screen.dart';
+import 'package:system_loja/screens/products/product_messages.dart';
 import 'package:system_loja/screens/products/widgets/product_category_widget.dart';
 import 'package:system_loja/screens/utils/locale_format.dart';
 
@@ -74,8 +75,12 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           );
           ProductListScreen.requestReload();
           context.router.maybePop(true);
-        case ProductStateError(:final message):
-          showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
+        case ProductStateError(:final kind, :final detail):
+          showLumenSnackBar(
+            context: context,
+            message: kind.message(context.l10n, detail),
+            tone: LumenStatusTone.danger,
+          );
         default:
           break;
       }

@@ -7,6 +7,7 @@ import 'package:system_loja/core/interface/i_product_repository.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/products/cubit/product_cubit.dart';
 import 'package:system_loja/screens/products/cubit/product_state.dart';
+import 'package:system_loja/screens/products/product_messages.dart';
 import 'package:system_loja/screens/products/widgets/product_form.dart';
 
 /// Tela de cadastro de produtos.
@@ -46,7 +47,7 @@ class _ProductInfoScreenState extends State<ProductInfoScreen> {
         context.router.maybePop(true);
       }
       if (state is ProductStateError) {
-        _showError(state.message);
+        _showError(state.kind.message(context.l10n, state.detail));
       }
     },
     child: Scaffold(
