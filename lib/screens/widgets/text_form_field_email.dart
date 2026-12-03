@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/constants/app_constants.dart';
 
@@ -10,14 +11,11 @@ class TextFormFieldEmail extends StatelessWidget {
   final bool isEditing;
 
   @override
-  Widget build(BuildContext context) => TextFormField(
+  Widget build(BuildContext context) => LumenTextField(
     controller: emailController,
-    decoration: const InputDecoration(
-      labelText: 'Email',
-      hintText: 'Ex: nome@exemplo.com',
-      border: OutlineInputBorder(),
-      prefixIcon: Icon(Icons.email),
-    ),
+    label: 'Email',
+    hint: 'Ex: nome@exemplo.com',
+    icon: Icons.email,
     enabled: isEditing,
     keyboardType: TextInputType.emailAddress,
     autocorrect: false,

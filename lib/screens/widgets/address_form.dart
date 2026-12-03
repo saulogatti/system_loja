@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 
@@ -20,19 +21,30 @@ class AddressForm extends StatelessWidget {
   final TextEditingController cityController;
   final TextEditingController stateController;
 
+  /// Estado correspondente ao texto de [stateController], ou `null` se vazio.
+  static BrazilianState? stateFromText(String text) => text.isEmpty
+      ? null
+      : BrazilianState.values.firstWhere(
+          (state) => state.displayName.toLowerCase() == text.toLowerCase(),
+          orElse: () => BrazilianState.values.first,
+        );
+
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      const Text('Endereço', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-      const SizedBox(height: 12),
-      TextFormField(
-        controller: streetController,
-        decoration: const InputDecoration(
-          labelText: 'Rua',
-          hintText: 'Ex: Rua das Flores, 123',
-          border: OutlineInputBorder(),
-          prefixIcon: Icon(Icons.location_on),
+      Text(
+        'Endereço',
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.bold,
+          color: LumenThemeExt.of(context).palette.textPrimary,
         ),
+      ),
+      const SizedBox(height: 12),
+      LumenTextField(
+        controller: streetController,
+        label: 'Rua',
+        hint: 'Ex: Rua das Flores, 123',
+        icon: Icons.location_on,
         keyboardType: TextInputType.streetAddress,
         textCapitalization: TextCapitalization.words,
         autofillHints: const [AutofillHints.streetAddressLine1],
@@ -42,14 +54,11 @@ class AddressForm extends StatelessWidget {
       Row(
         children: [
           Expanded(
-            child: TextFormField(
+            child: LumenTextField(
               controller: zipCodeController,
-              decoration: const InputDecoration(
-                labelText: 'CEP',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.markunread_mailbox),
-                hintText: '00000-000',
-              ),
+              label: 'CEP',
+              hint: '00000-000',
+              icon: Icons.markunread_mailbox,
               keyboardType: TextInputType.number,
               autofillHints: const [AutofillHints.postalCode],
               textInputAction: TextInputAction.next,
@@ -58,14 +67,11 @@ class AddressForm extends StatelessWidget {
           ),
           const SizedBox(width: 16),
           Expanded(
-            child: TextFormField(
+            child: LumenTextField(
               controller: neighborhoodController,
-              decoration: const InputDecoration(
-                labelText: 'Bairro',
-                hintText: 'Ex: Centro',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.map),
-              ),
+              label: 'Bairro',
+              hint: 'Ex: Centro',
+              icon: Icons.map,
               textCapitalization: TextCapitalization.words,
               autofillHints: const [AutofillHints.sublocality],
               textInputAction: TextInputAction.next,
@@ -74,44 +80,34 @@ class AddressForm extends StatelessWidget {
         ],
       ),
       const SizedBox(height: 16),
-      TextFormField(
+      LumenTextField(
         controller: cityController,
-        decoration: const InputDecoration(
-          labelText: 'Cidade',
-          hintText: 'Ex: São Paulo',
-          border: OutlineInputBorder(),
-          prefixIcon: Icon(Icons.location_city),
-        ),
+        label: 'Cidade',
+        hint: 'Ex: São Paulo',
+        icon: Icons.location_city,
         textCapitalization: TextCapitalization.words,
         autofillHints: const [AutofillHints.addressCity],
         textInputAction: TextInputAction.next,
       ),
       const SizedBox(height: 16),
-      DropdownButtonFormField<BrazilianState>(
-        initialValue: stateController.text.isEmpty
-            ? null
-            : BrazilianState.values.firstWhere(
-                (state) => state.displayName.toLowerCase() == stateController.text.toLowerCase(),
-                orElse: () => BrazilianState.values.first,
-              ),
-
-        decoration: const InputDecoration(
-          labelText: 'Estado',
-          hintText: 'Ex: SP',
-          border: OutlineInputBorder(),
-          prefixIcon: Icon(Icons.map),
+      // LumenDropdown é controlado: reconstrói quando o texto do estado muda.
+      ValueListenableBuilder<TextEditingValue>(
+        valueListenable: stateController,
+        builder: (context, stateValue, _) => LumenDropdown<BrazilianState>(
+          value: stateFromText(stateValue.text),
+          label: 'Estado',
+          hint: 'Ex: SP',
+          icon: Icons.map,
+          items: [
+            for (final state in brazilianStates)
+              LumenDropdownItem<BrazilianState>(value: state, label: state.displayName),
+          ],
+          onChanged: (newValue) {
+            if (newValue != null) {
+              stateController.text = newValue.displayName;
+            }
+          },
         ),
-        items: brazilianStates
-            .map(
-              (state) =>
-                  DropdownMenuItem<BrazilianState>(value: state, child: Text(state.displayName)),
-            )
-            .toList(),
-        onChanged: (newValue) {
-          if (newValue != null) {
-            stateController.text = newValue.displayName;
-          }
-        },
       ),
     ],
   );

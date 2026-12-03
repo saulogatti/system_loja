@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_state.dart';
@@ -44,26 +45,22 @@ class _InvoiceNumberFieldState extends State<InvoiceNumberField> {
     },
     builder: (context, state) {
       final form = state.form;
-      return TextFormField(
+      final palette = LumenThemeExt.of(context).palette;
+      return LumenTextField(
+        label: 'Número da Nota *',
+        hint: 'Ex: 123456',
+        icon: Icons.numbers,
         readOnly: form.enableCodeGeneration,
         controller: _controller,
         textInputAction: TextInputAction.next,
         onChanged: context.read<SalesInvoiceCubit>().updateInvoiceNumber,
-        decoration: InputDecoration(
-          labelText: 'Número da Nota *',
-          hintText: 'Ex: 123456',
-          border: const OutlineInputBorder(),
-          prefixIcon: const Icon(Icons.numbers),
-          suffixIcon: IconButton(
-            tooltip: form.enableCodeGeneration
-                ? 'Desativar geração automática'
-                : 'Gerar número automaticamente',
-            onPressed: () => context.read<SalesInvoiceCubit>().toggleAutoInvoiceNumber(),
-            icon: Icon(
-              Icons.generating_tokens_outlined,
-              color: form.enableCodeGeneration ? Theme.of(context).colorScheme.primary : null,
-            ),
-          ),
+        suffix: LumenIconButton.ghost(
+          tooltip: form.enableCodeGeneration
+              ? 'Desativar geração automática'
+              : 'Gerar número automaticamente',
+          onPressed: () => context.read<SalesInvoiceCubit>().toggleAutoInvoiceNumber(),
+          icon: Icons.generating_tokens_outlined,
+          accentColor: form.enableCodeGeneration ? palette.primary : palette.textMuted,
         ),
         validator: (value) => validateRequired(value, 'Número da nota'),
       );

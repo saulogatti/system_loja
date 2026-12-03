@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice.dart';
 import 'package:system_loja/screens/utils/extension_date_time.dart';
@@ -15,53 +16,34 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
   final Invoice invoice;
 
   /// Exibe o bottom sheet de visão geral da nota fiscal.
-  static Future<void> show(BuildContext context, Invoice invoice) => showModalBottomSheet(
+  static Future<void> show(BuildContext context, Invoice invoice) => showLumenBottomSheet<void>(
     context: context,
-    isScrollControlled: true,
-    shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
-    ),
     builder: (_) => InvoiceOverviewBottomSheet(invoice: invoice),
   );
 
   @override
   Widget build(BuildContext context) {
     final data = invoice.data;
+    final palette = LumenThemeExt.of(context).palette;
 
-    return DraggableScrollableSheet(
-      expand: false,
-      initialChildSize: 0.6,
-      minChildSize: 0.4,
-      maxChildSize: 0.9,
-      builder: (_, scrollController) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
+    // O sheet do kit dimensiona pelo conteúdo, então a altura é fixada aqui
+    // (60% da tela) e a lista de itens rola dentro dela.
+    return SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.6,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Center(
-              child: Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.outlineVariant,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-            ),
-            const SizedBox(height: 16),
             Row(
               children: [
                 Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.secondaryContainer,
+                    color: palette.primary.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(12),
                   ),
-                  child: Icon(
-                    Icons.receipt_long,
-                    size: 28,
-                    color: Theme.of(context).colorScheme.onSecondaryContainer,
-                  ),
+                  child: Icon(Icons.receipt_long, size: 28, color: palette.primary),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
@@ -70,25 +52,24 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                     children: [
                       Text(
                         'NF ${data.invoiceNumber}',
-                        style: Theme.of(
-                          context,
-                        ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                        style: Theme.of(context).textTheme.titleLarge
+                            ?.copyWith(fontWeight: FontWeight.bold, color: palette.textPrimary),
                       ),
                       Text(
                         'ID: ${invoice.id}',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: palette.textSecondary),
                       ),
                     ],
                   ),
                 ),
               ],
             ),
-            const Divider(height: 32),
+            const SizedBox(height: 16),
+            const LumenDivider(),
+            const SizedBox(height: 16),
             Expanded(
               child: ListView(
-                controller: scrollController,
                 children: [
                   _InfoRow(
                     icon: data.customerId != null ? Icons.person_outline : Icons.business_outlined,
@@ -118,9 +99,8 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                   const SizedBox(height: 8),
                   Text(
                     'Itens (${data.items.length})',
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.titleMedium
+                        ?.copyWith(fontWeight: FontWeight.bold, color: palette.textPrimary),
                   ),
                   const SizedBox(height: 8),
                   ...data.items.map(
@@ -136,15 +116,17 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 '${item.quantity}× ${item.productName}',
-                                style: Theme.of(context).textTheme.bodyMedium,
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(color: palette.textPrimary),
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
                             Text(
                               'R\$ ${item.totalValue.toStringAsFixed(2)}',
-                              style: Theme.of(
-                                context,
-                              ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: palette.textPrimary,
+                              ),
                             ),
                           ],
                         ),
@@ -155,7 +137,7 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Fechar')),
+            LumenButton.ghost(label: 'Fechar', onPressed: () => Navigator.of(context).pop()),
           ],
         ),
       ),
@@ -177,34 +159,40 @@ class _InfoRow extends StatelessWidget {
   final String value;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: Semantics(
-      label: '$label: $value',
-      excludeSemantics: true,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Semantics(
+        label: '$label: $value',
+        excludeSemantics: true,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(icon, size: 20, color: palette.primary),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    label,
+                    style: Theme.of(context).textTheme.labelSmall
+                        ?.copyWith(color: palette.textSecondary),
                   ),
-                ),
-                Text(value, style: Theme.of(context).textTheme.bodyMedium),
-              ],
+                  Text(
+                    value,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: palette.textPrimary),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ),
-  );
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
