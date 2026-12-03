@@ -5,6 +5,7 @@ import 'package:system_loja/core/interface/i_company_repository.dart';
 import 'package:system_loja/core/interface/i_customer_repository.dart';
 import 'package:system_loja/core/models/company.dart';
 import 'package:system_loja/core/models/customer.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_bloc.dart';
 import 'package:system_loja/screens/person_registration/bloc/person_event.dart';
@@ -21,31 +22,31 @@ import '../../support/localized_app.dart';
 class _FakeCompany extends Fake implements Company {}
 
 class _FakeCompanyRepository extends Fake implements ICompanyRepository {
-  ResultStatus<bool, String> result = ResultSuccess(true);
+  ResultStatus<bool, RepositoryError> result = ResultSuccess(true);
 
   @override
-  Future<ResultStatus<bool, String>> deleteCompany(int id) async => result;
+  Future<ResultStatus<bool, RepositoryError>> deleteCompany(int id) async => result;
 
   @override
-  Future<ResultStatus<bool, String>> saveCompany(Company company) async => result;
+  Future<ResultStatus<bool, RepositoryError>> saveCompany(Company company) async => result;
 
   @override
-  Future<ResultStatus<bool, String>> updateCompany(Company company) async => result;
+  Future<ResultStatus<bool, RepositoryError>> updateCompany(Company company) async => result;
 }
 
 class _FakeCustomer extends Fake implements Customer {}
 
 class _FakeCustomerRepository extends Fake implements ICustomerRepository {
-  ResultStatus<bool, String> result = ResultSuccess(true);
+  ResultStatus<bool, RepositoryError> result = ResultSuccess(true);
 
   @override
-  Future<ResultStatus<bool, String>> deleteClient(int id) async => result;
+  Future<ResultStatus<bool, RepositoryError>> deleteClient(int id) async => result;
 
   @override
-  Future<ResultStatus<bool, String>> saveCustomer(Customer customer) async => result;
+  Future<ResultStatus<bool, RepositoryError>> saveCustomer(Customer customer) async => result;
 
   @override
-  Future<ResultStatus<bool, String>> updateCustomer(Customer customer) async => result;
+  Future<ResultStatus<bool, RepositoryError>> updateCustomer(Customer customer) async => result;
 }
 
 PersonRegistrationFormData _form(PersonType type, String document) => PersonRegistrationFormData(
@@ -98,7 +99,7 @@ void main() {
         isA<PersonFailure>().having((s) => s.reason, 'reason', PersonFailureReason.invalidCpf),
       );
       expect(
-        (state as PersonFailure).reason.message(l10n, state.detail),
+        (state as PersonFailure).reason.message(l10n, state.error),
         'CPF deve conter 11 dígitos',
       );
     });
@@ -107,7 +108,7 @@ void main() {
       final state = await _submit(customers, companies, _form(PersonType.company, '123'));
       final failure = state as PersonFailure;
       expect(failure.reason, PersonFailureReason.invalidCnpj);
-      expect(failure.reason.message(l10n, failure.detail), 'CNPJ deve conter 14 dígitos');
+      expect(failure.reason.message(l10n, failure.error), 'CNPJ deve conter 14 dígitos');
     });
 
     test('cliente não salvo', () async {
@@ -119,7 +120,7 @@ void main() {
       );
       final failure = state as PersonFailure;
       expect(failure.reason, PersonFailureReason.saveCustomerFailed);
-      expect(failure.reason.message(l10n, failure.detail), 'Erro ao salvar cliente.');
+      expect(failure.reason.message(l10n, failure.error), 'Erro ao salvar cliente.');
     });
 
     test('empresa não salva', () async {
@@ -131,11 +132,11 @@ void main() {
       );
       final failure = state as PersonFailure;
       expect(failure.reason, PersonFailureReason.saveCompanyFailed);
-      expect(failure.reason.message(l10n, failure.detail), 'Erro ao salvar empresa.');
+      expect(failure.reason.message(l10n, failure.error), 'Erro ao salvar empresa.');
     });
 
-    test('erro do repositório vai para detail', () async {
-      customers.result = ResultError('Falha no banco');
+    test('erro do repositório vai para error', () async {
+      customers.result = ResultError(const NotFound(RepositoryEntity.customer, key: '7'));
       final state = await _submit(
         customers,
         companies,
@@ -143,8 +144,8 @@ void main() {
       );
       final failure = state as PersonFailure;
       expect(failure.reason, PersonFailureReason.repository);
-      expect(failure.detail, 'Falha no banco');
-      expect(failure.reason.message(l10n, failure.detail), 'Erro: Falha no banco');
+      expect(failure.error, const NotFound(RepositoryEntity.customer, key: '7'));
+      expect(failure.reason.message(l10n, failure.error), 'Cliente 7 não encontrado');
     });
 
     test('sucesso', () async {
@@ -173,7 +174,7 @@ void main() {
       final error = state as CompanyEditError;
       expect(error.failure, CompanyEditFailure.deleteFailed);
       expect(
-        error.failure.message(l10n, error.detail),
+        error.failure.message(l10n, error.error),
         'Não foi possível excluir a pessoa jurídica.',
       );
     });
@@ -193,19 +194,19 @@ void main() {
           await _last(cubit, () => cubit.updateCompany(_FakeCompany())) as CompanyEditError;
       expect(error.failure, CompanyEditFailure.updateFailed);
       expect(
-        error.failure.message(l10n, error.detail),
+        error.failure.message(l10n, error.error),
         'Não foi possível atualizar a pessoa jurídica.',
       );
     });
 
-    test('erro do repositório vai para detail e aparece cru', () async {
-      repo.result = ResultError('Falha no banco');
+    test('erro do repositório vai para error e aparece traduzido', () async {
+      repo.result = ResultError(const AlreadyExists(RepositoryEntity.company, key: '123'));
       final cubit = CompanyEditCubit(repo);
       final error =
           await _last(cubit, () => cubit.updateCompany(_FakeCompany())) as CompanyEditError;
       expect(error.failure, CompanyEditFailure.repository);
-      expect(error.detail, 'Falha no banco');
-      expect(error.failure.message(l10n, error.detail), 'Falha no banco');
+      expect(error.error, const AlreadyExists(RepositoryEntity.company, key: '123'));
+      expect(error.failure.message(l10n, error.error), 'Já existe uma empresa com o CNPJ 123');
     });
 
     test('textos de sucesso', () {
@@ -229,10 +230,7 @@ void main() {
       final cubit = CustomerEditCubit(repo);
       final error = await _last(cubit, () => cubit.deleteCustomer(1)) as CustomerEditError;
       expect(error.failure, CustomerEditFailure.deleteFailed);
-      expect(
-        error.failure.message(l10n, error.detail),
-        'Não foi possível excluir a pessoa física.',
-      );
+      expect(error.failure.message(l10n, error.error), 'Não foi possível excluir a pessoa física.');
     });
 
     test('atualização com sucesso', () async {
@@ -250,17 +248,17 @@ void main() {
           await _last(cubit, () => cubit.updateCustomer(_FakeCustomer())) as CustomerEditError;
       expect(error.failure, CustomerEditFailure.updateFailed);
       expect(
-        error.failure.message(l10n, error.detail),
+        error.failure.message(l10n, error.error),
         'Não foi possível atualizar a pessoa física.',
       );
     });
 
-    test('erro do repositório vai para detail e aparece cru', () async {
-      repo.result = ResultError('Falha no banco');
+    test('erro do repositório vai para error e aparece traduzido', () async {
+      repo.result = ResultError(const NotFound(RepositoryEntity.customer, key: '1'));
       final cubit = CustomerEditCubit(repo);
       final error = await _last(cubit, () => cubit.deleteCustomer(1)) as CustomerEditError;
       expect(error.failure, CustomerEditFailure.repository);
-      expect(error.failure.message(l10n, error.detail), 'Falha no banco');
+      expect(error.failure.message(l10n, error.error), 'Cliente 1 não encontrado');
     });
 
     test('textos de sucesso', () {

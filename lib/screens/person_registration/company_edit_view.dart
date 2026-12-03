@@ -250,7 +250,7 @@ class _CompanyEditViewState extends State<CompanyEditView> {
     if (state is CompanyEditError) {
       showLumenSnackBar(
         context: context,
-        message: state.failure.message(context.l10n, state.detail),
+        message: state.failure.message(context.l10n, state.error),
         tone: LumenStatusTone.danger,
       );
     }

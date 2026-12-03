@@ -56,7 +56,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final customers):
         emit(SalesState.loadedCustomers(customers: customers));
       case ResultError(resultError: final error):
-        emit(SalesState.error(kind: SalesErrorKind.loadCustomers, detail: error));
+        emit(SalesState.error(kind: SalesErrorKind.loadCustomers, detail: '$error'));
     }
   }
 
@@ -83,7 +83,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final value):
         customers = value;
       case ResultError(resultError: final error):
-        emit(SalesState.loadProductsFailure(kind: SalesErrorKind.loadCustomers, detail: error));
+        emit(SalesState.loadProductsFailure(kind: SalesErrorKind.loadCustomers, detail: '$error'));
         return;
     }
 
@@ -101,7 +101,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final value):
         companies = value;
       case ResultError(resultError: final error):
-        emit(SalesState.loadProductsFailure(kind: SalesErrorKind.loadCompanies, detail: error));
+        emit(SalesState.loadProductsFailure(kind: SalesErrorKind.loadCompanies, detail: '$error'));
         return;
     }
 

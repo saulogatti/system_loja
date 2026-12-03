@@ -1,4 +1,5 @@
 import 'package:system_loja/core/models/customer.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 /// Contrato de persistência de clientes exposto à UI.
@@ -16,7 +17,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// final resultado = await repository.findWith(cpf: '12345678900');
 /// resultado.when(
 ///   onSuccess: (customer) => print(customer?.name),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -30,16 +31,17 @@ abstract interface class ICustomerRepository {
   /// - [id]: ID único do cliente a ser removido
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se removido com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> deleteClient(int id);
+  /// - [ResultStatus] com true se removido com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> deleteClient(int id);
 
   /// Retorna todos os clientes mapeados por ID.
   ///
   /// Útil para acesso rápido a clientes por ID sem necessidade de busca.
   ///
   /// Retorna:
-  /// - [ResultStatus] com `Map<int, Customer>` ou mensagem de erro
-  Future<ResultStatus<Map<int, Customer>, String>> fetchMappedCustomers();
+  /// - [ResultStatus] com `Map<int, Customer>` ou [RepositoryError]
+  Future<ResultStatus<Map<int, Customer>, RepositoryError>>
+  fetchMappedCustomers();
 
   /// Busca um cliente específico pelo ID.
   ///
@@ -47,8 +49,8 @@ abstract interface class ICustomerRepository {
   /// - [id]: ID único do cliente
   ///
   /// Retorna:
-  /// - [ResultStatus] com o cliente encontrado (ou null) ou mensagem de erro
-  Future<ResultStatus<Customer?, String>> findCustomerById(int id);
+  /// - [ResultStatus] com o cliente encontrado (ou null) ou [RepositoryError]
+  Future<ResultStatus<Customer?, RepositoryError>> findCustomerById(int id);
 
   /// Busca um cliente pelo CPF.
   ///
@@ -58,14 +60,16 @@ abstract interface class ICustomerRepository {
   /// - [cpf]: CPF do cliente no formato com ou sem formatação
   ///
   /// Retorna:
-  /// - [ResultStatus] com o cliente encontrado (ou null) ou mensagem de erro
-  Future<ResultStatus<Customer?, String>> findWith({required String cpf});
+  /// - [ResultStatus] com o cliente encontrado (ou null) ou [RepositoryError]
+  Future<ResultStatus<Customer?, RepositoryError>> findWith({
+    required String cpf,
+  });
 
   /// Retorna todos os clientes cadastrados no sistema.
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de clientes ou mensagem de erro
-  Future<ResultStatus<List<Customer>, String>> getAllCustomers();
+  /// - [ResultStatus] com lista de clientes ou [RepositoryError]
+  Future<ResultStatus<List<Customer>, RepositoryError>> getAllCustomers();
 
   /// Salva um novo cliente no sistema.
   ///
@@ -75,8 +79,8 @@ abstract interface class ICustomerRepository {
   /// - [customer]: Objeto Customer a ser salvo
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se salvo com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> saveCustomer(Customer customer);
+  /// - [ResultStatus] com true se salvo com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> saveCustomer(Customer customer);
 
   /// Atualiza os dados de um cliente existente.
   ///
@@ -86,6 +90,6 @@ abstract interface class ICustomerRepository {
   /// - [customer]: Objeto Customer com dados atualizados
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se atualizado com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> updateCustomer(Customer customer);
+  /// - [ResultStatus] com true se atualizado com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> updateCustomer(Customer customer);
 }

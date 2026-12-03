@@ -20,7 +20,7 @@ class CompanyEditCubit extends Cubit<CompanyEditState> {
               : const CompanyEditError(CompanyEditFailure.deleteFailed),
         );
       case ResultError(:final resultError):
-        emit(CompanyEditError(CompanyEditFailure.repository, detail: resultError));
+        emit(CompanyEditError(CompanyEditFailure.repository, error: resultError));
     }
   }
 
@@ -36,7 +36,7 @@ class CompanyEditCubit extends Cubit<CompanyEditState> {
               : const CompanyEditError(CompanyEditFailure.updateFailed),
         );
       case ResultError(:final resultError):
-        emit(CompanyEditError(CompanyEditFailure.repository, detail: resultError));
+        emit(CompanyEditError(CompanyEditFailure.repository, error: resultError));
     }
   }
 }
