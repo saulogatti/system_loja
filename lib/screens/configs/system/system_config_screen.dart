@@ -46,7 +46,7 @@ class _SystemConfigScreenState extends State<SystemConfigScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const LumenAppBar(title: 'Configurações de Dados Padrão'),
+    appBar: const LumenAppBar(title: 'Configurações de Dados Padrão', leading: AutoLeadingButton()),
     body: BlocConsumer<SystemConfigCubit, SystemConfigState>(
       listener: (context, state) {
         if (state is SystemConfigStateLoaded) {

@@ -20,7 +20,7 @@ class LogsAnalyticsScreen extends StatefulWidget {
 class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const LumenAppBar(title: 'Análise de Logs'),
+    appBar: const LumenAppBar(title: 'Análise de Logs', leading: AutoLeadingButton()),
     body: BlocBuilder<LogsCubit, LogsState>(
       builder: (context, state) {
         switch (state) {
