@@ -134,10 +134,10 @@ extension FileNameStringExtensions on String {
   /// 'Nome  com   espaços'.sanitizeFileName(); // 'Nome_com_espaços'
   /// ```
   String sanitizeFileName() => toLowerCase()
-        .replaceAll(Constants.invalidFileNameCharsRegExp, '_')
-        .replaceAll(Constants.oneOrMoreWhitespaceRegExp, '_')
-        .replaceAll(Constants.oneOrMoreUnderscoreRegExp, '_')
-        .trim();
+      .replaceAll(Constants.invalidFileNameCharsRegExp, '_')
+      .replaceAll(Constants.oneOrMoreWhitespaceRegExp, '_')
+      .replaceAll(Constants.oneOrMoreUnderscoreRegExp, '_')
+      .trim();
 
   /// Converte caracteres acentuados para ASCII.
   ///
@@ -150,13 +150,13 @@ extension FileNameStringExtensions on String {
   /// 'José_García.pdf'.toAsciiFileName(); // 'Jose_Garcia.pdf'
   /// ```
   String toAsciiFileName() => replaceAll(Constants.accentARegExp, 'a')
-        .replaceAll(Constants.accentERegExp, 'e')
-        .replaceAll(Constants.accentIRegExp, 'i')
-        .replaceAll(Constants.accentORegExp, 'o')
-        .replaceAll(Constants.accentURegExp, 'u')
-        .replaceAll(Constants.cedillaRegExp, 'c')
-        .replaceAll(Constants.tildeNRegExp, 'n')
-        .replaceAll(Constants.yVariantsRegExp, 'y');
+      .replaceAll(Constants.accentERegExp, 'e')
+      .replaceAll(Constants.accentIRegExp, 'i')
+      .replaceAll(Constants.accentORegExp, 'o')
+      .replaceAll(Constants.accentURegExp, 'u')
+      .replaceAll(Constants.cedillaRegExp, 'c')
+      .replaceAll(Constants.tildeNRegExp, 'n')
+      .replaceAll(Constants.yVariantsRegExp, 'y');
 
   /// Aplica todas as proteções recomendadas para nomes de arquivo.
   ///
@@ -223,6 +223,28 @@ extension FileNameStringExtensions on String {
 
     return '$truncated$extension';
   }
+}
+
+/// Problema encontrado na validação da força da senha.
+///
+/// A tela traduz cada valor para o texto exibido ao usuário.
+///
+/// {@category utilitarios}
+enum PasswordIssue {
+  /// Senha vazia.
+  empty,
+
+  /// Menos de [ValidateDataCustomer.minPasswordLength] caracteres.
+  tooShort,
+
+  /// Sem letra maiúscula.
+  missingUppercase,
+
+  /// Sem letra minúscula.
+  missingLowercase,
+
+  /// Sem número.
+  missingDigit,
 }
 
 /// Extensões de validação de documentos, e-mail, telefone e senha.
@@ -320,25 +342,25 @@ extension ValidateDataCustomer on String {
 
   /// Valida a força da senha
   ///
-  /// Retorna uma mensagem de erro se a senha for inválida, ou null se for válida.
+  /// Retorna o [PasswordIssue] encontrado, ou null se a senha for válida.
   /// Regras: mínimo [minPasswordLength] caracteres, pelo menos uma letra maiúscula,
   /// uma letra minúscula e um número.
-  String? validatePassword() {
+  PasswordIssue? validatePassword() {
     final password = this;
     if (password.isEmpty) {
-      return 'Senha é obrigatória';
+      return PasswordIssue.empty;
     }
     if (password.length < minPasswordLength) {
-      return 'Senha deve ter no mínimo $minPasswordLength caracteres';
+      return PasswordIssue.tooShort;
     }
     if (!password.contains(Constants.uppercaseLetterRegExp)) {
-      return 'Senha deve conter pelo menos uma letra maiúscula';
+      return PasswordIssue.missingUppercase;
     }
     if (!password.contains(Constants.lowercaseLetterRegExp)) {
-      return 'Senha deve conter pelo menos uma letra minúscula';
+      return PasswordIssue.missingLowercase;
     }
     if (!password.contains(Constants.digitRegExp)) {
-      return 'Senha deve conter pelo menos um número';
+      return PasswordIssue.missingDigit;
     }
     return null;
   }

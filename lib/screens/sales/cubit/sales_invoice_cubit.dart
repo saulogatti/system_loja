@@ -1,5 +1,4 @@
 import 'package:bloc/bloc.dart';
-import 'package:system_loja/core/constants/app_constants.dart';
 import 'package:system_loja/core/models/invoice_item.dart';
 import 'package:system_loja/core/models/invoice_type.dart';
 import 'package:system_loja/core/models/product.dart';
@@ -133,9 +132,7 @@ class SalesInvoiceCubit extends Cubit<SalesInvoiceState> {
   void toggleAutoInvoiceNumber() {
     final form = state.form;
     final next = !form.enableCodeGeneration;
-    _emitEditing(
-      form.copyWith(enableCodeGeneration: next, invoiceNumber: next ? kStringGenerate : ''),
-    );
+    _emitEditing(form.copyWith(enableCodeGeneration: next, invoiceNumber: ''));
   }
 
   void updateInvoiceNumber(String value) {

@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:system_loja/core/constants/app_constants.dart';
 import 'package:system_loja/core/models/product.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/products/widgets/product_category_widget.dart';
@@ -105,7 +104,7 @@ class _ProductFormState extends State<ProductForm> {
           textCapitalization: TextCapitalization.characters,
           inputFormatters: [ProductCodeInputFormatter()],
           label: context.l10n.fieldRequiredMarker(context.l10n.fieldCode),
-          hint: context.l10n.hintProductCode,
+          hint: _generatedCode ? context.l10n.productsCodeAutoHint : context.l10n.hintProductCode,
           icon: Icons.qr_code,
           suffix: LumenIconButton.ghost(
             tooltip: _generatedCode
@@ -116,10 +115,7 @@ class _ProductFormState extends State<ProductForm> {
                 : () {
                     setState(() {
                       _generatedCode = !_generatedCode;
-                      widget.codigoController.text = switch (_generatedCode) {
-                        true => kStringGenerate,
-                        _ => '',
-                      };
+                      widget.codigoController.clear();
                     });
                   },
             icon: Icons.generating_tokens_outlined,
@@ -127,6 +123,9 @@ class _ProductFormState extends State<ProductForm> {
             size: 36,
           ),
           validator: (value) {
+            if (_generatedCode) {
+              return null;
+            }
             if (value == null || value.trim().isEmpty) {
               return context.l10n.validationRequired(context.l10n.fieldCode);
             }

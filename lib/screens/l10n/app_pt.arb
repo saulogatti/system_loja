@@ -2937,5 +2937,68 @@
         "example": "Erro ao carregar logs"
       }
     }
+  },
+
+  "validationPasswordTooShort": "Senha deve ter no mínimo {min} caracteres",
+  "@validationPasswordTooShort": {
+    "description": "Erro de senha curta demais.",
+    "placeholders": {
+      "min": {
+        "type": "int",
+        "example": "8"
+      }
+    }
+  },
+  "validationPasswordNoUppercase": "Senha deve conter pelo menos uma letra maiúscula",
+  "@validationPasswordNoUppercase": {
+    "description": "Erro de senha sem letra maiúscula."
+  },
+  "validationPasswordNoLowercase": "Senha deve conter pelo menos uma letra minúscula",
+  "@validationPasswordNoLowercase": {
+    "description": "Erro de senha sem letra minúscula."
+  },
+  "validationPasswordNoDigit": "Senha deve conter pelo menos um número",
+  "@validationPasswordNoDigit": {
+    "description": "Erro de senha sem número."
+  },
+  "settingsColorBlue": "Azul",
+  "@settingsColorBlue": {
+    "description": "Nome da cor azul do tema."
+  },
+  "settingsColorGreen": "Verde",
+  "@settingsColorGreen": {
+    "description": "Nome da cor verde do tema."
+  },
+  "settingsColorOrange": "Laranja",
+  "@settingsColorOrange": {
+    "description": "Nome da cor laranja do tema."
+  },
+  "settingsColorPurple": "Roxo",
+  "@settingsColorPurple": {
+    "description": "Nome da cor roxa do tema."
+  },
+  "settingsColorRed": "Vermelho",
+  "@settingsColorRed": {
+    "description": "Nome da cor vermelha do tema."
+  },
+  "settingsColorPink": "Rosa",
+  "@settingsColorPink": {
+    "description": "Nome da cor rosa do tema."
+  },
+  "settingsColorCyan": "Ciano",
+  "@settingsColorCyan": {
+    "description": "Nome da cor ciano do tema."
+  },
+  "settingsColorIndigo": "Índigo",
+  "@settingsColorIndigo": {
+    "description": "Nome da cor índigo do tema."
+  },
+  "productsCodeAutoHint": "Será gerado automaticamente",
+  "@productsCodeAutoHint": {
+    "description": "Texto do campo código quando o código é gerado automaticamente."
+  },
+  "salesInvoiceNumberAutoHint": "Será gerado automaticamente",
+  "@salesInvoiceNumberAutoHint": {
+    "description": "Texto do campo número da nota quando o número é gerado automaticamente."
   }
 }
