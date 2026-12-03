@@ -1443,6 +1443,306 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Analisar logs de erro do sistema'**
   String get systemConfigAnalyzeErrorLogs;
+
+  /// Rótulo de campo obrigatório: o nome do campo seguido de asterisco.
+  ///
+  /// In pt, this message translates to:
+  /// **'{field} *'**
+  String fieldRequiredMarker(String field);
+
+  /// Texto lido por leitor de tela para um par rótulo e valor.
+  ///
+  /// In pt, this message translates to:
+  /// **'{label}: {value}'**
+  String semanticsLabelValue(String label, String value);
+
+  /// Título dos diálogos de confirmação de exclusão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar Exclusão'**
+  String get confirmDeleteTitle;
+
+  /// Botão que cria um novo registro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar'**
+  String get actionCreate;
+
+  /// Exemplo de preço em reais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 10,50'**
+  String get hintPrice;
+
+  /// Exemplo de quantidade em estoque.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 10'**
+  String get hintStock;
+
+  /// Exemplo de código de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: PROD-001'**
+  String get hintProductCode;
+
+  /// Rótulo do campo de nome no cadastro de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do Produto'**
+  String get productsFieldProductName;
+
+  /// Rótulo do campo de preço do produto, com a moeda.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preço (R\$)'**
+  String get productsFieldPriceBrl;
+
+  /// Rótulo do identificador do produto nas informações do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'ID'**
+  String get productsFieldId;
+
+  /// Rótulo da data em que o produto foi cadastrado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Cadastro'**
+  String get productsFieldRegistrationDate;
+
+  /// Rótulo da data da última atualização do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Atualização'**
+  String get productsFieldUpdateDate;
+
+  /// Exemplo de nome de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Smartphone'**
+  String get productsHintName;
+
+  /// Exemplo de descrição de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Smartphone com 128GB de armazenamento'**
+  String get productsHintDescription;
+
+  /// Erro de preço que não é um número válido ou é negativo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preço inválido'**
+  String get productsPriceInvalid;
+
+  /// Erro de estoque que não é um inteiro válido ou é negativo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Estoque inválido'**
+  String get productsStockInvalid;
+
+  /// Dica e erro do seletor de categoria do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecione uma categoria'**
+  String get productsSelectCategory;
+
+  /// Dica do botão que abre o diálogo de nova categoria no cadastro de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar nova categoria'**
+  String get productsAddCategoryTooltip;
+
+  /// Título da tela de detalhes do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes do Produto'**
+  String get productsDetailsTitle;
+
+  /// Título do cartão com os dados editáveis do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informações do Produto'**
+  String get productsInfoTitle;
+
+  /// Título do cartão com ID e datas do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informações do Sistema'**
+  String get productsSystemInfoTitle;
+
+  /// Botão que salva a edição do produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Alterações'**
+  String get productsSaveChanges;
+
+  /// Mensagem do diálogo de confirmação de exclusão de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir este produto?'**
+  String get productsDeleteConfirm;
+
+  /// Aviso de produto atualizado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produto atualizado com sucesso!'**
+  String get productsUpdatedSuccess;
+
+  /// Aviso de produto excluído.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produto deletado com sucesso!'**
+  String get productsDeletedSuccess;
+
+  /// Aviso de produto cadastrado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produto cadastrado com sucesso!'**
+  String get productsRegisteredSuccess;
+
+  /// Título da tela de cadastro de produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cadastro de Produto'**
+  String get productsRegisterTitle;
+
+  /// Cabeçalho do formulário de produto novo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Produto'**
+  String get productsNew;
+
+  /// Botão que envia o formulário de produto novo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Produto'**
+  String get productsAddButton;
+
+  /// Rótulo do botão de adicionar produto enquanto salva.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionando...'**
+  String get productsAdding;
+
+  /// Dica do botão de código quando a geração automática está ligada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desativar geração automática'**
+  String get productsCodeAutoOff;
+
+  /// Dica do botão de código quando a geração automática está desligada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerar código automaticamente'**
+  String get productsCodeAutoOn;
+
+  /// Título da lista de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Produtos Cadastrados'**
+  String get productsListTitle;
+
+  /// Título do estado vazio da lista de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum produto cadastrado'**
+  String get productsEmptyTitle;
+
+  /// Mensagem do estado vazio da lista de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de produtos vazia.'**
+  String get productsEmptyMessage;
+
+  /// Texto de leitor de tela do estado vazio da lista de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de produtos vazia. Nenhum produto cadastrado.'**
+  String get productsEmptySemantics;
+
+  /// Subtítulo do cartão de produto na lista: código, preço já formatado e estoque.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código: {code}\n{price} - Estoque: {stock}'**
+  String productsItemSubtitle(String code, String price, int stock);
+
+  /// Título da tela de gerenciamento de categorias.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gerenciar Categorias'**
+  String get categoriesManageTitle;
+
+  /// Botão e título do diálogo de categoria nova.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Categoria'**
+  String get categoriesNew;
+
+  /// Título do diálogo de edição de categoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Categoria'**
+  String get categoriesEdit;
+
+  /// Exemplo de nome de categoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Eletrônicos'**
+  String get categoriesHintName;
+
+  /// Exemplo de descrição de categoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Produtos eletrônicos em geral'**
+  String get categoriesHintDescription;
+
+  /// Aviso de categoria criada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria criada com sucesso'**
+  String get categoriesCreatedSuccess;
+
+  /// Aviso de categoria atualizada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria atualizada com sucesso'**
+  String get categoriesUpdatedSuccess;
+
+  /// Aviso de categoria removida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categoria removida com sucesso'**
+  String get categoriesDeletedSuccess;
+
+  /// Título do estado vazio da lista de categorias.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma categoria cadastrada'**
+  String get categoriesEmptyTitle;
+
+  /// Mensagem do estado vazio da lista de categorias.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de categorias vazia. Nenhuma categoria cadastrada. Toque no botão + para adicionar.'**
+  String get categoriesEmptyMessage;
+
+  /// Título do erro ao carregar a lista de categorias.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar categorias'**
+  String get categoriesLoadError;
+
+  /// Erro ao carregar categorias no seletor do produto, com a mensagem do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar categorias: {message}'**
+  String categoriesLoadErrorWithMessage(String message);
+
+  /// Mensagem do diálogo de confirmação de exclusão de categoria.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja excluir a categoria \"{name}\"?\n\nEsta ação não poderá ser desfeita e falhará se houver produtos associados.'**
+  String categoriesDeleteConfirm(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

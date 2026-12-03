@@ -1091,5 +1091,248 @@
   "systemConfigAnalyzeErrorLogs": "Analisar logs de erro do sistema",
   "@systemConfigAnalyzeErrorLogs": {
     "description": "Título da ação que abre os logs de erro."
+  },
+
+  "fieldRequiredMarker": "{field} *",
+  "@fieldRequiredMarker": {
+    "description": "Rótulo de campo obrigatório: o nome do campo seguido de asterisco.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "Nome"
+      }
+    }
+  },
+  "semanticsLabelValue": "{label}: {value}",
+  "@semanticsLabelValue": {
+    "description": "Texto lido por leitor de tela para um par rótulo e valor.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Código"
+      },
+      "value": {
+        "type": "String",
+        "example": "PROD-001"
+      }
+    }
+  },
+  "confirmDeleteTitle": "Confirmar Exclusão",
+  "@confirmDeleteTitle": {
+    "description": "Título dos diálogos de confirmação de exclusão."
+  },
+  "actionCreate": "Criar",
+  "@actionCreate": {
+    "description": "Botão que cria um novo registro."
+  },
+  "hintPrice": "Ex: 10,50",
+  "@hintPrice": {
+    "description": "Exemplo de preço em reais."
+  },
+  "hintStock": "Ex: 10",
+  "@hintStock": {
+    "description": "Exemplo de quantidade em estoque."
+  },
+  "hintProductCode": "Ex: PROD-001",
+  "@hintProductCode": {
+    "description": "Exemplo de código de produto."
+  },
+  "productsFieldProductName": "Nome do Produto",
+  "@productsFieldProductName": {
+    "description": "Rótulo do campo de nome no cadastro de produto."
+  },
+  "productsFieldPriceBrl": "Preço (R$)",
+  "@productsFieldPriceBrl": {
+    "description": "Rótulo do campo de preço do produto, com a moeda."
+  },
+  "productsFieldId": "ID",
+  "@productsFieldId": {
+    "description": "Rótulo do identificador do produto nas informações do sistema."
+  },
+  "productsFieldRegistrationDate": "Data de Cadastro",
+  "@productsFieldRegistrationDate": {
+    "description": "Rótulo da data em que o produto foi cadastrado."
+  },
+  "productsFieldUpdateDate": "Data de Atualização",
+  "@productsFieldUpdateDate": {
+    "description": "Rótulo da data da última atualização do produto."
+  },
+  "productsHintName": "Ex: Smartphone",
+  "@productsHintName": {
+    "description": "Exemplo de nome de produto."
+  },
+  "productsHintDescription": "Ex: Smartphone com 128GB de armazenamento",
+  "@productsHintDescription": {
+    "description": "Exemplo de descrição de produto."
+  },
+  "productsPriceInvalid": "Preço inválido",
+  "@productsPriceInvalid": {
+    "description": "Erro de preço que não é um número válido ou é negativo."
+  },
+  "productsStockInvalid": "Estoque inválido",
+  "@productsStockInvalid": {
+    "description": "Erro de estoque que não é um inteiro válido ou é negativo."
+  },
+  "productsSelectCategory": "Selecione uma categoria",
+  "@productsSelectCategory": {
+    "description": "Dica e erro do seletor de categoria do produto."
+  },
+  "productsAddCategoryTooltip": "Adicionar nova categoria",
+  "@productsAddCategoryTooltip": {
+    "description": "Dica do botão que abre o diálogo de nova categoria no cadastro de produto."
+  },
+  "productsDetailsTitle": "Detalhes do Produto",
+  "@productsDetailsTitle": {
+    "description": "Título da tela de detalhes do produto."
+  },
+  "productsInfoTitle": "Informações do Produto",
+  "@productsInfoTitle": {
+    "description": "Título do cartão com os dados editáveis do produto."
+  },
+  "productsSystemInfoTitle": "Informações do Sistema",
+  "@productsSystemInfoTitle": {
+    "description": "Título do cartão com ID e datas do produto."
+  },
+  "productsSaveChanges": "Salvar Alterações",
+  "@productsSaveChanges": {
+    "description": "Botão que salva a edição do produto."
+  },
+  "productsDeleteConfirm": "Tem certeza que deseja excluir este produto?",
+  "@productsDeleteConfirm": {
+    "description": "Mensagem do diálogo de confirmação de exclusão de produto."
+  },
+  "productsUpdatedSuccess": "Produto atualizado com sucesso!",
+  "@productsUpdatedSuccess": {
+    "description": "Aviso de produto atualizado."
+  },
+  "productsDeletedSuccess": "Produto deletado com sucesso!",
+  "@productsDeletedSuccess": {
+    "description": "Aviso de produto excluído."
+  },
+  "productsRegisteredSuccess": "Produto cadastrado com sucesso!",
+  "@productsRegisteredSuccess": {
+    "description": "Aviso de produto cadastrado."
+  },
+  "productsRegisterTitle": "Cadastro de Produto",
+  "@productsRegisterTitle": {
+    "description": "Título da tela de cadastro de produto."
+  },
+  "productsNew": "Novo Produto",
+  "@productsNew": {
+    "description": "Cabeçalho do formulário de produto novo."
+  },
+  "productsAddButton": "Adicionar Produto",
+  "@productsAddButton": {
+    "description": "Botão que envia o formulário de produto novo."
+  },
+  "productsAdding": "Adicionando...",
+  "@productsAdding": {
+    "description": "Rótulo do botão de adicionar produto enquanto salva."
+  },
+  "productsCodeAutoOff": "Desativar geração automática",
+  "@productsCodeAutoOff": {
+    "description": "Dica do botão de código quando a geração automática está ligada."
+  },
+  "productsCodeAutoOn": "Gerar código automaticamente",
+  "@productsCodeAutoOn": {
+    "description": "Dica do botão de código quando a geração automática está desligada."
+  },
+  "productsListTitle": "Produtos Cadastrados",
+  "@productsListTitle": {
+    "description": "Título da lista de produtos."
+  },
+  "productsEmptyTitle": "Nenhum produto cadastrado",
+  "@productsEmptyTitle": {
+    "description": "Título do estado vazio da lista de produtos."
+  },
+  "productsEmptyMessage": "Lista de produtos vazia.",
+  "@productsEmptyMessage": {
+    "description": "Mensagem do estado vazio da lista de produtos."
+  },
+  "productsEmptySemantics": "Lista de produtos vazia. Nenhum produto cadastrado.",
+  "@productsEmptySemantics": {
+    "description": "Texto de leitor de tela do estado vazio da lista de produtos."
+  },
+  "productsItemSubtitle": "Código: {code}\n{price} - Estoque: {stock}",
+  "@productsItemSubtitle": {
+    "description": "Subtítulo do cartão de produto na lista: código, preço já formatado e estoque.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "PROD-001"
+      },
+      "price": {
+        "type": "String",
+        "example": "R$ 10.50"
+      },
+      "stock": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "categoriesManageTitle": "Gerenciar Categorias",
+  "@categoriesManageTitle": {
+    "description": "Título da tela de gerenciamento de categorias."
+  },
+  "categoriesNew": "Nova Categoria",
+  "@categoriesNew": {
+    "description": "Botão e título do diálogo de categoria nova."
+  },
+  "categoriesEdit": "Editar Categoria",
+  "@categoriesEdit": {
+    "description": "Título do diálogo de edição de categoria."
+  },
+  "categoriesHintName": "Ex: Eletrônicos",
+  "@categoriesHintName": {
+    "description": "Exemplo de nome de categoria."
+  },
+  "categoriesHintDescription": "Ex: Produtos eletrônicos em geral",
+  "@categoriesHintDescription": {
+    "description": "Exemplo de descrição de categoria."
+  },
+  "categoriesCreatedSuccess": "Categoria criada com sucesso",
+  "@categoriesCreatedSuccess": {
+    "description": "Aviso de categoria criada."
+  },
+  "categoriesUpdatedSuccess": "Categoria atualizada com sucesso",
+  "@categoriesUpdatedSuccess": {
+    "description": "Aviso de categoria atualizada."
+  },
+  "categoriesDeletedSuccess": "Categoria removida com sucesso",
+  "@categoriesDeletedSuccess": {
+    "description": "Aviso de categoria removida."
+  },
+  "categoriesEmptyTitle": "Nenhuma categoria cadastrada",
+  "@categoriesEmptyTitle": {
+    "description": "Título do estado vazio da lista de categorias."
+  },
+  "categoriesEmptyMessage": "Lista de categorias vazia. Nenhuma categoria cadastrada. Toque no botão + para adicionar.",
+  "@categoriesEmptyMessage": {
+    "description": "Mensagem do estado vazio da lista de categorias."
+  },
+  "categoriesLoadError": "Erro ao carregar categorias",
+  "@categoriesLoadError": {
+    "description": "Título do erro ao carregar a lista de categorias."
+  },
+  "categoriesLoadErrorWithMessage": "Erro ao carregar categorias: {message}",
+  "@categoriesLoadErrorWithMessage": {
+    "description": "Erro ao carregar categorias no seletor do produto, com a mensagem do sistema.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Sem conexão com o banco"
+      }
+    }
+  },
+  "categoriesDeleteConfirm": "Tem certeza que deseja excluir a categoria \"{name}\"?\n\nEsta ação não poderá ser desfeita e falhará se houver produtos associados.",
+  "@categoriesDeleteConfirm": {
+    "description": "Mensagem do diálogo de confirmação de exclusão de categoria.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Eletrônicos"
+      }
+    }
   }
 }
