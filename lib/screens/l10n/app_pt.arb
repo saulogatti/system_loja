@@ -1285,16 +1285,6 @@
   "@categoriesLoadError": {
     "description": "Título do erro ao carregar a lista de categorias."
   },
-  "categoriesLoadErrorWithMessage": "Erro ao carregar categorias: {message}",
-  "@categoriesLoadErrorWithMessage": {
-    "description": "Erro ao carregar categorias no seletor do produto, com a mensagem do sistema.",
-    "placeholders": {
-      "message": {
-        "type": "String",
-        "example": "Sem conexão com o banco"
-      }
-    }
-  },
   "categoriesDeleteConfirm": "Tem certeza que deseja excluir a categoria \"{name}\"?\n\nEsta ação não poderá ser desfeita e falhará se houver produtos associados.",
   "@categoriesDeleteConfirm": {
     "description": "Mensagem do diálogo de confirmação de exclusão de categoria.",
@@ -2719,72 +2709,9 @@
     "description": "Falha ao carregar os logs do sistema."
   },
 
-  "productsAddError": "Erro ao adicionar produto: {detail}",
-  "@productsAddError": {
-    "description": "Falha ao adicionar produto, com o detalhe vindo do repositório.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "productsAddFailed": "Erro ao adicionar produto: operação falhou",
   "@productsAddFailed": {
     "description": "Falha ao adicionar produto sem detalhe do repositório."
-  },
-  "productsLoadError": "Erro ao carregar produtos: {detail}",
-  "@productsLoadError": {
-    "description": "Falha ao carregar a lista de produtos.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "productsDeleteError": "Erro ao deletar produto: {detail}",
-  "@productsDeleteError": {
-    "description": "Falha ao excluir um produto.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "productsDeleteReloadError": "Erro ao carregar produtos após exclusão: {detail}",
-  "@productsDeleteReloadError": {
-    "description": "Falha ao recarregar a lista depois de excluir um produto.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "productsUpdateError": "Erro ao atualizar produto: {detail}",
-  "@productsUpdateError": {
-    "description": "Falha ao atualizar um produto.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "productsUpdateReloadError": "Erro ao carregar produtos após atualização: {detail}",
-  "@productsUpdateReloadError": {
-    "description": "Falha ao recarregar a lista depois de atualizar um produto.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
-  "productsFindError": "Erro ao buscar produto: {detail}",
-  "@productsFindError": {
-    "description": "Falha ao buscar um produto pelo código.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
   },
   "productsFindNotImplemented": "Funcionalidade não implementada: {name}",
   "@productsFindNotImplemented": {

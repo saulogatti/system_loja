@@ -1,6 +1,7 @@
 import 'package:system_loja/application/system_error_manager.dart';
 import 'package:system_loja/core/interface/i_category_repository.dart';
 import 'package:system_loja/core/models/product_category.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/database/dao/category_dao.dart';
 
@@ -11,7 +12,7 @@ import 'package:system_loja/data/database/dao/category_dao.dart';
 ///
 /// Coordena operações CRUD sobre [ProductCategory] via [CategoryDao].
 /// Todos os erros são capturados internamente e devolvidos como
-/// [ResultStatus.error] com mensagem amigável.
+/// [ResultStatus.error] com um [RepositoryError].
 ///
 /// Resolver com `appInjection.get<ICategoryRepository>()`.
 ///
@@ -20,7 +21,7 @@ import 'package:system_loja/data/database/dao/category_dao.dart';
 /// final resultado = await repository.getCategoryById(1);
 /// resultado.when(
 ///   onSuccess: (category) => print(category.name),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -37,7 +38,7 @@ class CategoryRepository implements ICategoryRepository {
   /// [description] Descrição opcional da categoria.
   /// Retorna o ID da categoria criada ou erro.
   @override
-  Future<ResultStatus<int, String>> createCategory({
+  Future<ResultStatus<int, RepositoryError>> createCategory({
     required String name,
     String? description,
   }) async {
@@ -45,14 +46,20 @@ class CategoryRepository implements ICategoryRepository {
       // Validar se o nome já existe
       final exists = await _categoryDao.nameExists(name);
       if (exists) {
-        return ResultError('Já existe uma categoria com o nome "$name"');
+        return ResultError(AlreadyExists(RepositoryEntity.category, key: name));
       }
 
       final id = await _categoryDao.insertCategory(name: name, description: description);
       return ResultSuccess(id);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao criar categoria: $name');
+      return ResultError(
+        OperationFailed(
+          RepositoryOperation.create,
+          entity: RepositoryEntity.category,
+          subject: name,
+        ),
+      );
     }
   }
 
@@ -63,24 +70,28 @@ class CategoryRepository implements ICategoryRepository {
   ///
   /// Nota: A remoção falhará se houver produtos associados à categoria.
   @override
-  Future<ResultStatus<bool, String>> deleteCategory(int id) async {
+  Future<ResultStatus<bool, RepositoryError>> deleteCategory(int id) async {
     try {
       // Verificar se há produtos associados
       final hasProducts = await _categoryDao.hasProducts(id);
       if (hasProducts) {
-        return ResultError(
-          'Não é possível remover esta categoria pois há produtos associados a ela',
-        );
+        return ResultError(const CategoryInUse());
       }
 
       final success = await _categoryDao.remove(id);
       if (success) {
         return ResultSuccess(true);
       }
-      return ResultError('Categoria não encontrada');
+      return ResultError(const NotFound(RepositoryEntity.category));
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao remover categoria: $id');
+      return ResultError(
+        OperationFailed(
+          RepositoryOperation.delete,
+          entity: RepositoryEntity.category,
+          subject: '$id',
+        ),
+      );
     }
   }
 
@@ -88,14 +99,16 @@ class CategoryRepository implements ICategoryRepository {
   ///
   /// As categorias são ordenadas por nome.
   @override
-  Future<ResultStatus<List<ProductCategory>, String>> getAllCategories() async {
+  Future<ResultStatus<List<ProductCategory>, RepositoryError>> getAllCategories() async {
     try {
       final records = await _categoryDao.getAll();
 
       return ResultSuccess(records);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao carregar categorias.');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.category),
+      );
     }
   }
 
@@ -104,16 +117,22 @@ class CategoryRepository implements ICategoryRepository {
   /// [id] Identificador único da categoria.
   /// Retorna a categoria encontrada ou erro se não existir.
   @override
-  Future<ResultStatus<ProductCategory, String>> getCategoryById(int id) async {
+  Future<ResultStatus<ProductCategory, RepositoryError>> getCategoryById(int id) async {
     try {
       final record = await _categoryDao.getById(id);
       if (record != null) {
         return ResultSuccess(record);
       }
-      return ResultError('Categoria com ID $id não encontrada');
+      return ResultError(NotFound(RepositoryEntity.category, key: '$id'));
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao buscar categoria: $id');
+      return ResultError(
+        OperationFailed(
+          RepositoryOperation.find,
+          entity: RepositoryEntity.category,
+          subject: '$id',
+        ),
+      );
     }
   }
 
@@ -122,16 +141,18 @@ class CategoryRepository implements ICategoryRepository {
   /// [name] Nome da categoria a ser buscada.
   /// Retorna a categoria encontrada ou erro se não existir.
   @override
-  Future<ResultStatus<ProductCategory, String>> getCategoryByName(String name) async {
+  Future<ResultStatus<ProductCategory, RepositoryError>> getCategoryByName(String name) async {
     try {
       final record = await _categoryDao.getByName(name);
       if (record != null) {
         return ResultSuccess(record);
       }
-      return ResultError('Categoria "$name" não encontrada');
+      return ResultError(NotFound(RepositoryEntity.category, key: name));
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao buscar categoria: $name');
+      return ResultError(
+        OperationFailed(RepositoryOperation.find, entity: RepositoryEntity.category, subject: name),
+      );
     }
   }
 
@@ -149,7 +170,7 @@ class CategoryRepository implements ICategoryRepository {
   /// [description] Nova descrição da categoria.
   /// Retorna sucesso ou erro.
   @override
-  Future<ResultStatus<bool, String>> updateCategory({
+  Future<ResultStatus<bool, RepositoryError>> updateCategory({
     required int id,
     required String name,
     String? description,
@@ -158,13 +179,13 @@ class CategoryRepository implements ICategoryRepository {
       // Verificar se a categoria existe
       final exists = await _categoryDao.getById(id);
       if (exists == null) {
-        return ResultError('Categoria com ID $id não encontrada');
+        return ResultError(NotFound(RepositoryEntity.category, key: '$id'));
       }
 
       // Verificar se o novo nome já existe em outra categoria
       final nameExists = await _categoryDao.getByName(name);
       if (nameExists != null && nameExists.id != id) {
-        return ResultError('Já existe outra categoria com o nome "$name"');
+        return ResultError(AlreadyExists(RepositoryEntity.category, key: name));
       }
 
       final success = await _categoryDao.updateCategory(
@@ -176,10 +197,18 @@ class CategoryRepository implements ICategoryRepository {
       if (success) {
         return ResultSuccess(true);
       }
-      return ResultError('Erro ao atualizar categoria');
+      return ResultError(
+        const OperationFailed(RepositoryOperation.update, entity: RepositoryEntity.category),
+      );
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultError('Erro ao atualizar categoria: $name');
+      return ResultError(
+        OperationFailed(
+          RepositoryOperation.update,
+          entity: RepositoryEntity.category,
+          subject: name,
+        ),
+      );
     }
   }
 }

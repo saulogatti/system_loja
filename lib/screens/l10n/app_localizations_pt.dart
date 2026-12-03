@@ -899,11 +899,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get categoriesLoadError => 'Erro ao carregar categorias';
 
   @override
-  String categoriesLoadErrorWithMessage(String message) {
-    return 'Erro ao carregar categorias: $message';
-  }
-
-  @override
   String categoriesDeleteConfirm(String name) {
     return 'Tem certeza que deseja excluir a categoria \"$name\"?\n\nEsta ação não poderá ser desfeita e falhará se houver produtos associados.';
   }
@@ -1749,42 +1744,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get logsSystemLoadFailed => 'Falha ao carregar logs do sistema.';
 
   @override
-  String productsAddError(String detail) {
-    return 'Erro ao adicionar produto: $detail';
-  }
-
-  @override
   String get productsAddFailed => 'Erro ao adicionar produto: operação falhou';
-
-  @override
-  String productsLoadError(String detail) {
-    return 'Erro ao carregar produtos: $detail';
-  }
-
-  @override
-  String productsDeleteError(String detail) {
-    return 'Erro ao deletar produto: $detail';
-  }
-
-  @override
-  String productsDeleteReloadError(String detail) {
-    return 'Erro ao carregar produtos após exclusão: $detail';
-  }
-
-  @override
-  String productsUpdateError(String detail) {
-    return 'Erro ao atualizar produto: $detail';
-  }
-
-  @override
-  String productsUpdateReloadError(String detail) {
-    return 'Erro ao carregar produtos após atualização: $detail';
-  }
-
-  @override
-  String productsFindError(String detail) {
-    return 'Erro ao buscar produto: $detail';
-  }
 
   @override
   String productsFindNotImplemented(String name) {

@@ -899,11 +899,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categoriesLoadError => 'Error loading categories';
 
   @override
-  String categoriesLoadErrorWithMessage(String message) {
-    return 'Error loading categories: $message';
-  }
-
-  @override
   String categoriesDeleteConfirm(String name) {
     return 'Are you sure you want to delete the category \"$name\"?\n\nThis action cannot be undone and will fail if there are associated products.';
   }
@@ -1744,42 +1739,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logsSystemLoadFailed => 'Failed to load system logs.';
 
   @override
-  String productsAddError(String detail) {
-    return 'Error adding product: $detail';
-  }
-
-  @override
   String get productsAddFailed => 'Error adding product: operation failed';
-
-  @override
-  String productsLoadError(String detail) {
-    return 'Error loading products: $detail';
-  }
-
-  @override
-  String productsDeleteError(String detail) {
-    return 'Error deleting product: $detail';
-  }
-
-  @override
-  String productsDeleteReloadError(String detail) {
-    return 'Error loading products after deletion: $detail';
-  }
-
-  @override
-  String productsUpdateError(String detail) {
-    return 'Error updating product: $detail';
-  }
-
-  @override
-  String productsUpdateReloadError(String detail) {
-    return 'Error loading products after update: $detail';
-  }
-
-  @override
-  String productsFindError(String detail) {
-    return 'Error finding product: $detail';
-  }
 
   @override
   String productsFindNotImplemented(String name) {

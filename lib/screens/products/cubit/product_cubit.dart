@@ -68,11 +68,11 @@ class ProductCubit extends Cubit<ProductState> {
         switch (result) {
           case ResultSuccess(result: final produtos):
             emit(ProductState.insertSuccess(produtos: produtos.toList()));
-          case ResultError(resultError: final errorMessage):
-            emit(ProductState.error(kind: ProductErrorKind.add, detail: errorMessage));
+          case ResultError(resultError: final error):
+            emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
         }
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(kind: ProductErrorKind.add, detail: errorMessage));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 
@@ -91,11 +91,11 @@ class ProductCubit extends Cubit<ProductState> {
         switch (result) {
           case ResultSuccess(result: final produtos):
             emit(ProductState.deleteSuccess(produtos: produtos.toList()));
-          case ResultError(resultError: final errorMessage):
-            emit(ProductState.error(kind: ProductErrorKind.deleteReload, detail: errorMessage));
+          case ResultError(resultError: final error):
+            emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
         }
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(kind: ProductErrorKind.delete, detail: errorMessage));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 
@@ -112,8 +112,8 @@ class ProductCubit extends Cubit<ProductState> {
       case ResultSuccess(result: final produto):
         emit(ProductState.error(kind: ProductErrorKind.findNotImplemented, detail: produto.name));
 
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(kind: ProductErrorKind.find, detail: errorMessage));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 
@@ -122,8 +122,8 @@ class ProductCubit extends Cubit<ProductState> {
     switch (result) {
       case ResultSuccess(result: final produtos):
         emit(ProductState.loaded(produtos: produtos.toList()));
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(kind: ProductErrorKind.load, detail: errorMessage));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 
@@ -143,11 +143,11 @@ class ProductCubit extends Cubit<ProductState> {
         switch (result) {
           case ResultSuccess(result: final produtos):
             emit(ProductState.updateSuccess(produtos: produtos.toList()));
-          case ResultError(resultError: final errorMessage):
-            emit(ProductState.error(kind: ProductErrorKind.updateReload, detail: errorMessage));
+          case ResultError(resultError: final error):
+            emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
         }
-      case ResultError(resultError: final errorMessage):
-        emit(ProductState.error(kind: ProductErrorKind.update, detail: errorMessage));
+      case ResultError(resultError: final error):
+        emit(ProductState.error(kind: ProductErrorKind.repository, error: error));
     }
   }
 }
