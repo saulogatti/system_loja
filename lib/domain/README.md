@@ -74,7 +74,7 @@ All services must:
 ### Naming
 
 - Service classes should end with `Service` (e.g., `CodeGeneratorService`).
-- Methods should use clear English verbs (e.g., `generateProductCode`, `validateInvoiceNumber`).
+- Methods should use clear English verbs (e.g., `generateProductCode`, `generateInvoiceNumber`).
 - Comments and user-facing strings should be in English.
 
 ### Typical Service Structure

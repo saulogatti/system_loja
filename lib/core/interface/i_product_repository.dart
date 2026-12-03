@@ -88,15 +88,4 @@ abstract interface class IProductRepository {
   /// Retorna:
   /// - [ResultStatus] com true se atualizado com sucesso ou mensagem de erro
   Future<ResultStatus<bool, String>> updateProduct(Product product);
-
-  /// Valida se um código de produto é único no sistema.
-  ///
-  /// Útil para verificação antes de criar ou atualizar produtos.
-  ///
-  /// Parâmetros:
-  /// - [code]: Código a ser validado
-  ///
-  /// Retorna:
-  /// - [ResultStatus] com true se o código é válido (não existe) ou mensagem de erro
-  Future<ResultStatus<bool, String>> validateProductCode(String code);
 }

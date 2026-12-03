@@ -31,11 +31,7 @@ import 'package:system_loja/domain/code_generator_service.dart';
 /// - [ProductDao] - DAO do Drift
 /// - [CodeGeneratorService] - geração e validação de códigos
 class ProductRepository implements IProductRepository {
-
-  ProductRepository({
-    required this._productDao,
-    required this._codeGeneratorService,
-  });
+  ProductRepository({required this._productDao, required this._codeGeneratorService});
   final ProductDao _productDao;
   final CodeGeneratorService _codeGeneratorService;
 
@@ -51,9 +47,7 @@ class ProductRepository implements IProductRepository {
         case true:
           return ResultSuccess(result);
         case false:
-          return ResultError(
-            'Falha ao deletar produto com ID: $id - não encontrado',
-          );
+          return ResultError('Falha ao deletar produto com ID: $id - não encontrado');
       }
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
@@ -131,23 +125,6 @@ class ProductRepository implements IProductRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultError('Falha ao atualizar produto: ${product.name}');
-    }
-  }
-
-  /// Valida um código de produto fornecido pelo usuário.
-  ///
-  /// [code] Código a ser validado.
-  /// Retorna resultado da validação com mensagem descritiva.
-  @override
-  Future<ResultStatus<bool, String>> validateProductCode(String code) async {
-    final validationResult = await _codeGeneratorService.validateProductCode(
-      code,
-    );
-
-    if (validationResult.isValid) {
-      return ResultSuccess(true);
-    } else {
-      return ResultError(validationResult.message);
     }
   }
 }

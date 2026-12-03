@@ -33,7 +33,6 @@ import 'package:system_loja/domain/code_generator_service.dart';
 /// - [ISalesRepository] - contrato da interface
 /// - [InvoiceDao] - DAO do Drift
 class SalesRepository implements ISalesRepository {
-
   SalesRepository({
     required this._invoiceDao,
     required this._invoiceItemDao,
@@ -165,8 +164,7 @@ class SalesRepository implements ISalesRepository {
   Future<ResultStatus<bool, String>> saveSale(Invoice invoice) async {
     try {
       if (invoice.data.type == InvoiceType.exit) {
-        final productIds =
-            invoice.data.items.map((i) => i.productId).toSet().toList();
+        final productIds = invoice.data.items.map((i) => i.productId).toSet().toList();
         final products = await _productDao.getByIds(productIds);
         final productMap = {for (final p in products) p.id: p};
 
@@ -221,26 +219,6 @@ class SalesRepository implements ISalesRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultError('Erro ao atualizar venda.');
-    }
-  }
-
-  /// Valida um número de nota fiscal fornecido pelo usuário.
-  ///
-  /// [invoiceNumber] Número da nota a ser validado.
-  /// Retorna sucesso se válido ou erro com mensagem descritiva.
-  @override
-  Future<ResultStatus<bool, String>> validateInvoiceNumber(String invoiceNumber) async {
-    try {
-      final validationResult = await _codeGeneratorService.validateInvoiceNumber(invoiceNumber);
-
-      if (validationResult.isValid) {
-        return ResultSuccess(true);
-      } else {
-        return ResultError(validationResult.message);
-      }
-    } catch (e, stackTrace) {
-      await reportError(e, stackTrace);
-      return ResultError('Erro ao validar número de nota fiscal.');
     }
   }
 }
