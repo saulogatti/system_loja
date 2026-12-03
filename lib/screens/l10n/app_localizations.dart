@@ -1714,12 +1714,6 @@ abstract class AppLocalizations {
   /// **'Erro ao carregar categorias'**
   String get categoriesLoadError;
 
-  /// Erro ao carregar categorias no seletor do produto, com a mensagem do sistema.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar categorias: {message}'**
-  String categoriesLoadErrorWithMessage(String message);
-
   /// Mensagem do diálogo de confirmação de exclusão de categoria.
   ///
   /// In pt, this message translates to:
@@ -3059,53 +3053,11 @@ abstract class AppLocalizations {
   /// **'Falha ao carregar logs do sistema.'**
   String get logsSystemLoadFailed;
 
-  /// Falha ao adicionar produto, com o detalhe vindo do repositório.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao adicionar produto: {detail}'**
-  String productsAddError(String detail);
-
   /// Falha ao adicionar produto sem detalhe do repositório.
   ///
   /// In pt, this message translates to:
   /// **'Erro ao adicionar produto: operação falhou'**
   String get productsAddFailed;
-
-  /// Falha ao carregar a lista de produtos.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar produtos: {detail}'**
-  String productsLoadError(String detail);
-
-  /// Falha ao excluir um produto.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao deletar produto: {detail}'**
-  String productsDeleteError(String detail);
-
-  /// Falha ao recarregar a lista depois de excluir um produto.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar produtos após exclusão: {detail}'**
-  String productsDeleteReloadError(String detail);
-
-  /// Falha ao atualizar um produto.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao atualizar produto: {detail}'**
-  String productsUpdateError(String detail);
-
-  /// Falha ao recarregar a lista depois de atualizar um produto.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar produtos após atualização: {detail}'**
-  String productsUpdateReloadError(String detail);
-
-  /// Falha ao buscar um produto pelo código.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao buscar produto: {detail}'**
-  String productsFindError(String detail);
 
   /// Busca por código ainda sem tela; {name} é o nome do produto achado.
   ///

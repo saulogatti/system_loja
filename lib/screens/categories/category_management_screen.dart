@@ -5,9 +5,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_category_repository.dart';
 import 'package:system_loja/core/models/product_category.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/screens/categories/cubit/category_cubit.dart';
 import 'package:system_loja/screens/categories/cubit/category_state.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 
 /// Tela de gerenciamento de categorias de produtos.
 ///
@@ -64,8 +66,12 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
               tone: LumenStatusTone.success,
             );
           },
-          error: (message) {
-            showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
+          error: (error) {
+            showLumenSnackBar(
+              context: context,
+              message: error.text(context.l10n),
+              tone: LumenStatusTone.danger,
+            );
           },
         );
       },
@@ -133,7 +139,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
     );
   }
 
-  Widget _buildErrorWidget(String message) => Center(
+  Widget _buildErrorWidget(RepositoryError error) => Center(
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -141,7 +147,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
         const SizedBox(height: 16),
         Text(context.l10n.categoriesLoadError, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
-        Text(message),
+        Text(error.text(context.l10n)),
         const SizedBox(height: 16),
         LumenButton(
           onPressed: () => context.read<CategoryCubit>().loadCategories(),

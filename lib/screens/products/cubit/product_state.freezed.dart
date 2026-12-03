@@ -132,11 +132,11 @@ return updateSuccess(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<Product> produtos)?  deleteSuccess,TResult Function( ProductErrorKind kind,  String? detail)?  error,TResult Function( List<Product> produtos)?  insertSuccess,TResult Function()?  loading,TResult Function( List<Product> produtos)?  loaded,TResult Function( List<Product> produtos)?  updateSuccess,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( List<Product> produtos)?  deleteSuccess,TResult Function( ProductErrorKind kind,  RepositoryError? error,  String? detail)?  error,TResult Function( List<Product> produtos)?  insertSuccess,TResult Function()?  loading,TResult Function( List<Product> produtos)?  loaded,TResult Function( List<Product> produtos)?  updateSuccess,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ProductStateDeleteSuccess() when deleteSuccess != null:
 return deleteSuccess(_that.produtos);case ProductStateError() when error != null:
-return error(_that.kind,_that.detail);case ProductStateInsertSuccess() when insertSuccess != null:
+return error(_that.kind,_that.error,_that.detail);case ProductStateInsertSuccess() when insertSuccess != null:
 return insertSuccess(_that.produtos);case ProductStateLoading() when loading != null:
 return loading();case ProductStateLoaded() when loaded != null:
 return loaded(_that.produtos);case ProductStateUpdateSuccess() when updateSuccess != null:
@@ -158,11 +158,11 @@ return updateSuccess(_that.produtos);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<Product> produtos)  deleteSuccess,required TResult Function( ProductErrorKind kind,  String? detail)  error,required TResult Function( List<Product> produtos)  insertSuccess,required TResult Function()  loading,required TResult Function( List<Product> produtos)  loaded,required TResult Function( List<Product> produtos)  updateSuccess,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( List<Product> produtos)  deleteSuccess,required TResult Function( ProductErrorKind kind,  RepositoryError? error,  String? detail)  error,required TResult Function( List<Product> produtos)  insertSuccess,required TResult Function()  loading,required TResult Function( List<Product> produtos)  loaded,required TResult Function( List<Product> produtos)  updateSuccess,}) {final _that = this;
 switch (_that) {
 case ProductStateDeleteSuccess():
 return deleteSuccess(_that.produtos);case ProductStateError():
-return error(_that.kind,_that.detail);case ProductStateInsertSuccess():
+return error(_that.kind,_that.error,_that.detail);case ProductStateInsertSuccess():
 return insertSuccess(_that.produtos);case ProductStateLoading():
 return loading();case ProductStateLoaded():
 return loaded(_that.produtos);case ProductStateUpdateSuccess():
@@ -180,11 +180,11 @@ return updateSuccess(_that.produtos);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<Product> produtos)?  deleteSuccess,TResult? Function( ProductErrorKind kind,  String? detail)?  error,TResult? Function( List<Product> produtos)?  insertSuccess,TResult? Function()?  loading,TResult? Function( List<Product> produtos)?  loaded,TResult? Function( List<Product> produtos)?  updateSuccess,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( List<Product> produtos)?  deleteSuccess,TResult? Function( ProductErrorKind kind,  RepositoryError? error,  String? detail)?  error,TResult? Function( List<Product> produtos)?  insertSuccess,TResult? Function()?  loading,TResult? Function( List<Product> produtos)?  loaded,TResult? Function( List<Product> produtos)?  updateSuccess,}) {final _that = this;
 switch (_that) {
 case ProductStateDeleteSuccess() when deleteSuccess != null:
 return deleteSuccess(_that.produtos);case ProductStateError() when error != null:
-return error(_that.kind,_that.detail);case ProductStateInsertSuccess() when insertSuccess != null:
+return error(_that.kind,_that.error,_that.detail);case ProductStateInsertSuccess() when insertSuccess != null:
 return insertSuccess(_that.produtos);case ProductStateLoading() when loading != null:
 return loading();case ProductStateLoaded() when loaded != null:
 return loaded(_that.produtos);case ProductStateUpdateSuccess() when updateSuccess != null:
@@ -274,10 +274,11 @@ as List<Product>,
 
 
 class ProductStateError implements ProductState {
-   ProductStateError({required this.kind, this.detail});
+   ProductStateError({required this.kind, this.error, this.detail});
   
 
  final  ProductErrorKind kind;
+ final  RepositoryError? error;
  final  String? detail;
 
 /// Create a copy of ProductState
@@ -290,18 +291,18 @@ $ProductStateErrorCopyWith<ProductStateError> get copyWith => _$ProductStateErro
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductStateError&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.detail, detail) || other.detail == detail));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is ProductStateError&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.error, error) || other.error == error)&&(identical(other.detail, detail) || other.detail == detail));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,kind,detail);
+    return Object.hash(runtimeType,kind,error,detail);
 }
 
 @override
 String toString() {
-    return 'ProductState.error(kind: $kind, detail: $detail)';
+    return 'ProductState.error(kind: $kind, error: $error, detail: $detail)';
 }
 
 
@@ -312,7 +313,7 @@ abstract mixin class $ProductStateErrorCopyWith<$Res> implements $ProductStateCo
   factory $ProductStateErrorCopyWith(ProductStateError value, $Res Function(ProductStateError) _then) = _$ProductStateErrorCopyWithImpl;
 @useResult
 $Res call({
- ProductErrorKind kind, String? detail
+ ProductErrorKind kind, RepositoryError? error, String? detail
 });
 
 
@@ -329,10 +330,11 @@ class _$ProductStateErrorCopyWithImpl<$Res>
 
 /// Create a copy of ProductState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? detail = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? error = freezed,Object? detail = freezed,}) {
   return _then(ProductStateError(
 kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
-as ProductErrorKind,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as ProductErrorKind,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError?,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

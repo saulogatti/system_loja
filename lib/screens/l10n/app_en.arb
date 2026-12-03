@@ -275,7 +275,6 @@
   "categoriesEmptyTitle": "No categories registered",
   "categoriesEmptyMessage": "The category list is empty. No categories registered. Tap the + button to add one.",
   "categoriesLoadError": "Error loading categories",
-  "categoriesLoadErrorWithMessage": "Error loading categories: {message}",
   "categoriesDeleteConfirm": "Are you sure you want to delete the category \"{name}\"?\n\nThis action cannot be undone and will fail if there are associated products.",
 
   "actionSaveChanges": "Save changes",
@@ -501,14 +500,7 @@
   "logsSystemClearFailed": "Failed to clear system logs.",
   "logsSystemLoadFailed": "Failed to load system logs.",
 
-  "productsAddError": "Error adding product: {detail}",
   "productsAddFailed": "Error adding product: operation failed",
-  "productsLoadError": "Error loading products: {detail}",
-  "productsDeleteError": "Error deleting product: {detail}",
-  "productsDeleteReloadError": "Error loading products after deletion: {detail}",
-  "productsUpdateError": "Error updating product: {detail}",
-  "productsUpdateReloadError": "Error loading products after update: {detail}",
-  "productsFindError": "Error finding product: {detail}",
   "productsFindNotImplemented": "Feature not implemented: {name}",
   "reportsLoadCategoriesError": "Error loading categories: {detail}",
   "reportsLoadEntryInvoicesError": "Error loading entry invoices: {detail}",

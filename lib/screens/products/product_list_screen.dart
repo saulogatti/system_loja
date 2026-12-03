@@ -42,7 +42,7 @@ class ProductListScreenState extends State<ProductListScreen> {
       if (state is ProductStateError) {
         showLumenSnackBar(
           context: context,
-          message: state.kind.message(context.l10n, state.detail),
+          message: state.kind.message(context.l10n, error: state.error, detail: state.detail),
           tone: LumenStatusTone.danger,
         );
       }

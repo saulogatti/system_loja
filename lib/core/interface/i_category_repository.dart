@@ -1,4 +1,5 @@
 import 'package:system_loja/core/models/product_category.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 /// Contrato de persistência de categorias de produto exposto à UI.
@@ -16,7 +17,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// final resultado = await repository.getCategoryById(1);
 /// resultado.when(
 ///   onSuccess: (category) => print(category.name),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -26,16 +27,19 @@ import 'package:system_loja/core/utils/result_status.dart';
 abstract interface class ICategoryRepository {
   /// Cria uma nova categoria no sistema.
   ///
-  /// Retorna o ID da categoria criada em caso de sucesso ou uma mensagem
-  /// de erro em caso de falha.
+  /// Retorna o ID da categoria criada em caso de sucesso ou um
+  /// [RepositoryError] em caso de falha.
   ///
   /// Parâmetros:
   /// - [name]: Nome da categoria (obrigatório)
   /// - [description]: Descrição opcional da categoria
   ///
   /// Retorna:
-  /// - [ResultStatus] com ID da categoria criada ou mensagem de erro
-  Future<ResultStatus<int, String>> createCategory({required String name, String? description});
+  /// - [ResultStatus] com ID da categoria criada ou [RepositoryError]
+  Future<ResultStatus<int, RepositoryError>> createCategory({
+    required String name,
+    String? description,
+  });
 
   /// Remove uma categoria do sistema pelo ID.
   ///
@@ -46,14 +50,14 @@ abstract interface class ICategoryRepository {
   /// - [id]: ID único da categoria a ser removida
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se removida com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> deleteCategory(int id);
+  /// - [ResultStatus] com true se removida com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> deleteCategory(int id);
 
   /// Retorna todas as categorias cadastradas no sistema.
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de categorias ou mensagem de erro
-  Future<ResultStatus<List<ProductCategory>, String>> getAllCategories();
+  /// - [ResultStatus] com lista de categorias ou [RepositoryError]
+  Future<ResultStatus<List<ProductCategory>, RepositoryError>> getAllCategories();
 
   /// Busca uma categoria específica pelo ID.
   ///
@@ -61,8 +65,8 @@ abstract interface class ICategoryRepository {
   /// - [id]: ID único da categoria
   ///
   /// Retorna:
-  /// - [ResultStatus] com a categoria encontrada ou mensagem de erro
-  Future<ResultStatus<ProductCategory, String>> getCategoryById(int id);
+  /// - [ResultStatus] com a categoria encontrada ou [RepositoryError]
+  Future<ResultStatus<ProductCategory, RepositoryError>> getCategoryById(int id);
 
   /// Busca uma categoria pelo nome.
   ///
@@ -72,8 +76,8 @@ abstract interface class ICategoryRepository {
   /// - [name]: Nome da categoria a ser buscada
   ///
   /// Retorna:
-  /// - [ResultStatus] com a categoria encontrada ou mensagem de erro
-  Future<ResultStatus<ProductCategory, String>> getCategoryByName(String name);
+  /// - [ResultStatus] com a categoria encontrada ou [RepositoryError]
+  Future<ResultStatus<ProductCategory, RepositoryError>> getCategoryByName(String name);
 
   /// Verifica se a categoria está sendo utilizada por produtos.
   ///
@@ -95,8 +99,8 @@ abstract interface class ICategoryRepository {
   /// - [description]: Nova descrição da categoria (opcional)
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se atualizada com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> updateCategory({
+  /// - [ResultStatus] com true se atualizada com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> updateCategory({
     required int id,
     required String name,
     String? description,
