@@ -41,10 +41,10 @@ class SalesCubit extends Cubit<SalesState> {
           case ResultSuccess(result: final sales):
             emit(SalesState.loaded(items: sales));
           case ResultError(resultError: final error):
-            emit(SalesState.error(message: error));
+            emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
         }
       case ResultError(resultError: final error):
-        emit(SalesState.error(message: error));
+        emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
     }
   }
 
@@ -56,7 +56,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final customers):
         emit(SalesState.loadedCustomers(customers: customers));
       case ResultError(resultError: final error):
-        emit(SalesState.error(message: 'Erro ao carregar clientes: $error'));
+        emit(SalesState.error(kind: SalesErrorKind.loadCustomers, detail: error));
     }
   }
 
@@ -74,7 +74,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final config):
         paymentMethods = config.priceConfiguration.types;
       case ResultError(resultError: final error):
-        emit(SalesState.loadProductsFailure(message: error));
+        emit(SalesState.loadProductsFailure(kind: SalesErrorKind.repository, detail: error));
         return;
     }
 
@@ -83,7 +83,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final value):
         customers = value;
       case ResultError(resultError: final error):
-        emit(SalesState.loadProductsFailure(message: 'Erro ao carregar clientes: $error'));
+        emit(SalesState.loadProductsFailure(kind: SalesErrorKind.loadCustomers, detail: error));
         return;
     }
 
@@ -92,7 +92,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final value):
         invoices = value;
       case ResultError(resultError: final error):
-        emit(SalesState.loadProductsFailure(message: 'Erro ao carregar vendas: $error'));
+        emit(SalesState.loadProductsFailure(kind: SalesErrorKind.loadSales, detail: error));
         return;
     }
 
@@ -101,7 +101,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final value):
         companies = value;
       case ResultError(resultError: final error):
-        emit(SalesState.loadProductsFailure(message: 'Erro ao carregar empresas: $error'));
+        emit(SalesState.loadProductsFailure(kind: SalesErrorKind.loadCompanies, detail: error));
         return;
     }
 
@@ -117,7 +117,9 @@ class SalesCubit extends Cubit<SalesState> {
           ),
         );
       case ResultError(:final resultError):
-        emit(SalesState.loadProductsFailure(message: 'Erro ao carregar produtos: $resultError'));
+        emit(
+          SalesState.loadProductsFailure(kind: SalesErrorKind.loadProducts, detail: resultError),
+        );
     }
   }
 
@@ -130,7 +132,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final sales):
         emit(SalesState.loaded(items: sales));
       case ResultError(resultError: final error):
-        emit(SalesState.error(message: error));
+        emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
     }
   }
 
@@ -147,7 +149,7 @@ class SalesCubit extends Cubit<SalesState> {
         case ResultSuccess(result: final invoiceNumber):
           invoiceData.invoiceNumber = invoiceNumber;
         case ResultError(resultError: final error):
-          emit(SalesState.error(message: error));
+          emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
           return;
       }
     }
@@ -158,7 +160,7 @@ class SalesCubit extends Cubit<SalesState> {
       case ResultSuccess(result: final id):
         nextId = id;
       case ResultError(resultError: final error):
-        emit(SalesState.error(message: error));
+        emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
         return;
     }
 
@@ -172,10 +174,10 @@ class SalesCubit extends Cubit<SalesState> {
           case ResultSuccess(result: final sales):
             emit(SalesState.saved(items: sales));
           case ResultError(resultError: final error):
-            emit(SalesState.error(message: error));
+            emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
         }
       case ResultError(resultError: final error):
-        emit(SalesState.error(message: error));
+        emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
     }
   }
 
@@ -191,10 +193,10 @@ class SalesCubit extends Cubit<SalesState> {
           case ResultSuccess(result: final sales):
             emit(SalesState.loaded(items: sales));
           case ResultError(resultError: final error):
-            emit(SalesState.error(message: error));
+            emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
         }
       case ResultError(resultError: final error):
-        emit(SalesState.error(message: error));
+        emit(SalesState.error(kind: SalesErrorKind.repository, detail: error));
     }
   }
 }

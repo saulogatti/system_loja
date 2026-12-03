@@ -2880,5 +2880,62 @@
         "type": "String"
       }
     }
+  },
+
+  "salesInsufficientStock": "Estoque insuficiente! Disponível: {available}",
+  "@salesInsufficientStock": {
+    "description": "Aviso ao adicionar item de saída acima do estoque.",
+    "placeholders": {
+      "available": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "salesAddAtLeastOneItem": "Erro: Adicione pelo menos um item!",
+  "@salesAddAtLeastOneItem": {
+    "description": "Erro ao registrar nota sem nenhum item."
+  },
+  "salesLoadCustomersError": "Erro ao carregar clientes: {detail}",
+  "@salesLoadCustomersError": {
+    "description": "Erro ao carregar os clientes, seguido do detalhe do sistema.",
+    "placeholders": {
+      "detail": {
+        "type": "String",
+        "example": "Falha de conexão"
+      }
+    }
+  },
+  "salesLoadSalesError": "Erro ao carregar vendas: {detail}",
+  "@salesLoadSalesError": {
+    "description": "Erro ao carregar as vendas, seguido do detalhe do sistema.",
+    "placeholders": {
+      "detail": {
+        "type": "String",
+        "example": "Falha de conexão"
+      }
+    }
+  },
+  "salesLoadCompaniesError": "Erro ao carregar empresas: {detail}",
+  "@salesLoadCompaniesError": {
+    "description": "Erro ao carregar as empresas, seguido do detalhe do sistema.",
+    "placeholders": {
+      "detail": {
+        "type": "String",
+        "example": "Falha de conexão"
+      }
+    }
+  },
+  "systemConfigSelectPaymentMethod": "Selecione pelo menos um tipo de pagamento.",
+  "@systemConfigSelectPaymentMethod": {
+    "description": "Erro ao salvar a configuração sem nenhum tipo de pagamento."
+  },
+  "systemConfigDuplicatePaymentMethods": "Existem tipos de pagamento duplicados na seleção.",
+  "@systemConfigDuplicatePaymentMethods": {
+    "description": "Erro ao salvar a configuração com tipos de pagamento repetidos."
+  },
+  "systemConfigAddAtLeastOneUnit": "Adicione pelo menos uma unidade de medida.",
+  "@systemConfigAddAtLeastOneUnit": {
+    "description": "Erro ao salvar a configuração sem nenhuma unidade de medida."
   }
 }

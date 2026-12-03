@@ -1835,4 +1835,37 @@ class AppLocalizationsPt extends AppLocalizations {
   String reportsLoadProductsError(String detail) {
     return 'Erro ao carregar produtos: $detail';
   }
+
+  @override
+  String salesInsufficientStock(int available) {
+    return 'Estoque insuficiente! Disponível: $available';
+  }
+
+  @override
+  String get salesAddAtLeastOneItem => 'Erro: Adicione pelo menos um item!';
+
+  @override
+  String salesLoadCustomersError(String detail) {
+    return 'Erro ao carregar clientes: $detail';
+  }
+
+  @override
+  String salesLoadSalesError(String detail) {
+    return 'Erro ao carregar vendas: $detail';
+  }
+
+  @override
+  String salesLoadCompaniesError(String detail) {
+    return 'Erro ao carregar empresas: $detail';
+  }
+
+  @override
+  String get systemConfigSelectPaymentMethod => 'Selecione pelo menos um tipo de pagamento.';
+
+  @override
+  String get systemConfigDuplicatePaymentMethods =>
+      'Existem tipos de pagamento duplicados na seleção.';
+
+  @override
+  String get systemConfigAddAtLeastOneUnit => 'Adicione pelo menos uma unidade de medida.';
 }

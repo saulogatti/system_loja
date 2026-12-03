@@ -13,6 +13,7 @@ import 'package:system_loja/screens/sales/cubit/sales_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_invoice_state.dart';
 import 'package:system_loja/screens/sales/models/person_selection.dart';
+import 'package:system_loja/screens/sales/sales_messages.dart';
 import 'package:system_loja/screens/sales/widgets/sales_invoice/invoice_line_tile.dart';
 import 'package:system_loja/screens/sales/widgets/sales_invoice/invoice_number_field.dart';
 import 'package:system_loja/screens/sales/widgets/sales_invoice/invoice_quantity_dialog.dart';
@@ -109,7 +110,11 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
     listenWhen: _shouldListenForFeedbackSnackBar,
     listener: (context, state) {
       if (state case SalesInvoiceFeedback(:final message)) {
-        showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
+        showLumenSnackBar(
+          context: context,
+          message: message.text(context.l10n),
+          tone: LumenStatusTone.danger,
+        );
         context.read<SalesInvoiceCubit>().consumeFeedback();
       }
     },

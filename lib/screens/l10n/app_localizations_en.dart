@@ -1830,4 +1830,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String reportsLoadProductsError(String detail) {
     return 'Error loading products: $detail';
   }
+
+  @override
+  String salesInsufficientStock(int available) {
+    return 'Insufficient stock! Available: $available';
+  }
+
+  @override
+  String get salesAddAtLeastOneItem => 'Error: Add at least one item!';
+
+  @override
+  String salesLoadCustomersError(String detail) {
+    return 'Error loading customers: $detail';
+  }
+
+  @override
+  String salesLoadSalesError(String detail) {
+    return 'Error loading sales: $detail';
+  }
+
+  @override
+  String salesLoadCompaniesError(String detail) {
+    return 'Error loading companies: $detail';
+  }
+
+  @override
+  String get systemConfigSelectPaymentMethod => 'Select at least one payment type.';
+
+  @override
+  String get systemConfigDuplicatePaymentMethods =>
+      'There are duplicate payment types in the selection.';
+
+  @override
+  String get systemConfigAddAtLeastOneUnit => 'Add at least one unit of measure.';
 }

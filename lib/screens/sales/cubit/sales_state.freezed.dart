@@ -141,17 +141,17 @@ return saved(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String message)?  error,TResult Function()?  initial,TResult Function( Map<int, Invoice> items)?  loaded,TResult Function( List<Product> products,  List<PaymentMethodType> paymentMethods,  Map<int, Customer> customers,  Map<int, Company> companies,  Map<int, Invoice> invoices)?  loadedAll,TResult Function( Map<int, Customer> customers)?  loadedCustomers,TResult Function()?  loading,TResult Function()?  loadingProducts,TResult Function( String message)?  loadProductsFailure,TResult Function( Map<int, Invoice> items)?  saved,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SalesErrorKind kind,  String detail)?  error,TResult Function()?  initial,TResult Function( Map<int, Invoice> items)?  loaded,TResult Function( List<Product> products,  List<PaymentMethodType> paymentMethods,  Map<int, Customer> customers,  Map<int, Company> companies,  Map<int, Invoice> invoices)?  loadedAll,TResult Function( Map<int, Customer> customers)?  loadedCustomers,TResult Function()?  loading,TResult Function()?  loadingProducts,TResult Function( SalesErrorKind kind,  String detail)?  loadProductsFailure,TResult Function( Map<int, Invoice> items)?  saved,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SalesError() when error != null:
-return error(_that.message);case SalesInitial() when initial != null:
+return error(_that.kind,_that.detail);case SalesInitial() when initial != null:
 return initial();case SalesLoaded() when loaded != null:
 return loaded(_that.items);case SalesLoadedAll() when loadedAll != null:
 return loadedAll(_that.products,_that.paymentMethods,_that.customers,_that.companies,_that.invoices);case SalesLoadedCustomers() when loadedCustomers != null:
 return loadedCustomers(_that.customers);case SalesLoading() when loading != null:
 return loading();case SalesLoadingProducts() when loadingProducts != null:
 return loadingProducts();case SalesLoadProductsFailure() when loadProductsFailure != null:
-return loadProductsFailure(_that.message);case SalesSaved() when saved != null:
+return loadProductsFailure(_that.kind,_that.detail);case SalesSaved() when saved != null:
 return saved(_that.items);case _:
   return orElse();
 
@@ -170,17 +170,17 @@ return saved(_that.items);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String message)  error,required TResult Function()  initial,required TResult Function( Map<int, Invoice> items)  loaded,required TResult Function( List<Product> products,  List<PaymentMethodType> paymentMethods,  Map<int, Customer> customers,  Map<int, Company> companies,  Map<int, Invoice> invoices)  loadedAll,required TResult Function( Map<int, Customer> customers)  loadedCustomers,required TResult Function()  loading,required TResult Function()  loadingProducts,required TResult Function( String message)  loadProductsFailure,required TResult Function( Map<int, Invoice> items)  saved,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SalesErrorKind kind,  String detail)  error,required TResult Function()  initial,required TResult Function( Map<int, Invoice> items)  loaded,required TResult Function( List<Product> products,  List<PaymentMethodType> paymentMethods,  Map<int, Customer> customers,  Map<int, Company> companies,  Map<int, Invoice> invoices)  loadedAll,required TResult Function( Map<int, Customer> customers)  loadedCustomers,required TResult Function()  loading,required TResult Function()  loadingProducts,required TResult Function( SalesErrorKind kind,  String detail)  loadProductsFailure,required TResult Function( Map<int, Invoice> items)  saved,}) {final _that = this;
 switch (_that) {
 case SalesError():
-return error(_that.message);case SalesInitial():
+return error(_that.kind,_that.detail);case SalesInitial():
 return initial();case SalesLoaded():
 return loaded(_that.items);case SalesLoadedAll():
 return loadedAll(_that.products,_that.paymentMethods,_that.customers,_that.companies,_that.invoices);case SalesLoadedCustomers():
 return loadedCustomers(_that.customers);case SalesLoading():
 return loading();case SalesLoadingProducts():
 return loadingProducts();case SalesLoadProductsFailure():
-return loadProductsFailure(_that.message);case SalesSaved():
+return loadProductsFailure(_that.kind,_that.detail);case SalesSaved():
 return saved(_that.items);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -195,17 +195,17 @@ return saved(_that.items);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String message)?  error,TResult? Function()?  initial,TResult? Function( Map<int, Invoice> items)?  loaded,TResult? Function( List<Product> products,  List<PaymentMethodType> paymentMethods,  Map<int, Customer> customers,  Map<int, Company> companies,  Map<int, Invoice> invoices)?  loadedAll,TResult? Function( Map<int, Customer> customers)?  loadedCustomers,TResult? Function()?  loading,TResult? Function()?  loadingProducts,TResult? Function( String message)?  loadProductsFailure,TResult? Function( Map<int, Invoice> items)?  saved,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SalesErrorKind kind,  String detail)?  error,TResult? Function()?  initial,TResult? Function( Map<int, Invoice> items)?  loaded,TResult? Function( List<Product> products,  List<PaymentMethodType> paymentMethods,  Map<int, Customer> customers,  Map<int, Company> companies,  Map<int, Invoice> invoices)?  loadedAll,TResult? Function( Map<int, Customer> customers)?  loadedCustomers,TResult? Function()?  loading,TResult? Function()?  loadingProducts,TResult? Function( SalesErrorKind kind,  String detail)?  loadProductsFailure,TResult? Function( Map<int, Invoice> items)?  saved,}) {final _that = this;
 switch (_that) {
 case SalesError() when error != null:
-return error(_that.message);case SalesInitial() when initial != null:
+return error(_that.kind,_that.detail);case SalesInitial() when initial != null:
 return initial();case SalesLoaded() when loaded != null:
 return loaded(_that.items);case SalesLoadedAll() when loadedAll != null:
 return loadedAll(_that.products,_that.paymentMethods,_that.customers,_that.companies,_that.invoices);case SalesLoadedCustomers() when loadedCustomers != null:
 return loadedCustomers(_that.customers);case SalesLoading() when loading != null:
 return loading();case SalesLoadingProducts() when loadingProducts != null:
 return loadingProducts();case SalesLoadProductsFailure() when loadProductsFailure != null:
-return loadProductsFailure(_that.message);case SalesSaved() when saved != null:
+return loadProductsFailure(_that.kind,_that.detail);case SalesSaved() when saved != null:
 return saved(_that.items);case _:
   return null;
 
@@ -218,10 +218,11 @@ return saved(_that.items);case _:
 
 
 class SalesError implements SalesState {
-   SalesError({required this.message});
+   SalesError({required this.kind, required this.detail});
   
 
- final  String message;
+ final  SalesErrorKind kind;
+ final  String detail;
 
 /// Create a copy of SalesState
 /// with the given fields replaced by the non-null parameter values.
@@ -233,18 +234,18 @@ $SalesErrorCopyWith<SalesError> get copyWith => _$SalesErrorCopyWithImpl<SalesEr
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesError&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesError&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.detail, detail) || other.detail == detail));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,kind,detail);
 }
 
 @override
 String toString() {
-    return 'SalesState.error(message: $message)';
+    return 'SalesState.error(kind: $kind, detail: $detail)';
 }
 
 
@@ -255,7 +256,7 @@ abstract mixin class $SalesErrorCopyWith<$Res> implements $SalesStateCopyWith<$R
   factory $SalesErrorCopyWith(SalesError value, $Res Function(SalesError) _then) = _$SalesErrorCopyWithImpl;
 @useResult
 $Res call({
- String message
+ SalesErrorKind kind, String detail
 });
 
 
@@ -272,9 +273,10 @@ class _$SalesErrorCopyWithImpl<$Res>
 
 /// Create a copy of SalesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? detail = null,}) {
   return _then(SalesError(
-message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SalesErrorKind,detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -636,10 +638,11 @@ String toString() {
 
 
 class SalesLoadProductsFailure implements SalesState {
-   SalesLoadProductsFailure({required this.message});
+   SalesLoadProductsFailure({required this.kind, required this.detail});
   
 
- final  String message;
+ final  SalesErrorKind kind;
+ final  String detail;
 
 /// Create a copy of SalesState
 /// with the given fields replaced by the non-null parameter values.
@@ -651,18 +654,18 @@ $SalesLoadProductsFailureCopyWith<SalesLoadProductsFailure> get copyWith => _$Sa
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesLoadProductsFailure&&(identical(other.message, message) || other.message == message));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SalesLoadProductsFailure&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.detail, detail) || other.detail == detail));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,message);
+    return Object.hash(runtimeType,kind,detail);
 }
 
 @override
 String toString() {
-    return 'SalesState.loadProductsFailure(message: $message)';
+    return 'SalesState.loadProductsFailure(kind: $kind, detail: $detail)';
 }
 
 
@@ -673,7 +676,7 @@ abstract mixin class $SalesLoadProductsFailureCopyWith<$Res> implements $SalesSt
   factory $SalesLoadProductsFailureCopyWith(SalesLoadProductsFailure value, $Res Function(SalesLoadProductsFailure) _then) = _$SalesLoadProductsFailureCopyWithImpl;
 @useResult
 $Res call({
- String message
+ SalesErrorKind kind, String detail
 });
 
 
@@ -690,9 +693,10 @@ class _$SalesLoadProductsFailureCopyWithImpl<$Res>
 
 /// Create a copy of SalesState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? message = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? kind = null,Object? detail = null,}) {
   return _then(SalesLoadProductsFailure(
-message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
+as SalesErrorKind,detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
