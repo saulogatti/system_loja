@@ -1,4 +1,5 @@
 import 'package:system_loja/core/models/company.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 /// Contrato de persistência de empresas exposto à UI.
@@ -16,7 +17,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// final resultado = await repository.findByCnpj(cnpj: '12345678000199');
 /// resultado.when(
 ///   onSuccess: (company) => print(company?.name),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -30,16 +31,17 @@ abstract interface class ICompanyRepository {
   /// - [id]: ID único da empresa a ser removida
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se removida com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> deleteCompany(int id);
+  /// - [ResultStatus] com true se removida com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> deleteCompany(int id);
 
   /// Retorna todas as empresas mapeadas por ID.
   ///
   /// Útil para acesso rápido a empresas por ID sem necessidade de busca.
   ///
   /// Retorna:
-  /// - [ResultStatus] com `Map<int, Company>` ou mensagem de erro
-  Future<ResultStatus<Map<int, Company>, String>> fetchMappedCompanies();
+  /// - [ResultStatus] com `Map<int, Company>` ou [RepositoryError]
+  Future<ResultStatus<Map<int, Company>, RepositoryError>>
+  fetchMappedCompanies();
 
   /// Busca uma empresa pelo CNPJ.
   ///
@@ -49,8 +51,10 @@ abstract interface class ICompanyRepository {
   /// - [cnpj]: CNPJ da empresa no formato com ou sem formatação
   ///
   /// Retorna:
-  /// - [ResultStatus] com a empresa encontrada (ou null) ou mensagem de erro
-  Future<ResultStatus<Company?, String>> findByCnpj({required String cnpj});
+  /// - [ResultStatus] com a empresa encontrada (ou null) ou [RepositoryError]
+  Future<ResultStatus<Company?, RepositoryError>> findByCnpj({
+    required String cnpj,
+  });
 
   /// Busca uma empresa específica pelo ID.
   ///
@@ -58,14 +62,14 @@ abstract interface class ICompanyRepository {
   /// - [id]: ID único da empresa
   ///
   /// Retorna:
-  /// - [ResultStatus] com a empresa encontrada (ou null) ou mensagem de erro
-  Future<ResultStatus<Company?, String>> findCompanyById(int id);
+  /// - [ResultStatus] com a empresa encontrada (ou null) ou [RepositoryError]
+  Future<ResultStatus<Company?, RepositoryError>> findCompanyById(int id);
 
   /// Retorna todas as empresas cadastradas no sistema.
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de empresas ou mensagem de erro
-  Future<ResultStatus<List<Company>, String>> getAllCompanies();
+  /// - [ResultStatus] com lista de empresas ou [RepositoryError]
+  Future<ResultStatus<List<Company>, RepositoryError>> getAllCompanies();
 
   /// Salva uma nova empresa no sistema.
   ///
@@ -75,8 +79,8 @@ abstract interface class ICompanyRepository {
   /// - [company]: Objeto Company a ser salvo
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se salva com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> saveCompany(Company company);
+  /// - [ResultStatus] com true se salva com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> saveCompany(Company company);
 
   /// Atualiza os dados de uma empresa existente.
   ///
@@ -86,6 +90,6 @@ abstract interface class ICompanyRepository {
   /// - [company]: Objeto Company com dados atualizados
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se atualizada com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> updateCompany(Company company);
+  /// - [ResultStatus] com true se atualizada com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> updateCompany(Company company);
 }

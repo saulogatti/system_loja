@@ -36,7 +36,7 @@ class PersonBloc extends Bloc<PersonEvent, PersonState> {
             emit(const PersonState.failure(PersonFailureReason.saveCustomerFailed));
           }
         case ResultError(:final resultError):
-          emit(PersonState.failure(PersonFailureReason.repository, detail: resultError));
+          emit(PersonState.failure(PersonFailureReason.repository, error: resultError));
           return;
       }
     } else {
@@ -55,7 +55,7 @@ class PersonBloc extends Bloc<PersonEvent, PersonState> {
             emit(const PersonState.failure(PersonFailureReason.saveCompanyFailed));
           }
         case ResultError(:final resultError):
-          emit(PersonState.failure(PersonFailureReason.repository, detail: resultError));
+          emit(PersonState.failure(PersonFailureReason.repository, error: resultError));
           return;
       }
     }

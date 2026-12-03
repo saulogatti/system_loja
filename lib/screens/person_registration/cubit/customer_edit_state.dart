@@ -1,3 +1,5 @@
+import 'package:system_loja/core/utils/repository_error.dart';
+
 /// Por que a exclusão ou a atualização falhou; a tela traduz com
 /// `CustomerEditFailureMessage`.
 enum CustomerEditFailure {
@@ -7,7 +9,7 @@ enum CustomerEditFailure {
   /// O repositório respondeu sem erro, mas não atualizou.
   updateFailed,
 
-  /// O repositório devolveu erro; o texto cru vem em `detail`.
+  /// O repositório devolveu erro; o erro vem em `error`.
   repository,
 }
 
@@ -16,11 +18,11 @@ class CustomerEditDeleted extends CustomerEditState {
 }
 
 class CustomerEditError extends CustomerEditState {
-  const CustomerEditError(this.failure, {this.detail});
+  const CustomerEditError(this.failure, {this.error});
   final CustomerEditFailure failure;
 
-  /// Texto do repositório, preenchido quando `failure` é `repository`.
-  final String? detail;
+  /// Erro do repositório, preenchido quando `failure` é `repository`.
+  final RepositoryError? error;
 }
 
 class CustomerEditInitial extends CustomerEditState {

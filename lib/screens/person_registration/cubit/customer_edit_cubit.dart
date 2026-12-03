@@ -20,7 +20,7 @@ class CustomerEditCubit extends Cubit<CustomerEditState> {
               : const CustomerEditError(CustomerEditFailure.deleteFailed),
         );
       case ResultError(:final resultError):
-        emit(CustomerEditError(CustomerEditFailure.repository, detail: resultError));
+        emit(CustomerEditError(CustomerEditFailure.repository, error: resultError));
     }
   }
 
@@ -36,7 +36,7 @@ class CustomerEditCubit extends Cubit<CustomerEditState> {
               : const CustomerEditError(CustomerEditFailure.updateFailed),
         );
       case ResultError(:final resultError):
-        emit(CustomerEditError(CustomerEditFailure.repository, detail: resultError));
+        emit(CustomerEditError(CustomerEditFailure.repository, error: resultError));
     }
   }
 }

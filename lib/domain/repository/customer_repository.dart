@@ -3,6 +3,7 @@ import 'package:system_loja/core/interface/i_customer_repository.dart';
 import 'package:system_loja/core/interface/i_log_repository.dart';
 import 'package:system_loja/core/models/activity_log.dart';
 import 'package:system_loja/core/models/customer.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/database/dao/customer_dao.dart';
 
@@ -13,7 +14,7 @@ import 'package:system_loja/data/database/dao/customer_dao.dart';
 ///
 /// Coordena operações CRUD sobre [Customer] via [CustomerDao] e registra
 /// eventos de auditoria via [ILogRepository]. Todos os erros são capturados
-/// internamente e devolvidos como [ResultStatus.error] com mensagem amigável.
+/// internamente e devolvidos como [ResultStatus.error] como [RepositoryError].
 ///
 /// Resolver com `appInjection.get<ICustomerRepository>()`.
 ///
@@ -22,7 +23,7 @@ import 'package:system_loja/data/database/dao/customer_dao.dart';
 /// final resultado = await repository.findWith(cpf: '12345678900');
 /// resultado.when(
 ///   onSuccess: (customer) => print(customer?.name),
-///   onError: (mensagem) => print(mensagem),
+///   onError: (erro) => print(erro),
 /// );
 /// ```
 ///
@@ -30,19 +31,24 @@ import 'package:system_loja/data/database/dao/customer_dao.dart';
 /// - [ICustomerRepository] - contrato da interface
 /// - [CustomerDao] - DAO do Drift
 class CustomerRepository implements ICustomerRepository {
-  CustomerRepository({required this._logRepository, required this._customerDao});
+  CustomerRepository({
+    required this._logRepository,
+    required this._customerDao,
+  });
   final ILogRepository _logRepository;
   final CustomerDao _customerDao;
 
   /// Deleta um cliente pelo ID.
   ///
-  /// Retorna [ResultStatus] indicando sucesso ou erro com mensagem.
+  /// Retorna [ResultStatus] indicando sucesso ou erro ([RepositoryError]).
   @override
-  Future<ResultStatus<bool, String>> deleteClient(int id) async {
+  Future<ResultStatus<bool, RepositoryError>> deleteClient(int id) async {
     try {
       final customer = await _customerDao.getById(id);
       if (customer == null) {
-        return ResultStatus.error('Cliente com ID $id não encontrado.');
+        return ResultStatus.error(
+          NotFound(RepositoryEntity.customer, key: '$id'),
+        );
       }
 
       await _customerDao.deleteCustomer(id);
@@ -58,73 +64,108 @@ class CustomerRepository implements ICustomerRepository {
       return ResultStatus.success(true);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao deletar cliente.');
+      return ResultStatus.error(
+        const OperationFailed(
+          RepositoryOperation.delete,
+          entity: RepositoryEntity.customer,
+        ),
+      );
     }
   }
 
   /// Busca todos os clientes mapeados por ID.
   ///
-  /// Retorna [ResultStatus] com Map de clientes ou mensagem de erro.
+  /// Retorna [ResultStatus] com Map de clientes ou [RepositoryError].
   @override
-  Future<ResultStatus<Map<int, Customer>, String>> fetchMappedCustomers() async {
+  Future<ResultStatus<Map<int, Customer>, RepositoryError>>
+  fetchMappedCustomers() async {
     try {
       final data = await _customerDao.getAll();
       final customers = data;
-      final mappedCustomers = {for (final customer in customers) customer.id: customer};
+      final mappedCustomers = {
+        for (final customer in customers) customer.id: customer,
+      };
       return ResultStatus.success(mappedCustomers);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao buscar clientes mapeados.');
+      return ResultStatus.error(
+        const OperationFailed(
+          RepositoryOperation.load,
+          entity: RepositoryEntity.customer,
+        ),
+      );
     }
   }
 
   /// Busca um cliente específico pelo ID.
   ///
-  /// Retorna [ResultStatus] com o cliente encontrado ou mensagem de erro.
+  /// Retorna [ResultStatus] com o cliente encontrado ou [RepositoryError].
   @override
-  Future<ResultStatus<Customer?, String>> findCustomerById(int id) async {
+  Future<ResultStatus<Customer?, RepositoryError>> findCustomerById(
+    int id,
+  ) async {
     try {
       final data = await _customerDao.getById(id);
       return ResultStatus.success(data);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao buscar cliente por ID.');
+      return ResultStatus.error(
+        const OperationFailed(
+          RepositoryOperation.find,
+          entity: RepositoryEntity.customer,
+        ),
+      );
     }
   }
 
   /// Busca um cliente pelo CPF.
   ///
-  /// Retorna [ResultStatus] com o cliente encontrado ou mensagem de erro.
+  /// Retorna [ResultStatus] com o cliente encontrado ou [RepositoryError].
   @override
-  Future<ResultStatus<Customer?, String>> findWith({required String cpf}) async {
+  Future<ResultStatus<Customer?, RepositoryError>> findWith({
+    required String cpf,
+  }) async {
     try {
       final customer = await _customerDao.getByCpf(cpf);
       return ResultStatus.success(customer);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao buscar cliente por CPF.');
+      return ResultStatus.error(
+        const OperationFailed(
+          RepositoryOperation.find,
+          entity: RepositoryEntity.customer,
+        ),
+      );
     }
   }
 
   /// Obtém todos os clientes.
   ///
-  /// Retorna [ResultStatus] com lista de clientes ou mensagem de erro.
+  /// Retorna [ResultStatus] com lista de clientes ou [RepositoryError].
   @override
-  Future<ResultStatus<List<Customer>, String>> getAllCustomers() async {
+  Future<ResultStatus<List<Customer>, RepositoryError>>
+  getAllCustomers() async {
     try {
       final data = await _customerDao.getAll();
       return ResultStatus.success(data);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao buscar todos os clientes.');
+      return ResultStatus.error(
+        const OperationFailed(
+          RepositoryOperation.load,
+          entity: RepositoryEntity.customer,
+        ),
+      );
     }
   }
 
   /// Salva um novo cliente.
   ///
-  /// Retorna [ResultStatus] indicando sucesso ou erro com mensagem.
+  /// Retorna [ResultStatus] indicando sucesso ou erro ([RepositoryError]).
   @override
-  Future<ResultStatus<bool, String>> saveCustomer(Customer customer) async {
+  Future<ResultStatus<bool, RepositoryError>> saveCustomer(
+    Customer customer,
+  ) async {
     try {
       await _customerDao.addCustomer(customer);
 
@@ -139,19 +180,28 @@ class CustomerRepository implements ICustomerRepository {
       return ResultStatus.success(true);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao salvar cliente.');
+      return ResultStatus.error(
+        const OperationFailed(
+          RepositoryOperation.create,
+          entity: RepositoryEntity.customer,
+        ),
+      );
     }
   }
 
   /// Atualiza um cliente existente.
   ///
-  /// Retorna [ResultStatus] indicando sucesso ou erro com mensagem.
+  /// Retorna [ResultStatus] indicando sucesso ou erro ([RepositoryError]).
   @override
-  Future<ResultStatus<bool, String>> updateCustomer(Customer customer) async {
+  Future<ResultStatus<bool, RepositoryError>> updateCustomer(
+    Customer customer,
+  ) async {
     try {
       final exists = await _customerDao.getById(customer.id);
       if (exists == null) {
-        return ResultStatus.error('Cliente com ID ${customer.id} não encontrado.');
+        return ResultStatus.error(
+          NotFound(RepositoryEntity.customer, key: '${customer.id}'),
+        );
       }
 
       await _customerDao.updateCustomer(customer);
@@ -167,7 +217,12 @@ class CustomerRepository implements ICustomerRepository {
       return ResultStatus.success(true);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao atualizar cliente.');
+      return ResultStatus.error(
+        const OperationFailed(
+          RepositoryOperation.update,
+          entity: RepositoryEntity.customer,
+        ),
+      );
     }
   }
 }

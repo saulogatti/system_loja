@@ -58,11 +58,11 @@ class _PersonRegistrationViewState extends State<PersonRegistrationView> {
           );
           context.router.maybePop(true);
         },
-        failure: (reason, detail) {
+        failure: (reason, error) {
           Navigator.of(context).pop(); // Fecha o dialog de loading
           showLumenSnackBar(
             context: context,
-            message: reason.message(context.l10n, detail),
+            message: reason.message(context.l10n, error),
             tone: LumenStatusTone.danger,
           );
         },
