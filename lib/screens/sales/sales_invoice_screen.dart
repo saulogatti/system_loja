@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/company.dart';
 import 'package:system_loja/core/models/customer.dart';
@@ -107,18 +108,12 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
     listenWhen: _shouldListenForFeedbackSnackBar,
     listener: (context, state) {
       if (state case SalesInvoiceFeedback(:final message)) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(message), backgroundColor: Theme.of(context).colorScheme.error),
-        );
+        showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
         context.read<SalesInvoiceCubit>().consumeFeedback();
       }
     },
     child: Scaffold(
-      appBar: AppBar(
-        title: const Text('Cadastro de Nota Fiscal'),
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-        leading: const AutoLeadingButton(),
-      ),
+      appBar: const LumenAppBar(title: 'Cadastro de Nota Fiscal', leading: AutoLeadingButton()),
       body: Form(
         key: _formKey,
         autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -143,22 +138,16 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                   SliverToBoxAdapter(
                     child: BlocSelector<SalesInvoiceCubit, SalesInvoiceState, PersonSelection?>(
                       selector: (state) => state.form.person,
-                      builder: (context, person) => DropdownButtonFormField<PersonSelection>(
-                        initialValue: person,
-                        decoration: InputDecoration(
-                          labelText: 'Cliente ou Empresa *',
-                          hintText: 'Ex: João da Silva',
-                          border: const OutlineInputBorder(),
-                          prefixIcon: Icon(person?.icon ?? Icons.person_search),
-                        ),
+                      builder: (context, person) => LumenDropdown<PersonSelection>(
+                        value: person,
+                        label: 'Cliente ou Empresa *',
+                        hint: 'Ex: João da Silva',
+                        icon: person?.icon ?? Icons.person_search,
                         items: _personOptions
                             .map(
-                              (p) => DropdownMenuItem(
+                              (p) => LumenDropdownItem<PersonSelection>(
                                 value: p,
-                                child: Text(
-                                  '${p.displayName} (${p.document})',
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                                label: '${p.displayName} (${p.document})',
                               ),
                             )
                             .toList(),
@@ -176,32 +165,30 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                   SliverToBoxAdapter(
                     child: BlocSelector<SalesInvoiceCubit, SalesInvoiceState, PaymentMethodType?>(
                       selector: (state) => state.form.paymentMethod,
-                      builder: (context, paymentMethod) =>
-                          DropdownButtonFormField<PaymentMethodType>(
-                            initialValue: paymentMethod,
-                            decoration: const InputDecoration(
-                              labelText: 'Forma de Pagamento *',
-                              hintText: 'Ex: Dinheiro, Cartão, Pix',
-                              border: OutlineInputBorder(),
-                              prefixIcon: Icon(Icons.payment),
-                            ),
-                            items: widget.paymentMethods
-                                .map(
-                                  (method) =>
-                                      DropdownMenuItem(value: method, child: Text(method.name)),
-                                )
-                                .toList(),
-                            onChanged: (value) {
-                              if (value == null) return;
-                              context.read<SalesInvoiceCubit>().setPaymentMethod(value);
-                            },
-                            validator: (value) {
-                              if (value == null) {
-                                return 'Selecione uma forma de pagamento';
-                              }
-                              return null;
-                            },
-                          ),
+                      builder: (context, paymentMethod) => LumenDropdown<PaymentMethodType>(
+                        value: paymentMethod,
+                        label: 'Forma de Pagamento *',
+                        hint: 'Ex: Dinheiro, Cartão, Pix',
+                        icon: Icons.payment,
+                        items: widget.paymentMethods
+                            .map(
+                              (method) => LumenDropdownItem<PaymentMethodType>(
+                                value: method,
+                                label: method.name,
+                              ),
+                            )
+                            .toList(),
+                        onChanged: (value) {
+                          if (value == null) return;
+                          context.read<SalesInvoiceCubit>().setPaymentMethod(value);
+                        },
+                        validator: (value) {
+                          if (value == null) {
+                            return 'Selecione uma forma de pagamento';
+                          }
+                          return null;
+                        },
+                      ),
                     ),
                   ),
                   const SliverToBoxAdapter(child: SizedBox(height: 24)),
@@ -209,14 +196,18 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        Text(
                           'Itens',
-                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                          style: TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                            color: LumenThemeExt.of(context).palette.textPrimary,
+                          ),
                         ),
-                        ElevatedButton.icon(
+                        LumenButton(
+                          label: 'Adicionar Item',
+                          icon: Icons.add,
                           onPressed: _onAddItem,
-                          icon: const Icon(Icons.add),
-                          label: const Text('Adicionar Item'),
                         ),
                       ],
                     ),
@@ -261,16 +252,11 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
                   SliverToBoxAdapter(
                     child: BlocSelector<SalesInvoiceCubit, SalesInvoiceState, bool>(
                       selector: (state) => state.form.isSubmitting,
-                      builder: (context, isSubmitting) => ElevatedButton(
-                        onPressed: isSubmitting ? null : _onSave,
-                        style: ElevatedButton.styleFrom(padding: const EdgeInsets.all(16)),
-                        child: isSubmitting
-                            ? const SizedBox(
-                                height: 20,
-                                width: 20,
-                                child: CircularProgressIndicator(strokeWidth: 2),
-                              )
-                            : const Text('Salvar Nota Fiscal', style: TextStyle(fontSize: 16)),
+                      builder: (context, isSubmitting) => LumenButton(
+                        label: 'Salvar Nota Fiscal',
+                        busy: isSubmitting,
+                        expand: true,
+                        onPressed: _onSave,
                       ),
                     ),
                   ),
@@ -310,38 +296,14 @@ class _SalesInvoiceBodyState extends State<_SalesInvoiceBody> {
   }
 
   Future<void> _confirmDelete(BuildContext context, Product product) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showLumenDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Remover Item'),
-        content: Text('Tem certeza que deseja remover o item "${product.name}" da nota?'),
-        actions: [
-          SizedBox(
-            width: double.maxFinite,
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(false),
-                    child: const Text('Cancelar'),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(true),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.error,
-                      foregroundColor: Theme.of(context).colorScheme.onError,
-                    ),
-                    child: const Text('Remover'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
+      title: 'Remover Item',
+      content: Text('Tem certeza que deseja remover o item "${product.name}" da nota?'),
+      actions: [
+        LumenButton.outline(label: 'Cancelar', onPressed: () => Navigator.of(context).pop(false)),
+        LumenButton.danger(label: 'Remover', onPressed: () => Navigator.of(context).pop(true)),
+      ],
     );
 
     if (confirmed == true && context.mounted) {

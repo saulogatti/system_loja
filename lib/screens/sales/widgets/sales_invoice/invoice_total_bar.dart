@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Faixa de destaque com o valor total da nota.
@@ -9,24 +10,28 @@ class InvoiceTotalBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final palette = LumenThemeExt.of(context).palette;
     return Semantics(
       container: true,
       excludeSemantics: true,
       label: 'Valor Total: R\$ ${total.toStringAsFixed(2)}',
-      child: Container(
+      child: LumenCard(
+        glow: true,
         padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: scheme.primary.withAlpha(25),
-          borderRadius: BorderRadius.circular(8),
-        ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text('Valor Total:', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            Text(
+              'Valor Total:',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                color: palette.textPrimary,
+              ),
+            ),
             Text(
               'R\$ ${total.toStringAsFixed(2)}',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: scheme.primary),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: palette.primary),
             ),
           ],
         ),
