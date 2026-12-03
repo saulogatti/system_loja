@@ -96,7 +96,8 @@ Workflow:
    - `flutter test test/product_exception_test.dart`
 2. Verify that errors are returned through `ResultStatus` (not as exceptions across layers).
    Repositories use internal `try/catch` blocks and return
-   `ResultStatus.error(mensagemErroRepositorio(...))` — they never rethrow.
+   `ResultStatus.error(...)` with a typed `RepositoryError` (`lib/core/utils/repository_error.dart`),
+   never user-facing text — they never rethrow.
 
 Completion criteria:
 - No business-rule regressions and no broken repository/DAO contracts.

@@ -28,7 +28,7 @@ Repository-specific standards: also see `flutter_rules.md` and `.github/copilot-
 ## 5. Best Practices and Clean Code
 * Avoid magic numbers and magic strings. If a string or number is repeated, define a constant.
 * Code (variables, methods, and classes), user-facing text, and `///` documentation must be in English.
-* Repositories (`lib/domain/repository/`) use internal `try/catch` blocks and return `ResultStatus.error(mensagemErroRepositorio(error, contexto: '...'))` with user-friendly messages for the UI (see `lib/core/utils/repository_error_mapper.dart`). **Never** rethrow exceptions to BLoC/Cubit and **never** swallow errors with `catch (e) { print(e); }`.
+* Repositories (`lib/domain/repository/`) use internal `try/catch` blocks and return `ResultStatus.error(...)` with a typed `RepositoryError` (see `lib/core/utils/repository_error.dart`; caught exceptions go through `RepositoryError.fromException`), never user-facing text — the screen translates it with `error.text(l10n)`. **Never** rethrow exceptions to BLoC/Cubit and **never** swallow errors with `catch (e) { print(e); }`.
 * The presentation layer does **not** wrap repository calls in `try/catch`; it uses `when`/`switch` on `ResultStatus`.
 * `CacheManager` is registered through `GetIt` (DI); do not use `CacheManager.instance`.
 * Code generation: run `dart run build_runner build` after changes to Freezed / JsonSerializable / Drift / AutoRoute.

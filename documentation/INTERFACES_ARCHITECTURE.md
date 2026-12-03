@@ -42,7 +42,7 @@ Interfaces remain in `lib/core/interface/`, and their implementations are in `li
 ## Return and Error Standards
 
 - Repository operations return `ResultStatus<R, E>`.
-- Repositories catch exceptions internally and return `ResultStatus.error(...)` with a user-friendly message.
+- Repositories catch exceptions internally and return `ResultStatus.error(...)` with a typed `RepositoryError` (`lib/core/utils/repository_error.dart`), never user-facing text. The screen translates it with `error.text(l10n)` (`lib/screens/utils/repository_error_text.dart`).
 - The presentation layer must not wrap repository calls in `try/catch`; it should handle `ResultStatus` with `when`/`switch`.
 
 Brief example:
