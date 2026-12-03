@@ -28,6 +28,15 @@ Antes de criar uma chave, procure uma que já sirva: texto repetido usa a mesma 
 Frase com valor variável usa placeholder ICU (`{field} é obrigatório`), nunca concatenação; contagem usa
 `{count, plural, ...}`.
 
+## Dinheiro e data
+
+Valor em reais e data/hora exibidos na tela passam por `context.formatCurrency(valor)` e
+`context.formatDateTime(data)` (`lib/screens/utils/locale_format.dart`), nunca por
+`'R\$ ${x.toStringAsFixed(2)}'` ou `DateFormat` com padrão fixo. A moeda é sempre o real; o idioma
+muda só a forma (`pt`: `R$ 1.234,50` e `15/10/2023 14:30`; `en`: `R$1,234.50` e `10/15/2023 14:30`).
+Dentro de frase, o valor formatado entra como placeholder `String`. Campo editável de preço ainda usa
+ponto decimal (`toStringAsFixed(2)` e `PriceInputFormatter`): mudar a entrada exige mudar o parse junto.
+
 ## O que não se traduz
 
 Log (`logInfo`/`logError`), SQL e nomes de coluna, chaves de cache e JSON, nomes de rota e texto que é

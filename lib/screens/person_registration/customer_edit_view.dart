@@ -10,9 +10,9 @@ import 'package:system_loja/core/models/customer.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_state.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 import 'package:system_loja/screens/widgets/address_form.dart';
+import 'package:system_loja/screens/widgets/read_only_date_field.dart';
 import 'package:system_loja/screens/widgets/text_form_field_cpf.dart';
 import 'package:system_loja/screens/widgets/text_form_field_email.dart';
 import 'package:system_loja/screens/widgets/text_form_field_phone.dart';
@@ -107,14 +107,14 @@ class _CustomerEditViewState extends State<CustomerEditView> {
                 stateController: _stateController,
               ),
               const SizedBox(height: 16),
-              _buildReadOnlyDateField(
+              ReadOnlyDateField(
                 label: context.l10n.fieldRegistrationDate,
-                value: widget.customer.registrationDate.toFormattedDate(),
+                date: widget.customer.registrationDate,
               ),
               const SizedBox(height: 16),
-              _buildReadOnlyDateField(
+              ReadOnlyDateField(
                 label: context.l10n.fieldLastUpdate,
-                value: widget.customer.lastUpdatedDate.toFormattedDate(),
+                date: widget.customer.lastUpdatedDate,
               ),
               const SizedBox(height: 24),
               Row(
@@ -273,13 +273,4 @@ class _CustomerEditViewState extends State<CustomerEditView> {
       builder: (_) => const Center(child: LumenCircularProgress()),
     );
   }
-
-  Widget _buildReadOnlyDateField({required String label, required String value}) => LumenTextField(
-    initialValue: value,
-    label: label,
-    hint: context.l10n.hintDate,
-    icon: Icons.event_note,
-    readOnly: true,
-    enabled: false,
-  );
 }

@@ -18,7 +18,7 @@ import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_cubit.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_state.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_overview_bottom_sheet.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 /// Tela de relatórios com abas para notas fiscais (entrada/saída) e estoque.
@@ -273,13 +273,13 @@ class _InvoiceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final data = invoice.data;
     final destino = data.personDisplayName;
-    final formattedValue = data.totalValue.toStringAsFixed(2);
+    final formattedValue = context.formatCurrency(data.totalValue);
     final l10n = context.l10n;
     final semanticLabel = l10n.reportsInvoiceSemantic(
       data.invoiceNumber,
       destino,
-      data.issueDate.toFormattedDate(),
-      'R\$ $formattedValue',
+      context.formatDateTime(data.issueDate),
+      formattedValue,
     );
 
     return Semantics(
@@ -312,7 +312,7 @@ class _InvoiceTile extends StatelessWidget {
                   ),
                   Text(destino, maxLines: 1, overflow: TextOverflow.ellipsis),
                   Text(
-                    data.issueDate.toFormattedDate(),
+                    context.formatDateTime(data.issueDate),
                     style: TextStyle(
                       fontSize: 12,
                       color: LumenThemeExt.of(context).palette.textMuted,
@@ -325,7 +325,7 @@ class _InvoiceTile extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Text(
-              'R\$ $formattedValue',
+              formattedValue,
               style: TextStyle(fontWeight: FontWeight.bold, color: color, fontSize: 14),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -386,14 +386,14 @@ class _MovementSection extends StatelessWidget {
               final invoice = movement.invoice;
               final item = movement.item;
               Future<void> onTap() => InvoiceOverviewBottomSheet.show(context, invoice);
-              final unitPrice = 'R\$ ${item.unitPrice.toStringAsFixed(2)}';
+              final unitPrice = context.formatCurrency(item.unitPrice);
               final semanticLabel = l10n.reportsMovementSemantic(
                 invoice.data.invoiceNumber,
                 invoice.data.personDisplayName,
-                invoice.data.issueDate.toFormattedDate(),
+                context.formatDateTime(invoice.data.issueDate),
                 item.quantity,
                 unitPrice,
-                'R\$ ${item.totalValue.toStringAsFixed(2)}',
+                context.formatCurrency(item.totalValue),
               );
               return Semantics(
                 button: true,
@@ -410,7 +410,7 @@ class _MovementSection extends StatelessWidget {
                     invoice.data.personDisplayName,
                   ),
                   subtitle: l10n.reportsMovementSubtitle(
-                    invoice.data.issueDate.toFormattedDate(),
+                    context.formatDateTime(invoice.data.issueDate),
                     item.quantity,
                     unitPrice,
                   ),
@@ -418,7 +418,7 @@ class _MovementSection extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'R\$ ${item.totalValue.toStringAsFixed(2)}',
+                        context.formatCurrency(item.totalValue),
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                       const SizedBox(width: 8),
@@ -599,7 +599,7 @@ class _ProductDetailsBottomSheet extends StatelessWidget {
         const SizedBox(height: 4),
         Text(l10n.reportsProductCode(product.code)),
         Text(l10n.reportsProductCategory(categoryName)),
-        Text(l10n.reportsProductPrice('R\$ ${product.price.toStringAsFixed(2)}')),
+        Text(l10n.reportsProductPrice(context.formatCurrency(product.price))),
         Text(l10n.reportsCurrentStock(product.stockQuantity)),
         const SizedBox(height: 12),
         _ProductMovementSummaryCard(summary: summary),
@@ -663,20 +663,20 @@ class _ProductMovementSummaryCard extends StatelessWidget {
           _SummaryLine(
             label: l10n.reportsEntries,
             quantityText: l10n.reportsUnitsShort(summary.totalEntryQuantity),
-            valueText: 'R\$ ${summary.totalEntryValue.toStringAsFixed(2)}',
+            valueText: context.formatCurrency(summary.totalEntryValue),
             color: palette.success,
           ),
           _SummaryLine(
             label: l10n.reportsExits,
             quantityText: l10n.reportsUnitsShort(summary.totalExitQuantity),
-            valueText: 'R\$ ${summary.totalExitValue.toStringAsFixed(2)}',
+            valueText: context.formatCurrency(summary.totalExitValue),
             color: palette.warning,
           ),
           const Padding(padding: EdgeInsets.symmetric(vertical: 8), child: LumenDivider()),
           _SummaryLine(
             label: l10n.reportsBalance,
             quantityText: l10n.reportsUnitsShort(summary.balanceQuantity),
-            valueText: 'R\$ ${summary.balanceValue.toStringAsFixed(2)}',
+            valueText: context.formatCurrency(summary.balanceValue),
             color: saldoColor,
             isBold: true,
           ),
@@ -722,7 +722,7 @@ class _ProdutoTile extends StatelessWidget {
       product.code,
       categoryName,
       product.stockQuantity,
-      'R\$ ${product.price.toStringAsFixed(2)}',
+      context.formatCurrency(product.price),
     );
 
     return Semantics(
@@ -760,7 +760,7 @@ class _ProdutoTile extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      'R\$ ${product.price.toStringAsFixed(2)}',
+                      context.formatCurrency(product.price),
                       style: TextStyle(fontSize: 12, color: palette.textMuted),
                     ),
                   ],
@@ -805,7 +805,7 @@ class _ResumoCard extends StatelessWidget {
     excludeSemantics: true,
     label: context.l10n.reportsSummaryCardSemantic(
       titulo,
-      'R\$ ${valor.toStringAsFixed(2)}',
+      context.formatCurrency(valor),
       quantidade,
     ),
     child: LumenCard(
@@ -826,7 +826,7 @@ class _ResumoCard extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            'R\$ ${valor.toStringAsFixed(2)}',
+            context.formatCurrency(valor),
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
           Text(

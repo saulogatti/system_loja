@@ -1,12 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
-import 'package:intl/intl.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/default/authorization_level.dart';
 import 'package:system_loja/core/models/extensions/nivel_permissao_extension.dart';
 import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 /// Widget do dialog de detalhes do usuário
 ///
@@ -36,12 +36,12 @@ class UsuarioDetailsDialog extends StatelessWidget {
           _buildDetailRow(
             context,
             l10n.usersRegistrationDate,
-            DateFormat('dd/MM/yyyy HH:mm:ss').format(usuario.registrationDate),
+            context.formatDateTime(usuario.registrationDate, seconds: true),
           ),
           _buildDetailRow(
             context,
             l10n.usersLastUpdate,
-            DateFormat('dd/MM/yyyy HH:mm:ss').format(usuario.lastUpdatedDate),
+            context.formatDateTime(usuario.lastUpdatedDate, seconds: true),
           ),
         ],
       ),

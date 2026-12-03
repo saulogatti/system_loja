@@ -4,6 +4,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/product.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 /// Diálogo para escolher um produto na nota fiscal.
@@ -59,7 +60,7 @@ class SelectProductDialog extends StatelessWidget {
     }
 
     final l10n = context.l10n;
-    final price = 'R\$ ${product.price.toStringAsFixed(2)}';
+    final price = context.formatCurrency(product.price);
 
     return Semantics(
       button: true,

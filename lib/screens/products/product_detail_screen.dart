@@ -12,7 +12,7 @@ import 'package:system_loja/screens/products/cubit/product_cubit.dart';
 import 'package:system_loja/screens/products/cubit/product_state.dart';
 import 'package:system_loja/screens/products/product_list_screen.dart';
 import 'package:system_loja/screens/products/widgets/product_category_widget.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 /// Tela de detalhes do produto com opções de edição e exclusão.
 ///
@@ -247,14 +247,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       _buildInfoRow(
                         context,
                         l10n.productsFieldRegistrationDate,
-                        widget.product.registrationDate.toFormattedDate(),
+                        context.formatDateTime(widget.product.registrationDate),
                         Icons.calendar_today,
                       ),
                       const LumenDivider(),
                       _buildInfoRow(
                         context,
                         l10n.productsFieldUpdateDate,
-                        widget.product.lastUpdatedDate.toFormattedDate(),
+                        context.formatDateTime(widget.product.lastUpdatedDate),
                         Icons.calendar_today,
                       ),
                     ],

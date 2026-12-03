@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/product.dart';
-import 'package:system_loja/core/utils/utils_extensions.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/widgets/card_list_item.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
@@ -54,7 +54,7 @@ class ProductList extends StatelessWidget {
                 title: product.name,
                 subTitle: context.l10n.productsItemSubtitle(
                   product.code,
-                  product.price.toFormattedPrice(),
+                  context.formatCurrency(product.price),
                   product.stockQuantity,
                 ),
                 margin: EdgeInsets.zero,

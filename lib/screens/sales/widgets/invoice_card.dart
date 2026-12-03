@@ -3,7 +3,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 class InvoiceCard extends StatelessWidget {
   const InvoiceCard({required this.invoice, required this.onTap, super.key});
@@ -14,13 +14,14 @@ class InvoiceCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final itemText = l10n.salesItemCount(invoice.data.items.length);
-    final formattedValue = invoice.data.totalValue.toStringAsFixed(2);
+    final formattedValue = context.formatCurrency(invoice.data.totalValue);
+    final formattedDate = context.formatDateTime(invoice.registrationDate);
     final semanticLabel = l10n.salesCardSemantic(
       invoice.data.invoiceNumber,
       invoice.data.personDisplayName,
-      invoice.registrationDate.toFormattedDate(),
+      formattedDate,
       itemText,
-      'R\$ $formattedValue',
+      formattedValue,
     );
 
     final palette = LumenThemeExt.of(context).palette;
@@ -97,7 +98,7 @@ class InvoiceCard extends StatelessWidget {
                   ],
                 ),
                 Text(
-                  invoice.registrationDate.toFormattedDate(),
+                  formattedDate,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
@@ -129,7 +130,7 @@ class InvoiceCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        'R\$ ${invoice.data.totalValue.toStringAsFixed(2)}',
+                        formattedValue,
                         overflow: TextOverflow.ellipsis,
                         maxLines: 1,
                         style: TextStyle(
