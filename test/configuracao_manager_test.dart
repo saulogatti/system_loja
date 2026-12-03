@@ -1,11 +1,13 @@
 import 'dart:io';
+import 'dart:ui' show Locale;
 
-import 'package:drift/drift.dart';
+import 'package:drift/drift.dart' hide isNull;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:log_custom_printer/log_custom_printer.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:system_loja/application/app_injection.dart';
+import 'package:system_loja/core/settings/app_language.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
 import 'package:system_loja/core/settings/enum_color_app_theme_settings.dart';
 import 'package:system_loja/core/utils/repository_error.dart';
@@ -198,6 +200,7 @@ void main() {
         backupAutomatico: true,
         frequenciaBackup: 'diario',
         localBackup: 'custom/path',
+        idioma: AppLanguage.english,
       );
 
       await _executarSucesso(manager.updateAppSettings(configOriginal));
@@ -211,6 +214,34 @@ void main() {
       expect(configuracao.temaEscuro, equals(configOriginal.temaEscuro));
       expect(configuracao.corPrimaria, equals(configOriginal.corPrimaria));
       expect(configuracao.backupAutomatico, equals(configOriginal.backupAutomatico));
+      expect(configuracao.idioma, AppLanguage.english);
+    });
+  });
+
+  group('ConfiguracaoManager - Idioma', () {
+    test('aplica o idioma salvo ao carregar e ao atualizar', () async {
+      final service = SettingsService.injection();
+      final repository = ConfigurationRepository(settingsService: service, cache: CacheManager());
+      final atual = await _obterSucesso(repository.loadConfiguration());
+
+      await _executarSucesso(
+        repository.updateAppSettings(atual.copyWith(idioma: AppLanguage.english)),
+      );
+      expect(service.currentLocaleNotifier.value, const Locale('en'));
+
+      final reaberto = SettingsService.injection();
+      await _obterSucesso(
+        ConfigurationRepository(
+          settingsService: reaberto,
+          cache: CacheManager(),
+        ).loadConfiguration(),
+      );
+      expect(reaberto.currentLocaleNotifier.value, const Locale('en'));
+
+      await _executarSucesso(
+        repository.updateAppSettings(atual.copyWith(idioma: AppLanguage.system)),
+      );
+      expect(service.currentLocaleNotifier.value, isNull, reason: 'volta a seguir o sistema');
     });
   });
 }

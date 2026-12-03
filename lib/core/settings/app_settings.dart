@@ -1,3 +1,4 @@
+import 'package:system_loja/core/settings/app_language.dart';
 import 'package:system_loja/core/settings/enum_color_app_theme_settings.dart';
 
 /// Modelo de dados para Configurações do Sistema.
@@ -8,7 +9,6 @@ import 'package:system_loja/core/settings/enum_color_app_theme_settings.dart';
 /// opções de backup, segurança e tipo de banco de dados.
 
 class AppSettings {
-
   // Opções de Limpeza de Dados
 
   AppSettings({
@@ -22,10 +22,12 @@ class AppSettings {
     this.localBackup = 'data/backups',
 
     this.corPrimaria = EnumColorAppThemeSettings.azul,
+    this.idioma = AppLanguage.system,
   });
 
   /// Cria um objeto de configuração padrão
   factory AppSettings.createDefaultSettings() => AppSettings();
+
   /// Controla se as notificações estão ativadas globalmente no sistema
   final bool notificacoesAtivadas;
 
@@ -45,6 +47,9 @@ class AppSettings {
 
   /// Define se o tema escuro está ativado no aplicativo
   final bool temaEscuro;
+
+  /// Idioma do aplicativo; [AppLanguage.system] segue o sistema operacional
+  final AppLanguage idioma;
 
   // Opções de Backup
 
@@ -69,15 +74,17 @@ class AppSettings {
     String? localBackup,
 
     EnumColorAppThemeSettings? corPrimaria,
+    AppLanguage? idioma,
   }) => AppSettings(
-      notificacoesAtivadas: notificacoesAtivadas ?? this.notificacoesAtivadas,
-      notificarVendas: notificarVendas ?? this.notificarVendas,
-      notificarEstoqueBaixo: notificarEstoqueBaixo ?? this.notificarEstoqueBaixo,
-      limiteEstoqueBaixo: limiteEstoqueBaixo ?? this.limiteEstoqueBaixo,
-      temaEscuro: temaEscuro ?? this.temaEscuro,
-      backupAutomatico: backupAutomatico ?? this.backupAutomatico,
-      frequenciaBackup: frequenciaBackup ?? this.frequenciaBackup,
-      localBackup: localBackup ?? this.localBackup,
-      corPrimaria: corPrimaria ?? this.corPrimaria,
-    );
+    notificacoesAtivadas: notificacoesAtivadas ?? this.notificacoesAtivadas,
+    notificarVendas: notificarVendas ?? this.notificarVendas,
+    notificarEstoqueBaixo: notificarEstoqueBaixo ?? this.notificarEstoqueBaixo,
+    limiteEstoqueBaixo: limiteEstoqueBaixo ?? this.limiteEstoqueBaixo,
+    temaEscuro: temaEscuro ?? this.temaEscuro,
+    backupAutomatico: backupAutomatico ?? this.backupAutomatico,
+    frequenciaBackup: frequenciaBackup ?? this.frequenciaBackup,
+    localBackup: localBackup ?? this.localBackup,
+    corPrimaria: corPrimaria ?? this.corPrimaria,
+    idioma: idioma ?? this.idioma,
+  );
 }

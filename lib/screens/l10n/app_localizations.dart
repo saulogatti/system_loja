@@ -964,6 +964,30 @@ abstract class AppLocalizations {
   /// **'Cor principal do aplicativo'**
   String get settingsPrimaryColorHint;
 
+  /// Rótulo da escolha do idioma do app.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma'**
+  String get settingsLanguage;
+
+  /// Opção de idioma que segue o sistema operacional.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma do sistema'**
+  String get settingsLanguageSystem;
+
+  /// Opção de idioma português. Fica no próprio idioma em todas as traduções.
+  ///
+  /// In pt, this message translates to:
+  /// **'Português'**
+  String get settingsLanguagePortuguese;
+
+  /// Opção de idioma inglês. Fica no próprio idioma em todas as traduções.
+  ///
+  /// In pt, this message translates to:
+  /// **'English'**
+  String get settingsLanguageEnglish;
+
   /// Título da seção de limpeza de dados.
   ///
   /// In pt, this message translates to:

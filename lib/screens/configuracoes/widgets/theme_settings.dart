@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/core/settings/app_language.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
 import 'package:system_loja/screens/configuracoes/settings_screen.dart';
 import 'package:system_loja/screens/configuracoes/widgets/setting_tiles.dart';
@@ -71,6 +72,28 @@ class ThemeSettings extends StatelessWidget {
               ],
             ),
             onTap: onOpenSeletorCor,
+          ),
+          const SizedBox(height: 8),
+          // O campo só lê `value` ao ser criado; a key o recria quando a configuração muda
+          // por fora (restaurar padrões, backup).
+          LumenDropdown<AppLanguage>(
+            key: ValueKey(config.idioma),
+            value: config.idioma,
+            label: l10n.settingsLanguage,
+            icon: Icons.language,
+            items: [
+              LumenDropdownItem(value: AppLanguage.system, label: l10n.settingsLanguageSystem),
+              LumenDropdownItem(
+                value: AppLanguage.portuguese,
+                label: l10n.settingsLanguagePortuguese,
+              ),
+              LumenDropdownItem(value: AppLanguage.english, label: l10n.settingsLanguageEnglish),
+            ],
+            onChanged: (value) {
+              if (value != null && value != config.idioma) {
+                onConfigChanged(config.copyWith(idioma: value));
+              }
+            },
           ),
         ],
       ),

@@ -487,6 +487,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsPrimaryColorHint => 'Cor principal do aplicativo';
 
   @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get settingsLanguageSystem => 'Idioma do sistema';
+
+  @override
+  String get settingsLanguagePortuguese => 'Português';
+
+  @override
+  String get settingsLanguageEnglish => 'English';
+
+  @override
   String get settingsDataCleanupTitle => 'Limpeza de Dados';
 
   @override

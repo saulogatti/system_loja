@@ -712,6 +712,22 @@
   "@settingsPrimaryColorHint": {
     "description": "Descrição da escolha da cor primária."
   },
+  "settingsLanguage": "Idioma",
+  "@settingsLanguage": {
+    "description": "Rótulo da escolha do idioma do app."
+  },
+  "settingsLanguageSystem": "Idioma do sistema",
+  "@settingsLanguageSystem": {
+    "description": "Opção de idioma que segue o sistema operacional."
+  },
+  "settingsLanguagePortuguese": "Português",
+  "@settingsLanguagePortuguese": {
+    "description": "Opção de idioma português. Fica no próprio idioma em todas as traduções."
+  },
+  "settingsLanguageEnglish": "English",
+  "@settingsLanguageEnglish": {
+    "description": "Opção de idioma inglês. Fica no próprio idioma em todas as traduções."
+  },
   "settingsDataCleanupTitle": "Limpeza de Dados",
   "@settingsDataCleanupTitle": {
     "description": "Título da seção de limpeza de dados."
