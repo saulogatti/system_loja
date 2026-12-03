@@ -59,7 +59,8 @@ class SystemRepository implements ISystemRepository {
       final cutoffDate = DateTime.now().subtract(const Duration(days: 90));
       final result = await _logRepository.clearOldLogs(cutoffDate);
       if (result.hasError) {
-        return ResultStatus.error(result.asError);
+        // Ponte: o PR final troca a String por RepositoryError.
+        return ResultStatus.error('${result.asError}');
       }
       return ResultStatus.success(_createDefaultConfiguration());
     } catch (e) {
@@ -172,13 +173,13 @@ class SystemRepository implements ISystemRepository {
   }
 
   SystemConfiguration _createDefaultConfiguration() => SystemConfiguration(
-      priceConfiguration: PriceConfiguration(
-        types: const [PaymentMethodType.cash, PaymentMethodType.pix],
-        measurementUnits: const ['UN', 'KG'],
-        reportConfiguration: ReportConfiguration(),
-      ),
-      systemUserData: SystemUserData.defaultObject(),
-    );
+    priceConfiguration: PriceConfiguration(
+      types: const [PaymentMethodType.cash, PaymentMethodType.pix],
+      measurementUnits: const ['UN', 'KG'],
+      reportConfiguration: ReportConfiguration(),
+    ),
+    systemUserData: SystemUserData.defaultObject(),
+  );
 
   List<String> _normalizeUnits(List<String> measurementUnits) {
     final normalizedUnits = measurementUnits

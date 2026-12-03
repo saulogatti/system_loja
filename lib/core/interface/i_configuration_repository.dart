@@ -1,5 +1,6 @@
 import 'package:system_loja/core/interface/i_system_repository.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 /// Contrato de preferências da aplicação (tema, backup, retenção).
@@ -20,7 +21,7 @@ abstract interface class IConfigurationRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com [AppSettings] atualizado após limpeza
-  Future<ResultStatus<AppSettings, String>> clearAllData();
+  Future<ResultStatus<AppSettings, RepositoryError>> clearAllData();
 
   /// Remove logs antigos do sistema baseado na configuração de retenção.
   ///
@@ -28,7 +29,7 @@ abstract interface class IConfigurationRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com [AppSettings] atualizado após limpeza
-  Future<ResultStatus<AppSettings, String>> clearOldLogs();
+  Future<ResultStatus<AppSettings, RepositoryError>> clearOldLogs();
 
   /// Cria um backup completo do sistema no diretório especificado.
   ///
@@ -39,7 +40,7 @@ abstract interface class IConfigurationRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com [AppSettings] após criação do backup
-  Future<ResultStatus<AppSettings, String>> createBackup(String directoryPath);
+  Future<ResultStatus<AppSettings, RepositoryError>> createBackup(String directoryPath);
 
   /// Carrega as configurações salvas da aplicação.
   ///
@@ -47,7 +48,7 @@ abstract interface class IConfigurationRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com [AppSettings] carregado
-  Future<ResultStatus<AppSettings, String>> loadConfiguration();
+  Future<ResultStatus<AppSettings, RepositoryError>> loadConfiguration();
 
   /// Restaura todas as configurações para os valores padrão.
   ///
@@ -56,7 +57,7 @@ abstract interface class IConfigurationRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com [AppSettings] com valores padrão
-  Future<ResultStatus<AppSettings, String>> resetToDefaults();
+  Future<ResultStatus<AppSettings, RepositoryError>> resetToDefaults();
 
   /// Restaura um backup previamente criado.
   ///
@@ -67,7 +68,7 @@ abstract interface class IConfigurationRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com [AppSettings] atualizado após restauração
-  Future<ResultStatus<AppSettings, String>> restoreBackup(String direBackup);
+  Future<ResultStatus<AppSettings, RepositoryError>> restoreBackup(String direBackup);
 
   /// Atualiza as configurações da aplicação.
   ///
@@ -78,7 +79,7 @@ abstract interface class IConfigurationRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com [AppSettings] após persistência
-  Future<ResultStatus<AppSettings, String>> updateAppSettings(
+  Future<ResultStatus<AppSettings, RepositoryError>> updateAppSettings(
     AppSettings novaConfiguracao,
   );
 }

@@ -8,6 +8,7 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
 import 'package:system_loja/core/settings/enum_color_app_theme_settings.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/cache/cache_manager.dart';
 import 'package:system_loja/domain/repository/configuration_repository.dart';
@@ -214,14 +215,14 @@ void main() {
   });
 }
 
-Future<void> _executarSucesso(Future<ResultStatus<AppSettings, String>> future) async {
+Future<void> _executarSucesso(Future<ResultStatus<AppSettings, RepositoryError>> future) async {
   final r = await future;
-  expect(r.isSuccessful, isTrue, reason: r.hasError ? r.asError : null);
+  expect(r.isSuccessful, isTrue, reason: r.hasError ? '${r.asError}' : null);
 }
 
-Future<AppSettings> _obterSucesso(Future<ResultStatus<AppSettings, String>> future) async {
+Future<AppSettings> _obterSucesso(Future<ResultStatus<AppSettings, RepositoryError>> future) async {
   final r = await future;
-  expect(r.isSuccessful, isTrue, reason: r.hasError ? r.asError : null);
+  expect(r.isSuccessful, isTrue, reason: r.hasError ? '${r.asError}' : null);
   return r.asSuccess;
 }
 

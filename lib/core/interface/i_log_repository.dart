@@ -1,4 +1,5 @@
 import 'package:system_loja/core/models/activity_log.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/database/system_database.dart';
 
@@ -45,8 +46,8 @@ abstract interface class ILogRepository {
   /// - [cutoffDate]: Data limite (logs anteriores serão removidos)
   ///
   /// Retorna:
-  /// - [ResultStatus] com true se removidos com sucesso ou mensagem de erro
-  Future<ResultStatus<bool, String>> clearOldLogs(DateTime cutoffDate);
+  /// - [ResultStatus] com true se removidos com sucesso ou [RepositoryError]
+  Future<ResultStatus<bool, RepositoryError>> clearOldLogs(DateTime cutoffDate);
 
   /// Cria e registra uma nova entrada de log de forma simplificada.
   ///
@@ -60,8 +61,8 @@ abstract interface class ILogRepository {
   /// - [logDetails]: Detalhes adicionais da ação (opcional)
   ///
   /// Retorna:
-  /// - [ResultStatus] com void em caso de sucesso ou mensagem de erro
-  Future<ResultStatus<void, String>> createAndLogEntry({
+  /// - [ResultStatus] com void em caso de sucesso ou [RepositoryError]
+  Future<ResultStatus<void, RepositoryError>> createAndLogEntry({
     required ActionType logActionType,
     required String entityName,
     required int userId,
@@ -75,8 +76,8 @@ abstract interface class ILogRepository {
   /// Considere usar filtros específicos quando possível.
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de logs ou mensagem de erro
-  Future<ResultStatus<List<ActivityLog>, String>> fetchAllLogs();
+  /// - [ResultStatus] com lista de logs ou [RepositoryError]
+  Future<ResultStatus<List<ActivityLog>, RepositoryError>> fetchAllLogs();
 
   /// Retorna logs filtrados por tipo de ação.
   ///
@@ -86,8 +87,8 @@ abstract interface class ILogRepository {
   /// - [actionType]: Tipo de ação a ser filtrada (create, update, delete, etc.)
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de logs ou mensagem de erro
-  Future<ResultStatus<List<ActivityLog>, String>> fetchLogsByActionType(
+  /// - [ResultStatus] com lista de logs ou [RepositoryError]
+  Future<ResultStatus<List<ActivityLog>, RepositoryError>> fetchLogsByActionType(
     ActionType actionType,
   );
 
@@ -99,10 +100,8 @@ abstract interface class ILogRepository {
   /// - [entity]: Nome da entidade a ser filtrada
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de logs ou mensagem de erro
-  Future<ResultStatus<List<ActivityLog>, String>> fetchLogsByEntity(
-    String entity,
-  );
+  /// - [ResultStatus] com lista de logs ou [RepositoryError]
+  Future<ResultStatus<List<ActivityLog>, RepositoryError>> fetchLogsByEntity(String entity);
 
   /// Retorna logs de um período específico.
   ///
@@ -113,8 +112,8 @@ abstract interface class ILogRepository {
   /// - [endDate]: Data final do período (inclusiva)
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de logs ou mensagem de erro
-  Future<ResultStatus<List<ActivityLog>, String>> fetchLogsByPeriod(
+  /// - [ResultStatus] com lista de logs ou [RepositoryError]
+  Future<ResultStatus<List<ActivityLog>, RepositoryError>> fetchLogsByPeriod(
     DateTime startDate,
     DateTime endDate,
   );
@@ -127,8 +126,8 @@ abstract interface class ILogRepository {
   /// - [userId]: ID do usuário
   ///
   /// Retorna:
-  /// - [ResultStatus] com lista de logs ou mensagem de erro
-  Future<ResultStatus<List<ActivityLog>, String>> fetchLogsByUser(int userId);
+  /// - [ResultStatus] com lista de logs ou [RepositoryError]
+  Future<ResultStatus<List<ActivityLog>, RepositoryError>> fetchLogsByUser(int userId);
 
   /// Salva um log de atividade diretamente.
   ///
@@ -139,6 +138,6 @@ abstract interface class ILogRepository {
   /// - [log]: Objeto ActivityLog completo a ser salvo
   ///
   /// Retorna:
-  /// - [ResultStatus] com void em caso de sucesso ou mensagem de erro
-  Future<ResultStatus<void, String>> saveActivityLog(ActivityLog log);
+  /// - [ResultStatus] com void em caso de sucesso ou [RepositoryError]
+  Future<ResultStatus<void, RepositoryError>> saveActivityLog(ActivityLog log);
 }

@@ -303,11 +303,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String logsLoadError(String message) {
-    return 'Error loading logs: $message\nTap to try again';
-  }
-
-  @override
   String get logsSystemTitle => 'System Logs';
 
   @override
@@ -539,11 +534,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get usersTitle => 'User Management';
-
-  @override
-  String usersLoadError(String message) {
-    return 'Error loading users: $message';
-  }
 
   @override
   String usersDeleted(String name) {
@@ -1742,25 +1732,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get usersAddFailed => 'Could not add the user.';
 
   @override
-  String usersAddError(String detail) {
-    return 'Failed to add user: $detail';
-  }
-
-  @override
   String get usersRemoveFailed => 'Failed to remove user.';
 
   @override
-  String usersRemoveError(String detail) {
-    return 'Failed to remove user: $detail';
-  }
-
-  @override
   String get usersUpdateFailed => 'Failed to update user.';
-
-  @override
-  String usersUpdateError(String detail) {
-    return 'Failed to update user: $detail';
-  }
 
   @override
   String get logsSystemClearFailed => 'Failed to clear system logs.';
@@ -1998,4 +1973,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get repositoryCancelled => 'Operation cancelled';
+
+  @override
+  String logsRetryMessage(String message) {
+    return '$message\nTap to try again';
+  }
 }

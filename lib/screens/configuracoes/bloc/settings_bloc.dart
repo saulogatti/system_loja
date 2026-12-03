@@ -4,6 +4,7 @@ import 'package:file_selector/file_selector.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:system_loja/core/interface/i_configuration_repository.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 
 import 'package:system_loja/screens/configuracoes/bloc/settings_event.dart';
@@ -27,15 +28,15 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
 
   void _emitResult({
     required Emitter<SettingsState> emit,
-    required ResultStatus<AppSettings, String> result,
+    required ResultStatus<AppSettings, RepositoryError> result,
     required SettingsSuccessStatus successStatus,
   }) {
     result.when(
       onSuccess: (settings) {
         emit(SettingsLoadedState(settings, successStatus));
       },
-      onError: (errorMessage) {
-        emit(SettingsError(SettingsFailure.repository, detail: errorMessage));
+      onError: (error) {
+        emit(SettingsError(SettingsFailure.repository, error: error));
       },
     );
   }
