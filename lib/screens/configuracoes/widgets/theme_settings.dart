@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
 import 'package:system_loja/screens/configuracoes/settings_screen.dart';
 import 'package:system_loja/screens/configuracoes/widgets/setting_tiles.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Widget da seção de configurações de aparência/tema
 class ThemeSettings extends StatelessWidget {
@@ -26,6 +27,7 @@ class ThemeSettings extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return LumenCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,21 +36,24 @@ class ThemeSettings extends StatelessWidget {
             children: [
               Icon(Icons.palette, color: palette.primary),
               const SizedBox(width: 8),
-              const Text('Aparência', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text(
+                l10n.settingsAppearanceTitle,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
             ],
           ),
           const LumenDivider(),
           SettingSwitchTile(
-            title: 'Tema escuro',
-            subtitle: 'Ativar modo escuro',
+            title: l10n.settingsDarkTheme,
+            subtitle: l10n.settingsDarkThemeHint,
             value: config.temaEscuro,
             onChanged: (value) {
               onConfigChanged(config.copyWith(temaEscuro: value));
             },
           ),
           LumenListTile(
-            title: 'Cor primária',
-            subtitle: 'Cor principal do aplicativo',
+            title: l10n.settingsPrimaryColor,
+            subtitle: l10n.settingsPrimaryColorHint,
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

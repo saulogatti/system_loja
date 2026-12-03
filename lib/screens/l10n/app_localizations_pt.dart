@@ -187,4 +187,578 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get reportNoDataTooltip => 'Cadastre itens para habilitar o relatório';
+
+  @override
+  String actionEditItem(String item) {
+    return 'Editar $item';
+  }
+
+  @override
+  String get issuerTitle => 'Empresa Emitente';
+
+  @override
+  String get issuerSavedSuccess => 'Dados da empresa emitente salvos com sucesso.';
+
+  @override
+  String issuerSaveError(String message) {
+    return 'Erro ao salvar dados da empresa emitente: $message';
+  }
+
+  @override
+  String get issuerAccessTitle => 'Acesso ao Sistema';
+
+  @override
+  String get issuerAccessReserved => 'Reservado para futura validação de chave de acesso';
+
+  @override
+  String get issuerAccessKeyLabel => 'Chave de Acesso';
+
+  @override
+  String get issuerAccessKeyHint => 'Disponível em breve';
+
+  @override
+  String get issuerAccessKeyVisibilityTooltip => 'Visibilidade da chave de acesso indisponível';
+
+  @override
+  String get issuerAccessKeyHelper => 'Este campo será habilitado em uma versão futura.';
+
+  @override
+  String get issuerCompanyData => 'Dados da Empresa';
+
+  @override
+  String get issuerFantasyNameLabel => 'Nome Fantasia *';
+
+  @override
+  String get issuerFantasyNameHint => 'Ex.: Minha Loja';
+
+  @override
+  String get issuerFantasyNameRequired => 'Informe o Nome Fantasia';
+
+  @override
+  String get issuerFantasyNameMinLength => 'Nome Fantasia deve ter ao menos 2 caracteres';
+
+  @override
+  String get issuerEmailHint => 'Ex.: contato@minhaloja.com';
+
+  @override
+  String get issuerEmailRequired => 'Informe o Email';
+
+  @override
+  String get issuerPhoneRequired => 'Informe o Telefone';
+
+  @override
+  String get issuerCnpjHint => 'Ex.: 12.345.678/0001-90';
+
+  @override
+  String get issuerCnpjRequired => 'Informe o CNPJ';
+
+  @override
+  String get issuerDescriptionHint =>
+      'Descreva brevemente a empresa ou os produtos/serviços oferecidos';
+
+  @override
+  String get issuerLogoTitle => 'Logotipo';
+
+  @override
+  String get issuerLogoSelect => 'Selecionar Imagem';
+
+  @override
+  String get issuerLogoFormats => 'Formatos suportados: PNG, JPG. Tamanho máximo: 2 MB.';
+
+  @override
+  String get issuerLogoSoon => 'Seleção de logotipo disponível em breve.';
+
+  @override
+  String get issuerSaveSettings => 'Salvar Configurações';
+
+  @override
+  String get logsAnalyticsTitle => 'Análise de Logs';
+
+  @override
+  String logsEntryAction(String action) {
+    return 'Ação: $action';
+  }
+
+  @override
+  String logsEntrySubtitle(
+    String user,
+    String entity,
+    String details,
+    String timestamp,
+    String createdAt,
+  ) {
+    return 'Usuário: $user - Entidade: $entity\nDetalhes: $details - Timestamp: $timestamp createdAt: $createdAt';
+  }
+
+  @override
+  String logsEntrySemantics(
+    String action,
+    String user,
+    String entity,
+    String details,
+    String timestamp,
+    String createdAt,
+  ) {
+    return 'Ação: $action, Usuário: $user, Entidade: $entity, Detalhes: $details, Timestamp: $timestamp, Criado em: $createdAt';
+  }
+
+  @override
+  String logsLoadError(String message) {
+    return 'Erro ao carregar logs: $message\nToque para tentar novamente';
+  }
+
+  @override
+  String get logsSystemTitle => 'Logs do Sistema';
+
+  @override
+  String get logsSystemClearAll => 'Limpar todos os logs';
+
+  @override
+  String get logsSystemClearTitle => 'Limpar Logs';
+
+  @override
+  String get logsSystemClearConfirm =>
+      'Tem certeza que deseja limpar todos os logs do sistema? Esta ação não poderá ser desfeita.';
+
+  @override
+  String get logsSystemClearAction => 'Limpar';
+
+  @override
+  String get logsSystemClearedSuccess => 'Logs do sistema limpos com sucesso.';
+
+  @override
+  String get logsSystemClearedTitle => 'Logs limpos com sucesso';
+
+  @override
+  String get logsSystemClearedMessage => 'Todos os logs do sistema foram removidos.';
+
+  @override
+  String get logsSystemClearedSemantics => 'Logs limpos. Nenhum log registrado.';
+
+  @override
+  String get logsSystemLoadPrompt => 'Por favor, carregue os logs.';
+
+  @override
+  String get logsSystemEmptyTitle => 'Nenhum log registrado';
+
+  @override
+  String get logsSystemEmptyMessage => 'O sistema não possui erros registrados no momento.';
+
+  @override
+  String get logsSystemEmptySemantics => 'Lista de logs vazia. Nenhum log registrado.';
+
+  @override
+  String get logsSystemErrorDetailsTitle => 'Detalhes do Erro';
+
+  @override
+  String logsSystemErrorDetails(String code, String message, String details) {
+    return 'Código: $code\nMensagem: $message\nDetalhes: $details';
+  }
+
+  @override
+  String logsSystemErrorSemantics(String code, String message) {
+    return 'Erro código $code. Mensagem: $message';
+  }
+
+  @override
+  String get logsSystemViewDetailsHint => 'Ver detalhes do erro';
+
+  @override
+  String logsSystemErrorCode(String code) {
+    return 'Código do Erro: $code';
+  }
+
+  @override
+  String logsSystemError(String message) {
+    return 'Erro: $message';
+  }
+
+  @override
+  String get settingsRestoreData => 'Restaurar Dados';
+
+  @override
+  String get settingsSystemSettings => 'Configurações do Sistema';
+
+  @override
+  String get settingsUsers => 'Usuários';
+
+  @override
+  String get settingsRestoreTitle => 'Restaurar Configurações';
+
+  @override
+  String get settingsRestoreConfirm =>
+      'Deseja restaurar todas as configurações para os valores padrão?';
+
+  @override
+  String get settingsRestoreAction => 'Restaurar';
+
+  @override
+  String get settingsChooseColor => 'Escolher Cor';
+
+  @override
+  String get settingsRestoreDefaults => 'Restaurar Configurações Padrão';
+
+  @override
+  String get settingsRestoreFromBackup => 'Restaurar de Backup';
+
+  @override
+  String get settingsBackupFrequency => 'Frequência de Backup';
+
+  @override
+  String get settingsBackupFrequencyDaily => 'Diário';
+
+  @override
+  String get settingsBackupFrequencyWeekly => 'Semanal';
+
+  @override
+  String get settingsBackupFrequencyMonthly => 'Mensal';
+
+  @override
+  String get settingsBackupTitle => 'Backup de Dados';
+
+  @override
+  String get settingsAutoBackup => 'Backup automático';
+
+  @override
+  String get settingsAutoBackupHint => 'Realizar backups periodicamente';
+
+  @override
+  String get settingsBackupNow => 'Realizar backup agora';
+
+  @override
+  String get settingsBackupNowHint => 'Criar cópia dos dados manualmente';
+
+  @override
+  String get settingsNotificationsTitle => 'Notificações';
+
+  @override
+  String get settingsNotificationsEnable => 'Ativar notificações';
+
+  @override
+  String get settingsNotificationsEnableHint => 'Receber alertas do sistema';
+
+  @override
+  String get settingsNotifySales => 'Notificar vendas';
+
+  @override
+  String get settingsNotifySalesHint => 'Alertas sobre novas vendas';
+
+  @override
+  String get settingsNotifyLowStock => 'Notificar estoque baixo';
+
+  @override
+  String get settingsNotifyLowStockHint => 'Alertas quando estoque está baixo';
+
+  @override
+  String get settingsLowStockThreshold => 'Limite de estoque baixo';
+
+  @override
+  String settingsUnitsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count unidades',
+      one: '1 unidade',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsSecurityTitle => 'Segurança';
+
+  @override
+  String get settingsRequirePassword => 'Exigir senha';
+
+  @override
+  String get settingsRequirePasswordHint => 'Solicitar senha ao abrir o aplicativo';
+
+  @override
+  String get settingsLockTimeout => 'Tempo de bloqueio';
+
+  @override
+  String settingsMinutesShort(int count) {
+    return '$count min';
+  }
+
+  @override
+  String get settingsAllowMultiUser => 'Permitir múltiplos usuários';
+
+  @override
+  String get settingsAllowMultiUserHint => 'Habilitar gestão de usuários';
+
+  @override
+  String get settingsAppearanceTitle => 'Aparência';
+
+  @override
+  String get settingsDarkTheme => 'Tema escuro';
+
+  @override
+  String get settingsDarkThemeHint => 'Ativar modo escuro';
+
+  @override
+  String get settingsPrimaryColor => 'Cor primária';
+
+  @override
+  String get settingsPrimaryColorHint => 'Cor principal do aplicativo';
+
+  @override
+  String get settingsDataCleanupTitle => 'Limpeza de Dados';
+
+  @override
+  String get settingsAutoCleanLogs => 'Limpeza automática de logs';
+
+  @override
+  String get settingsAutoCleanLogsHint => 'Remover logs antigos automaticamente';
+
+  @override
+  String get settingsLogRetentionDays => 'Dias para manter logs';
+
+  @override
+  String settingsDaysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dias',
+      one: '1 dia',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get settingsAnalyzeLogs => 'Analisar logs do sistema';
+
+  @override
+  String get settingsAnalyzeLogsHint => 'Abrir análise detalhada dos logs';
+
+  @override
+  String get settingsCleanOldLogsNow => 'Limpar logs antigos agora';
+
+  @override
+  String get settingsCleanOldLogsNowHint => 'Remover logs com base na configuração';
+
+  @override
+  String get settingsClearAllData => 'Limpar todos os dados';
+
+  @override
+  String get settingsClearAllDataHint => 'Remover TODOS os dados do sistema';
+
+  @override
+  String get usersTitle => 'Gestão de Usuários';
+
+  @override
+  String usersLoadError(String message) {
+    return 'Erro ao carregar usuários: $message';
+  }
+
+  @override
+  String usersDeleted(String name) {
+    return 'Usuário \"$name\" excluído com sucesso!';
+  }
+
+  @override
+  String usersAdded(String name) {
+    return 'Usuário \"$name\" adicionado com sucesso!';
+  }
+
+  @override
+  String usersUpdated(String name) {
+    return 'Usuário \"$name\" atualizado com sucesso!';
+  }
+
+  @override
+  String get usersDeleteConfirmTitle => 'Confirmar Exclusão';
+
+  @override
+  String usersDeleteConfirmMessage(String name) {
+    return 'Deseja realmente excluir o usuário \"$name\"?';
+  }
+
+  @override
+  String get usersNotAvailable => 'N/A';
+
+  @override
+  String get usersPermissionLevel => 'Nível de Permissão';
+
+  @override
+  String get usersRegistrationDate => 'Data de Cadastro';
+
+  @override
+  String get usersLastUpdate => 'Última Atualização';
+
+  @override
+  String get usersNewUser => 'Novo Usuário';
+
+  @override
+  String get usersEditUser => 'Editar Usuário';
+
+  @override
+  String get usersNameLabel => 'Nome *';
+
+  @override
+  String get usersNameHint => 'Ex: João da Silva';
+
+  @override
+  String get usersEmailLabel => 'Email *';
+
+  @override
+  String get usersPasswordLabel => 'Senha *';
+
+  @override
+  String get usersNewPasswordLabel => 'Nova Senha (deixe vazio para manter)';
+
+  @override
+  String get usersPasswordHint => 'Ex: S3nh@F0rt3';
+
+  @override
+  String get usersHidePassword => 'Ocultar senha';
+
+  @override
+  String get usersShowPassword => 'Mostrar senha';
+
+  @override
+  String get usersPasswordHelper => 'Mínimo 8 caracteres, com maiúscula, minúscula e número';
+
+  @override
+  String get usersPasswordRequired => 'Senha é obrigatória';
+
+  @override
+  String get usersPermissionLevelLabel => 'Nível de Permissão *';
+
+  @override
+  String get usersPermissionLevelHint => 'Ex: Usuário Comum';
+
+  @override
+  String get usersLevelCommon => 'Usuário Comum';
+
+  @override
+  String get usersLevelAdmin => 'Administrador';
+
+  @override
+  String get usersAddUser => 'Adicionar Usuário';
+
+  @override
+  String get usersSaveChanges => 'Salvar Alterações';
+
+  @override
+  String get usersRegisteredTitle => 'Usuários Cadastrados';
+
+  @override
+  String get usersEmptyTitle => 'Nenhum usuário cadastrado';
+
+  @override
+  String get usersEmptyMessage => 'Lista de usuários vazia.';
+
+  @override
+  String get usersEmptySemantics => 'Lista de usuários vazia. Nenhum usuário cadastrado.';
+
+  @override
+  String get systemConfigTitle => 'Configurações de Dados Padrão';
+
+  @override
+  String get systemConfigLoadingData => 'Carregando dados...';
+
+  @override
+  String get systemConfigUnitAlreadyAdded => 'Unidade de medida já adicionada.';
+
+  @override
+  String get systemConfigRestoreDefault => 'Restaurar padrão';
+
+  @override
+  String get systemConfigExport => 'Exportar';
+
+  @override
+  String get systemConfigImport => 'Importar';
+
+  @override
+  String get systemConfigProductCategories => 'Categorias de produtos';
+
+  @override
+  String get systemConfigProductCategoriesHint =>
+      'O cadastro de categorias é centralizado e pode ser gerenciado em uma tela dedicada.';
+
+  @override
+  String get systemConfigMeasurementUnits => 'Unidades de medida padrão';
+
+  @override
+  String get systemConfigNewUnit => 'Nova unidade';
+
+  @override
+  String get systemConfigNewUnitHint => 'Ex.: UN, KG, CX';
+
+  @override
+  String get systemConfigAddUnit => 'Adicionar unidade';
+
+  @override
+  String get systemConfigNoUnits => 'Nenhuma unidade adicionada.';
+
+  @override
+  String get systemConfigNoUnitsMessage => 'Lista de unidades vazia.';
+
+  @override
+  String get systemConfigNoUnitsSemantics => 'Lista de unidades vazia. Nenhuma unidade adicionada.';
+
+  @override
+  String get systemConfigPaymentTypes => 'Tipos de pagamento padrão';
+
+  @override
+  String get systemConfigReportParams => 'Parâmetros técnicos de relatórios';
+
+  @override
+  String get systemConfigEnableSalesByPeriod => 'Habilitar vendas por período';
+
+  @override
+  String get systemConfigEnableTopProducts => 'Habilitar produtos mais vendidos';
+
+  @override
+  String get systemConfigDefaultPeriod => 'Período padrão (dias)';
+
+  @override
+  String get systemConfigDefaultPeriodHint => 'Ex: 30';
+
+  @override
+  String get systemConfigMaintenanceSecurity => 'Configurações de manutenção e segurança';
+
+  @override
+  String get systemConfigImportTitle => 'Importar configurações';
+
+  @override
+  String get systemConfigImportConfirm =>
+      'Esta ação sobrescreve a configuração atual. Deseja continuar?';
+
+  @override
+  String get systemConfigCleanOldLogsTitle => 'Limpar Logs Antigos';
+
+  @override
+  String systemConfigCleanOldLogsConfirm(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Deseja remover logs com mais de $days dias?',
+      one: 'Deseja remover logs com mais de 1 dia?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get systemConfigWarningTitle => 'ATENÇÃO!';
+
+  @override
+  String get systemConfigClearAllConfirm =>
+      'Esta ação irá REMOVER TODOS OS DADOS do sistema (clientes, produtos, notas fiscais, usuários e logs).\n\nEsta ação NÃO PODE ser desfeita!\n\nTem certeza que deseja continuar?';
+
+  @override
+  String get systemConfigClearAllAction => 'Sim, Limpar Tudo';
+
+  @override
+  String get systemConfigRestoreConfirm =>
+      'Deseja restaurar as configurações para os valores padrão?';
+
+  @override
+  String get systemConfigInvalidPeriod => 'Informe um período padrão válido (maior que zero).';
+
+  @override
+  String get systemConfigLogAnalysisTitle => 'Análise de Logs do Sistema';
+
+  @override
+  String get systemConfigAnalyzeErrorLogs => 'Analisar logs de erro do sistema';
 }

@@ -434,6 +434,1015 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Cadastre itens para habilitar o relatório'**
   String get reportNoDataTooltip;
+
+  /// Dica do botão que edita um item nomeado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar {item}'**
+  String actionEditItem(String item);
+
+  /// Título da tela e botão da empresa emitente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Empresa Emitente'**
+  String get issuerTitle;
+
+  /// Aviso de sucesso ao salvar a empresa emitente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados da empresa emitente salvos com sucesso.'**
+  String get issuerSavedSuccess;
+
+  /// Aviso de erro ao salvar a empresa emitente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao salvar dados da empresa emitente: {message}'**
+  String issuerSaveError(String message);
+
+  /// Título da seção de chave de acesso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Acesso ao Sistema'**
+  String get issuerAccessTitle;
+
+  /// Descrição da seção de chave de acesso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reservado para futura validação de chave de acesso'**
+  String get issuerAccessReserved;
+
+  /// Rótulo do campo de chave de acesso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chave de Acesso'**
+  String get issuerAccessKeyLabel;
+
+  /// Dica do campo de chave de acesso desabilitado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Disponível em breve'**
+  String get issuerAccessKeyHint;
+
+  /// Dica do botão de visibilidade da chave, desabilitado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Visibilidade da chave de acesso indisponível'**
+  String get issuerAccessKeyVisibilityTooltip;
+
+  /// Texto de ajuda do campo de chave de acesso.
+  ///
+  /// In pt, this message translates to:
+  /// **'Este campo será habilitado em uma versão futura.'**
+  String get issuerAccessKeyHelper;
+
+  /// Título da seção de dados da empresa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dados da Empresa'**
+  String get issuerCompanyData;
+
+  /// Rótulo do campo nome fantasia (obrigatório).
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome Fantasia *'**
+  String get issuerFantasyNameLabel;
+
+  /// Exemplo do campo nome fantasia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex.: Minha Loja'**
+  String get issuerFantasyNameHint;
+
+  /// Erro quando o nome fantasia está vazio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o Nome Fantasia'**
+  String get issuerFantasyNameRequired;
+
+  /// Erro quando o nome fantasia é curto demais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome Fantasia deve ter ao menos 2 caracteres'**
+  String get issuerFantasyNameMinLength;
+
+  /// Exemplo do campo email da empresa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex.: contato@minhaloja.com'**
+  String get issuerEmailHint;
+
+  /// Erro quando o email da empresa está vazio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o Email'**
+  String get issuerEmailRequired;
+
+  /// Erro quando o telefone da empresa está vazio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o Telefone'**
+  String get issuerPhoneRequired;
+
+  /// Exemplo do campo CNPJ.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex.: 12.345.678/0001-90'**
+  String get issuerCnpjHint;
+
+  /// Erro quando o CNPJ está vazio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe o CNPJ'**
+  String get issuerCnpjRequired;
+
+  /// Exemplo do campo descrição da empresa.
+  ///
+  /// In pt, this message translates to:
+  /// **'Descreva brevemente a empresa ou os produtos/serviços oferecidos'**
+  String get issuerDescriptionHint;
+
+  /// Título da seção do logotipo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Logotipo'**
+  String get issuerLogoTitle;
+
+  /// Botão que seleciona a imagem do logotipo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Selecionar Imagem'**
+  String get issuerLogoSelect;
+
+  /// Texto sobre formatos e tamanho do logotipo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Formatos suportados: PNG, JPG. Tamanho máximo: 2 MB.'**
+  String get issuerLogoFormats;
+
+  /// Aviso de que a seleção de logotipo ainda não existe.
+  ///
+  /// In pt, this message translates to:
+  /// **'Seleção de logotipo disponível em breve.'**
+  String get issuerLogoSoon;
+
+  /// Botão que salva as configurações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Configurações'**
+  String get issuerSaveSettings;
+
+  /// Título da tela de análise de logs de atividade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Análise de Logs'**
+  String get logsAnalyticsTitle;
+
+  /// Título do item do log de atividade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ação: {action}'**
+  String logsEntryAction(String action);
+
+  /// Subtítulo do item do log de atividade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário: {user} - Entidade: {entity}\nDetalhes: {details} - Timestamp: {timestamp} createdAt: {createdAt}'**
+  String logsEntrySubtitle(
+    String user,
+    String entity,
+    String details,
+    String timestamp,
+    String createdAt,
+  );
+
+  /// Rótulo de acessibilidade do item do log de atividade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ação: {action}, Usuário: {user}, Entidade: {entity}, Detalhes: {details}, Timestamp: {timestamp}, Criado em: {createdAt}'**
+  String logsEntrySemantics(
+    String action,
+    String user,
+    String entity,
+    String details,
+    String timestamp,
+    String createdAt,
+  );
+
+  /// Botão de erro da lista de logs, com a mensagem do erro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar logs: {message}\nToque para tentar novamente'**
+  String logsLoadError(String message);
+
+  /// Título da tela de logs de erro do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Logs do Sistema'**
+  String get logsSystemTitle;
+
+  /// Dica do botão que limpa todos os logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar todos os logs'**
+  String get logsSystemClearAll;
+
+  /// Título do diálogo de limpar logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar Logs'**
+  String get logsSystemClearTitle;
+
+  /// Pergunta de confirmação para limpar os logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tem certeza que deseja limpar todos os logs do sistema? Esta ação não poderá ser desfeita.'**
+  String get logsSystemClearConfirm;
+
+  /// Botão de confirmar a limpeza.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar'**
+  String get logsSystemClearAction;
+
+  /// Aviso de sucesso ao limpar os logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Logs do sistema limpos com sucesso.'**
+  String get logsSystemClearedSuccess;
+
+  /// Título do estado vazio após limpar os logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Logs limpos com sucesso'**
+  String get logsSystemClearedTitle;
+
+  /// Mensagem do estado vazio após limpar os logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos os logs do sistema foram removidos.'**
+  String get logsSystemClearedMessage;
+
+  /// Rótulo de acessibilidade do estado após limpar os logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Logs limpos. Nenhum log registrado.'**
+  String get logsSystemClearedSemantics;
+
+  /// Texto do estado inicial da tela de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Por favor, carregue os logs.'**
+  String get logsSystemLoadPrompt;
+
+  /// Título do estado vazio da lista de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum log registrado'**
+  String get logsSystemEmptyTitle;
+
+  /// Mensagem do estado vazio da lista de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'O sistema não possui erros registrados no momento.'**
+  String get logsSystemEmptyMessage;
+
+  /// Rótulo de acessibilidade da lista de logs vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de logs vazia. Nenhum log registrado.'**
+  String get logsSystemEmptySemantics;
+
+  /// Título do diálogo de detalhes do erro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detalhes do Erro'**
+  String get logsSystemErrorDetailsTitle;
+
+  /// Conteúdo do diálogo de detalhes do erro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código: {code}\nMensagem: {message}\nDetalhes: {details}'**
+  String logsSystemErrorDetails(String code, String message, String details);
+
+  /// Rótulo de acessibilidade do item de erro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro código {code}. Mensagem: {message}'**
+  String logsSystemErrorSemantics(String code, String message);
+
+  /// Dica de acessibilidade do toque no item de erro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver detalhes do erro'**
+  String get logsSystemViewDetailsHint;
+
+  /// Título do item de erro na lista.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código do Erro: {code}'**
+  String logsSystemErrorCode(String code);
+
+  /// Texto de erro da tela de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro: {message}'**
+  String logsSystemError(String message);
+
+  /// Botão do rodapé que abre as opções de restauração.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar Dados'**
+  String get settingsRestoreData;
+
+  /// Botão do rodapé que abre as configurações do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações do Sistema'**
+  String get settingsSystemSettings;
+
+  /// Botão do rodapé que abre a gestão de usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuários'**
+  String get settingsUsers;
+
+  /// Título do diálogo de restaurar configurações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar Configurações'**
+  String get settingsRestoreTitle;
+
+  /// Pergunta de confirmação para restaurar as configurações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja restaurar todas as configurações para os valores padrão?'**
+  String get settingsRestoreConfirm;
+
+  /// Botão de confirmar a restauração.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar'**
+  String get settingsRestoreAction;
+
+  /// Título do diálogo de escolha da cor primária.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher Cor'**
+  String get settingsChooseColor;
+
+  /// Opção que restaura os valores padrão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar Configurações Padrão'**
+  String get settingsRestoreDefaults;
+
+  /// Opção que restaura os dados de um backup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar de Backup'**
+  String get settingsRestoreFromBackup;
+
+  /// Título da frequência de backup (seção e diálogo).
+  ///
+  /// In pt, this message translates to:
+  /// **'Frequência de Backup'**
+  String get settingsBackupFrequency;
+
+  /// Frequência de backup diária.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diário'**
+  String get settingsBackupFrequencyDaily;
+
+  /// Frequência de backup semanal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Semanal'**
+  String get settingsBackupFrequencyWeekly;
+
+  /// Frequência de backup mensal.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mensal'**
+  String get settingsBackupFrequencyMonthly;
+
+  /// Título da seção de backup.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup de Dados'**
+  String get settingsBackupTitle;
+
+  /// Título do interruptor de backup automático.
+  ///
+  /// In pt, this message translates to:
+  /// **'Backup automático'**
+  String get settingsAutoBackup;
+
+  /// Descrição do interruptor de backup automático.
+  ///
+  /// In pt, this message translates to:
+  /// **'Realizar backups periodicamente'**
+  String get settingsAutoBackupHint;
+
+  /// Título da ação de backup manual.
+  ///
+  /// In pt, this message translates to:
+  /// **'Realizar backup agora'**
+  String get settingsBackupNow;
+
+  /// Descrição da ação de backup manual.
+  ///
+  /// In pt, this message translates to:
+  /// **'Criar cópia dos dados manualmente'**
+  String get settingsBackupNowHint;
+
+  /// Título da seção de notificações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações'**
+  String get settingsNotificationsTitle;
+
+  /// Título do interruptor de notificações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ativar notificações'**
+  String get settingsNotificationsEnable;
+
+  /// Descrição do interruptor de notificações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receber alertas do sistema'**
+  String get settingsNotificationsEnableHint;
+
+  /// Título do interruptor de notificar vendas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificar vendas'**
+  String get settingsNotifySales;
+
+  /// Descrição do interruptor de notificar vendas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alertas sobre novas vendas'**
+  String get settingsNotifySalesHint;
+
+  /// Título do interruptor de notificar estoque baixo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificar estoque baixo'**
+  String get settingsNotifyLowStock;
+
+  /// Descrição do interruptor de notificar estoque baixo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alertas quando estoque está baixo'**
+  String get settingsNotifyLowStockHint;
+
+  /// Título do controle do limite de estoque baixo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limite de estoque baixo'**
+  String get settingsLowStockThreshold;
+
+  /// Quantidade de unidades exibida no controle deslizante.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 unidade} other{{count} unidades}}'**
+  String settingsUnitsCount(int count);
+
+  /// Título da seção de segurança.
+  ///
+  /// In pt, this message translates to:
+  /// **'Segurança'**
+  String get settingsSecurityTitle;
+
+  /// Título do interruptor de exigir senha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exigir senha'**
+  String get settingsRequirePassword;
+
+  /// Descrição do interruptor de exigir senha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Solicitar senha ao abrir o aplicativo'**
+  String get settingsRequirePasswordHint;
+
+  /// Título do controle do tempo de bloqueio.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo de bloqueio'**
+  String get settingsLockTimeout;
+
+  /// Minutos abreviados exibidos no controle deslizante.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} min'**
+  String settingsMinutesShort(int count);
+
+  /// Título do interruptor de múltiplos usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Permitir múltiplos usuários'**
+  String get settingsAllowMultiUser;
+
+  /// Descrição do interruptor de múltiplos usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Habilitar gestão de usuários'**
+  String get settingsAllowMultiUserHint;
+
+  /// Título da seção de aparência.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aparência'**
+  String get settingsAppearanceTitle;
+
+  /// Título do interruptor de tema escuro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tema escuro'**
+  String get settingsDarkTheme;
+
+  /// Descrição do interruptor de tema escuro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ativar modo escuro'**
+  String get settingsDarkThemeHint;
+
+  /// Título da escolha da cor primária.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cor primária'**
+  String get settingsPrimaryColor;
+
+  /// Descrição da escolha da cor primária.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cor principal do aplicativo'**
+  String get settingsPrimaryColorHint;
+
+  /// Título da seção de limpeza de dados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpeza de Dados'**
+  String get settingsDataCleanupTitle;
+
+  /// Título do interruptor de limpeza automática de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpeza automática de logs'**
+  String get settingsAutoCleanLogs;
+
+  /// Descrição do interruptor de limpeza automática.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover logs antigos automaticamente'**
+  String get settingsAutoCleanLogsHint;
+
+  /// Título do controle de retenção de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Dias para manter logs'**
+  String get settingsLogRetentionDays;
+
+  /// Quantidade de dias exibida no controle deslizante.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count, plural, =1{1 dia} other{{count} dias}}'**
+  String settingsDaysCount(int count);
+
+  /// Título da ação que abre a análise de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Analisar logs do sistema'**
+  String get settingsAnalyzeLogs;
+
+  /// Descrição da ação que abre a análise de logs.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir análise detalhada dos logs'**
+  String get settingsAnalyzeLogsHint;
+
+  /// Título da ação de limpar logs antigos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar logs antigos agora'**
+  String get settingsCleanOldLogsNow;
+
+  /// Descrição da ação de limpar logs antigos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover logs com base na configuração'**
+  String get settingsCleanOldLogsNowHint;
+
+  /// Título da ação de limpar todos os dados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar todos os dados'**
+  String get settingsClearAllData;
+
+  /// Descrição da ação de limpar todos os dados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Remover TODOS os dados do sistema'**
+  String get settingsClearAllDataHint;
+
+  /// Título da tela de usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Gestão de Usuários'**
+  String get usersTitle;
+
+  /// Aviso de erro ao carregar os usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar usuários: {message}'**
+  String usersLoadError(String message);
+
+  /// Aviso de usuário excluído.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário \"{name}\" excluído com sucesso!'**
+  String usersDeleted(String name);
+
+  /// Aviso de usuário adicionado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário \"{name}\" adicionado com sucesso!'**
+  String usersAdded(String name);
+
+  /// Aviso de usuário atualizado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário \"{name}\" atualizado com sucesso!'**
+  String usersUpdated(String name);
+
+  /// Título do diálogo de excluir usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Confirmar Exclusão'**
+  String get usersDeleteConfirmTitle;
+
+  /// Pergunta de confirmação para excluir um usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja realmente excluir o usuário \"{name}\"?'**
+  String usersDeleteConfirmMessage(String name);
+
+  /// Valor exibido quando o usuário não tem email.
+  ///
+  /// In pt, this message translates to:
+  /// **'N/A'**
+  String get usersNotAvailable;
+
+  /// Rótulo do nível de permissão nos detalhes do usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nível de Permissão'**
+  String get usersPermissionLevel;
+
+  /// Rótulo da data de cadastro nos detalhes do usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Data de Cadastro'**
+  String get usersRegistrationDate;
+
+  /// Rótulo da última atualização nos detalhes do usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Última Atualização'**
+  String get usersLastUpdate;
+
+  /// Título do formulário ao criar usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Novo Usuário'**
+  String get usersNewUser;
+
+  /// Título do formulário ao editar usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar Usuário'**
+  String get usersEditUser;
+
+  /// Rótulo do campo nome do usuário (obrigatório).
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome *'**
+  String get usersNameLabel;
+
+  /// Exemplo do campo nome do usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: João da Silva'**
+  String get usersNameHint;
+
+  /// Rótulo do campo email do usuário (obrigatório).
+  ///
+  /// In pt, this message translates to:
+  /// **'Email *'**
+  String get usersEmailLabel;
+
+  /// Rótulo do campo senha ao criar usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha *'**
+  String get usersPasswordLabel;
+
+  /// Rótulo do campo senha ao editar usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova Senha (deixe vazio para manter)'**
+  String get usersNewPasswordLabel;
+
+  /// Exemplo do campo senha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: S3nh@F0rt3'**
+  String get usersPasswordHint;
+
+  /// Dica do botão que oculta a senha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ocultar senha'**
+  String get usersHidePassword;
+
+  /// Dica do botão que mostra a senha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mostrar senha'**
+  String get usersShowPassword;
+
+  /// Texto de ajuda do campo senha.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mínimo 8 caracteres, com maiúscula, minúscula e número'**
+  String get usersPasswordHelper;
+
+  /// Erro quando a senha está vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha é obrigatória'**
+  String get usersPasswordRequired;
+
+  /// Rótulo do seletor de nível de permissão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nível de Permissão *'**
+  String get usersPermissionLevelLabel;
+
+  /// Exemplo do seletor de nível de permissão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: Usuário Comum'**
+  String get usersPermissionLevelHint;
+
+  /// Nível de permissão de usuário comum.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuário Comum'**
+  String get usersLevelCommon;
+
+  /// Nível de permissão de administrador.
+  ///
+  /// In pt, this message translates to:
+  /// **'Administrador'**
+  String get usersLevelAdmin;
+
+  /// Botão que adiciona o usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar Usuário'**
+  String get usersAddUser;
+
+  /// Botão que salva as alterações do usuário.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar Alterações'**
+  String get usersSaveChanges;
+
+  /// Título da lista de usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usuários Cadastrados'**
+  String get usersRegisteredTitle;
+
+  /// Título do estado vazio da lista de usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhum usuário cadastrado'**
+  String get usersEmptyTitle;
+
+  /// Mensagem do estado vazio da lista de usuários.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de usuários vazia.'**
+  String get usersEmptyMessage;
+
+  /// Rótulo de acessibilidade da lista de usuários vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de usuários vazia. Nenhum usuário cadastrado.'**
+  String get usersEmptySemantics;
+
+  /// Título da tela de configurações de dados padrão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações de Dados Padrão'**
+  String get systemConfigTitle;
+
+  /// Texto exibido antes dos dados carregarem.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando dados...'**
+  String get systemConfigLoadingData;
+
+  /// Aviso de unidade de medida duplicada.
+  ///
+  /// In pt, this message translates to:
+  /// **'Unidade de medida já adicionada.'**
+  String get systemConfigUnitAlreadyAdded;
+
+  /// Botão e título do diálogo de restaurar o padrão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Restaurar padrão'**
+  String get systemConfigRestoreDefault;
+
+  /// Botão que exporta a configuração.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exportar'**
+  String get systemConfigExport;
+
+  /// Botão que importa a configuração.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar'**
+  String get systemConfigImport;
+
+  /// Título do atalho para as categorias de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Categorias de produtos'**
+  String get systemConfigProductCategories;
+
+  /// Descrição do atalho para as categorias de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'O cadastro de categorias é centralizado e pode ser gerenciado em uma tela dedicada.'**
+  String get systemConfigProductCategoriesHint;
+
+  /// Título da seção de unidades de medida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Unidades de medida padrão'**
+  String get systemConfigMeasurementUnits;
+
+  /// Rótulo do campo de nova unidade de medida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nova unidade'**
+  String get systemConfigNewUnit;
+
+  /// Exemplo do campo de nova unidade de medida.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex.: UN, KG, CX'**
+  String get systemConfigNewUnitHint;
+
+  /// Dica do botão que adiciona a unidade.
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar unidade'**
+  String get systemConfigAddUnit;
+
+  /// Título do estado vazio das unidades.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nenhuma unidade adicionada.'**
+  String get systemConfigNoUnits;
+
+  /// Mensagem do estado vazio das unidades.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de unidades vazia.'**
+  String get systemConfigNoUnitsMessage;
+
+  /// Rótulo de acessibilidade da lista de unidades vazia.
+  ///
+  /// In pt, this message translates to:
+  /// **'Lista de unidades vazia. Nenhuma unidade adicionada.'**
+  String get systemConfigNoUnitsSemantics;
+
+  /// Título da seção de tipos de pagamento.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tipos de pagamento padrão'**
+  String get systemConfigPaymentTypes;
+
+  /// Título da seção de parâmetros de relatórios.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parâmetros técnicos de relatórios'**
+  String get systemConfigReportParams;
+
+  /// Interruptor do relatório de vendas por período.
+  ///
+  /// In pt, this message translates to:
+  /// **'Habilitar vendas por período'**
+  String get systemConfigEnableSalesByPeriod;
+
+  /// Interruptor do relatório de produtos mais vendidos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Habilitar produtos mais vendidos'**
+  String get systemConfigEnableTopProducts;
+
+  /// Rótulo do campo de período padrão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Período padrão (dias)'**
+  String get systemConfigDefaultPeriod;
+
+  /// Exemplo do campo de período padrão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ex: 30'**
+  String get systemConfigDefaultPeriodHint;
+
+  /// Título da seção de manutenção e segurança.
+  ///
+  /// In pt, this message translates to:
+  /// **'Configurações de manutenção e segurança'**
+  String get systemConfigMaintenanceSecurity;
+
+  /// Título do diálogo de importar configurações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importar configurações'**
+  String get systemConfigImportTitle;
+
+  /// Pergunta de confirmação para importar configurações.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta ação sobrescreve a configuração atual. Deseja continuar?'**
+  String get systemConfigImportConfirm;
+
+  /// Título do diálogo de limpar logs antigos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Limpar Logs Antigos'**
+  String get systemConfigCleanOldLogsTitle;
+
+  /// Pergunta de confirmação para limpar logs antigos.
+  ///
+  /// In pt, this message translates to:
+  /// **'{days, plural, =1{Deseja remover logs com mais de 1 dia?} other{Deseja remover logs com mais de {days} dias?}}'**
+  String systemConfigCleanOldLogsConfirm(int days);
+
+  /// Título do diálogo de limpar todos os dados.
+  ///
+  /// In pt, this message translates to:
+  /// **'ATENÇÃO!'**
+  String get systemConfigWarningTitle;
+
+  /// Pergunta de confirmação para limpar todos os dados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esta ação irá REMOVER TODOS OS DADOS do sistema (clientes, produtos, notas fiscais, usuários e logs).\n\nEsta ação NÃO PODE ser desfeita!\n\nTem certeza que deseja continuar?'**
+  String get systemConfigClearAllConfirm;
+
+  /// Botão de confirmar a limpeza de todos os dados.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sim, Limpar Tudo'**
+  String get systemConfigClearAllAction;
+
+  /// Pergunta de confirmação para restaurar o padrão.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deseja restaurar as configurações para os valores padrão?'**
+  String get systemConfigRestoreConfirm;
+
+  /// Aviso de período padrão inválido.
+  ///
+  /// In pt, this message translates to:
+  /// **'Informe um período padrão válido (maior que zero).'**
+  String get systemConfigInvalidPeriod;
+
+  /// Título da seção de análise de logs do sistema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Análise de Logs do Sistema'**
+  String get systemConfigLogAnalysisTitle;
+
+  /// Título da ação que abre os logs de erro.
+  ///
+  /// In pt, this message translates to:
+  /// **'Analisar logs de erro do sistema'**
+  String get systemConfigAnalyzeErrorLogs;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

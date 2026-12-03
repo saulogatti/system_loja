@@ -12,18 +12,24 @@ import 'package:system_loja/screens/configuracoes/bloc/settings_state.dart';
 import 'package:system_loja/screens/configuracoes/widgets/secao_backup.dart';
 import 'package:system_loja/screens/configuracoes/widgets/secao_notificacoes.dart';
 import 'package:system_loja/screens/configuracoes/widgets/theme_settings.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
 
 /// Enum para frequência de backup
 enum FrequenciaBackup {
-  diario('diario', 'Diário'),
-  semanal('semanal', 'Semanal'),
-  mensal('mensal', 'Mensal');
+  diario('diario'),
+  semanal('semanal'),
+  mensal('mensal');
 
-  const FrequenciaBackup(this.value, this.label);
+  const FrequenciaBackup(this.value);
   final String value;
 
-  final String label;
+  /// Rótulo traduzido da frequência.
+  String localizedLabel(AppLocalizations l10n) => switch (this) {
+    FrequenciaBackup.diario => l10n.settingsBackupFrequencyDaily,
+    FrequenciaBackup.semanal => l10n.settingsBackupFrequencyWeekly,
+    FrequenciaBackup.mensal => l10n.settingsBackupFrequencyMonthly,
+  };
 
   static FrequenciaBackup fromValue(String value) => FrequenciaBackup.values.firstWhere(
     (e) => e.value == value,
@@ -60,23 +66,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return Scaffold(
       persistentFooterDecoration: BoxDecoration(
         color: palette.surface,
         border: Border(top: BorderSide(color: palette.surfaceOutline)),
       ),
       persistentFooterButtons: [
-        LumenButton.ghost(label: 'Restaurar Dados', onPressed: () => _resetToDefault(context)),
         LumenButton.ghost(
-          label: 'Configurações do Sistema',
+          label: l10n.settingsRestoreData,
+          onPressed: () => _resetToDefault(context),
+        ),
+        LumenButton.ghost(
+          label: l10n.settingsSystemSettings,
           onPressed: () => _openSystemSettings(context),
         ),
         LumenButton.ghost(
-          label: 'Usuários',
+          label: l10n.settingsUsers,
           onPressed: () => context.router.push(const UsuarioRoute()),
         ),
         LumenButton.ghost(
-          label: 'Empresa Emitente',
+          label: l10n.issuerTitle,
           onPressed: () => context.router.push(const IssuerConfigRoute()),
         ),
       ],
@@ -113,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     const SizedBox(height: 16),
                     LumenButton(
                       onPressed: () => context.read<SettingsBloc>().add(const LoadSettingsEvent()),
-                      label: 'Tentar Novamente',
+                      label: l10n.actionRetry,
                     ),
                   ],
                 ),
@@ -170,7 +180,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     width: double.infinity,
     child: LumenButton(
       icon: Icons.save,
-      label: 'Salvar Configurações',
+      label: context.l10n.issuerSaveSettings,
       expand: true,
       onPressed: () {
         context.read<SettingsBloc>().add(UpdateSettingsEvent(_draftConfig ?? config));
@@ -179,17 +189,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   );
 
   Future<void> _confirmarRestaurarPadrao(BuildContext context) async {
+    final l10n = context.l10n;
     final confirmado = await showLumenDialog<bool>(
       context: context,
-      title: 'Restaurar Configurações',
-      content: const Text('Deseja restaurar todas as configurações para os valores padrão?'),
+      title: l10n.settingsRestoreTitle,
+      content: Text(l10n.settingsRestoreConfirm),
       actions: [
         LumenButton.outline(
-          label: 'Cancelar',
+          label: l10n.actionCancel,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
         ),
         LumenButton.danger(
-          label: 'Restaurar',
+          label: l10n.settingsRestoreAction,
           onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
         ),
       ],
@@ -205,7 +216,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final palette = LumenThemeExt.of(context).palette;
     final selecionada = await showLumenDialog<EnumColorAppThemeSettings>(
       context: context,
-      title: 'Escolher Cor',
+      title: context.l10n.settingsChooseColor,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -259,7 +270,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             LumenListTile(
               leading: const Icon(Icons.restore),
-              title: 'Restaurar Configurações Padrão',
+              title: context.l10n.settingsRestoreDefaults,
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
                 Navigator.pop(buildContext);
@@ -268,7 +279,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             LumenListTile(
               leading: const Icon(Icons.backup),
-              title: 'Restaurar de Backup',
+              title: context.l10n.settingsRestoreFromBackup,
               trailing: const Icon(Icons.chevron_right),
               onTap: () {
                 Navigator.pop(buildContext);
@@ -284,9 +295,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   /// Seleciona a frequência de backup
   Future<void> _selecionarFrequenciaBackup(BuildContext context, AppSettings config) async {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     final selecionado = await showLumenDialog<FrequenciaBackup>(
       context: context,
-      title: 'Frequência de Backup',
+      title: l10n.settingsBackupFrequency,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -297,7 +309,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: LumenListTile(
               selected: isSelected,
               dense: true,
-              title: opcao.label,
+              title: opcao.localizedLabel(l10n),
               trailing: isSelected ? Icon(Icons.check, color: palette.primary) : null,
               onTap: () => Navigator.of(context, rootNavigator: true).pop(opcao),
             ),

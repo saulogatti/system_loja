@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/screens/configuracoes/widgets/usuario_list_item.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 /// Widget da lista de usuários cadastrados
@@ -24,17 +25,17 @@ class UsuarioList extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const Text(
-        'Usuários Cadastrados',
-        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+      Text(
+        context.l10n.usersRegisteredTitle,
+        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       const SizedBox(height: 16),
       if (users.isEmpty)
-        const EmptyWidget(
-          message: 'Nenhum usuário cadastrado',
+        EmptyWidget(
+          message: context.l10n.usersEmptyTitle,
           icon: Icons.people_outline,
-          subMessage: 'Lista de usuários vazia.',
-          semanticLabel: 'Lista de usuários vazia. Nenhum usuário cadastrado.',
+          subMessage: context.l10n.usersEmptyMessage,
+          semanticLabel: context.l10n.usersEmptySemantics,
         )
       else
         ListView.builder(
