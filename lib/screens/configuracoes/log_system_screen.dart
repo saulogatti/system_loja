@@ -7,6 +7,7 @@ import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_system_error_manager.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_system_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_system_state.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 /// Tela de consulta e limpeza dos logs de erro do sistema.
@@ -38,7 +39,7 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
         deleted: () {
           showLumenSnackBar(
             context: context,
-            message: 'Logs do sistema limpos com sucesso.',
+            message: context.l10n.logsSystemClearedSuccess,
             tone: LumenStatusTone.success,
           );
         },
@@ -46,30 +47,29 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
     },
     builder: (context, state) {
       final hasLogs = state.maybeWhen(loaded: (logs) => logs.isNotEmpty, orElse: () => false);
+      final l10n = context.l10n;
 
       return Scaffold(
         appBar: LumenAppBar(
-          title: 'Logs do Sistema',
+          title: l10n.logsSystemTitle,
           leading: const AutoLeadingButton(),
           actions: [
             LumenIconButton.ghost(
-              tooltip: 'Limpar todos os logs',
+              tooltip: l10n.logsSystemClearAll,
               icon: Icons.delete,
               onPressed: hasLogs
                   ? () async {
                       final confirmar = await showLumenDialog<bool>(
                         context: context,
-                        title: 'Limpar Logs',
-                        content: const Text(
-                          'Tem certeza que deseja limpar todos os logs do sistema? Esta ação não poderá ser desfeita.',
-                        ),
+                        title: l10n.logsSystemClearTitle,
+                        content: Text(l10n.logsSystemClearConfirm),
                         actions: [
                           LumenButton.outline(
-                            label: 'Cancelar',
+                            label: l10n.actionCancel,
                             onPressed: () => Navigator.of(context).pop(false),
                           ),
                           LumenButton.danger(
-                            label: 'Limpar',
+                            label: l10n.logsSystemClearAction,
                             onPressed: () => Navigator.of(context).pop(true),
                           ),
                         ],
@@ -85,21 +85,21 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
         ),
         body: Center(
           child: state.when(
-            deleted: () => const EmptyWidget(
-              message: 'Logs limpos com sucesso',
-              subMessage: 'Todos os logs do sistema foram removidos.',
+            deleted: () => EmptyWidget(
+              message: l10n.logsSystemClearedTitle,
+              subMessage: l10n.logsSystemClearedMessage,
               icon: Icons.delete_forever,
-              semanticLabel: 'Logs limpos. Nenhum log registrado.',
+              semanticLabel: l10n.logsSystemClearedSemantics,
             ),
-            initial: () => const Text('Por favor, carregue os logs.'),
+            initial: () => Text(l10n.logsSystemLoadPrompt),
             loading: () => const LumenCircularProgress(),
             loaded: (logs) {
               if (logs.isEmpty) {
-                return const EmptyWidget(
-                  message: 'Nenhum log registrado',
-                  subMessage: 'O sistema não possui erros registrados no momento.',
+                return EmptyWidget(
+                  message: l10n.logsSystemEmptyTitle,
+                  subMessage: l10n.logsSystemEmptyMessage,
                   icon: Icons.check_circle_outline,
-                  semanticLabel: 'Lista de logs vazia. Nenhum log registrado.',
+                  semanticLabel: l10n.logsSystemEmptySemantics,
                 );
               }
 
@@ -110,13 +110,17 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
                   void showLogDialog() {
                     showLumenDialog<void>(
                       context: context,
-                      title: 'Detalhes do Erro',
+                      title: l10n.logsSystemErrorDetailsTitle,
                       content: Text(
-                        'Código: ${log.code}\nMensagem: ${log.message}\nDetalhes: ${log.stackTrace}',
+                        l10n.logsSystemErrorDetails(
+                          '${log.code}',
+                          log.message,
+                          '${log.stackTrace}',
+                        ),
                       ),
                       actions: [
                         LumenButton.outline(
-                          label: 'Fechar',
+                          label: l10n.actionClose,
                           onPressed: () => Navigator.of(context).pop(),
                         ),
                       ],
@@ -126,11 +130,11 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
                   return Semantics(
                     button: true,
                     excludeSemantics: true,
-                    label: 'Erro código ${log.code}. Mensagem: ${log.message}',
-                    onTapHint: 'Ver detalhes do erro',
+                    label: l10n.logsSystemErrorSemantics('${log.code}', log.message),
+                    onTapHint: l10n.logsSystemViewDetailsHint,
                     onTap: showLogDialog,
                     child: LumenListTile(
-                      title: 'Código do Erro: ${log.code}',
+                      title: l10n.logsSystemErrorCode('${log.code}'),
                       subtitle: log.message,
                       trailing: const Icon(Icons.chevron_right),
                       onTap: showLogDialog,
@@ -139,7 +143,7 @@ class _LogSystemScreenState extends State<LogSystemScreen> {
                 },
               );
             },
-            error: (message) => Text('Erro: $message'),
+            error: (message) => Text(l10n.logsSystemError(message)),
           ),
         ),
       );

@@ -4,6 +4,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/system_config/system_user_data.dart';
 import 'package:system_loja/screens/home/bloc/home_bloc.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 
 /// Tela de configuração da empresa emitente.
@@ -44,13 +45,13 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
           _applySystemUserData(systemUserData);
           showLumenSnackBar(
             context: context,
-            message: 'Dados da empresa emitente salvos com sucesso.',
+            message: context.l10n.issuerSavedSuccess,
             tone: LumenStatusTone.success,
           );
         case HomeError(:final message):
           showLumenSnackBar(
             context: context,
-            message: 'Erro ao salvar dados da empresa emitente: $message',
+            message: context.l10n.issuerSaveError(message),
             tone: LumenStatusTone.danger,
           );
         case HomeInitial() || HomeLoading():
@@ -58,7 +59,7 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
       }
     },
     child: Scaffold(
-      appBar: const LumenAppBar(title: 'Empresa Emitente', leading: AutoLeadingButton()),
+      appBar: LumenAppBar(title: context.l10n.issuerTitle, leading: const AutoLeadingButton()),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: AutofillGroup(
@@ -114,6 +115,7 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
   /// Constrói a seção de chave de acesso (reservada para futura implementação).
   Widget _buildAccessKeySection(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return LumenCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -122,15 +124,15 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
             children: [
               Icon(Icons.vpn_key, color: palette.primary),
               const SizedBox(width: 8),
-              const Text(
-                'Acesso ao Sistema',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                l10n.issuerAccessTitle,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ],
           ),
           const SizedBox(height: 4),
           Text(
-            'Reservado para futura validação de chave de acesso',
+            l10n.issuerAccessReserved,
             style: TextStyle(fontSize: 12, color: palette.textSecondary),
           ),
           const SizedBox(height: 16),
@@ -138,15 +140,15 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
             controller: _accessKeyController,
             obscure: true,
             enabled: false,
-            label: 'Chave de Acesso',
-            hint: 'Disponível em breve',
+            label: l10n.issuerAccessKeyLabel,
+            hint: l10n.issuerAccessKeyHint,
             icon: Icons.lock_outline,
-            suffix: const LumenIconButton.ghost(
-              tooltip: 'Visibilidade da chave de acesso indisponível',
+            suffix: LumenIconButton.ghost(
+              tooltip: l10n.issuerAccessKeyVisibilityTooltip,
               icon: Icons.visibility_off,
               onPressed: null,
             ),
-            helperText: 'Este campo será habilitado em uma versão futura.',
+            helperText: l10n.issuerAccessKeyHelper,
           ),
         ],
       ),
@@ -154,109 +156,113 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
   }
 
   /// Constrói a seção de informações da empresa.
-  Widget _buildInfoSection(BuildContext context) => LumenCard(
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(Icons.business, color: LumenThemeExt.of(context).palette.primary),
-            const SizedBox(width: 8),
-            const Text(
-              'Dados da Empresa',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-          ],
-        ),
-        const SizedBox(height: 16),
-        LumenTextField(
-          controller: _fantasyNameController,
-          keyboardType: TextInputType.name,
-          textInputAction: TextInputAction.next,
-          autofillHints: const [AutofillHints.organizationName],
-          label: 'Nome Fantasia *',
-          hint: 'Ex.: Minha Loja',
-          icon: Icons.storefront,
-          textCapitalization: TextCapitalization.words,
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return 'Informe o Nome Fantasia';
-            }
-            if (value.trim().length < 2) {
-              return 'Nome Fantasia deve ter ao menos 2 caracteres';
-            }
-            return null;
-          },
-        ),
-        const SizedBox(height: 16),
-        LumenTextField(
-          controller: _emailController,
-          keyboardType: TextInputType.emailAddress,
-          autocorrect: false,
-          enableSuggestions: false,
-          textInputAction: TextInputAction.next,
-          autofillHints: const [AutofillHints.email],
-          label: 'Email',
-          hint: 'Ex.: contato@minhaloja.com',
-          icon: Icons.email,
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return 'Informe o Email';
-            }
-            return null;
-          },
-        ),
-        const SizedBox(height: 16),
-        LumenTextField(
-          controller: _phoneController,
-          keyboardType: TextInputType.phone,
-          textInputAction: TextInputAction.next,
-          autofillHints: const [AutofillHints.telephoneNumber],
-          label: 'Telefone',
-          hint: 'Ex.: (11) 99999-9999',
-          icon: Icons.phone,
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return 'Informe o Telefone';
-            }
-            return null;
-          },
-        ),
-        const SizedBox(height: 16),
-        LumenTextField(
-          controller: _cnpjController,
-          keyboardType: TextInputType.number,
-          textInputAction: TextInputAction.next,
-          inputFormatters: [CnpjTextInputFormatter()],
-          label: 'CNPJ',
-          hint: 'Ex.: 12.345.678/0001-90',
-          icon: Icons.business,
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return 'Informe o CNPJ';
-            }
-            return null;
-          },
-        ),
-        const SizedBox(height: 16),
-        LumenTextField(
-          controller: _descriptionController,
-          keyboardType: TextInputType.multiline,
-          label: 'Descrição',
-          hint: 'Descreva brevemente a empresa ou os produtos/serviços oferecidos',
-          icon: Icons.description,
-          minLines: 3,
-          maxLines: null,
-          maxLength: 500,
-          textCapitalization: TextCapitalization.sentences,
-        ),
-      ],
-    ),
-  );
+  Widget _buildInfoSection(BuildContext context) {
+    final l10n = context.l10n;
+    return LumenCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.business, color: LumenThemeExt.of(context).palette.primary),
+              const SizedBox(width: 8),
+              Text(
+                l10n.issuerCompanyData,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          LumenTextField(
+            controller: _fantasyNameController,
+            keyboardType: TextInputType.name,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.organizationName],
+            label: l10n.issuerFantasyNameLabel,
+            hint: l10n.issuerFantasyNameHint,
+            icon: Icons.storefront,
+            textCapitalization: TextCapitalization.words,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return l10n.issuerFantasyNameRequired;
+              }
+              if (value.trim().length < 2) {
+                return l10n.issuerFantasyNameMinLength;
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 16),
+          LumenTextField(
+            controller: _emailController,
+            keyboardType: TextInputType.emailAddress,
+            autocorrect: false,
+            enableSuggestions: false,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.email],
+            label: l10n.fieldEmail,
+            hint: l10n.issuerEmailHint,
+            icon: Icons.email,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return l10n.issuerEmailRequired;
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 16),
+          LumenTextField(
+            controller: _phoneController,
+            keyboardType: TextInputType.phone,
+            textInputAction: TextInputAction.next,
+            autofillHints: const [AutofillHints.telephoneNumber],
+            label: l10n.fieldPhone,
+            hint: l10n.hintPhone,
+            icon: Icons.phone,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return l10n.issuerPhoneRequired;
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 16),
+          LumenTextField(
+            controller: _cnpjController,
+            keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.next,
+            inputFormatters: [CnpjTextInputFormatter()],
+            label: l10n.fieldCnpj,
+            hint: l10n.issuerCnpjHint,
+            icon: Icons.business,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return l10n.issuerCnpjRequired;
+              }
+              return null;
+            },
+          ),
+          const SizedBox(height: 16),
+          LumenTextField(
+            controller: _descriptionController,
+            keyboardType: TextInputType.multiline,
+            label: l10n.fieldDescription,
+            hint: l10n.issuerDescriptionHint,
+            icon: Icons.description,
+            minLines: 3,
+            maxLines: null,
+            maxLength: 500,
+            textCapitalization: TextCapitalization.sentences,
+          ),
+        ],
+      ),
+    );
+  }
 
   /// Constrói a seção do logotipo da empresa.
   Widget _buildLogoSection(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return LumenCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -265,7 +271,10 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
             children: [
               Icon(Icons.image, color: palette.primary),
               const SizedBox(width: 8),
-              const Text('Logotipo', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              Text(
+                l10n.issuerLogoTitle,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
             ],
           ),
           const SizedBox(height: 16),
@@ -290,11 +299,11 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
                 LumenButton.outline(
                   onPressed: _selecionarLogo,
                   icon: Icons.upload,
-                  label: 'Selecionar Imagem',
+                  label: l10n.issuerLogoSelect,
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Formatos suportados: PNG, JPG. Tamanho máximo: 2 MB.',
+                  l10n.issuerLogoFormats,
                   style: TextStyle(fontSize: 12, color: palette.textSecondary),
                   textAlign: TextAlign.center,
                 ),
@@ -310,7 +319,7 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
   Widget _buildSaveButton(BuildContext context) => LumenButton(
     onPressed: _salvarConfiguracoes,
     icon: Icons.save,
-    label: 'Salvar Configurações',
+    label: context.l10n.issuerSaveSettings,
     expand: true,
   );
 
@@ -339,7 +348,7 @@ class _IssuerConfigScreenState extends State<IssuerConfigScreen> {
   void _selecionarLogo() {
     showLumenSnackBar(
       context: context,
-      message: 'Seleção de logotipo disponível em breve.',
+      message: context.l10n.issuerLogoSoon,
       tone: LumenStatusTone.warning,
     );
   }

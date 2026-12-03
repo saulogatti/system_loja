@@ -4,6 +4,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_state_cubit.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 
 /// Tela de análise dos logs de atividade do sistema.
 ///
@@ -20,7 +21,7 @@ class LogsAnalyticsScreen extends StatefulWidget {
 class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: const LumenAppBar(title: 'Análise de Logs', leading: AutoLeadingButton()),
+    appBar: LumenAppBar(title: context.l10n.logsAnalyticsTitle, leading: const AutoLeadingButton()),
     body: BlocBuilder<LogsCubit, LogsState>(
       builder: (context, state) {
         switch (state) {
@@ -32,14 +33,28 @@ class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
               itemCount: logs.length,
               itemBuilder: (context, index) {
                 final log = logs[index];
+                final l10n = context.l10n;
+                final timestamp = '${log.timestamp}';
+                final createdAt = '${log.registrationDate}';
                 return Semantics(
-                  label:
-                      'Ação: ${log.action}, Usuário: ${log.userName}, Entidade: ${log.entity}, Detalhes: ${log.details}, Timestamp: ${log.timestamp}, Criado em: ${log.registrationDate}',
+                  label: l10n.logsEntrySemantics(
+                    log.action,
+                    log.userName,
+                    log.entity,
+                    log.details,
+                    timestamp,
+                    createdAt,
+                  ),
                   excludeSemantics: true,
                   child: LumenListTile(
-                    title: 'Ação: ${log.action}',
-                    subtitle:
-                        'Usuário: ${log.userName} - Entidade: ${log.entity}\nDetalhes: ${log.details} - Timestamp: ${log.timestamp} createdAt: ${log.registrationDate}',
+                    title: l10n.logsEntryAction(log.action),
+                    subtitle: l10n.logsEntrySubtitle(
+                      log.userName,
+                      log.entity,
+                      log.details,
+                      timestamp,
+                      createdAt,
+                    ),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                   ),
                 );
@@ -48,7 +63,7 @@ class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
           case LogsError(:final message):
             return Center(
               child: Semantics(
-                tooltip: 'Tentar novamente',
+                tooltip: context.l10n.actionRetry,
                 button: true,
                 child: LumenButton.danger(
                   onPressed: () {
@@ -56,7 +71,7 @@ class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
                     context.read<LogsCubit>().fetchActivesLogs();
                   },
                   icon: Icons.refresh,
-                  label: 'Erro ao carregar logs: $message\nToque para tentar novamente',
+                  label: context.l10n.logsLoadError(message),
                 ),
               ),
             );

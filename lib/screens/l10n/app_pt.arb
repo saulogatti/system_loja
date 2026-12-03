@@ -265,5 +265,831 @@
   "reportNoDataTooltip": "Cadastre itens para habilitar o relatório",
   "@reportNoDataTooltip": {
     "description": "Dica do botão de relatório desabilitado por falta de dados."
+  },
+  "actionEditItem": "Editar {item}",
+  "@actionEditItem": {
+    "description": "Dica do botão que edita um item nomeado.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "issuerTitle": "Empresa Emitente",
+  "@issuerTitle": {
+    "description": "Título da tela e botão da empresa emitente."
+  },
+  "issuerSavedSuccess": "Dados da empresa emitente salvos com sucesso.",
+  "@issuerSavedSuccess": {
+    "description": "Aviso de sucesso ao salvar a empresa emitente."
+  },
+  "issuerSaveError": "Erro ao salvar dados da empresa emitente: {message}",
+  "@issuerSaveError": {
+    "description": "Aviso de erro ao salvar a empresa emitente.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Falha de conexão"
+      }
+    }
+  },
+  "issuerAccessTitle": "Acesso ao Sistema",
+  "@issuerAccessTitle": {
+    "description": "Título da seção de chave de acesso."
+  },
+  "issuerAccessReserved": "Reservado para futura validação de chave de acesso",
+  "@issuerAccessReserved": {
+    "description": "Descrição da seção de chave de acesso."
+  },
+  "issuerAccessKeyLabel": "Chave de Acesso",
+  "@issuerAccessKeyLabel": {
+    "description": "Rótulo do campo de chave de acesso."
+  },
+  "issuerAccessKeyHint": "Disponível em breve",
+  "@issuerAccessKeyHint": {
+    "description": "Dica do campo de chave de acesso desabilitado."
+  },
+  "issuerAccessKeyVisibilityTooltip": "Visibilidade da chave de acesso indisponível",
+  "@issuerAccessKeyVisibilityTooltip": {
+    "description": "Dica do botão de visibilidade da chave, desabilitado."
+  },
+  "issuerAccessKeyHelper": "Este campo será habilitado em uma versão futura.",
+  "@issuerAccessKeyHelper": {
+    "description": "Texto de ajuda do campo de chave de acesso."
+  },
+  "issuerCompanyData": "Dados da Empresa",
+  "@issuerCompanyData": {
+    "description": "Título da seção de dados da empresa."
+  },
+  "issuerFantasyNameLabel": "Nome Fantasia *",
+  "@issuerFantasyNameLabel": {
+    "description": "Rótulo do campo nome fantasia (obrigatório)."
+  },
+  "issuerFantasyNameHint": "Ex.: Minha Loja",
+  "@issuerFantasyNameHint": {
+    "description": "Exemplo do campo nome fantasia."
+  },
+  "issuerFantasyNameRequired": "Informe o Nome Fantasia",
+  "@issuerFantasyNameRequired": {
+    "description": "Erro quando o nome fantasia está vazio."
+  },
+  "issuerFantasyNameMinLength": "Nome Fantasia deve ter ao menos 2 caracteres",
+  "@issuerFantasyNameMinLength": {
+    "description": "Erro quando o nome fantasia é curto demais."
+  },
+  "issuerEmailHint": "Ex.: contato@minhaloja.com",
+  "@issuerEmailHint": {
+    "description": "Exemplo do campo email da empresa."
+  },
+  "issuerEmailRequired": "Informe o Email",
+  "@issuerEmailRequired": {
+    "description": "Erro quando o email da empresa está vazio."
+  },
+  "issuerPhoneRequired": "Informe o Telefone",
+  "@issuerPhoneRequired": {
+    "description": "Erro quando o telefone da empresa está vazio."
+  },
+  "issuerCnpjHint": "Ex.: 12.345.678/0001-90",
+  "@issuerCnpjHint": {
+    "description": "Exemplo do campo CNPJ."
+  },
+  "issuerCnpjRequired": "Informe o CNPJ",
+  "@issuerCnpjRequired": {
+    "description": "Erro quando o CNPJ está vazio."
+  },
+  "issuerDescriptionHint": "Descreva brevemente a empresa ou os produtos/serviços oferecidos",
+  "@issuerDescriptionHint": {
+    "description": "Exemplo do campo descrição da empresa."
+  },
+  "issuerLogoTitle": "Logotipo",
+  "@issuerLogoTitle": {
+    "description": "Título da seção do logotipo."
+  },
+  "issuerLogoSelect": "Selecionar Imagem",
+  "@issuerLogoSelect": {
+    "description": "Botão que seleciona a imagem do logotipo."
+  },
+  "issuerLogoFormats": "Formatos suportados: PNG, JPG. Tamanho máximo: 2 MB.",
+  "@issuerLogoFormats": {
+    "description": "Texto sobre formatos e tamanho do logotipo."
+  },
+  "issuerLogoSoon": "Seleção de logotipo disponível em breve.",
+  "@issuerLogoSoon": {
+    "description": "Aviso de que a seleção de logotipo ainda não existe."
+  },
+  "issuerSaveSettings": "Salvar Configurações",
+  "@issuerSaveSettings": {
+    "description": "Botão que salva as configurações."
+  },
+  "logsAnalyticsTitle": "Análise de Logs",
+  "@logsAnalyticsTitle": {
+    "description": "Título da tela de análise de logs de atividade."
+  },
+  "logsEntryAction": "Ação: {action}",
+  "@logsEntryAction": {
+    "description": "Título do item do log de atividade.",
+    "placeholders": {
+      "action": {
+        "type": "String",
+        "example": "Criar"
+      }
+    }
+  },
+  "logsEntrySubtitle": "Usuário: {user} - Entidade: {entity}\nDetalhes: {details} - Timestamp: {timestamp} createdAt: {createdAt}",
+  "@logsEntrySubtitle": {
+    "description": "Subtítulo do item do log de atividade.",
+    "placeholders": {
+      "user": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "entity": {
+        "type": "String",
+        "example": "Produto"
+      },
+      "details": {
+        "type": "String",
+        "example": "Produto criado"
+      },
+      "timestamp": {
+        "type": "String",
+        "example": "2026-12-03 10:00"
+      },
+      "createdAt": {
+        "type": "String",
+        "example": "2026-12-03 10:00"
+      }
+    }
+  },
+  "logsEntrySemantics": "Ação: {action}, Usuário: {user}, Entidade: {entity}, Detalhes: {details}, Timestamp: {timestamp}, Criado em: {createdAt}",
+  "@logsEntrySemantics": {
+    "description": "Rótulo de acessibilidade do item do log de atividade.",
+    "placeholders": {
+      "action": {
+        "type": "String",
+        "example": "Criar"
+      },
+      "user": {
+        "type": "String",
+        "example": "Maria"
+      },
+      "entity": {
+        "type": "String",
+        "example": "Produto"
+      },
+      "details": {
+        "type": "String",
+        "example": "Produto criado"
+      },
+      "timestamp": {
+        "type": "String",
+        "example": "2026-12-03 10:00"
+      },
+      "createdAt": {
+        "type": "String",
+        "example": "2026-12-03 10:00"
+      }
+    }
+  },
+  "logsLoadError": "Erro ao carregar logs: {message}\nToque para tentar novamente",
+  "@logsLoadError": {
+    "description": "Botão de erro da lista de logs, com a mensagem do erro.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Falha de leitura"
+      }
+    }
+  },
+  "logsSystemTitle": "Logs do Sistema",
+  "@logsSystemTitle": {
+    "description": "Título da tela de logs de erro do sistema."
+  },
+  "logsSystemClearAll": "Limpar todos os logs",
+  "@logsSystemClearAll": {
+    "description": "Dica do botão que limpa todos os logs."
+  },
+  "logsSystemClearTitle": "Limpar Logs",
+  "@logsSystemClearTitle": {
+    "description": "Título do diálogo de limpar logs."
+  },
+  "logsSystemClearConfirm": "Tem certeza que deseja limpar todos os logs do sistema? Esta ação não poderá ser desfeita.",
+  "@logsSystemClearConfirm": {
+    "description": "Pergunta de confirmação para limpar os logs."
+  },
+  "logsSystemClearAction": "Limpar",
+  "@logsSystemClearAction": {
+    "description": "Botão de confirmar a limpeza."
+  },
+  "logsSystemClearedSuccess": "Logs do sistema limpos com sucesso.",
+  "@logsSystemClearedSuccess": {
+    "description": "Aviso de sucesso ao limpar os logs."
+  },
+  "logsSystemClearedTitle": "Logs limpos com sucesso",
+  "@logsSystemClearedTitle": {
+    "description": "Título do estado vazio após limpar os logs."
+  },
+  "logsSystemClearedMessage": "Todos os logs do sistema foram removidos.",
+  "@logsSystemClearedMessage": {
+    "description": "Mensagem do estado vazio após limpar os logs."
+  },
+  "logsSystemClearedSemantics": "Logs limpos. Nenhum log registrado.",
+  "@logsSystemClearedSemantics": {
+    "description": "Rótulo de acessibilidade do estado após limpar os logs."
+  },
+  "logsSystemLoadPrompt": "Por favor, carregue os logs.",
+  "@logsSystemLoadPrompt": {
+    "description": "Texto do estado inicial da tela de logs."
+  },
+  "logsSystemEmptyTitle": "Nenhum log registrado",
+  "@logsSystemEmptyTitle": {
+    "description": "Título do estado vazio da lista de logs."
+  },
+  "logsSystemEmptyMessage": "O sistema não possui erros registrados no momento.",
+  "@logsSystemEmptyMessage": {
+    "description": "Mensagem do estado vazio da lista de logs."
+  },
+  "logsSystemEmptySemantics": "Lista de logs vazia. Nenhum log registrado.",
+  "@logsSystemEmptySemantics": {
+    "description": "Rótulo de acessibilidade da lista de logs vazia."
+  },
+  "logsSystemErrorDetailsTitle": "Detalhes do Erro",
+  "@logsSystemErrorDetailsTitle": {
+    "description": "Título do diálogo de detalhes do erro."
+  },
+  "logsSystemErrorDetails": "Código: {code}\nMensagem: {message}\nDetalhes: {details}",
+  "@logsSystemErrorDetails": {
+    "description": "Conteúdo do diálogo de detalhes do erro.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "500"
+      },
+      "message": {
+        "type": "String",
+        "example": "Erro interno"
+      },
+      "details": {
+        "type": "String",
+        "example": "stack trace"
+      }
+    }
+  },
+  "logsSystemErrorSemantics": "Erro código {code}. Mensagem: {message}",
+  "@logsSystemErrorSemantics": {
+    "description": "Rótulo de acessibilidade do item de erro.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "500"
+      },
+      "message": {
+        "type": "String",
+        "example": "Erro interno"
+      }
+    }
+  },
+  "logsSystemViewDetailsHint": "Ver detalhes do erro",
+  "@logsSystemViewDetailsHint": {
+    "description": "Dica de acessibilidade do toque no item de erro."
+  },
+  "logsSystemErrorCode": "Código do Erro: {code}",
+  "@logsSystemErrorCode": {
+    "description": "Título do item de erro na lista.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "500"
+      }
+    }
+  },
+  "logsSystemError": "Erro: {message}",
+  "@logsSystemError": {
+    "description": "Texto de erro da tela de logs.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Falha de leitura"
+      }
+    }
+  },
+  "settingsRestoreData": "Restaurar Dados",
+  "@settingsRestoreData": {
+    "description": "Botão do rodapé que abre as opções de restauração."
+  },
+  "settingsSystemSettings": "Configurações do Sistema",
+  "@settingsSystemSettings": {
+    "description": "Botão do rodapé que abre as configurações do sistema."
+  },
+  "settingsUsers": "Usuários",
+  "@settingsUsers": {
+    "description": "Botão do rodapé que abre a gestão de usuários."
+  },
+  "settingsRestoreTitle": "Restaurar Configurações",
+  "@settingsRestoreTitle": {
+    "description": "Título do diálogo de restaurar configurações."
+  },
+  "settingsRestoreConfirm": "Deseja restaurar todas as configurações para os valores padrão?",
+  "@settingsRestoreConfirm": {
+    "description": "Pergunta de confirmação para restaurar as configurações."
+  },
+  "settingsRestoreAction": "Restaurar",
+  "@settingsRestoreAction": {
+    "description": "Botão de confirmar a restauração."
+  },
+  "settingsChooseColor": "Escolher Cor",
+  "@settingsChooseColor": {
+    "description": "Título do diálogo de escolha da cor primária."
+  },
+  "settingsRestoreDefaults": "Restaurar Configurações Padrão",
+  "@settingsRestoreDefaults": {
+    "description": "Opção que restaura os valores padrão."
+  },
+  "settingsRestoreFromBackup": "Restaurar de Backup",
+  "@settingsRestoreFromBackup": {
+    "description": "Opção que restaura os dados de um backup."
+  },
+  "settingsBackupFrequency": "Frequência de Backup",
+  "@settingsBackupFrequency": {
+    "description": "Título da frequência de backup (seção e diálogo)."
+  },
+  "settingsBackupFrequencyDaily": "Diário",
+  "@settingsBackupFrequencyDaily": {
+    "description": "Frequência de backup diária."
+  },
+  "settingsBackupFrequencyWeekly": "Semanal",
+  "@settingsBackupFrequencyWeekly": {
+    "description": "Frequência de backup semanal."
+  },
+  "settingsBackupFrequencyMonthly": "Mensal",
+  "@settingsBackupFrequencyMonthly": {
+    "description": "Frequência de backup mensal."
+  },
+  "settingsBackupTitle": "Backup de Dados",
+  "@settingsBackupTitle": {
+    "description": "Título da seção de backup."
+  },
+  "settingsAutoBackup": "Backup automático",
+  "@settingsAutoBackup": {
+    "description": "Título do interruptor de backup automático."
+  },
+  "settingsAutoBackupHint": "Realizar backups periodicamente",
+  "@settingsAutoBackupHint": {
+    "description": "Descrição do interruptor de backup automático."
+  },
+  "settingsBackupNow": "Realizar backup agora",
+  "@settingsBackupNow": {
+    "description": "Título da ação de backup manual."
+  },
+  "settingsBackupNowHint": "Criar cópia dos dados manualmente",
+  "@settingsBackupNowHint": {
+    "description": "Descrição da ação de backup manual."
+  },
+  "settingsNotificationsTitle": "Notificações",
+  "@settingsNotificationsTitle": {
+    "description": "Título da seção de notificações."
+  },
+  "settingsNotificationsEnable": "Ativar notificações",
+  "@settingsNotificationsEnable": {
+    "description": "Título do interruptor de notificações."
+  },
+  "settingsNotificationsEnableHint": "Receber alertas do sistema",
+  "@settingsNotificationsEnableHint": {
+    "description": "Descrição do interruptor de notificações."
+  },
+  "settingsNotifySales": "Notificar vendas",
+  "@settingsNotifySales": {
+    "description": "Título do interruptor de notificar vendas."
+  },
+  "settingsNotifySalesHint": "Alertas sobre novas vendas",
+  "@settingsNotifySalesHint": {
+    "description": "Descrição do interruptor de notificar vendas."
+  },
+  "settingsNotifyLowStock": "Notificar estoque baixo",
+  "@settingsNotifyLowStock": {
+    "description": "Título do interruptor de notificar estoque baixo."
+  },
+  "settingsNotifyLowStockHint": "Alertas quando estoque está baixo",
+  "@settingsNotifyLowStockHint": {
+    "description": "Descrição do interruptor de notificar estoque baixo."
+  },
+  "settingsLowStockThreshold": "Limite de estoque baixo",
+  "@settingsLowStockThreshold": {
+    "description": "Título do controle do limite de estoque baixo."
+  },
+  "settingsUnitsCount": "{count, plural, =1{1 unidade} other{{count} unidades}}",
+  "@settingsUnitsCount": {
+    "description": "Quantidade de unidades exibida no controle deslizante.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "10"
+      }
+    }
+  },
+  "settingsSecurityTitle": "Segurança",
+  "@settingsSecurityTitle": {
+    "description": "Título da seção de segurança."
+  },
+  "settingsRequirePassword": "Exigir senha",
+  "@settingsRequirePassword": {
+    "description": "Título do interruptor de exigir senha."
+  },
+  "settingsRequirePasswordHint": "Solicitar senha ao abrir o aplicativo",
+  "@settingsRequirePasswordHint": {
+    "description": "Descrição do interruptor de exigir senha."
+  },
+  "settingsLockTimeout": "Tempo de bloqueio",
+  "@settingsLockTimeout": {
+    "description": "Título do controle do tempo de bloqueio."
+  },
+  "settingsMinutesShort": "{count} min",
+  "@settingsMinutesShort": {
+    "description": "Minutos abreviados exibidos no controle deslizante.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "settingsAllowMultiUser": "Permitir múltiplos usuários",
+  "@settingsAllowMultiUser": {
+    "description": "Título do interruptor de múltiplos usuários."
+  },
+  "settingsAllowMultiUserHint": "Habilitar gestão de usuários",
+  "@settingsAllowMultiUserHint": {
+    "description": "Descrição do interruptor de múltiplos usuários."
+  },
+  "settingsAppearanceTitle": "Aparência",
+  "@settingsAppearanceTitle": {
+    "description": "Título da seção de aparência."
+  },
+  "settingsDarkTheme": "Tema escuro",
+  "@settingsDarkTheme": {
+    "description": "Título do interruptor de tema escuro."
+  },
+  "settingsDarkThemeHint": "Ativar modo escuro",
+  "@settingsDarkThemeHint": {
+    "description": "Descrição do interruptor de tema escuro."
+  },
+  "settingsPrimaryColor": "Cor primária",
+  "@settingsPrimaryColor": {
+    "description": "Título da escolha da cor primária."
+  },
+  "settingsPrimaryColorHint": "Cor principal do aplicativo",
+  "@settingsPrimaryColorHint": {
+    "description": "Descrição da escolha da cor primária."
+  },
+  "settingsDataCleanupTitle": "Limpeza de Dados",
+  "@settingsDataCleanupTitle": {
+    "description": "Título da seção de limpeza de dados."
+  },
+  "settingsAutoCleanLogs": "Limpeza automática de logs",
+  "@settingsAutoCleanLogs": {
+    "description": "Título do interruptor de limpeza automática de logs."
+  },
+  "settingsAutoCleanLogsHint": "Remover logs antigos automaticamente",
+  "@settingsAutoCleanLogsHint": {
+    "description": "Descrição do interruptor de limpeza automática."
+  },
+  "settingsLogRetentionDays": "Dias para manter logs",
+  "@settingsLogRetentionDays": {
+    "description": "Título do controle de retenção de logs."
+  },
+  "settingsDaysCount": "{count, plural, =1{1 dia} other{{count} dias}}",
+  "@settingsDaysCount": {
+    "description": "Quantidade de dias exibida no controle deslizante.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "settingsAnalyzeLogs": "Analisar logs do sistema",
+  "@settingsAnalyzeLogs": {
+    "description": "Título da ação que abre a análise de logs."
+  },
+  "settingsAnalyzeLogsHint": "Abrir análise detalhada dos logs",
+  "@settingsAnalyzeLogsHint": {
+    "description": "Descrição da ação que abre a análise de logs."
+  },
+  "settingsCleanOldLogsNow": "Limpar logs antigos agora",
+  "@settingsCleanOldLogsNow": {
+    "description": "Título da ação de limpar logs antigos."
+  },
+  "settingsCleanOldLogsNowHint": "Remover logs com base na configuração",
+  "@settingsCleanOldLogsNowHint": {
+    "description": "Descrição da ação de limpar logs antigos."
+  },
+  "settingsClearAllData": "Limpar todos os dados",
+  "@settingsClearAllData": {
+    "description": "Título da ação de limpar todos os dados."
+  },
+  "settingsClearAllDataHint": "Remover TODOS os dados do sistema",
+  "@settingsClearAllDataHint": {
+    "description": "Descrição da ação de limpar todos os dados."
+  },
+  "usersTitle": "Gestão de Usuários",
+  "@usersTitle": {
+    "description": "Título da tela de usuários."
+  },
+  "usersLoadError": "Erro ao carregar usuários: {message}",
+  "@usersLoadError": {
+    "description": "Aviso de erro ao carregar os usuários.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Falha de leitura"
+      }
+    }
+  },
+  "usersDeleted": "Usuário \"{name}\" excluído com sucesso!",
+  "@usersDeleted": {
+    "description": "Aviso de usuário excluído.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "usersAdded": "Usuário \"{name}\" adicionado com sucesso!",
+  "@usersAdded": {
+    "description": "Aviso de usuário adicionado.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "usersUpdated": "Usuário \"{name}\" atualizado com sucesso!",
+  "@usersUpdated": {
+    "description": "Aviso de usuário atualizado.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "usersDeleteConfirmTitle": "Confirmar Exclusão",
+  "@usersDeleteConfirmTitle": {
+    "description": "Título do diálogo de excluir usuário."
+  },
+  "usersDeleteConfirmMessage": "Deseja realmente excluir o usuário \"{name}\"?",
+  "@usersDeleteConfirmMessage": {
+    "description": "Pergunta de confirmação para excluir um usuário.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "João"
+      }
+    }
+  },
+  "usersNotAvailable": "N/A",
+  "@usersNotAvailable": {
+    "description": "Valor exibido quando o usuário não tem email."
+  },
+  "usersPermissionLevel": "Nível de Permissão",
+  "@usersPermissionLevel": {
+    "description": "Rótulo do nível de permissão nos detalhes do usuário."
+  },
+  "usersRegistrationDate": "Data de Cadastro",
+  "@usersRegistrationDate": {
+    "description": "Rótulo da data de cadastro nos detalhes do usuário."
+  },
+  "usersLastUpdate": "Última Atualização",
+  "@usersLastUpdate": {
+    "description": "Rótulo da última atualização nos detalhes do usuário."
+  },
+  "usersNewUser": "Novo Usuário",
+  "@usersNewUser": {
+    "description": "Título do formulário ao criar usuário."
+  },
+  "usersEditUser": "Editar Usuário",
+  "@usersEditUser": {
+    "description": "Título do formulário ao editar usuário."
+  },
+  "usersNameLabel": "Nome *",
+  "@usersNameLabel": {
+    "description": "Rótulo do campo nome do usuário (obrigatório)."
+  },
+  "usersNameHint": "Ex: João da Silva",
+  "@usersNameHint": {
+    "description": "Exemplo do campo nome do usuário."
+  },
+  "usersEmailLabel": "Email *",
+  "@usersEmailLabel": {
+    "description": "Rótulo do campo email do usuário (obrigatório)."
+  },
+  "usersPasswordLabel": "Senha *",
+  "@usersPasswordLabel": {
+    "description": "Rótulo do campo senha ao criar usuário."
+  },
+  "usersNewPasswordLabel": "Nova Senha (deixe vazio para manter)",
+  "@usersNewPasswordLabel": {
+    "description": "Rótulo do campo senha ao editar usuário."
+  },
+  "usersPasswordHint": "Ex: S3nh@F0rt3",
+  "@usersPasswordHint": {
+    "description": "Exemplo do campo senha."
+  },
+  "usersHidePassword": "Ocultar senha",
+  "@usersHidePassword": {
+    "description": "Dica do botão que oculta a senha."
+  },
+  "usersShowPassword": "Mostrar senha",
+  "@usersShowPassword": {
+    "description": "Dica do botão que mostra a senha."
+  },
+  "usersPasswordHelper": "Mínimo 8 caracteres, com maiúscula, minúscula e número",
+  "@usersPasswordHelper": {
+    "description": "Texto de ajuda do campo senha."
+  },
+  "usersPasswordRequired": "Senha é obrigatória",
+  "@usersPasswordRequired": {
+    "description": "Erro quando a senha está vazia."
+  },
+  "usersPermissionLevelLabel": "Nível de Permissão *",
+  "@usersPermissionLevelLabel": {
+    "description": "Rótulo do seletor de nível de permissão."
+  },
+  "usersPermissionLevelHint": "Ex: Usuário Comum",
+  "@usersPermissionLevelHint": {
+    "description": "Exemplo do seletor de nível de permissão."
+  },
+  "usersLevelCommon": "Usuário Comum",
+  "@usersLevelCommon": {
+    "description": "Nível de permissão de usuário comum."
+  },
+  "usersLevelAdmin": "Administrador",
+  "@usersLevelAdmin": {
+    "description": "Nível de permissão de administrador."
+  },
+  "usersAddUser": "Adicionar Usuário",
+  "@usersAddUser": {
+    "description": "Botão que adiciona o usuário."
+  },
+  "usersSaveChanges": "Salvar Alterações",
+  "@usersSaveChanges": {
+    "description": "Botão que salva as alterações do usuário."
+  },
+  "usersRegisteredTitle": "Usuários Cadastrados",
+  "@usersRegisteredTitle": {
+    "description": "Título da lista de usuários."
+  },
+  "usersEmptyTitle": "Nenhum usuário cadastrado",
+  "@usersEmptyTitle": {
+    "description": "Título do estado vazio da lista de usuários."
+  },
+  "usersEmptyMessage": "Lista de usuários vazia.",
+  "@usersEmptyMessage": {
+    "description": "Mensagem do estado vazio da lista de usuários."
+  },
+  "usersEmptySemantics": "Lista de usuários vazia. Nenhum usuário cadastrado.",
+  "@usersEmptySemantics": {
+    "description": "Rótulo de acessibilidade da lista de usuários vazia."
+  },
+  "systemConfigTitle": "Configurações de Dados Padrão",
+  "@systemConfigTitle": {
+    "description": "Título da tela de configurações de dados padrão."
+  },
+  "systemConfigLoadingData": "Carregando dados...",
+  "@systemConfigLoadingData": {
+    "description": "Texto exibido antes dos dados carregarem."
+  },
+  "systemConfigUnitAlreadyAdded": "Unidade de medida já adicionada.",
+  "@systemConfigUnitAlreadyAdded": {
+    "description": "Aviso de unidade de medida duplicada."
+  },
+  "systemConfigRestoreDefault": "Restaurar padrão",
+  "@systemConfigRestoreDefault": {
+    "description": "Botão e título do diálogo de restaurar o padrão."
+  },
+  "systemConfigExport": "Exportar",
+  "@systemConfigExport": {
+    "description": "Botão que exporta a configuração."
+  },
+  "systemConfigImport": "Importar",
+  "@systemConfigImport": {
+    "description": "Botão que importa a configuração."
+  },
+  "systemConfigProductCategories": "Categorias de produtos",
+  "@systemConfigProductCategories": {
+    "description": "Título do atalho para as categorias de produtos."
+  },
+  "systemConfigProductCategoriesHint": "O cadastro de categorias é centralizado e pode ser gerenciado em uma tela dedicada.",
+  "@systemConfigProductCategoriesHint": {
+    "description": "Descrição do atalho para as categorias de produtos."
+  },
+  "systemConfigMeasurementUnits": "Unidades de medida padrão",
+  "@systemConfigMeasurementUnits": {
+    "description": "Título da seção de unidades de medida."
+  },
+  "systemConfigNewUnit": "Nova unidade",
+  "@systemConfigNewUnit": {
+    "description": "Rótulo do campo de nova unidade de medida."
+  },
+  "systemConfigNewUnitHint": "Ex.: UN, KG, CX",
+  "@systemConfigNewUnitHint": {
+    "description": "Exemplo do campo de nova unidade de medida."
+  },
+  "systemConfigAddUnit": "Adicionar unidade",
+  "@systemConfigAddUnit": {
+    "description": "Dica do botão que adiciona a unidade."
+  },
+  "systemConfigNoUnits": "Nenhuma unidade adicionada.",
+  "@systemConfigNoUnits": {
+    "description": "Título do estado vazio das unidades."
+  },
+  "systemConfigNoUnitsMessage": "Lista de unidades vazia.",
+  "@systemConfigNoUnitsMessage": {
+    "description": "Mensagem do estado vazio das unidades."
+  },
+  "systemConfigNoUnitsSemantics": "Lista de unidades vazia. Nenhuma unidade adicionada.",
+  "@systemConfigNoUnitsSemantics": {
+    "description": "Rótulo de acessibilidade da lista de unidades vazia."
+  },
+  "systemConfigPaymentTypes": "Tipos de pagamento padrão",
+  "@systemConfigPaymentTypes": {
+    "description": "Título da seção de tipos de pagamento."
+  },
+  "systemConfigReportParams": "Parâmetros técnicos de relatórios",
+  "@systemConfigReportParams": {
+    "description": "Título da seção de parâmetros de relatórios."
+  },
+  "systemConfigEnableSalesByPeriod": "Habilitar vendas por período",
+  "@systemConfigEnableSalesByPeriod": {
+    "description": "Interruptor do relatório de vendas por período."
+  },
+  "systemConfigEnableTopProducts": "Habilitar produtos mais vendidos",
+  "@systemConfigEnableTopProducts": {
+    "description": "Interruptor do relatório de produtos mais vendidos."
+  },
+  "systemConfigDefaultPeriod": "Período padrão (dias)",
+  "@systemConfigDefaultPeriod": {
+    "description": "Rótulo do campo de período padrão."
+  },
+  "systemConfigDefaultPeriodHint": "Ex: 30",
+  "@systemConfigDefaultPeriodHint": {
+    "description": "Exemplo do campo de período padrão."
+  },
+  "systemConfigMaintenanceSecurity": "Configurações de manutenção e segurança",
+  "@systemConfigMaintenanceSecurity": {
+    "description": "Título da seção de manutenção e segurança."
+  },
+  "systemConfigImportTitle": "Importar configurações",
+  "@systemConfigImportTitle": {
+    "description": "Título do diálogo de importar configurações."
+  },
+  "systemConfigImportConfirm": "Esta ação sobrescreve a configuração atual. Deseja continuar?",
+  "@systemConfigImportConfirm": {
+    "description": "Pergunta de confirmação para importar configurações."
+  },
+  "systemConfigCleanOldLogsTitle": "Limpar Logs Antigos",
+  "@systemConfigCleanOldLogsTitle": {
+    "description": "Título do diálogo de limpar logs antigos."
+  },
+  "systemConfigCleanOldLogsConfirm": "{days, plural, =1{Deseja remover logs com mais de 1 dia?} other{Deseja remover logs com mais de {days} dias?}}",
+  "@systemConfigCleanOldLogsConfirm": {
+    "description": "Pergunta de confirmação para limpar logs antigos.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "30"
+      }
+    }
+  },
+  "systemConfigWarningTitle": "ATENÇÃO!",
+  "@systemConfigWarningTitle": {
+    "description": "Título do diálogo de limpar todos os dados."
+  },
+  "systemConfigClearAllConfirm": "Esta ação irá REMOVER TODOS OS DADOS do sistema (clientes, produtos, notas fiscais, usuários e logs).\n\nEsta ação NÃO PODE ser desfeita!\n\nTem certeza que deseja continuar?",
+  "@systemConfigClearAllConfirm": {
+    "description": "Pergunta de confirmação para limpar todos os dados."
+  },
+  "systemConfigClearAllAction": "Sim, Limpar Tudo",
+  "@systemConfigClearAllAction": {
+    "description": "Botão de confirmar a limpeza de todos os dados."
+  },
+  "systemConfigRestoreConfirm": "Deseja restaurar as configurações para os valores padrão?",
+  "@systemConfigRestoreConfirm": {
+    "description": "Pergunta de confirmação para restaurar o padrão."
+  },
+  "systemConfigInvalidPeriod": "Informe um período padrão válido (maior que zero).",
+  "@systemConfigInvalidPeriod": {
+    "description": "Aviso de período padrão inválido."
+  },
+  "systemConfigLogAnalysisTitle": "Análise de Logs do Sistema",
+  "@systemConfigLogAnalysisTitle": {
+    "description": "Título da seção de análise de logs do sistema."
+  },
+  "systemConfigAnalyzeErrorLogs": "Analisar logs de erro do sistema",
+  "@systemConfigAnalyzeErrorLogs": {
+    "description": "Título da ação que abre os logs de erro."
   }
 }

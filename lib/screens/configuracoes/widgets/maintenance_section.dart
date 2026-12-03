@@ -4,6 +4,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/system_config/system_configuration.dart';
 import 'package:system_loja/screens/configuracoes/widgets/setting_tiles.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
 
 /// Widget da seção de configurações de limpeza de dados
@@ -31,6 +32,7 @@ class MaintenanceSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = LumenThemeExt.of(context).palette;
+    final l10n = context.l10n;
     return LumenCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,16 +41,16 @@ class MaintenanceSection extends StatelessWidget {
             children: [
               Icon(Icons.cleaning_services, color: palette.primary),
               const SizedBox(width: 8),
-              const Text(
-                'Limpeza de Dados',
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              Text(
+                l10n.settingsDataCleanupTitle,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ],
           ),
           const LumenDivider(),
           SettingSwitchTile(
-            title: 'Limpeza automática de logs',
-            subtitle: 'Remover logs antigos automaticamente',
+            title: l10n.settingsAutoCleanLogs,
+            subtitle: l10n.settingsAutoCleanLogsHint,
             value: config.isAutoCleanEnabled,
             onChanged: (value) {
               onConfigChanged(config.copyWith(isAutoCleanEnabled: value));
@@ -56,9 +58,9 @@ class MaintenanceSection extends StatelessWidget {
           ),
           if (config.isAutoCleanEnabled)
             SettingSliderTile(
-              title: 'Dias para manter logs',
+              title: l10n.settingsLogRetentionDays,
               value: config.logRetentionDays.toDouble(),
-              valueLabel: '${config.logRetentionDays} dias',
+              valueLabel: l10n.settingsDaysCount(config.logRetentionDays),
               min: 7,
               max: 365,
               divisions: 358,
@@ -67,22 +69,22 @@ class MaintenanceSection extends StatelessWidget {
               },
             ),
           LumenListTile(
-            title: 'Analisar logs do sistema',
-            subtitle: 'Abrir análise detalhada dos logs',
+            title: l10n.settingsAnalyzeLogs,
+            subtitle: l10n.settingsAnalyzeLogsHint,
             leading: const Icon(Icons.analytics),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => onOpenLogsAnalysis(context),
           ),
           LumenListTile(
-            title: 'Limpar logs antigos agora',
-            subtitle: 'Remover logs com base na configuração',
+            title: l10n.settingsCleanOldLogsNow,
+            subtitle: l10n.settingsCleanOldLogsNowHint,
             leading: const Icon(Icons.delete_sweep),
             trailing: const Icon(Icons.chevron_right),
             onTap: onLimparLogsAntigos,
           ),
           LumenListTile(
-            title: 'Limpar todos os dados',
-            subtitle: 'Remover TODOS os dados do sistema',
+            title: l10n.settingsClearAllData,
+            subtitle: l10n.settingsClearAllDataHint,
             accentColor: palette.danger,
             leading: Icon(Icons.warning, color: palette.danger),
             trailing: Icon(Icons.chevron_right, color: palette.danger),
