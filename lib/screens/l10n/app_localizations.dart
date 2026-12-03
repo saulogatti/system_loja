@@ -628,12 +628,6 @@ abstract class AppLocalizations {
     String createdAt,
   );
 
-  /// Botão de erro da lista de logs, com a mensagem do erro.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar logs: {message}\nToque para tentar novamente'**
-  String logsLoadError(String message);
-
   /// Título da tela de logs de erro do sistema.
   ///
   /// In pt, this message translates to:
@@ -1047,12 +1041,6 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Gestão de Usuários'**
   String get usersTitle;
-
-  /// Aviso de erro ao carregar os usuários.
-  ///
-  /// In pt, this message translates to:
-  /// **'Erro ao carregar usuários: {message}'**
-  String usersLoadError(String message);
 
   /// Aviso de usuário excluído.
   ///
@@ -3047,35 +3035,17 @@ abstract class AppLocalizations {
   /// **'Não foi possível adicionar o usuário.'**
   String get usersAddFailed;
 
-  /// Falha ao adicionar usuário, com o detalhe do repositório.
-  ///
-  /// In pt, this message translates to:
-  /// **'Falha ao adicionar usuário: {detail}'**
-  String usersAddError(String detail);
-
   /// Falha ao remover usuário, sem detalhe do repositório.
   ///
   /// In pt, this message translates to:
   /// **'Falha ao remover usuário.'**
   String get usersRemoveFailed;
 
-  /// Falha ao remover usuário, com o detalhe do repositório.
-  ///
-  /// In pt, this message translates to:
-  /// **'Falha ao remover usuário: {detail}'**
-  String usersRemoveError(String detail);
-
   /// Falha ao atualizar usuário, sem detalhe do repositório.
   ///
   /// In pt, this message translates to:
   /// **'Falha ao atualizar usuário.'**
   String get usersUpdateFailed;
-
-  /// Falha ao atualizar usuário, com o detalhe do repositório.
-  ///
-  /// In pt, this message translates to:
-  /// **'Falha ao atualizar usuário: {detail}'**
-  String usersUpdateError(String detail);
 
   /// Falha ao limpar os logs do sistema.
   ///
@@ -3286,6 +3256,12 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Operação cancelada'**
   String get repositoryCancelled;
+
+  /// Botão de erro da lista de logs: texto do erro e convite para tentar de novo.
+  ///
+  /// In pt, this message translates to:
+  /// **'{message}\nToque para tentar novamente'**
+  String logsRetryMessage(String message);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

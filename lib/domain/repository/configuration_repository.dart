@@ -4,6 +4,7 @@ import 'package:system_loja/core/constants/cache_keys.dart';
 import 'package:system_loja/core/interface/i_configuration_repository.dart';
 import 'package:system_loja/core/interface/i_settings_service.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/cache/cache_manager.dart';
 import 'package:system_loja/data/entry/app_settings_entry.dart';
@@ -17,7 +18,7 @@ import 'package:system_loja/data/entry/configuration_cache_entry.dart';
 /// Persiste e recupera [AppSettings] via [CacheManager] e aplica o tema
 /// (cor primária e modo escuro) em tempo real via [ISettingsService].
 /// Todos os erros são capturados internamente e devolvidos como
-/// [ResultStatus.error] com mensagem amigável.
+/// [ResultStatus.error] com [RepositoryError].
 ///
 /// Resolver com `appInjection.get<IConfigurationRepository>()`.
 ///
@@ -45,7 +46,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
   /// Após a limpeza, salva as configurações padrão.
   /// Retorna [ResultStatus] com [AppSettings] atualizado após limpeza.
   @override
-  Future<ResultStatus<AppSettings, String>> clearAllData() async {
+  Future<ResultStatus<AppSettings, RepositoryError>> clearAllData() async {
     try {
       await _cache.clearAll();
       logInfo('Todos os dados foram limpos com sucesso');
@@ -53,7 +54,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
       return ResultStatus.success(_configuration);
     } catch (e, stackTrace) {
       logError('Erro ao limpar dados: $e', stackTrace);
-      return ResultStatus.error('Erro ao limpar todos os dados do sistema.');
+      return ResultStatus.error(const OperationFailed(RepositoryOperation.clearData));
     }
   }
 
@@ -62,7 +63,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
   /// Se o valor for 0, nenhum log é removido.
   /// Retorna [ResultStatus] com [AppSettings] atualizado.
   @override
-  Future<ResultStatus<AppSettings, String>> clearOldLogs() async {
+  Future<ResultStatus<AppSettings, RepositoryError>> clearOldLogs() async {
     try {
       // final int diasManterLogs = _configuration.diasManterLogs;
       // if (diasManterLogs > 0) {
@@ -78,7 +79,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
       return ResultStatus.success(_configuration);
     } catch (e, stackTrace) {
       logError('Erro ao limpar logs antigos: $e', stackTrace);
-      return ResultStatus.error('Erro ao limpar logs antigos.');
+      return ResultStatus.error(const OperationFailed(RepositoryOperation.clearOldLogs));
     }
   }
 
@@ -87,18 +88,18 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
   /// Cria uma cópia dos arquivos JSON em um diretório de backup
   /// com timestamp.
   @override
-  Future<ResultStatus<AppSettings, String>> createBackup(String directoryPath) async {
+  Future<ResultStatus<AppSettings, RepositoryError>> createBackup(String directoryPath) async {
     try {
       final backupFiles = await _cache.createBackup(directoryPath);
       if (!backupFiles) {
-        return ResultStatus.error('Não foi possível concluir o backup no diretório selecionado.');
+        return ResultStatus.error(const BackupFailed());
       }
 
       logInfo('Backup realizado com sucesso: diretório $directoryPath');
       return ResultStatus.success(_configuration);
     } catch (e, stackTrace) {
       logError('Erro ao realizar backup: $e', stackTrace);
-      return ResultStatus.error('Erro ao realizar backup.');
+      return ResultStatus.error(const OperationFailed(RepositoryOperation.backup));
     }
   }
 
@@ -107,13 +108,15 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
   /// Se nenhuma configuração existir, retorna [AppSettings.createDefaultSettings].
   /// Também aplica tema (cor e modo escuro) via [ISettingsService].
   @override
-  Future<ResultStatus<AppSettings, String>> loadConfiguration() async {
+  Future<ResultStatus<AppSettings, RepositoryError>> loadConfiguration() async {
     try {
       await _carregarDados();
       return ResultStatus.success(_configuration);
     } catch (e, stackTrace) {
       logError('Erro ao carregar configurações: $e', stackTrace);
-      return ResultStatus.error('Erro ao carregar configurações do sistema.');
+      return ResultStatus.error(
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.configuration),
+      );
     }
   }
 
@@ -121,7 +124,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
   ///
   /// Persiste as configurações padrão e retorna o objeto atualizado.
   @override
-  Future<ResultStatus<AppSettings, String>> resetToDefaults() async {
+  Future<ResultStatus<AppSettings, RepositoryError>> resetToDefaults() async {
     try {
       _configuration = AppSettings.createDefaultSettings();
       await _salvarDados();
@@ -129,7 +132,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
       return ResultStatus.success(_configuration);
     } catch (e, stackTrace) {
       logError('Erro ao restaurar configurações padrão: $e', stackTrace);
-      return ResultStatus.error('Erro ao restaurar configurações padrão.');
+      return ResultStatus.error(const OperationFailed(RepositoryOperation.restoreDefaults));
     }
   }
 
@@ -139,7 +142,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
   /// do backup restaurado. Em caso de falha, retorna erro para a
   /// camada de apresentação tratar de forma padronizada.
   @override
-  Future<ResultStatus<AppSettings, String>> restoreBackup(String direBackup) async {
+  Future<ResultStatus<AppSettings, RepositoryError>> restoreBackup(String direBackup) async {
     try {
       await _cache.restoreBackupFrom(direBackup);
       await _carregarDados();
@@ -147,7 +150,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
       return ResultStatus.success(_configuration);
     } catch (e, stackTrace) {
       logError('Erro ao restaurar backup: $e', stackTrace);
-      return ResultStatus.error('Erro ao restaurar backup.');
+      return ResultStatus.error(const OperationFailed(RepositoryOperation.restoreBackup));
     }
   }
 
@@ -156,7 +159,9 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
   /// Persiste [novaConfiguracao] no cache e notifica [ISettingsService]
   /// para atualizar cor primária e modo escuro em toda a UI.
   @override
-  Future<ResultStatus<AppSettings, String>> updateAppSettings(AppSettings novaConfiguracao) async {
+  Future<ResultStatus<AppSettings, RepositoryError>> updateAppSettings(
+    AppSettings novaConfiguracao,
+  ) async {
     try {
       _configuration = novaConfiguracao;
       await _salvarDados();
@@ -168,7 +173,9 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
       return ResultStatus.success(_configuration);
     } catch (e, stackTrace) {
       logError('Erro ao atualizar configurações: $e', stackTrace);
-      return ResultStatus.error('Erro ao salvar configurações.');
+      return ResultStatus.error(
+        const OperationFailed(RepositoryOperation.update, entity: RepositoryEntity.configuration),
+      );
     }
   }
 
@@ -196,6 +203,7 @@ class ConfigurationRepository with LoggerClassMixin implements IConfigurationRep
     );
     await _cache.set(file);
   }
+
   @visibleForTesting
   Future<void> deleteAllData() async {
     await _cache.clearAll();

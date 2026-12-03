@@ -303,11 +303,6 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String logsLoadError(String message) {
-    return 'Erro ao carregar logs: $message\nToque para tentar novamente';
-  }
-
-  @override
   String get logsSystemTitle => 'Logs do Sistema';
 
   @override
@@ -539,11 +534,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get usersTitle => 'Gestão de Usuários';
-
-  @override
-  String usersLoadError(String message) {
-    return 'Erro ao carregar usuários: $message';
-  }
 
   @override
   String usersDeleted(String name) {
@@ -1747,25 +1737,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get usersAddFailed => 'Não foi possível adicionar o usuário.';
 
   @override
-  String usersAddError(String detail) {
-    return 'Falha ao adicionar usuário: $detail';
-  }
-
-  @override
   String get usersRemoveFailed => 'Falha ao remover usuário.';
 
   @override
-  String usersRemoveError(String detail) {
-    return 'Falha ao remover usuário: $detail';
-  }
-
-  @override
   String get usersUpdateFailed => 'Falha ao atualizar usuário.';
-
-  @override
-  String usersUpdateError(String detail) {
-    return 'Falha ao atualizar usuário: $detail';
-  }
 
   @override
   String get logsSystemClearFailed => 'Falha ao limpar logs do sistema.';
@@ -2005,4 +1980,9 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get repositoryCancelled => 'Operação cancelada';
+
+  @override
+  String logsRetryMessage(String message) {
+    return '$message\nToque para tentar novamente';
+  }
 }

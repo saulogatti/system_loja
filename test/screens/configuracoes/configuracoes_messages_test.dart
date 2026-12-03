@@ -7,6 +7,7 @@ import 'package:system_loja/core/models/default/authorization_level.dart';
 import 'package:system_loja/core/models/system_errors/system_error.dart';
 import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_system_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_system_state.dart';
@@ -16,6 +17,7 @@ import 'package:system_loja/screens/configuracoes/bloc/settings_state.dart';
 import 'package:system_loja/screens/configuracoes/bloc/user_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/usuario_state.dart';
 import 'package:system_loja/screens/configuracoes/configuracoes_messages.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 
 import '../../support/localized_app.dart';
 
@@ -23,9 +25,9 @@ void main() {
   final l10n = testL10n();
 
   group('SettingsBloc', () {
-    test('erro do repositório vira SettingsFailure.repository com o texto em detail', () async {
+    test('erro do repositório vira SettingsFailure.repository com o erro tipado', () async {
       final bloc = SettingsBloc(
-        configurationRepository: _FakeConfigurationRepository(ResultStatus.error('Falha no banco')),
+        configurationRepository: _FakeConfigurationRepository(ResultStatus.error(_dbError)),
       );
       final states = <SettingsState>[];
       final sub = bloc.stream.listen(states.add);
@@ -36,7 +38,7 @@ void main() {
 
       final error = states.last as SettingsError;
       expect(error.failure, SettingsFailure.repository);
-      expect(error.detail, 'Falha no banco');
+      expect(error.error, _dbError);
       await bloc.close();
     });
   });
@@ -53,7 +55,7 @@ void main() {
       expect(SettingsSuccessStatus.backupRestored.message(l10n), 'Backup restaurado com sucesso!');
     });
 
-    test('erro traduz e mantém o detail cru', () {
+    test('erro traduz e mostra o erro do repositório', () {
       expect(
         const SettingsError(SettingsFailure.noBackupDirectory).message(l10n),
         'Nenhum diretório selecionado para backup.',
@@ -67,8 +69,8 @@ void main() {
         'Erro ao selecionar diretório de backup: boom',
       );
       expect(
-        const SettingsError(SettingsFailure.repository, detail: 'Falha no banco').message(l10n),
-        'Falha no banco',
+        const SettingsError(SettingsFailure.repository, error: _dbError).message(l10n),
+        'Erro ao carregar configurações',
       );
     });
 
@@ -84,7 +86,7 @@ void main() {
   group('UserCubit', () {
     UserCubit cubit(_FakeUserRepository repo) => UserCubit(repo);
 
-    test('operação que responde false emite a falha sem detail', () async {
+    test('operação que responde false emite a falha sem erro', () async {
       final repo = _FakeUserRepository(
         create: ResultStatus.success(false),
         delete: ResultStatus.success(false),
@@ -106,12 +108,12 @@ void main() {
       await c.close();
     });
 
-    test('erro do repositório emite a operação certa com o detail', () async {
+    test('erro do repositório emite a operação certa com o erro', () async {
       final repo = _FakeUserRepository(
-        create: ResultStatus.error('e1'),
-        delete: ResultStatus.error('e2'),
-        update: ResultStatus.error('e3'),
-        fetchAll: ResultStatus.error('e4'),
+        create: ResultStatus.error(_e1),
+        delete: ResultStatus.error(_e2),
+        update: ResultStatus.error(_e3),
+        fetchAll: ResultStatus.error(_e4),
       );
       final c = cubit(repo);
 
@@ -121,25 +123,26 @@ void main() {
         senha: 'x',
         nivelPermissao: AuthorizationLevel.usuarioComum,
       );
-      expect(c.state, const UsuarioState.loadFailure(failure: UserFailure.add, detail: 'e1'));
+      expect(c.state, const UsuarioState.loadFailure(failure: UserFailure.add, error: _e1));
       await c.removerUsuario(1);
-      expect(c.state, const UsuarioState.loadFailure(failure: UserFailure.remove, detail: 'e2'));
+      expect(c.state, const UsuarioState.loadFailure(failure: UserFailure.remove, error: _e2));
       await c.updateUser(user: _user);
-      expect(c.state, const UsuarioState.loadFailure(failure: UserFailure.update, detail: 'e3'));
+      expect(c.state, const UsuarioState.loadFailure(failure: UserFailure.update, error: _e3));
       await c.loadUsuarios();
-      expect(c.state, const UsuarioState.loadFailure(failure: UserFailure.load, detail: 'e4'));
+      expect(c.state, const UsuarioState.loadFailure(failure: UserFailure.load, error: _e4));
       await c.close();
     });
 
     test('userFailureMessage usa a frase de cada operação', () {
-      String m(UserFailure f, [String? d]) => userFailureMessage(l10n, f, d);
-      expect(m(UserFailure.load, 'x'), 'Erro ao carregar usuários: x');
+      String m(UserFailure f, [RepositoryError? e]) => userFailureMessage(l10n, f, e);
+      const notFound = NotFound(RepositoryEntity.user, key: '7');
+      expect(m(UserFailure.load, _e4), 'Erro ao carregar usuários');
       expect(m(UserFailure.add), 'Não foi possível adicionar o usuário.');
-      expect(m(UserFailure.add, 'x'), 'Falha ao adicionar usuário: x');
+      expect(m(UserFailure.add, notFound), notFound.text(l10n));
       expect(m(UserFailure.remove), 'Falha ao remover usuário.');
-      expect(m(UserFailure.remove, 'x'), 'Falha ao remover usuário: x');
+      expect(m(UserFailure.remove, notFound), notFound.text(l10n));
       expect(m(UserFailure.update), 'Falha ao atualizar usuário.');
-      expect(m(UserFailure.update, 'x'), 'Falha ao atualizar usuário: x');
+      expect(m(UserFailure.update, notFound), notFound.text(l10n));
     });
   });
 
@@ -161,34 +164,40 @@ void main() {
   });
 }
 
+const _dbError = OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.configuration);
+const _e1 = OperationFailed(RepositoryOperation.create, entity: RepositoryEntity.user);
+const _e2 = OperationFailed(RepositoryOperation.delete, entity: RepositoryEntity.user);
+const _e3 = OperationFailed(RepositoryOperation.update, entity: RepositoryEntity.user);
+const _e4 = OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.user);
+
 final _user = User(name: 'A', email: 'a@a.com', passwordHash: 'h', permission: 1, id: 1);
 
 class _FakeConfigurationRepository extends Fake implements IConfigurationRepository {
   _FakeConfigurationRepository(this._load);
-  final ResultStatus<AppSettings, String> _load;
+  final ResultStatus<AppSettings, RepositoryError> _load;
 
   @override
-  Future<ResultStatus<AppSettings, String>> loadConfiguration() async => _load;
+  Future<ResultStatus<AppSettings, RepositoryError>> loadConfiguration() async => _load;
 }
 
 class _FakeUserRepository extends Fake implements IUserRepository {
   _FakeUserRepository({this.create, this.delete, this.update, this.fetchAll});
-  final ResultStatus<bool, String>? create;
-  final ResultStatus<bool, String>? delete;
-  final ResultStatus<bool, String>? update;
-  final ResultStatus<List<User>, String>? fetchAll;
+  final ResultStatus<bool, RepositoryError>? create;
+  final ResultStatus<bool, RepositoryError>? delete;
+  final ResultStatus<bool, RepositoryError>? update;
+  final ResultStatus<List<User>, RepositoryError>? fetchAll;
 
   @override
-  Future<ResultStatus<bool, String>> createUser(User user) async => create!;
+  Future<ResultStatus<bool, RepositoryError>> createUser(User user) async => create!;
 
   @override
-  Future<ResultStatus<bool, String>> deleteUser(int id) async => delete!;
+  Future<ResultStatus<bool, RepositoryError>> deleteUser(int id) async => delete!;
 
   @override
-  Future<ResultStatus<bool, String>> updateUser(User user) async => update!;
+  Future<ResultStatus<bool, RepositoryError>> updateUser(User user) async => update!;
 
   @override
-  Future<ResultStatus<List<User>, String>> fetchAllUsers() async => fetchAll!;
+  Future<ResultStatus<List<User>, RepositoryError>> fetchAllUsers() async => fetchAll!;
 }
 
 class _ThrowingErrorManager extends Fake implements ISystemErrorManager {

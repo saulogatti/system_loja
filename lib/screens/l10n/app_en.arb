@@ -93,7 +93,6 @@
   "logsEntryAction": "Action: {action}",
   "logsEntrySubtitle": "User: {user} - Entity: {entity}\nDetails: {details} - Timestamp: {timestamp} createdAt: {createdAt}",
   "logsEntrySemantics": "Action: {action}, User: {user}, Entity: {entity}, Details: {details}, Timestamp: {timestamp}, Created at: {createdAt}",
-  "logsLoadError": "Error loading logs: {message}\nTap to try again",
   "logsSystemTitle": "System Logs",
   "logsSystemClearAll": "Clear all logs",
   "logsSystemClearTitle": "Clear Logs",
@@ -163,7 +162,6 @@
   "settingsClearAllData": "Clear all data",
   "settingsClearAllDataHint": "Remove ALL system data",
   "usersTitle": "User Management",
-  "usersLoadError": "Error loading users: {message}",
   "usersDeleted": "User \"{name}\" deleted successfully!",
   "usersAdded": "User \"{name}\" added successfully!",
   "usersUpdated": "User \"{name}\" updated successfully!",
@@ -498,11 +496,8 @@
   "settingsRestoredToDefaultSuccess": "Settings restored to defaults successfully!",
   "settingsBackupRestoredSuccess": "Backup restored successfully!",
   "usersAddFailed": "Could not add the user.",
-  "usersAddError": "Failed to add user: {detail}",
   "usersRemoveFailed": "Failed to remove user.",
-  "usersRemoveError": "Failed to remove user: {detail}",
   "usersUpdateFailed": "Failed to update user.",
-  "usersUpdateError": "Failed to update user: {detail}",
   "logsSystemClearFailed": "Failed to clear system logs.",
   "logsSystemLoadFailed": "Failed to load system logs.",
 
@@ -539,5 +534,6 @@
   "repositoryInsufficientStock": "Insufficient stock for product {product}",
   "repositoryBackupFailed": "Could not complete the backup in the selected directory",
   "repositoryInvalidData": "Invalid data or unsupported format",
-  "repositoryCancelled": "Operation cancelled"
+  "repositoryCancelled": "Operation cancelled",
+  "logsRetryMessage": "{message}\nTap to try again"
 }

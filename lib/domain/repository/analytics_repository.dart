@@ -2,6 +2,7 @@ import 'package:system_loja/application/system_error_manager.dart';
 import 'package:system_loja/core/interface/i_analytics_repository.dart';
 import 'package:system_loja/core/models/analytics_point.dart';
 import 'package:system_loja/core/models/invoice.dart';
+import 'package:system_loja/core/utils/repository_error.dart';
 import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/data/database/dao/invoice_dao.dart';
 
@@ -12,7 +13,7 @@ import 'package:system_loja/data/database/dao/invoice_dao.dart';
 ///
 /// Agrega dados de [InvoiceDao] para produzir listas de [AnalyticsPoint]
 /// agrupadas por data ou por produto. Todos os erros são capturados
-/// internamente e devolvidos como [ResultStatus.error] com mensagem amigável.
+/// internamente e devolvidos como [ResultStatus.error] com [RepositoryError].
 ///
 /// Resolver com `appInjection.get<IAnalyticsRepository>()`.
 ///
@@ -29,7 +30,6 @@ import 'package:system_loja/data/database/dao/invoice_dao.dart';
 /// - [IAnalyticsRepository] - contrato da interface
 /// - [InvoiceDao] - DAO do Drift
 class AnalyticsRepository implements IAnalyticsRepository {
-
   AnalyticsRepository({required this._invoiceDao});
   final InvoiceDao _invoiceDao;
 
@@ -38,8 +38,7 @@ class AnalyticsRepository implements IAnalyticsRepository {
   /// Carrega notas de saída (vendas) e entrada (compras) separadamente
   /// e as combina num mapa por data para compor os pontos do gráfico.
   @override
-  Future<ResultStatus<List<AnalyticsPoint>, String>>
-  getAnalyticsByDate() async {
+  Future<ResultStatus<List<AnalyticsPoint>, RepositoryError>> getAnalyticsByDate() async {
     try {
       final exits = await _invoiceDao.getExitInvoices();
       final entries = await _invoiceDao.getEntryInvoices();
@@ -59,8 +58,7 @@ class AnalyticsRepository implements IAnalyticsRepository {
         acc.add(invoice.data.totalValue, _itemCount(invoice));
       }
 
-      final allDates = {...salesByDate.keys, ...purchasesByDate.keys}.toList()
-        ..sort();
+      final allDates = {...salesByDate.keys, ...purchasesByDate.keys}.toList()..sort();
 
       final points = [
         for (final date in allDates)
@@ -68,16 +66,16 @@ class AnalyticsRepository implements IAnalyticsRepository {
             label: date,
             salesValue: salesByDate[date]?.value ?? 0.0,
             purchaseValue: purchasesByDate[date]?.value ?? 0.0,
-            productsCount:
-                (salesByDate[date]?.count ?? 0) +
-                (purchasesByDate[date]?.count ?? 0),
+            productsCount: (salesByDate[date]?.count ?? 0) + (purchasesByDate[date]?.count ?? 0),
           ),
       ];
 
       return ResultStatus.success(points);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao carregar analytics por data.');
+      return ResultStatus.error(
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.analytics),
+      );
     }
   }
 
@@ -86,8 +84,7 @@ class AnalyticsRepository implements IAnalyticsRepository {
   /// Itera sobre os itens de todas as notas de saída (vendas) e entrada
   /// (compras) e agrupa os totais por nome de produto.
   @override
-  Future<ResultStatus<List<AnalyticsPoint>, String>>
-  getAnalyticsByProduct() async {
+  Future<ResultStatus<List<AnalyticsPoint>, RepositoryError>> getAnalyticsByProduct() async {
     try {
       final exits = await _invoiceDao.getExitInvoices();
       final entries = await _invoiceDao.getEntryInvoices();
@@ -97,28 +94,19 @@ class AnalyticsRepository implements IAnalyticsRepository {
 
       for (final invoice in exits) {
         for (final item in invoice.data.items) {
-          final acc = salesByProduct.putIfAbsent(
-            item.productName,
-            _Accumulator.new,
-          );
+          final acc = salesByProduct.putIfAbsent(item.productName, _Accumulator.new);
           acc.add(item.totalValue, item.quantity);
         }
       }
 
       for (final invoice in entries) {
         for (final item in invoice.data.items) {
-          final acc = purchasesByProduct.putIfAbsent(
-            item.productName,
-            _Accumulator.new,
-          );
+          final acc = purchasesByProduct.putIfAbsent(item.productName, _Accumulator.new);
           acc.add(item.totalValue, item.quantity);
         }
       }
 
-      final allProducts = {
-        ...salesByProduct.keys,
-        ...purchasesByProduct.keys,
-      }.toList()..sort();
+      final allProducts = {...salesByProduct.keys, ...purchasesByProduct.keys}.toList()..sort();
 
       final points = [
         for (final product in allProducts)
@@ -127,15 +115,16 @@ class AnalyticsRepository implements IAnalyticsRepository {
             salesValue: salesByProduct[product]?.value ?? 0.0,
             purchaseValue: purchasesByProduct[product]?.value ?? 0.0,
             productsCount:
-                (salesByProduct[product]?.count ?? 0) +
-                (purchasesByProduct[product]?.count ?? 0),
+                (salesByProduct[product]?.count ?? 0) + (purchasesByProduct[product]?.count ?? 0),
           ),
       ];
 
       return ResultStatus.success(points);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
-      return ResultStatus.error('Erro ao carregar analytics por produto.');
+      return ResultStatus.error(
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.analytics),
+      );
     }
   }
 

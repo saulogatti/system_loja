@@ -452,16 +452,6 @@
       }
     }
   },
-  "logsLoadError": "Erro ao carregar logs: {message}\nToque para tentar novamente",
-  "@logsLoadError": {
-    "description": "Botão de erro da lista de logs, com a mensagem do erro.",
-    "placeholders": {
-      "message": {
-        "type": "String",
-        "example": "Falha de leitura"
-      }
-    }
-  },
   "logsSystemTitle": "Logs do Sistema",
   "@logsSystemTitle": {
     "description": "Título da tela de logs de erro do sistema."
@@ -785,16 +775,6 @@
   "usersTitle": "Gestão de Usuários",
   "@usersTitle": {
     "description": "Título da tela de usuários."
-  },
-  "usersLoadError": "Erro ao carregar usuários: {message}",
-  "@usersLoadError": {
-    "description": "Aviso de erro ao carregar os usuários.",
-    "placeholders": {
-      "message": {
-        "type": "String",
-        "example": "Falha de leitura"
-      }
-    }
   },
   "usersDeleted": "Usuário \"{name}\" excluído com sucesso!",
   "@usersDeleted": {
@@ -2722,43 +2702,13 @@
   "@usersAddFailed": {
     "description": "Falha ao adicionar usuário, sem detalhe do repositório."
   },
-  "usersAddError": "Falha ao adicionar usuário: {detail}",
-  "@usersAddError": {
-    "description": "Falha ao adicionar usuário, com o detalhe do repositório.",
-    "placeholders": {
-      "detail": {
-        "type": "String",
-        "example": "E-mail já cadastrado"
-      }
-    }
-  },
   "usersRemoveFailed": "Falha ao remover usuário.",
   "@usersRemoveFailed": {
     "description": "Falha ao remover usuário, sem detalhe do repositório."
   },
-  "usersRemoveError": "Falha ao remover usuário: {detail}",
-  "@usersRemoveError": {
-    "description": "Falha ao remover usuário, com o detalhe do repositório.",
-    "placeholders": {
-      "detail": {
-        "type": "String",
-        "example": "Usuário não encontrado"
-      }
-    }
-  },
   "usersUpdateFailed": "Falha ao atualizar usuário.",
   "@usersUpdateFailed": {
     "description": "Falha ao atualizar usuário, sem detalhe do repositório."
-  },
-  "usersUpdateError": "Falha ao atualizar usuário: {detail}",
-  "@usersUpdateError": {
-    "description": "Falha ao atualizar usuário, com o detalhe do repositório.",
-    "placeholders": {
-      "detail": {
-        "type": "String",
-        "example": "Usuário não encontrado"
-      }
-    }
   },
   "logsSystemClearFailed": "Falha ao limpar logs do sistema.",
   "@logsSystemClearFailed": {
@@ -3050,5 +3000,15 @@
   "repositoryCancelled": "Operação cancelada",
   "@repositoryCancelled": {
     "description": "O usuário cancelou a operação; em geral a tela não mostra nada."
+  },
+  "logsRetryMessage": "{message}\nToque para tentar novamente",
+  "@logsRetryMessage": {
+    "description": "Botão de erro da lista de logs: texto do erro e convite para tentar de novo.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Erro ao carregar logs"
+      }
+    }
   }
 }

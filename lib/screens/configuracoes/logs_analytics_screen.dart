@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_cubit.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_state_cubit.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/repository_error_text.dart';
 
 /// Tela de análise dos logs de atividade do sistema.
 ///
@@ -60,7 +61,7 @@ class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
                 );
               },
             );
-          case LogsError(:final message):
+          case LogsError(:final error):
             return Center(
               child: Semantics(
                 tooltip: context.l10n.actionRetry,
@@ -71,7 +72,7 @@ class _LogsAnalyticsScreenState extends State<LogsAnalyticsScreen> {
                     context.read<LogsCubit>().fetchActivesLogs();
                   },
                   icon: Icons.refresh,
-                  label: context.l10n.logsLoadError(message),
+                  label: context.l10n.logsRetryMessage(error.text(context.l10n)),
                 ),
               ),
             );

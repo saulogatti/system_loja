@@ -126,10 +126,10 @@ return loading(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SettingsFailure failure,  String? detail)?  error,TResult Function()?  initial,TResult Function( AppSettings appSettings,  SettingsSuccessStatus status)?  loaded,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( SettingsFailure failure,  String? detail,  RepositoryError? error)?  error,TResult Function()?  initial,TResult Function( AppSettings appSettings,  SettingsSuccessStatus status)?  loaded,TResult Function()?  loading,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case SettingsError() when error != null:
-return error(_that.failure,_that.detail);case SettingsInitialState() when initial != null:
+return error(_that.failure,_that.detail,_that.error);case SettingsInitialState() when initial != null:
 return initial();case SettingsLoadedState() when loaded != null:
 return loaded(_that.appSettings,_that.status);case SettingsLoadingState() when loading != null:
 return loading();case _:
@@ -150,10 +150,10 @@ return loading();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SettingsFailure failure,  String? detail)  error,required TResult Function()  initial,required TResult Function( AppSettings appSettings,  SettingsSuccessStatus status)  loaded,required TResult Function()  loading,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( SettingsFailure failure,  String? detail,  RepositoryError? error)  error,required TResult Function()  initial,required TResult Function( AppSettings appSettings,  SettingsSuccessStatus status)  loaded,required TResult Function()  loading,}) {final _that = this;
 switch (_that) {
 case SettingsError():
-return error(_that.failure,_that.detail);case SettingsInitialState():
+return error(_that.failure,_that.detail,_that.error);case SettingsInitialState():
 return initial();case SettingsLoadedState():
 return loaded(_that.appSettings,_that.status);case SettingsLoadingState():
 return loading();}
@@ -170,10 +170,10 @@ return loading();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SettingsFailure failure,  String? detail)?  error,TResult? Function()?  initial,TResult? Function( AppSettings appSettings,  SettingsSuccessStatus status)?  loaded,TResult? Function()?  loading,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( SettingsFailure failure,  String? detail,  RepositoryError? error)?  error,TResult? Function()?  initial,TResult? Function( AppSettings appSettings,  SettingsSuccessStatus status)?  loaded,TResult? Function()?  loading,}) {final _that = this;
 switch (_that) {
 case SettingsError() when error != null:
-return error(_that.failure,_that.detail);case SettingsInitialState() when initial != null:
+return error(_that.failure,_that.detail,_that.error);case SettingsInitialState() when initial != null:
 return initial();case SettingsLoadedState() when loaded != null:
 return loaded(_that.appSettings,_that.status);case SettingsLoadingState() when loading != null:
 return loading();case _:
@@ -188,11 +188,12 @@ return loading();case _:
 
 
 class SettingsError implements SettingsState {
-  const SettingsError(this.failure, {this.detail});
+  const SettingsError(this.failure, {this.detail, this.error});
   
 
  final  SettingsFailure failure;
  final  String? detail;
+ final  RepositoryError? error;
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
@@ -204,18 +205,18 @@ $SettingsErrorCopyWith<SettingsError> get copyWith => _$SettingsErrorCopyWithImp
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsError&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.detail, detail) || other.detail == detail));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is SettingsError&&(identical(other.failure, failure) || other.failure == failure)&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,failure,detail);
+    return Object.hash(runtimeType,failure,detail,error);
 }
 
 @override
 String toString() {
-    return 'SettingsState.error(failure: $failure, detail: $detail)';
+    return 'SettingsState.error(failure: $failure, detail: $detail, error: $error)';
 }
 
 
@@ -226,7 +227,7 @@ abstract mixin class $SettingsErrorCopyWith<$Res> implements $SettingsStateCopyW
   factory $SettingsErrorCopyWith(SettingsError value, $Res Function(SettingsError) _then) = _$SettingsErrorCopyWithImpl;
 @useResult
 $Res call({
- SettingsFailure failure, String? detail
+ SettingsFailure failure, String? detail, RepositoryError? error
 });
 
 
@@ -243,11 +244,12 @@ class _$SettingsErrorCopyWithImpl<$Res>
 
 /// Create a copy of SettingsState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? failure = null,Object? detail = freezed,}) {
+@pragma('vm:prefer-inline') $Res call({Object? failure = null,Object? detail = freezed,Object? error = freezed,}) {
   return _then(SettingsError(
 null == failure ? _self.failure : failure // ignore: cast_nullable_to_non_nullable
 as SettingsFailure,detail: freezed == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
-as String?,
+as String?,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as RepositoryError?,
   ));
 }
 
