@@ -2692,5 +2692,90 @@
   "companyUpdateFailed": "Não foi possível atualizar a pessoa jurídica.",
   "@companyUpdateFailed": {
     "description": "Erro quando a atualização da pessoa jurídica não é concluída."
+  },
+
+  "settingsBackupNoDirectory": "Nenhum diretório selecionado para backup.",
+  "@settingsBackupNoDirectory": {
+    "description": "Erro quando o usuário não escolhe um diretório para o backup."
+  },
+  "settingsRestoreNoDirectory": "Nenhum diretório selecionado para restaurar o backup.",
+  "@settingsRestoreNoDirectory": {
+    "description": "Erro quando o usuário não escolhe um diretório para restaurar o backup."
+  },
+  "settingsDirectoryPickError": "Erro ao selecionar diretório de backup: {detail}",
+  "@settingsDirectoryPickError": {
+    "description": "Erro da plataforma ao abrir o seletor de diretório de backup.",
+    "placeholders": {
+      "detail": {
+        "type": "String",
+        "example": "Acesso negado"
+      }
+    }
+  },
+  "settingsUpdatedSuccess": "Configurações atualizadas com sucesso!",
+  "@settingsUpdatedSuccess": {
+    "description": "Aviso de configurações atualizadas."
+  },
+  "settingsBackupSuccess": "Backup realizado com sucesso!",
+  "@settingsBackupSuccess": {
+    "description": "Aviso de backup concluído."
+  },
+  "settingsRestoredToDefaultSuccess": "Configurações restauradas para o padrão com sucesso!",
+  "@settingsRestoredToDefaultSuccess": {
+    "description": "Aviso de configurações restauradas para o padrão."
+  },
+  "settingsBackupRestoredSuccess": "Backup restaurado com sucesso!",
+  "@settingsBackupRestoredSuccess": {
+    "description": "Aviso de backup restaurado."
+  },
+  "usersAddFailed": "Não foi possível adicionar o usuário.",
+  "@usersAddFailed": {
+    "description": "Falha ao adicionar usuário, sem detalhe do repositório."
+  },
+  "usersAddError": "Falha ao adicionar usuário: {detail}",
+  "@usersAddError": {
+    "description": "Falha ao adicionar usuário, com o detalhe do repositório.",
+    "placeholders": {
+      "detail": {
+        "type": "String",
+        "example": "E-mail já cadastrado"
+      }
+    }
+  },
+  "usersRemoveFailed": "Falha ao remover usuário.",
+  "@usersRemoveFailed": {
+    "description": "Falha ao remover usuário, sem detalhe do repositório."
+  },
+  "usersRemoveError": "Falha ao remover usuário: {detail}",
+  "@usersRemoveError": {
+    "description": "Falha ao remover usuário, com o detalhe do repositório.",
+    "placeholders": {
+      "detail": {
+        "type": "String",
+        "example": "Usuário não encontrado"
+      }
+    }
+  },
+  "usersUpdateFailed": "Falha ao atualizar usuário.",
+  "@usersUpdateFailed": {
+    "description": "Falha ao atualizar usuário, sem detalhe do repositório."
+  },
+  "usersUpdateError": "Falha ao atualizar usuário: {detail}",
+  "@usersUpdateError": {
+    "description": "Falha ao atualizar usuário, com o detalhe do repositório.",
+    "placeholders": {
+      "detail": {
+        "type": "String",
+        "example": "Usuário não encontrado"
+      }
+    }
+  },
+  "logsSystemClearFailed": "Falha ao limpar logs do sistema.",
+  "@logsSystemClearFailed": {
+    "description": "Falha ao limpar os logs do sistema."
+  },
+  "logsSystemLoadFailed": "Falha ao carregar logs do sistema.",
+  "@logsSystemLoadFailed": {
+    "description": "Falha ao carregar os logs do sistema."
   }
 }

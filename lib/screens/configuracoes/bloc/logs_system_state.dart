@@ -6,8 +6,10 @@ part 'logs_system_state.freezed.dart';
 sealed class LogsSystemState with _$LogsSystemState {
   const factory LogsSystemState.initial() = LogsSystemInitial;
   const factory LogsSystemState.loading() = LogsSystemLoading;
-  const factory LogsSystemState.loaded(List<SystemError> logs) =
-      LogsSystemLoaded;
-  const factory LogsSystemState.error(String message) = LogsSystemError;
-    const factory LogsSystemState.deleted() = LogsSystemDeleted;
+  const factory LogsSystemState.loaded(List<SystemError> logs) = LogsSystemLoaded;
+  const factory LogsSystemState.error(LogsSystemFailure failure) = LogsSystemError;
+  const factory LogsSystemState.deleted() = LogsSystemDeleted;
 }
+
+/// Operação de logs que falhou; a tela traduz em texto (ver `logs_system_messages.dart`).
+enum LogsSystemFailure { clear, load }

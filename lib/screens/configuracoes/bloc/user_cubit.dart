@@ -28,13 +28,11 @@ class UserCubit extends Cubit<UsuarioState> {
         if (sucesso) {
           emit(UsuarioState.usuarioAdicionado(usuario, novoUsuario: true));
         } else {
-          emit(
-            const UsuarioState.loadFailure(errorMessage: 'Não foi possível adicionar o usuário.'),
-          );
+          emit(const UsuarioState.loadFailure(failure: UserFailure.add));
         }
       },
       onError: (resultError) {
-        emit(UsuarioState.loadFailure(errorMessage: resultError));
+        emit(UsuarioState.loadFailure(failure: UserFailure.add, detail: resultError));
       },
     );
   }
@@ -46,7 +44,7 @@ class UserCubit extends Cubit<UsuarioState> {
         emit(UsuarioState.loadSuccess(usuarios: usuarios));
       },
       onError: (message) {
-        emit(UsuarioState.loadFailure(errorMessage: message));
+        emit(UsuarioState.loadFailure(failure: UserFailure.load, detail: message));
       },
     );
   }
@@ -58,11 +56,11 @@ class UserCubit extends Cubit<UsuarioState> {
         if (sucesso) {
           emit(UsuarioState.usuarioRemovido(id));
         } else {
-          emit(const UsuarioState.loadFailure(errorMessage: 'Falha ao remover usuário.'));
+          emit(const UsuarioState.loadFailure(failure: UserFailure.remove));
         }
       },
       onError: (message) {
-        emit(UsuarioState.loadFailure(errorMessage: message));
+        emit(UsuarioState.loadFailure(failure: UserFailure.remove, detail: message));
       },
     );
   }
@@ -74,11 +72,11 @@ class UserCubit extends Cubit<UsuarioState> {
         if (sucesso) {
           emit(UsuarioState.usuarioAdicionado(user, novoUsuario: false));
         } else {
-          emit(const UsuarioState.loadFailure(errorMessage: 'Falha ao atualizar usuário.'));
+          emit(const UsuarioState.loadFailure(failure: UserFailure.update));
         }
       },
       onError: (resultError) {
-        emit(UsuarioState.loadFailure(errorMessage: 'Falha ao atualizar usuário: $resultError'));
+        emit(UsuarioState.loadFailure(failure: UserFailure.update, detail: resultError));
       },
     );
   }

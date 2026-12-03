@@ -7,13 +7,18 @@ part 'usuario_state.freezed.dart';
 sealed class UsuarioState with _$UsuarioState {
   factory UsuarioState.initial() = UsuarioStateInitial;
 
-  const factory UsuarioState.loadFailure({required String errorMessage}) = UsuarioStateLoadFailure;
+  const factory UsuarioState.loadFailure({required UserFailure failure, String? detail}) =
+      UsuarioStateLoadFailure;
 
   const factory UsuarioState.loading() = UsuarioStateLoading;
 
   const factory UsuarioState.loadSuccess({required List<User> usuarios}) = UsuarioStateLoadSuccess;
-  const factory UsuarioState.senhaInvalida(String mensagem) = UsuarioStateSenhaInvalida;
   const factory UsuarioState.usuarioAdicionado(User usuario, {required bool novoUsuario}) =
       UsuarioStateUsuarioAdicionado;
   const factory UsuarioState.usuarioRemovido(int id) = UsuarioStateUsuarioRemovido;
 }
+
+/// Operação de usuário que falhou; a tela traduz em texto (ver `user_messages.dart`).
+///
+/// `detail` é o texto do repositório; nulo quando o repositório só respondeu `false`.
+enum UserFailure { load, add, remove, update }

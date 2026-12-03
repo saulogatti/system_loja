@@ -3,7 +3,6 @@ import 'package:system_loja/core/interface/i_system_error_manager.dart';
 import 'package:system_loja/screens/configuracoes/bloc/logs_system_state.dart';
 
 class LogsSystemCubit extends Cubit<LogsSystemState> {
-
   LogsSystemCubit(this._systemErrorManager) : super(const LogsSystemState.initial());
   final ISystemErrorManager _systemErrorManager;
 
@@ -13,7 +12,7 @@ class LogsSystemCubit extends Cubit<LogsSystemState> {
       await _systemErrorManager.clearAllErrors();
       emit(const LogsSystemState.deleted());
     } catch (_) {
-      emit(const LogsSystemState.error('Falha ao limpar logs do sistema.'));
+      emit(const LogsSystemState.error(LogsSystemFailure.clear));
     }
   }
 
@@ -23,7 +22,7 @@ class LogsSystemCubit extends Cubit<LogsSystemState> {
       final logs = await _systemErrorManager.getAllErrors();
       emit(LogsSystemState.loaded(logs));
     } catch (_) {
-      emit(const LogsSystemState.error('Falha ao carregar logs do sistema.'));
+      emit(const LogsSystemState.error(LogsSystemFailure.load));
     }
   }
 }

@@ -1723,4 +1723,58 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get companyUpdateFailed => 'Não foi possível atualizar a pessoa jurídica.';
+
+  @override
+  String get settingsBackupNoDirectory => 'Nenhum diretório selecionado para backup.';
+
+  @override
+  String get settingsRestoreNoDirectory => 'Nenhum diretório selecionado para restaurar o backup.';
+
+  @override
+  String settingsDirectoryPickError(String detail) {
+    return 'Erro ao selecionar diretório de backup: $detail';
+  }
+
+  @override
+  String get settingsUpdatedSuccess => 'Configurações atualizadas com sucesso!';
+
+  @override
+  String get settingsBackupSuccess => 'Backup realizado com sucesso!';
+
+  @override
+  String get settingsRestoredToDefaultSuccess =>
+      'Configurações restauradas para o padrão com sucesso!';
+
+  @override
+  String get settingsBackupRestoredSuccess => 'Backup restaurado com sucesso!';
+
+  @override
+  String get usersAddFailed => 'Não foi possível adicionar o usuário.';
+
+  @override
+  String usersAddError(String detail) {
+    return 'Falha ao adicionar usuário: $detail';
+  }
+
+  @override
+  String get usersRemoveFailed => 'Falha ao remover usuário.';
+
+  @override
+  String usersRemoveError(String detail) {
+    return 'Falha ao remover usuário: $detail';
+  }
+
+  @override
+  String get usersUpdateFailed => 'Falha ao atualizar usuário.';
+
+  @override
+  String usersUpdateError(String detail) {
+    return 'Falha ao atualizar usuário: $detail';
+  }
+
+  @override
+  String get logsSystemClearFailed => 'Falha ao limpar logs do sistema.';
+
+  @override
+  String get logsSystemLoadFailed => 'Falha ao carregar logs do sistema.';
 }

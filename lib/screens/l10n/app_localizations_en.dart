@@ -1719,4 +1719,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get companyUpdateFailed => 'Could not update the company.';
+
+  @override
+  String get settingsBackupNoDirectory => 'No directory selected for backup.';
+
+  @override
+  String get settingsRestoreNoDirectory => 'No directory selected to restore the backup.';
+
+  @override
+  String settingsDirectoryPickError(String detail) {
+    return 'Error selecting backup directory: $detail';
+  }
+
+  @override
+  String get settingsUpdatedSuccess => 'Settings updated successfully!';
+
+  @override
+  String get settingsBackupSuccess => 'Backup completed successfully!';
+
+  @override
+  String get settingsRestoredToDefaultSuccess => 'Settings restored to defaults successfully!';
+
+  @override
+  String get settingsBackupRestoredSuccess => 'Backup restored successfully!';
+
+  @override
+  String get usersAddFailed => 'Could not add the user.';
+
+  @override
+  String usersAddError(String detail) {
+    return 'Failed to add user: $detail';
+  }
+
+  @override
+  String get usersRemoveFailed => 'Failed to remove user.';
+
+  @override
+  String usersRemoveError(String detail) {
+    return 'Failed to remove user: $detail';
+  }
+
+  @override
+  String get usersUpdateFailed => 'Failed to update user.';
+
+  @override
+  String usersUpdateError(String detail) {
+    return 'Failed to update user: $detail';
+  }
+
+  @override
+  String get logsSystemClearFailed => 'Failed to clear system logs.';
+
+  @override
+  String get logsSystemLoadFailed => 'Failed to load system logs.';
 }
