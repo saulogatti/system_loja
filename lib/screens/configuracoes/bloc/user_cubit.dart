@@ -9,7 +9,7 @@ class UserCubit extends Cubit<UsuarioState> {
   UserCubit(this._userRepository) : super(UsuarioState.initial());
   final IUserRepository _userRepository;
 
-  Future<void> adicionarUsuario({
+  Future<void> addUser({
     required String nome,
     required String email,
     required String senha,
@@ -39,22 +39,6 @@ class UserCubit extends Cubit<UsuarioState> {
     );
   }
 
-  Future<void> atualizarUsuario({required User usuarioAtualizado}) async {
-    final resultAdd = await _userRepository.updateUser(usuarioAtualizado);
-    resultAdd.when(
-      onSuccess: (sucesso) {
-        if (sucesso) {
-          emit(UsuarioState.usuarioAdicionado(usuarioAtualizado, novoUsuario: false));
-        } else {
-          emit(const UsuarioState.loadFailure(errorMessage: 'Falha ao atualizar usuário.'));
-        }
-      },
-      onError: (resultError) {
-        emit(UsuarioState.loadFailure(errorMessage: 'Falha ao atualizar usuário: $resultError'));
-      },
-    );
-  }
-
   Future<void> loadUsuarios() async {
     final result = await _userRepository.fetchAllUsers();
     result.when(
@@ -79,6 +63,22 @@ class UserCubit extends Cubit<UsuarioState> {
       },
       onError: (message) {
         emit(UsuarioState.loadFailure(errorMessage: message));
+      },
+    );
+  }
+
+  Future<void> updateUser({required User user}) async {
+    final resultAdd = await _userRepository.updateUser(user);
+    resultAdd.when(
+      onSuccess: (sucesso) {
+        if (sucesso) {
+          emit(UsuarioState.usuarioAdicionado(user, novoUsuario: false));
+        } else {
+          emit(const UsuarioState.loadFailure(errorMessage: 'Falha ao atualizar usuário.'));
+        }
+      },
+      onError: (resultError) {
+        emit(UsuarioState.loadFailure(errorMessage: 'Falha ao atualizar usuário: $resultError'));
       },
     );
   }

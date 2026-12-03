@@ -40,19 +40,16 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
           loading: () {},
           loaded: (_) {},
           created: (_) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Categoria criada com sucesso')));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(content: Text('Categoria criada com sucesso')));
           },
           updated: (_) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Categoria atualizada com sucesso')));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(content: Text('Categoria atualizada com sucesso')));
           },
           deleted: (_) {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Categoria removida com sucesso')));
+            ScaffoldMessenger.of(context)
+                .showSnackBar(const SnackBar(content: Text('Categoria removida com sucesso')));
           },
           error: (message) {
             ScaffoldMessenger.of(context).showSnackBar(
@@ -87,8 +84,7 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
       return const LumenEmptyState(
         title: 'Nenhuma categoria cadastrada',
         icon: Icons.category_outlined,
-        message:
-            'Lista de categorias vazia. Nenhuma categoria cadastrada. Toque no botão + para adicionar.',
+        message: 'Lista de categorias vazia. Nenhuma categoria cadastrada. Toque no botão + para adicionar.',
       );
     }
 
@@ -202,7 +198,6 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
     final descriptionController = TextEditingController(text: category?.description ?? '');
     final formKey = GlobalKey<FormState>();
     final isEdit = category != null;
-    final isSubmitting = ValueNotifier<bool>(false);
 
     await showDialog(
       context: context,
@@ -255,59 +250,31 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
             child: Row(
               children: [
                 Expanded(
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: isSubmitting,
-                    builder: (context, loading, _) => OutlinedButton(
-                      onPressed: loading ? null : () => Navigator.of(dialogContext).pop(),
-                      child: const Text('Cancelar'),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ValueListenableBuilder<bool>(
-                    valueListenable: isSubmitting,
-                    builder: (context, loading, _) => ElevatedButton(
-                      onPressed: loading
-                          ? null
-                          : () async {
-                              if (formKey.currentState!.validate()) {
-                                isSubmitting.value = true;
-                                try {
-                                  if (isEdit) {
-                                    await context.read<CategoryCubit>().updateCategory(
-                                      id: category.id,
-                                      name: nameController.text.trim(),
-                                      description: descriptionController.text.trim().isEmpty
-                                          ? null
-                                          : descriptionController.text.trim(),
-                                    );
-                                  } else {
-                                    await context.read<CategoryCubit>().createCategory(
-                                      name: nameController.text.trim(),
-                                      description: descriptionController.text.trim().isEmpty
-                                          ? null
-                                          : descriptionController.text.trim(),
-                                    );
-                                  }
-                                  if (dialogContext.mounted) {
-                                    Navigator.of(dialogContext).pop();
-                                  }
-                                } finally {
-                                  if (dialogContext.mounted) {
-                                    isSubmitting.value = false;
-                                  }
-                                }
-                              }
-                            },
-                      child: loading
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Text(isEdit ? 'Salvar' : 'Criar'),
-                    ),
+                  child: ElevatedButton(
+                    child: const Text('Salvar'),
+                    onPressed: () {
+                      if (formKey.currentState!.validate()) {
+                        if (isEdit) {
+                          context.read<CategoryCubit>().updateCategory(
+                            id: category.id,
+                            name: nameController.text.trim(),
+                            description: descriptionController.text.trim().isEmpty
+                                ? null
+                                : descriptionController.text.trim(),
+                          );
+                        } else {
+                          context.read<CategoryCubit>().createCategory(
+                            name: nameController.text.trim(),
+                            description: descriptionController.text.trim().isEmpty
+                                ? null
+                                : descriptionController.text.trim(),
+                          );
+                        }
+                        if (dialogContext.mounted) {
+                          Navigator.of(dialogContext).pop();
+                        }
+                      }
+                    },
                   ),
                 ),
               ],
@@ -316,7 +283,5 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
         ],
       ),
     );
-
-    isSubmitting.dispose();
   }
 }

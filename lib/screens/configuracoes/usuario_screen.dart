@@ -43,11 +43,11 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
   final _formKey = GlobalKey<FormState>();
   final _nomeController = TextEditingController();
   final _emailController = TextEditingController();
-  final _senhaController = TextEditingController();
+  final _passwordController = TextEditingController();
   AuthorizationLevel _nivelPermissaoSelecionado = AuthorizationLevel.usuarioComum;
   User? _usuarioEditando;
   final OverlayApp _overlayLoader = OverlayApp();
-  List<User> _usuarios = List.empty(growable: true);
+  List<User> _users = List.empty(growable: true);
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -79,7 +79,7 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
           },
           loadSuccess: (usuarios) {
             _overlayLoader.removeHighlightOverlay();
-            _usuarios = List.from(usuarios);
+            _users = List.from(usuarios);
             setState(() {});
           },
           initial: () {
@@ -94,16 +94,16 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
             );
           },
           usuarioRemovido: (id) {
-            final usuario = _usuarios.firstWhere((usuario) => usuario.id == id);
+            final usuario = _users.firstWhere((usuario) => usuario.id == id);
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text('Usuário "${usuario.name}" excluído com sucesso!'),
                 backgroundColor: Colors.orange,
               ),
             );
-            _usuarios.removeWhere((usuario) => usuario.id == id);
+            _users.removeWhere((usuario) => usuario.id == id);
             if (_usuarioEditando?.id == id) {
-              _cancelarEdicao();
+              _cancelEdit();
             } else {
               setState(() {});
             }
@@ -120,15 +120,15 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
               ),
             );
             if (!novoUsuario) {
-              final index = _usuarios.indexWhere((u) => u.id == usuario.id);
+              final index = _users.indexWhere((u) => u.id == usuario.id);
               if (index != -1) {
                 setState(() {
-                  _usuarios[index] = usuario;
+                  _users[index] = usuario;
                 });
               }
             } else {
-              _usuarios.add(usuario);
-              _limparFormulario();
+              _users.add(usuario);
+              _clearForm();
               setState(() {
                 _usuarioEditando = null;
               });
@@ -149,11 +149,11 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
                     formKey: _formKey,
                     nomeController: _nomeController,
                     emailController: _emailController,
-                    senhaController: _senhaController,
+                    senhaController: _passwordController,
                     nivelPermissaoSelecionado: _nivelPermissaoSelecionado,
                     usuarioEditando: _usuarioEditando,
-                    onSubmit: _salvarUsuario,
-                    onCancel: _cancelarEdicao,
+                    onSubmit: _saveUser,
+                    onCancel: _cancelEdit,
                     onPermissaoChanged: (value) {
                       setState(() {
                         _nivelPermissaoSelecionado = value;
@@ -162,10 +162,10 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
                   ),
                   const SizedBox(height: 32),
                   UsuarioList(
-                    usuarios: _usuarios,
-                    onEdit: _editarUsuario,
-                    onDelete: _confirmarExclusao,
-                    onTap: _mostrarDetalhesUsuario,
+                    users: _users,
+                    onEdit: _editUser,
+                    onDelete: _confirmDelete,
+                    onTap: _showDetails,
                   ),
                 ],
               ),
@@ -180,7 +180,7 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
   void dispose() {
     _nomeController.dispose();
     _emailController.dispose();
-    _senhaController.dispose();
+    _passwordController.dispose();
     super.dispose();
   }
 
@@ -190,23 +190,40 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
     context.read<UserCubit>().loadUsuarios();
   }
 
-  void _cancelarEdicao() {
+  void _cancelEdit() {
     setState(() {
       _usuarioEditando = null;
-      _limparFormulario();
+      _clearForm();
     });
   }
 
-  void _confirmarExclusao(User usuario) {
-    UsuarioDeleteConfirmDialog.show(context, usuario, () => _excluirUsuario(usuario));
+  void _clearForm() {
+    _formKey.currentState?.reset();
+    _nomeController.clear();
+    _emailController.clear();
+    _passwordController.clear();
+    _nivelPermissaoSelecionado = AuthorizationLevel.usuarioComum;
   }
 
-  void _editarUsuario(User usuario) {
+  void _confirmDelete(User usuario) {
+    UsuarioDeleteConfirmDialog.show(context, usuario, () => _deleteUser(usuario));
+  }
+
+  Future<void> _deleteUser(User usuario) async {
+    await context.read<UserCubit>().removerUsuario(usuario.id);
+
+    // Se estava editando o usuário excluído, cancela a edição
+    if (_usuarioEditando?.id == usuario.id) {
+      _cancelEdit();
+    }
+  }
+
+  void _editUser(User usuario) {
     setState(() {
       _usuarioEditando = usuario;
       _nomeController.text = usuario.name;
       _emailController.text = usuario.email ?? '';
-      _senhaController.clear();
+      _passwordController.clear();
       _nivelPermissaoSelecionado = AuthorizationLevel.values.firstWhere(
         (level) => level.value == usuario.permission,
       );
@@ -223,36 +240,15 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
     }
   }
 
-  Future<void> _excluirUsuario(User usuario) async {
-    await context.read<UserCubit>().removerUsuario(usuario.id);
-
-    // Se estava editando o usuário excluído, cancela a edição
-    if (_usuarioEditando?.id == usuario.id) {
-      _cancelarEdicao();
-    }
-  }
-
-  void _limparFormulario() {
-    _formKey.currentState?.reset();
-    _nomeController.clear();
-    _emailController.clear();
-    _senhaController.clear();
-    _nivelPermissaoSelecionado = AuthorizationLevel.usuarioComum;
-  }
-
-  void _mostrarDetalhesUsuario(User usuario) {
-    UsuarioDetailsDialog.show(context, usuario);
-  }
-
-  Future<void> _salvarUsuario() async {
+  Future<void> _saveUser() async {
     if (_formKey.currentState!.validate()) {
       final email = _emailController.text.trim();
-      final senha = _senhaController.text;
+      final senha = _passwordController.text;
 
       if (_usuarioEditando == null) {
         // Criar novo usuário
 
-        await context.read<UserCubit>().adicionarUsuario(
+        await context.read<UserCubit>().addUser(
           nome: _nomeController.text.trim(),
           email: email,
           senha: senha,
@@ -267,8 +263,12 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
 
           permission: _nivelPermissaoSelecionado.value,
         );
-        await context.read<UserCubit>().atualizarUsuario(usuarioAtualizado: user);
+        await context.read<UserCubit>().updateUser(user: user);
       }
     }
+  }
+
+  void _showDetails(User usuario) {
+    UsuarioDetailsDialog.show(context, usuario);
   }
 }
