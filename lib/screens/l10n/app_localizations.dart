@@ -3214,6 +3214,90 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'{message}\nToque para tentar novamente'**
   String logsRetryMessage(String message);
+
+  /// Erro de senha curta demais.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha deve ter no mínimo {min} caracteres'**
+  String validationPasswordTooShort(int min);
+
+  /// Erro de senha sem letra maiúscula.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha deve conter pelo menos uma letra maiúscula'**
+  String get validationPasswordNoUppercase;
+
+  /// Erro de senha sem letra minúscula.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha deve conter pelo menos uma letra minúscula'**
+  String get validationPasswordNoLowercase;
+
+  /// Erro de senha sem número.
+  ///
+  /// In pt, this message translates to:
+  /// **'Senha deve conter pelo menos um número'**
+  String get validationPasswordNoDigit;
+
+  /// Nome da cor azul do tema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Azul'**
+  String get settingsColorBlue;
+
+  /// Nome da cor verde do tema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Verde'**
+  String get settingsColorGreen;
+
+  /// Nome da cor laranja do tema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Laranja'**
+  String get settingsColorOrange;
+
+  /// Nome da cor roxa do tema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Roxo'**
+  String get settingsColorPurple;
+
+  /// Nome da cor vermelha do tema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vermelho'**
+  String get settingsColorRed;
+
+  /// Nome da cor rosa do tema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Rosa'**
+  String get settingsColorPink;
+
+  /// Nome da cor ciano do tema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ciano'**
+  String get settingsColorCyan;
+
+  /// Nome da cor índigo do tema.
+  ///
+  /// In pt, this message translates to:
+  /// **'Índigo'**
+  String get settingsColorIndigo;
+
+  /// Texto do campo código quando o código é gerado automaticamente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Será gerado automaticamente'**
+  String get productsCodeAutoHint;
+
+  /// Texto do campo número da nota quando o número é gerado automaticamente.
+  ///
+  /// In pt, this message translates to:
+  /// **'Será gerado automaticamente'**
+  String get salesInvoiceNumberAutoHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -137,17 +137,11 @@ void main() {
     });
 
     test('validatePassword validates password strength', () {
-      expect(''.validatePassword(), equals('Senha é obrigatória'));
-      expect('curta'.validatePassword(), equals('Senha deve ter no mínimo 8 caracteres'));
-      expect(
-        'semmaiuscula1'.validatePassword(),
-        equals('Senha deve conter pelo menos uma letra maiúscula'),
-      );
-      expect(
-        'SEM_MINUSCULA1'.validatePassword(),
-        equals('Senha deve conter pelo menos uma letra minúscula'),
-      );
-      expect('SemNumeroSenha'.validatePassword(), equals('Senha deve conter pelo menos um número'));
+      expect(''.validatePassword(), PasswordIssue.empty);
+      expect('curta'.validatePassword(), PasswordIssue.tooShort);
+      expect('semmaiuscula1'.validatePassword(), PasswordIssue.missingUppercase);
+      expect('SEM_MINUSCULA1'.validatePassword(), PasswordIssue.missingLowercase);
+      expect('SemNumeroSenha'.validatePassword(), PasswordIssue.missingDigit);
       expect('SenhaForte123'.validatePassword(), isNull); // Valid
     });
   });

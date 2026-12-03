@@ -15,6 +15,7 @@ import 'package:system_loja/screens/configuracoes/widgets/secao_notificacoes.dar
 import 'package:system_loja/screens/configuracoes/widgets/theme_settings.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/route/route_app.gr.dart';
+import 'package:system_loja/screens/utils/domain_texts.dart';
 
 /// Enum para frequência de backup
 enum FrequenciaBackup {
@@ -237,7 +238,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ),
               ),
-              title: entry.name,
+              title: entry.text(context.l10n),
               trailing: isSelected ? Icon(Icons.check, color: palette.primary) : null,
               onTap: () => Navigator.of(context, rootNavigator: true).pop(entry),
             ),

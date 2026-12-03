@@ -1938,4 +1938,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String logsRetryMessage(String message) {
     return '$message\nTap to try again';
   }
+
+  @override
+  String validationPasswordTooShort(int min) {
+    return 'Password must have at least $min characters';
+  }
+
+  @override
+  String get validationPasswordNoUppercase => 'Password must contain at least one uppercase letter';
+
+  @override
+  String get validationPasswordNoLowercase => 'Password must contain at least one lowercase letter';
+
+  @override
+  String get validationPasswordNoDigit => 'Password must contain at least one number';
+
+  @override
+  String get settingsColorBlue => 'Blue';
+
+  @override
+  String get settingsColorGreen => 'Green';
+
+  @override
+  String get settingsColorOrange => 'Orange';
+
+  @override
+  String get settingsColorPurple => 'Purple';
+
+  @override
+  String get settingsColorRed => 'Red';
+
+  @override
+  String get settingsColorPink => 'Pink';
+
+  @override
+  String get settingsColorCyan => 'Cyan';
+
+  @override
+  String get settingsColorIndigo => 'Indigo';
+
+  @override
+  String get productsCodeAutoHint => 'Will be generated automatically';
+
+  @override
+  String get salesInvoiceNumberAutoHint => 'Will be generated automatically';
 }
