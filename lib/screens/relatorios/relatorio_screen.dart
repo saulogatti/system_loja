@@ -17,6 +17,7 @@ import 'package:system_loja/core/services/relatorio_overview_service.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_cubit.dart';
 import 'package:system_loja/screens/relatorios/cubit/relatorio_state.dart';
+import 'package:system_loja/screens/relatorios/relatorio_messages.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_overview_bottom_sheet.dart';
 import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
@@ -96,14 +97,14 @@ class _RelatoriosBodyState extends State<_RelatoriosBody> {
             builder: (context, state) => switch (state) {
               RelatorioInitial() ||
               RelatorioLoading() => const Center(child: LumenCircularProgress()),
-              RelatorioError(:final message) => Center(
+              RelatorioError(:final kind, :final detail) => Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(Icons.error_outline, size: 64, color: palette.danger),
                     const SizedBox(height: 16),
                     Text(
-                      message,
+                      kind.message(context.l10n, detail),
                       style: TextStyle(color: palette.danger),
                       textAlign: TextAlign.center,
                     ),

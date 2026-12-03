@@ -3088,6 +3088,84 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Falha ao carregar logs do sistema.'**
   String get logsSystemLoadFailed;
+
+  /// Falha ao adicionar produto, com o detalhe vindo do repositório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao adicionar produto: {detail}'**
+  String productsAddError(String detail);
+
+  /// Falha ao adicionar produto sem detalhe do repositório.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao adicionar produto: operação falhou'**
+  String get productsAddFailed;
+
+  /// Falha ao carregar a lista de produtos.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar produtos: {detail}'**
+  String productsLoadError(String detail);
+
+  /// Falha ao excluir um produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao deletar produto: {detail}'**
+  String productsDeleteError(String detail);
+
+  /// Falha ao recarregar a lista depois de excluir um produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar produtos após exclusão: {detail}'**
+  String productsDeleteReloadError(String detail);
+
+  /// Falha ao atualizar um produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao atualizar produto: {detail}'**
+  String productsUpdateError(String detail);
+
+  /// Falha ao recarregar a lista depois de atualizar um produto.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar produtos após atualização: {detail}'**
+  String productsUpdateReloadError(String detail);
+
+  /// Falha ao buscar um produto pelo código.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao buscar produto: {detail}'**
+  String productsFindError(String detail);
+
+  /// Busca por código ainda sem tela; {name} é o nome do produto achado.
+  ///
+  /// In pt, this message translates to:
+  /// **'Funcionalidade não implementada: {name}'**
+  String productsFindNotImplemented(String name);
+
+  /// Falha ao carregar categorias na tela de relatórios.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar categorias: {detail}'**
+  String reportsLoadCategoriesError(String detail);
+
+  /// Falha ao carregar notas de entrada nos relatórios.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar notas de entrada: {detail}'**
+  String reportsLoadEntryInvoicesError(String detail);
+
+  /// Falha ao carregar notas de saída nos relatórios.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar notas de saída: {detail}'**
+  String reportsLoadExitInvoicesError(String detail);
+
+  /// Falha ao carregar produtos nos relatórios.
+  ///
+  /// In pt, this message translates to:
+  /// **'Erro ao carregar produtos: {detail}'**
+  String reportsLoadProductsError(String detail);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

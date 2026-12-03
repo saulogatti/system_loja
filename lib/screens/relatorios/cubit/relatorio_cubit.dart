@@ -50,7 +50,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         categoryNamesById = _toCategoryMap(data);
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(message: 'Erro ao carregar categorias: $error'));
+        emit(RelatorioState.error(kind: RelatorioErrorKind.categories, detail: error));
         return;
     }
 
@@ -58,7 +58,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         entryInvoices = data;
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(message: 'Erro ao carregar notas de entrada: $error'));
+        emit(RelatorioState.error(kind: RelatorioErrorKind.entryInvoices, detail: error));
         return;
     }
 
@@ -66,7 +66,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         exitInvoices = data;
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(message: 'Erro ao carregar notas de saída: $error'));
+        emit(RelatorioState.error(kind: RelatorioErrorKind.exitInvoices, detail: error));
         return;
     }
 
@@ -74,7 +74,7 @@ class RelatorioCubit extends Cubit<RelatorioState> {
       case ResultSuccess(result: final data):
         products = data;
       case ResultError(resultError: final error):
-        emit(RelatorioState.error(message: 'Erro ao carregar produtos: $error'));
+        emit(RelatorioState.error(kind: RelatorioErrorKind.products, detail: error));
         return;
     }
 
