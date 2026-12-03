@@ -49,7 +49,9 @@ class _InvoiceNumberFieldState extends State<InvoiceNumberField> {
       final palette = LumenThemeExt.of(context).palette;
       return LumenTextField(
         label: '${context.l10n.salesInvoiceNumberLabel} *',
-        hint: context.l10n.salesInvoiceNumberHint,
+        hint: form.enableCodeGeneration
+            ? context.l10n.salesInvoiceNumberAutoHint
+            : context.l10n.salesInvoiceNumberHint,
         icon: Icons.numbers,
         readOnly: form.enableCodeGeneration,
         controller: _controller,
@@ -63,8 +65,9 @@ class _InvoiceNumberFieldState extends State<InvoiceNumberField> {
           icon: Icons.generating_tokens_outlined,
           accentColor: form.enableCodeGeneration ? palette.primary : palette.textMuted,
         ),
-        validator: (value) =>
-            validateRequired(context.l10n, value, context.l10n.salesInvoiceNumberFieldName),
+        validator: (value) => form.enableCodeGeneration
+            ? null
+            : validateRequired(context.l10n, value, context.l10n.salesInvoiceNumberFieldName),
       );
     },
   );

@@ -3,9 +3,9 @@ import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/default/authorization_level.dart';
-import 'package:system_loja/core/models/extensions/nivel_permissao_extension.dart';
 import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/domain_texts.dart';
 import 'package:system_loja/screens/utils/locale_format.dart';
 
 /// Widget do dialog de detalhes do usuário
@@ -31,7 +31,7 @@ class UsuarioDetailsDialog extends StatelessWidget {
             l10n.usersPermissionLevel,
             AuthorizationLevel.values
                 .firstWhere((level) => level.value == usuario.permission)
-                .toDisplayName(),
+                .text(l10n),
           ),
           _buildDetailRow(
             context,

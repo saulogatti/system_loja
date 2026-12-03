@@ -527,5 +527,20 @@
   "repositoryBackupFailed": "Could not complete the backup in the selected directory",
   "repositoryInvalidData": "Invalid data or unsupported format",
   "repositoryCancelled": "Operation cancelled",
-  "logsRetryMessage": "{message}\nTap to try again"
+  "logsRetryMessage": "{message}\nTap to try again",
+
+  "validationPasswordTooShort": "Password must have at least {min} characters",
+  "validationPasswordNoUppercase": "Password must contain at least one uppercase letter",
+  "validationPasswordNoLowercase": "Password must contain at least one lowercase letter",
+  "validationPasswordNoDigit": "Password must contain at least one number",
+  "settingsColorBlue": "Blue",
+  "settingsColorGreen": "Green",
+  "settingsColorOrange": "Orange",
+  "settingsColorPurple": "Purple",
+  "settingsColorRed": "Red",
+  "settingsColorPink": "Pink",
+  "settingsColorCyan": "Cyan",
+  "settingsColorIndigo": "Indigo",
+  "productsCodeAutoHint": "Will be generated automatically",
+  "salesInvoiceNumberAutoHint": "Will be generated automatically"
 }

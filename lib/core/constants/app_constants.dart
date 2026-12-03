@@ -1,8 +1,3 @@
-/// Texto exibido quando um código ou número será gerado automaticamente.
-///
-/// {@category utilitarios}
-const String kStringGenerate = 'Será gerado automaticamente';
-
 /// Constantes de RegExp reutilizáveis no app.
 ///
 /// {@category utilitarios}
@@ -20,9 +15,7 @@ abstract final class Constants {
   static final RegExp priceAllowedRegExp = RegExp('[^0-9,.]');
 
   /// Caracteres inválidos em nomes de arquivo (Windows/FS).
-  static final RegExp invalidFileNameCharsRegExp = RegExp(
-    r'[<>:"/\\|?*\x00-\x1F]',
-  );
+  static final RegExp invalidFileNameCharsRegExp = RegExp(r'[<>:"/\\|?*\x00-\x1F]');
 
   /// Um ou mais espaços em branco.
   static final RegExp oneOrMoreWhitespaceRegExp = RegExp(r'\s+');
@@ -53,9 +46,7 @@ abstract final class Constants {
   );
 
   /// Formato básico de telefone BR.
-  static final RegExp phoneRegExp = RegExp(
-    r'^\(?\d{2}\)?[\s-]?[\d\s-]{4,5}[\s-]?\d{4}$',
-  );
+  static final RegExp phoneRegExp = RegExp(r'^\(?\d{2}\)?[\s-]?[\d\s-]{4,5}[\s-]?\d{4}$');
 
   /// Pelo menos uma letra maiúscula (validação de senha).
   static final RegExp uppercaseLetterRegExp = RegExp('[A-Z]');

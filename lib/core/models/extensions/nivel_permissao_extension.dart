@@ -8,16 +8,6 @@ import 'package:system_loja/core/models/default/authorization_level.dart';
 /// Fornece métodos utilitários para converter níveis de permissão
 /// para strings e vice-versa, mantendo consistência em todo o sistema.
 extension NivelPermissaoExtension on AuthorizationLevel {
-  /// Converte o nível de permissão para texto legível
-  String toDisplayName() {
-    switch (this) {
-      case AuthorizationLevel.administrador:
-        return 'Administrador';
-      case AuthorizationLevel.usuarioComum:
-        return 'Usuário Comum';
-    }
-  }
-
   /// Converte o nível de permissão para string
   String toStringValue() {
     switch (this) {

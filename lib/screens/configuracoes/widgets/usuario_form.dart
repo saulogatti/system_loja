@@ -5,6 +5,7 @@ import 'package:system_loja/core/models/default/authorization_level.dart';
 import 'package:system_loja/core/models/user.dart';
 import 'package:system_loja/core/utils/string_extensions.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/domain_texts.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 
 /// Widget do formulário de cadastro e edição de usuário
@@ -148,7 +149,7 @@ class _UsuarioFormState extends State<UsuarioForm> {
               if (value != null && value.isNotEmpty) {
                 final passwordError = value.validatePassword();
                 if (passwordError != null) {
-                  return passwordError;
+                  return passwordError.text(l10n);
                 }
               }
               return null;
