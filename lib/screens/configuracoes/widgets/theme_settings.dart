@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/settings/app_settings.dart';
 import 'package:system_loja/screens/configuracoes/settings_screen.dart';
+import 'package:system_loja/screens/configuracoes/widgets/setting_tiles.dart';
 
 /// Widget da seção de configurações de aparência/tema
 class ThemeSettings extends StatelessWidget {
@@ -22,31 +24,31 @@ class ThemeSettings extends StatelessWidget {
   final VoidCallback onOpenSeletorCor;
 
   @override
-  Widget build(BuildContext context) => Card(
-    child: Padding(
-      padding: const EdgeInsets.all(16),
+  Widget build(BuildContext context) {
+    final palette = LumenThemeExt.of(context).palette;
+    return LumenCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(Icons.palette, color: Theme.of(context).colorScheme.primary),
+              Icon(Icons.palette, color: palette.primary),
               const SizedBox(width: 8),
               const Text('Aparência', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             ],
           ),
-          const Divider(),
-          SwitchListTile(
-            title: const Text('Tema escuro'),
-            subtitle: const Text('Ativar modo escuro'),
+          const LumenDivider(),
+          SettingSwitchTile(
+            title: 'Tema escuro',
+            subtitle: 'Ativar modo escuro',
             value: config.temaEscuro,
             onChanged: (value) {
               onConfigChanged(config.copyWith(temaEscuro: value));
             },
           ),
-          ListTile(
-            title: const Text('Cor primária'),
-            subtitle: const Text('Cor principal do aplicativo'),
+          LumenListTile(
+            title: 'Cor primária',
+            subtitle: 'Cor principal do aplicativo',
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -56,19 +58,19 @@ class ThemeSettings extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: config.corPrimaria.color,
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
+                    border: Border.all(color: palette.surfaceOutline),
                   ),
                 ),
                 const SizedBox(width: 8),
-                Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
+                Icon(Icons.chevron_right, color: palette.textSecondary),
               ],
             ),
             onTap: onOpenSeletorCor,
           ),
         ],
       ),
-    ),
-  );
+    );
+  }
 
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {

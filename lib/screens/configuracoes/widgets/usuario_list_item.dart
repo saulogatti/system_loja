@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/default/authorization_level.dart';
 import 'package:system_loja/core/models/extensions/nivel_permissao_extension.dart';
@@ -28,58 +29,53 @@ class UsuarioListItem extends StatelessWidget {
           orElse: () => AuthorizationLevel.usuarioComum,
         )
         .toDisplayName();
-    final semanticLabel = usuario.email != null && usuario.email!.isNotEmpty
-        ? '${usuario.name}, ${usuario.email}, $permissionName'
-        : '${usuario.name}, $permissionName';
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 12),
-      child: ListTile(
-        minLeadingWidth: 0,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-        minVerticalPadding: 0,
-        titleAlignment: ListTileTitleAlignment.center,
-        leading: ExcludeSemantics(
-          child: CircleAvatar(
-            backgroundColor: switch (usuario.permission) {
-              _ when usuario.permission == AuthorizationLevel.administrador.value => Theme.of(
-                context,
-              ).colorScheme.secondary,
-              _ => Theme.of(context).colorScheme.primary,
-            },
-            child: Icon(
-              usuario.permission == AuthorizationLevel.administrador.value
-                  ? Icons.admin_panel_settings
-                  : Icons.person,
-              color: Colors.white,
-            ),
+    final palette = LumenThemeExt.of(context).palette;
+    final isAdmin = usuario.permission == AuthorizationLevel.administrador.value;
+    final accent = isAdmin ? palette.secondary : palette.primary;
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: LumenCard(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: LumenListTile(
+          accentColor: accent,
+          leading: ExcludeSemantics(
+            child: LumenAvatar(initials: _initials(usuario.name), radius: 20, accentColor: accent),
           ),
+          title: usuario.name,
+          subtitle: '${usuario.email ?? ''}\n$permissionName'.trim(),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              LumenIconButton.ghost(
+                icon: Icons.edit,
+                onPressed: onEdit,
+                tooltip: 'Editar ${usuario.name}',
+              ),
+              LumenIconButton.ghost(
+                icon: Icons.delete,
+                accentColor: palette.danger,
+                onPressed: onDelete,
+                tooltip: 'Excluir ${usuario.name}',
+              ),
+              const Icon(Icons.chevron_right),
+            ],
+          ),
+          onTap: onTap,
         ),
-        title: Semantics(
-          label: semanticLabel,
-          child: Text(usuario.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-        ),
-        subtitle: ExcludeSemantics(child: Text('${usuario.email ?? ''}\n$permissionName'.trim())),
-        isThreeLine: true,
-        trailing: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconButton(
-              icon: Icon(Icons.edit, color: Theme.of(context).colorScheme.primary),
-              onPressed: onEdit,
-              tooltip: 'Editar ${usuario.name}',
-            ),
-            IconButton(
-              icon: Icon(Icons.delete, color: Theme.of(context).colorScheme.error),
-              onPressed: onDelete,
-              tooltip: 'Excluir ${usuario.name}',
-            ),
-            const Icon(Icons.chevron_right),
-          ],
-        ),
-        onTap: onTap,
       ),
     );
+  }
+
+  String _initials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+')).where((part) => part.isNotEmpty).toList();
+    if (parts.isEmpty) {
+      return '?';
+    }
+    final first = parts.first[0];
+    final last = parts.length > 1 ? parts.last[0] : '';
+    return '$first$last'.toUpperCase();
   }
 
   @override

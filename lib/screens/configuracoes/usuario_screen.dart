@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_user_repository.dart';
@@ -51,28 +52,23 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('Gestão de Usuários'),
-      backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-      leading: const AutoLeadingButton(),
-    ),
+    appBar: const LumenAppBar(title: 'Gestão de Usuários', leading: AutoLeadingButton()),
     body: BlocListener<UserCubit, UsuarioState>(
       bloc: context.read<UserCubit>(),
       listener: (context, state) {
         state.when(
           loadFailure: (errorMessage) {
             _overlayLoader.removeHighlightOverlay();
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Erro ao carregar usuários: $errorMessage'),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ),
+            showLumenSnackBar(
+              context: context,
+              message: 'Erro ao carregar usuários: $errorMessage',
+              tone: LumenStatusTone.danger,
             );
           },
           loading: () {
             _overlayLoader.createHighlightOverlay(
               label: 'Carregando...',
-              color: Colors.black,
+              color: LumenThemeExt.of(context).palette.backgroundDeep,
               context: context,
               widget: widget,
             );
@@ -86,20 +82,14 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
             // Estado inicial, nada a fazer
           },
           senhaInvalida: (mensagem) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(mensagem),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ),
-            );
+            showLumenSnackBar(context: context, message: mensagem, tone: LumenStatusTone.danger);
           },
           usuarioRemovido: (id) {
             final usuario = _users.firstWhere((usuario) => usuario.id == id);
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('Usuário "${usuario.name}" excluído com sucesso!'),
-                backgroundColor: Colors.orange,
-              ),
+            showLumenSnackBar(
+              context: context,
+              message: 'Usuário "${usuario.name}" excluído com sucesso!',
+              tone: LumenStatusTone.warning,
             );
             _users.removeWhere((usuario) => usuario.id == id);
             if (_usuarioEditando?.id == id) {
@@ -109,15 +99,12 @@ class _UsuarioScreenState extends State<UsuarioScreen> {
             }
           },
           usuarioAdicionado: (usuario, novoUsuario) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(
-                  novoUsuario
-                      ? 'Usuário "${usuario.name}" adicionado com sucesso!'
-                      : 'Usuário "${usuario.name}" atualizado com sucesso!',
-                ),
-                backgroundColor: Colors.green,
-              ),
+            showLumenSnackBar(
+              context: context,
+              message: novoUsuario
+                  ? 'Usuário "${usuario.name}" adicionado com sucesso!'
+                  : 'Usuário "${usuario.name}" atualizado com sucesso!',
+              tone: LumenStatusTone.success,
             );
             if (!novoUsuario) {
               final index = _users.indexWhere((u) => u.id == usuario.id);
