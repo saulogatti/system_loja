@@ -1683,4 +1683,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get analyticsReload => 'Reload';
+
+  @override
+  String get personCpfInvalidLength => 'CPF must have 11 digits';
+
+  @override
+  String get personCnpjInvalidLength => 'CNPJ must have 14 digits';
+
+  @override
+  String get customerSaveError => 'Error saving customer.';
+
+  @override
+  String get companySaveError => 'Error saving company.';
+
+  @override
+  String get customerDeleteSuccess => 'Individual deleted successfully.';
+
+  @override
+  String get customerUpdateSuccess => 'Individual updated successfully.';
+
+  @override
+  String get customerDeleteFailed => 'Could not delete the individual.';
+
+  @override
+  String get customerUpdateFailed => 'Could not update the individual.';
+
+  @override
+  String get companyDeleteSuccess => 'Company deleted successfully.';
+
+  @override
+  String get companyUpdateSuccess => 'Company updated successfully.';
+
+  @override
+  String get companyDeleteFailed => 'Could not delete the company.';
+
+  @override
+  String get companyUpdateFailed => 'Could not update the company.';
 }

@@ -5,7 +5,6 @@ import 'package:system_loja/core/utils/result_status.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_state.dart';
 
 class CompanyEditCubit extends Cubit<CompanyEditState> {
-
   CompanyEditCubit(this._repository) : super(const CompanyEditInitial());
   final ICompanyRepository _repository;
 
@@ -15,19 +14,13 @@ class CompanyEditCubit extends Cubit<CompanyEditState> {
 
     switch (result) {
       case ResultSuccess(:final result):
-        if (result) {
-          emit(
-            const CompanyEditDeleted('Pessoa jurídica excluída com sucesso.'),
-          );
-        } else {
-          emit(
-            const CompanyEditError(
-              'Não foi possível excluir a pessoa jurídica.',
-            ),
-          );
-        }
+        emit(
+          result
+              ? const CompanyEditDeleted()
+              : const CompanyEditError(CompanyEditFailure.deleteFailed),
+        );
       case ResultError(:final resultError):
-        emit(CompanyEditError(resultError));
+        emit(CompanyEditError(CompanyEditFailure.repository, detail: resultError));
     }
   }
 
@@ -37,19 +30,13 @@ class CompanyEditCubit extends Cubit<CompanyEditState> {
 
     switch (result) {
       case ResultSuccess(:final result):
-        if (result) {
-          emit(
-            const CompanyEditSaved('Pessoa jurídica atualizada com sucesso.'),
-          );
-        } else {
-          emit(
-            const CompanyEditError(
-              'Não foi possível atualizar a pessoa jurídica.',
-            ),
-          );
-        }
+        emit(
+          result
+              ? const CompanyEditSaved()
+              : const CompanyEditError(CompanyEditFailure.updateFailed),
+        );
       case ResultError(:final resultError):
-        emit(CompanyEditError(resultError));
+        emit(CompanyEditError(CompanyEditFailure.repository, detail: resultError));
     }
   }
 }

@@ -4,7 +4,6 @@ import 'package:system_loja/core/models/customer.dart';
 
 /// Representa os dados digitados no formulário de cadastro de pessoa.
 class PersonRegistrationFormData {
-
   const PersonRegistrationFormData({
     required this.personType,
     required this.name,
@@ -17,6 +16,7 @@ class PersonRegistrationFormData {
     required this.city,
     required this.state,
   });
+
   /// Armazena o tipo de pessoa selecionado.
   final PersonType personType;
 
@@ -48,72 +48,33 @@ class PersonRegistrationFormData {
   final String state;
 
   Company retrieveCompany() => Company(
-      name: name,
-      cnpj: document,
-      email: email,
-      phone: phone,
-      address: Address(
-        street: street,
-        zipCode: zipCode,
-        neighborhood: neighborhood,
-        city: city,
-        state: state,
-      ),
-    );
+    name: name,
+    cnpj: document,
+    email: email,
+    phone: phone,
+    address: Address(
+      street: street,
+      zipCode: zipCode,
+      neighborhood: neighborhood,
+      city: city,
+      state: state,
+    ),
+  );
 
   Customer retrieveCustomer() => Customer(
-      name: name,
-      cpf: document,
-      email: email,
-      phone: phone,
-      address: Address(
-        street: street,
-        zipCode: zipCode,
-        neighborhood: neighborhood,
-        city: city,
-        state: state,
-      ),
-    );
+    name: name,
+    cpf: document,
+    email: email,
+    phone: phone,
+    address: Address(
+      street: street,
+      zipCode: zipCode,
+      neighborhood: neighborhood,
+      city: city,
+      state: state,
+    ),
+  );
 }
 
 /// Define os tipos de pessoa suportados na tela de cadastro.
-enum PersonType {
-  individual,
-  company;
-
-  /// Retorna o rótulo legível para o tipo selecionado.
-  String get displayName {
-    switch (this) {
-      case PersonType.individual:
-        return 'Pessoa Física';
-      case PersonType.company:
-        return 'Pessoa Jurídica';
-    }
-  }
-
-  /// Retorna o nome do documento associado ao tipo.
-  String get documentLabel {
-    switch (this) {
-      case PersonType.individual:
-        return 'CPF';
-      case PersonType.company:
-        return 'CNPJ';
-    }
-  }
-
-  String get nameLabel {
-    switch (this) {
-      case PersonType.individual:
-        return 'Nome Completo';
-      case PersonType.company:
-        return 'Razão Social';
-    }
-  }
-
-  String? validateDocument({required String? value}) {
-    if (value == null || value.trim().isEmpty) {
-      return '$documentLabel é obrigatório';
-    }
-    return null;
-  }
-}
+enum PersonType { individual, company }

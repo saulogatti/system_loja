@@ -2644,5 +2644,53 @@
   "analyticsReload": "Recarregar",
   "@analyticsReload": {
     "description": "Botão para recarregar os dados do gráfico."
+  },
+  "personCpfInvalidLength": "CPF deve conter 11 dígitos",
+  "@personCpfInvalidLength": {
+    "description": "Erro quando o CPF do cadastro de pessoa não tem 11 dígitos."
+  },
+  "personCnpjInvalidLength": "CNPJ deve conter 14 dígitos",
+  "@personCnpjInvalidLength": {
+    "description": "Erro quando o CNPJ do cadastro de pessoa não tem 14 dígitos."
+  },
+  "customerSaveError": "Erro ao salvar cliente.",
+  "@customerSaveError": {
+    "description": "Erro quando o cadastro de pessoa física não é salvo."
+  },
+  "companySaveError": "Erro ao salvar empresa.",
+  "@companySaveError": {
+    "description": "Erro quando o cadastro de pessoa jurídica não é salvo."
+  },
+  "customerDeleteSuccess": "Pessoa física excluída com sucesso.",
+  "@customerDeleteSuccess": {
+    "description": "Aviso de sucesso ao excluir uma pessoa física."
+  },
+  "customerUpdateSuccess": "Pessoa física atualizada com sucesso.",
+  "@customerUpdateSuccess": {
+    "description": "Aviso de sucesso ao atualizar uma pessoa física."
+  },
+  "customerDeleteFailed": "Não foi possível excluir a pessoa física.",
+  "@customerDeleteFailed": {
+    "description": "Erro quando a exclusão da pessoa física não é concluída."
+  },
+  "customerUpdateFailed": "Não foi possível atualizar a pessoa física.",
+  "@customerUpdateFailed": {
+    "description": "Erro quando a atualização da pessoa física não é concluída."
+  },
+  "companyDeleteSuccess": "Pessoa jurídica excluída com sucesso.",
+  "@companyDeleteSuccess": {
+    "description": "Aviso de sucesso ao excluir uma pessoa jurídica."
+  },
+  "companyUpdateSuccess": "Pessoa jurídica atualizada com sucesso.",
+  "@companyUpdateSuccess": {
+    "description": "Aviso de sucesso ao atualizar uma pessoa jurídica."
+  },
+  "companyDeleteFailed": "Não foi possível excluir a pessoa jurídica.",
+  "@companyDeleteFailed": {
+    "description": "Erro quando a exclusão da pessoa jurídica não é concluída."
+  },
+  "companyUpdateFailed": "Não foi possível atualizar a pessoa jurídica.",
+  "@companyUpdateFailed": {
+    "description": "Erro quando a atualização da pessoa jurídica não é concluída."
   }
 }
