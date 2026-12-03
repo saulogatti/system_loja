@@ -3,6 +3,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/sales/models/invoice_line_entry.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 /// Cartão de linha de item na lista da nota.
 /// [InvoiceLineEntry] - Objeto que representa uma linha de item na nota.
@@ -17,7 +18,7 @@ class InvoiceLineTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final product = entry.product;
-    final price = 'R\$ ${product.price.toStringAsFixed(2)}';
+    final price = context.formatCurrency(product.price);
     final palette = LumenThemeExt.of(context).palette;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),

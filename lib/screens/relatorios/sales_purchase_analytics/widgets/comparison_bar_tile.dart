@@ -5,6 +5,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/relatorios/sales_purchase_analytics/bloc/sales_purchase_analytics_state.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 class ComparisonBarTile extends StatelessWidget {
   const ComparisonBarTile({required this.point, required this.maxValue, super.key});
@@ -24,8 +25,8 @@ class ComparisonBarTile extends StatelessWidget {
       excludeSemantics: true,
       label: l10n.analyticsPointSemantic(
         point.label,
-        'R\$ ${point.salesValue.toStringAsFixed(2)}',
-        'R\$ ${point.purchaseValue.toStringAsFixed(2)}',
+        context.formatCurrency(point.salesValue),
+        context.formatCurrency(point.purchaseValue),
         point.productsCount,
       ),
       child: LumenCard(
@@ -125,7 +126,7 @@ class _VerticalValueBar extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         Text(
-          'R\$ ${value.toStringAsFixed(2)}',
+          context.formatCurrency(value),
           style: TextStyle(fontWeight: FontWeight.w700, color: color, fontSize: 12),
           textAlign: TextAlign.center,
           maxLines: 1,

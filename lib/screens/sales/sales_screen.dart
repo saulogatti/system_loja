@@ -13,6 +13,7 @@ import 'package:system_loja/screens/sales/cubit/sales_cubit.dart';
 import 'package:system_loja/screens/sales/cubit/sales_state.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_card.dart';
 import 'package:system_loja/screens/sales/widgets/invoice_overview_bottom_sheet.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 import 'package:system_loja/screens/widgets/loading_overlay.dart';
 
@@ -133,7 +134,7 @@ class _SalesViewState extends State<SalesView> {
                               ),
                               const SizedBox(height: 8),
                               Text(
-                                'R\$ ${totalValue.toStringAsFixed(2)}',
+                                context.formatCurrency(totalValue),
                                 style: TextStyle(
                                   fontSize: 32,
                                   fontWeight: FontWeight.bold,

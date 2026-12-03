@@ -10,7 +10,7 @@ import 'package:system_loja/core/models/company.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/company_edit_state.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 import 'package:system_loja/screens/widgets/address_form.dart';
 import 'package:system_loja/screens/widgets/text_form_field_email.dart';
@@ -115,12 +115,12 @@ class _CompanyEditViewState extends State<CompanyEditView> {
               const SizedBox(height: 16),
               _buildReadOnlyDateField(
                 label: context.l10n.fieldRegistrationDate,
-                value: widget.company.registrationDate.toFormattedDate(),
+                value: context.formatDateTime(widget.company.registrationDate),
               ),
               const SizedBox(height: 16),
               _buildReadOnlyDateField(
                 label: context.l10n.fieldLastUpdate,
-                value: widget.company.lastUpdatedDate.toFormattedDate(),
+                value: context.formatDateTime(widget.company.lastUpdatedDate),
               ),
               const SizedBox(height: 24),
               Row(

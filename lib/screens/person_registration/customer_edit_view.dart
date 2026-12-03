@@ -10,7 +10,7 @@ import 'package:system_loja/core/models/customer.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_cubit.dart';
 import 'package:system_loja/screens/person_registration/cubit/customer_edit_state.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/utils/validators.dart';
 import 'package:system_loja/screens/widgets/address_form.dart';
 import 'package:system_loja/screens/widgets/text_form_field_cpf.dart';
@@ -109,12 +109,12 @@ class _CustomerEditViewState extends State<CustomerEditView> {
               const SizedBox(height: 16),
               _buildReadOnlyDateField(
                 label: context.l10n.fieldRegistrationDate,
-                value: widget.customer.registrationDate.toFormattedDate(),
+                value: context.formatDateTime(widget.customer.registrationDate),
               ),
               const SizedBox(height: 16),
               _buildReadOnlyDateField(
                 label: context.l10n.fieldLastUpdate,
-                value: widget.customer.lastUpdatedDate.toFormattedDate(),
+                value: context.formatDateTime(widget.customer.lastUpdatedDate),
               ),
               const SizedBox(height: 24),
               Row(

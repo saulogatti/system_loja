@@ -3,7 +3,7 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/models/invoice.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
-import 'package:system_loja/screens/utils/extension_date_time.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 
 /// Exibe um bottom sheet com visão geral dos dados da nota fiscal.
 ///
@@ -91,12 +91,12 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                   _InfoRow(
                     icon: Icons.calendar_today_outlined,
                     label: l10n.salesIssueDate,
-                    value: data.issueDate.toFormattedDate(),
+                    value: context.formatDateTime(data.issueDate),
                   ),
                   _InfoRow(
                     icon: Icons.attach_money,
                     label: l10n.salesTotalValue,
-                    value: 'R\$ ${data.totalValue.toStringAsFixed(2)}',
+                    value: context.formatCurrency(data.totalValue),
                   ),
                   const SizedBox(height: 8),
                   Text(
@@ -112,7 +112,7 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                         label: l10n.salesItemSemantic(
                           item.quantity,
                           item.productName,
-                          'R\$ ${item.totalValue.toStringAsFixed(2)}',
+                          context.formatCurrency(item.totalValue),
                         ),
                         excludeSemantics: true,
                         child: Row(
@@ -127,7 +127,7 @@ class InvoiceOverviewBottomSheet extends StatelessWidget {
                               ),
                             ),
                             Text(
-                              'R\$ ${item.totalValue.toStringAsFixed(2)}',
+                              context.formatCurrency(item.totalValue),
                               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                 fontWeight: FontWeight.w600,
                                 color: palette.textPrimary,

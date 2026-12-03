@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/l10n/l10n.dart';
+import 'package:system_loja/screens/utils/locale_format.dart';
 import 'package:system_loja/screens/widgets/empty_widget.dart';
 
 class SalesPurchaseDonutCard extends StatelessWidget {
@@ -22,10 +23,10 @@ class SalesPurchaseDonutCard extends StatelessWidget {
     final semanticLabel = total <= 0
         ? l10n.analyticsDonutSemanticEmpty(emptyMessage)
         : l10n.analyticsDonutSemantic(
-            'R\$ ${total.toStringAsFixed(2)}',
-            'R\$ ${totalSales.toStringAsFixed(2)}',
+            context.formatCurrency(total),
+            context.formatCurrency(totalSales),
             (salesPct * 100).toStringAsFixed(0),
-            'R\$ ${totalPurchases.toStringAsFixed(2)}',
+            context.formatCurrency(totalPurchases),
             (purchasesPct * 100).toStringAsFixed(0),
           );
 
@@ -79,7 +80,7 @@ class SalesPurchaseDonutCard extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              'R\$ ${total.toStringAsFixed(2)}',
+                              context.formatCurrency(total),
                               textAlign: TextAlign.center,
                               style: const TextStyle(fontWeight: FontWeight.w800),
                             ),
@@ -184,7 +185,7 @@ class _DonutLegendLine extends StatelessWidget {
               Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
               Text(
-                context.l10n.analyticsValueWithPercent('R\$ ${value.toStringAsFixed(2)}', pctText),
+                context.l10n.analyticsValueWithPercent(context.formatCurrency(value), pctText),
                 style: TextStyle(color: LumenThemeExt.of(context).palette.textMuted, fontSize: 12),
               ),
             ],
@@ -306,7 +307,7 @@ class _DonutZoomContent extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
-                      'R\$ ${total.toStringAsFixed(2)}',
+                      context.formatCurrency(total),
                       textAlign: TextAlign.center,
                       style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18),
                     ),
