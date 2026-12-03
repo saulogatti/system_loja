@@ -617,10 +617,10 @@ packages:
     dependency: "direct main"
     description:
       name: lumen_kit
-      sha256: "138090ce2014b52f69132cd4fc636937fead94319e54aa5a59a3f6bb478fa0d4"
+      sha256: b92ca8088f1e5fbe14d0aa7cce2b7a84dfa7cb9dc1c6f159f53e0707849d4980
       url: "https://pub.dev"
     source: hosted
-    version: "1.6.0"
+    version: "1.7.0"
   matcher:
     dependency: transitive
     description:
