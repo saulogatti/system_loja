@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/core/constants/app_constants.dart';
 import 'package:system_loja/core/models/product.dart';
@@ -74,17 +75,14 @@ class _ProductFormState extends State<ProductForm> {
       children: [
         const Text('Novo Produto', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
         const SizedBox(height: 20),
-        TextFormField(
+        LumenTextField(
           enabled: !widget.isLoading,
           controller: widget.nomeController,
           textInputAction: TextInputAction.next,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(
-            labelText: 'Nome do Produto *',
-            hintText: 'Ex: Smartphone',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.inventory_2),
-          ),
+          label: 'Nome do Produto *',
+          hint: 'Ex: Smartphone',
+          icon: Icons.inventory_2,
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
               return 'Nome é obrigatório';
@@ -93,7 +91,7 @@ class _ProductFormState extends State<ProductForm> {
           },
         ),
         const SizedBox(height: 16),
-        TextFormField(
+        LumenTextField(
           enabled: !widget.isLoading,
           readOnly: _generatedCode,
           controller: widget.codigoController,
@@ -102,31 +100,27 @@ class _ProductFormState extends State<ProductForm> {
           enableSuggestions: false,
           textCapitalization: TextCapitalization.characters,
           inputFormatters: [ProductCodeInputFormatter()],
-          decoration: InputDecoration(
-            labelText: 'Código *',
-            hintText: 'Ex: PROD-001',
-            border: const OutlineInputBorder(),
-            prefixIcon: const Icon(Icons.qr_code),
-            suffixIcon: IconButton(
-              tooltip: _generatedCode
-                  ? 'Desativar geração automática'
-                  : 'Gerar código automaticamente',
-              onPressed: widget.isLoading
-                  ? null
-                  : () {
-                      setState(() {
-                        _generatedCode = !_generatedCode;
-                        widget.codigoController.text = switch (_generatedCode) {
-                          true => kStringGenerate,
-                          _ => '',
-                        };
-                      });
-                    },
-              icon: Icon(
-                Icons.generating_tokens_outlined,
-                color: _generatedCode ? Theme.of(context).colorScheme.primary : null,
-              ),
-            ),
+          label: 'Código *',
+          hint: 'Ex: PROD-001',
+          icon: Icons.qr_code,
+          suffix: LumenIconButton.ghost(
+            tooltip: _generatedCode
+                ? 'Desativar geração automática'
+                : 'Gerar código automaticamente',
+            onPressed: widget.isLoading
+                ? null
+                : () {
+                    setState(() {
+                      _generatedCode = !_generatedCode;
+                      widget.codigoController.text = switch (_generatedCode) {
+                        true => kStringGenerate,
+                        _ => '',
+                      };
+                    });
+                  },
+            icon: Icons.generating_tokens_outlined,
+            accentColor: _generatedCode ? LumenThemeExt.of(context).palette.primary : null,
+            size: 36,
           ),
           validator: (value) {
             if (value == null || value.trim().isEmpty) {
@@ -139,16 +133,13 @@ class _ProductFormState extends State<ProductForm> {
         Row(
           children: [
             Expanded(
-              child: TextFormField(
+              child: LumenTextField(
                 enabled: !widget.isLoading,
                 controller: widget.precoController,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(
-                  labelText: 'Preço *',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.attach_money),
-                  hintText: 'Ex: 10,50',
-                ),
+                label: 'Preço *',
+                icon: Icons.attach_money,
+                hint: 'Ex: 10,50',
                 keyboardType: const TextInputType.numberWithOptions(decimal: true),
                 inputFormatters: [PriceInputFormatter()],
                 validator: validatePrice,
@@ -156,16 +147,13 @@ class _ProductFormState extends State<ProductForm> {
             ),
             const SizedBox(width: 16),
             Expanded(
-              child: TextFormField(
+              child: LumenTextField(
                 enabled: !widget.isLoading,
                 controller: widget.estoqueController,
                 textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(
-                  labelText: 'Estoque *',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.inventory),
-                  hintText: 'Ex: 10',
-                ),
+                label: 'Estoque *',
+                icon: Icons.inventory,
+                hint: 'Ex: 10',
                 keyboardType: TextInputType.number,
                 inputFormatters: [QuantityInputFormatter()],
                 validator: validateStock,
@@ -180,36 +168,25 @@ class _ProductFormState extends State<ProductForm> {
           enabled: !widget.isLoading,
         ),
         const SizedBox(height: 16),
-        TextFormField(
+        LumenTextField(
           enabled: !widget.isLoading,
           controller: widget.descricaoController,
           keyboardType: TextInputType.multiline,
           textCapitalization: TextCapitalization.sentences,
           maxLength: Product.descriptionMaxLength,
-          decoration: const InputDecoration(
-            labelText: 'Descrição',
-            hintText: 'Ex: Smartphone com 128GB de armazenamento',
-            border: OutlineInputBorder(),
-            prefixIcon: Icon(Icons.description),
-          ),
+          label: 'Descrição',
+          hint: 'Ex: Smartphone com 128GB de armazenamento',
+          icon: Icons.description,
           minLines: 3,
           maxLines: null,
         ),
         const SizedBox(height: 24),
-        ElevatedButton.icon(
+        LumenButton(
           onPressed: widget.isLoading ? null : () => widget.onSubmit(_generatedCode),
-          icon: widget.isLoading
-              ? const SizedBox(
-                  width: 20,
-                  height: 20,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Icon(Icons.add),
-          label: Text(widget.isLoading ? 'Adicionando...' : 'Adicionar Produto'),
-          style: ElevatedButton.styleFrom(
-            padding: const EdgeInsets.all(16),
-            textStyle: const TextStyle(fontSize: 16),
-          ),
+          icon: Icons.add,
+          busy: widget.isLoading,
+          label: widget.isLoading ? 'Adicionando...' : 'Adicionar Produto',
+          expand: true,
         ),
       ],
     ),

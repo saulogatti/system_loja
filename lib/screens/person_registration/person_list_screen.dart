@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/application/app_injection.dart';
 import 'package:system_loja/core/interface/i_company_repository.dart';
@@ -40,76 +41,78 @@ class PersonListScreen extends StatefulWidget implements AutoRouteWrapper {
 }
 
 class PersonListScreenState extends State<PersonListScreen> {
+  int _tabIndex = 0;
+
   @override
   Widget build(BuildContext context) => BlocBuilder<PersonListCubit, PersonListState>(
     builder: (context, state) {
       if (state is PersonListLoading || state is PersonListInitial) {
-        return const Center(child: CircularProgressIndicator());
+        return const Center(child: LumenCircularProgress());
       }
 
       if (state is! PersonListLoaded) {
         return const SizedBox.shrink();
       }
 
-      return DefaultTabController(
-        length: 2,
-        child: Column(
-          children: [
-            const SizedBox(height: 8),
-            const TabBar(
-              tabs: [
-                Tab(text: 'Pessoa Física', icon: Icon(Icons.badge)),
-                Tab(text: 'Pessoa Jurídica', icon: Icon(Icons.business)),
+      return Column(
+        children: [
+          const SizedBox(height: 8),
+          LumenTabs(
+            selectedIndex: _tabIndex,
+            onChanged: (index) => setState(() => _tabIndex = index),
+            items: const [
+              LumenTabItem(label: 'Pessoa Física', icon: Icons.badge),
+              LumenTabItem(label: 'Pessoa Jurídica', icon: Icons.business),
+            ],
+          ),
+          if (state.errorMessage != null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: LumenBanner(
+                message: state.errorMessage!,
+                tone: LumenStatusTone.danger,
+                actionLabel: 'Tentar novamente',
+                onAction: _reloadPeople,
+              ),
+            ),
+          Expanded(
+            child: IndexedStack(
+              index: _tabIndex,
+              children: [
+                _PersonSectionList<Customer>(
+                  emptyMessage: 'Nenhuma pessoa física cadastrada.',
+                  entries: state.customers,
+                  titleBuilder: (customer) => customer.name,
+                  subtitleBuilder: (customer) =>
+                      'CPF: ${customer.cpf} • E-mail: ${customer.email ?? '-'} • Telefone: ${customer.phone ?? '-'}',
+                  onTap: (customer) async {
+                    final changed = await context.router.push<bool>(
+                      CustomerEditRoute(customer: customer),
+                    );
+                    if (changed == true && mounted) {
+                      await _reloadPeople();
+                    }
+                  },
+                ),
+                _PersonSectionList<Company>(
+                  emptyMessage: 'Nenhuma pessoa jurídica cadastrada.',
+                  entries: state.companies,
+                  titleBuilder: (company) => company.name,
+                  subtitleBuilder: (company) =>
+                      'CNPJ: ${company.cnpj} • E-mail: ${company.email ?? '-'} • Telefone: ${company.phone ?? '-'}',
+                  onTap: (company) async {
+                    final changed = await context.router.push<bool>(
+                      CompanyEditRoute(company: company),
+                    );
+                    if (changed == true && mounted) {
+                      await _reloadPeople();
+                    }
+                  },
+                ),
               ],
             ),
-            if (state.errorMessage != null)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-                child: MaterialBanner(
-                  content: Text(state.errorMessage!),
-                  actions: [
-                    TextButton(onPressed: _reloadPeople, child: const Text('Tentar novamente')),
-                  ],
-                ),
-              ),
-            Expanded(
-              child: TabBarView(
-                children: [
-                  _PersonSectionList<Customer>(
-                    emptyMessage: 'Nenhuma pessoa física cadastrada.',
-                    entries: state.customers,
-                    titleBuilder: (customer) => customer.name,
-                    subtitleBuilder: (customer) =>
-                        'CPF: ${customer.cpf} • E-mail: ${customer.email ?? '-'} • Telefone: ${customer.phone ?? '-'}',
-                    onTap: (customer) async {
-                      final changed = await context.router.push<bool>(
-                        CustomerEditRoute(customer: customer),
-                      );
-                      if (changed == true && mounted) {
-                        await _reloadPeople();
-                      }
-                    },
-                  ),
-                  _PersonSectionList<Company>(
-                    emptyMessage: 'Nenhuma pessoa jurídica cadastrada.',
-                    entries: state.companies,
-                    titleBuilder: (company) => company.name,
-                    subtitleBuilder: (company) =>
-                        'CNPJ: ${company.cnpj} • E-mail: ${company.email ?? '-'} • Telefone: ${company.phone ?? '-'}',
-                    onTap: (company) async {
-                      final changed = await context.router.push<bool>(
-                        CompanyEditRoute(company: company),
-                      );
-                      if (changed == true && mounted) {
-                        await _reloadPeople();
-                      }
-                    },
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       );
     },
   );
@@ -173,7 +176,7 @@ class _PersonSectionList<T> extends StatelessWidget {
       itemBuilder: (context, index) {
         final entry = entries[index];
         return CardListItem(
-          colorAvatar: Theme.of(context).colorScheme.primary,
+          colorAvatar: LumenThemeExt.of(context).palette.primary,
           title: titleBuilder(entry),
           subTitle: subtitleBuilder(entry),
           margin: EdgeInsets.zero,

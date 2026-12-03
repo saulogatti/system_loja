@@ -32,7 +32,7 @@ class CategoryManagementScreen extends StatefulWidget implements AutoRouteWrappe
 class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Gerenciar Categorias')),
+    appBar: const LumenAppBar(title: 'Gerenciar Categorias', leading: AutoLeadingButton()),
     body: BlocConsumer<CategoryCubit, CategoryState>(
       listener: (context, state) {
         state.when(
@@ -40,30 +40,34 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
           loading: () {},
           loaded: (_) {},
           created: (_) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(const SnackBar(content: Text('Categoria criada com sucesso')));
+            showLumenSnackBar(
+              context: context,
+              message: 'Categoria criada com sucesso',
+              tone: LumenStatusTone.success,
+            );
           },
           updated: (_) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(const SnackBar(content: Text('Categoria atualizada com sucesso')));
+            showLumenSnackBar(
+              context: context,
+              message: 'Categoria atualizada com sucesso',
+              tone: LumenStatusTone.success,
+            );
           },
           deleted: (_) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(const SnackBar(content: Text('Categoria removida com sucesso')));
+            showLumenSnackBar(
+              context: context,
+              message: 'Categoria removida com sucesso',
+              tone: LumenStatusTone.success,
+            );
           },
           error: (message) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(message),
-                backgroundColor: Theme.of(context).colorScheme.error,
-              ),
-            );
+            showLumenSnackBar(context: context, message: message, tone: LumenStatusTone.danger);
           },
         );
       },
       builder: (context, state) => state.when(
-        initial: () => const Center(child: CircularProgressIndicator()),
-        loading: () => const Center(child: CircularProgressIndicator()),
+        initial: () => const Center(child: LumenCircularProgress()),
+        loading: () => const Center(child: LumenCircularProgress()),
         loaded: _buildCategoryList,
         created: _buildCategoryList,
         updated: _buildCategoryList,
@@ -71,11 +75,10 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
         error: _buildErrorWidget,
       ),
     ),
-    floatingActionButton: FloatingActionButton.extended(
+    floatingActionButton: LumenFab.extended(
       onPressed: _showCategoryDialog,
-      tooltip: 'Adicionar Categoria',
-      icon: const Icon(Icons.add),
-      label: const Text('Nova Categoria'),
+      icon: Icons.add,
+      label: 'Nova Categoria',
     ),
   );
 
@@ -93,36 +96,31 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
       padding: const EdgeInsets.all(16),
       itemBuilder: (context, index) {
         final category = categories[index];
+        final palette = LumenThemeExt.of(context).palette;
         return LumenCard(
-          child: ListTile(
+          padding: EdgeInsets.zero,
+          child: LumenListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             leading: ExcludeSemantics(
-              child: CircleAvatar(
-                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                child: Icon(
-                  Icons.category,
-                  color: Theme.of(context).colorScheme.onPrimaryContainer,
-                ),
+              child: LumenAvatar(
+                initials: category.name.trim().isEmpty
+                    ? '?'
+                    : category.name.trim().substring(0, 1).toUpperCase(),
               ),
             ),
-            title: Semantics(
-              label: category.description != null
-                  ? '${category.name}, ${category.description}'
-                  : category.name,
-              child: Text(category.name, style: const TextStyle(fontWeight: FontWeight.bold)),
-            ),
-            subtitle: category.description != null
-                ? ExcludeSemantics(child: Text(category.description!))
-                : null,
+            title: category.name,
+            subtitle: category.description,
             onTap: () => _showCategoryDialog(category: category),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                IconButton(
-                  icon: Icon(Icons.delete, color: Theme.of(context).colorScheme.error),
+                LumenIconButton.ghost(
+                  icon: Icons.delete,
+                  accentColor: palette.danger,
                   onPressed: () => _confirmDeleteCategory(category),
                   tooltip: 'Excluir ${category.name}',
                 ),
-                const Icon(Icons.chevron_right),
+                Icon(Icons.chevron_right, color: palette.textMuted),
               ],
             ),
           ),
@@ -135,57 +133,39 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
     child: Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Icon(Icons.error_outline, size: 64, color: Theme.of(context).colorScheme.error),
+        Icon(Icons.error_outline, size: 64, color: LumenThemeExt.of(context).palette.danger),
         const SizedBox(height: 16),
         Text('Erro ao carregar categorias', style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 8),
         Text(message),
         const SizedBox(height: 16),
-        ElevatedButton.icon(
+        LumenButton(
           onPressed: () => context.read<CategoryCubit>().loadCategories(),
-          icon: const Icon(Icons.refresh),
-          label: const Text('Tentar novamente'),
+          icon: Icons.refresh,
+          label: 'Tentar novamente',
         ),
       ],
     ),
   );
 
   Future<void> _confirmDeleteCategory(ProductCategory category) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await showLumenDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Confirmar Exclusão'),
-        content: Text(
-          'Tem certeza que deseja excluir a categoria "${category.name}"?\n\n'
-          'Esta ação não poderá ser desfeita e falhará se houver produtos associados.',
-        ),
-        actions: [
-          SizedBox(
-            width: double.maxFinite,
-            child: Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(false),
-                    child: const Text('Cancelar'),
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: ElevatedButton(
-                    onPressed: () => Navigator.of(dialogContext).pop(true),
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Theme.of(context).colorScheme.error,
-                      foregroundColor: Theme.of(context).colorScheme.onError,
-                    ),
-                    child: const Text('Excluir'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+      title: 'Confirmar Exclusão',
+      content: Text(
+        'Tem certeza que deseja excluir a categoria "${category.name}"?\n\n'
+        'Esta ação não poderá ser desfeita e falhará se houver produtos associados.',
       ),
+      actions: [
+        LumenButton.outline(
+          label: 'Cancelar',
+          onPressed: () => Navigator.of(context, rootNavigator: true).pop(false),
+        ),
+        LumenButton.danger(
+          label: 'Excluir',
+          onPressed: () => Navigator.of(context, rootNavigator: true).pop(true),
+        ),
+      ],
     );
 
     if (confirmed == true && mounted) {
@@ -199,89 +179,72 @@ class _CategoryManagementScreenState extends State<CategoryManagementScreen> {
     final formKey = GlobalKey<FormState>();
     final isEdit = category != null;
 
-    await showDialog(
+    await showLumenDialog<void>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(isEdit ? 'Editar Categoria' : 'Nova Categoria'),
-        content: Form(
-          key: formKey,
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              TextFormField(
-                controller: nameController,
-                textInputAction: TextInputAction.next,
-                textCapitalization: TextCapitalization.words,
-                decoration: const InputDecoration(
-                  labelText: 'Nome *',
-                  hintText: 'Ex: Eletrônicos',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.category),
-                ),
-                validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
-                    return 'Nome é obrigatório';
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                controller: descriptionController,
-                keyboardType: TextInputType.multiline,
-                textCapitalization: TextCapitalization.sentences,
-                maxLength: 500,
-                decoration: const InputDecoration(
-                  labelText: 'Descrição',
-                  hintText: 'Ex: Produtos eletrônicos em geral',
-                  border: OutlineInputBorder(),
-                  prefixIcon: Icon(Icons.description),
-                ),
-                minLines: 3,
-                maxLines: null,
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          SizedBox(
-            width: double.maxFinite,
-            child: Row(
-              children: [
-                Expanded(
-                  child: ElevatedButton(
-                    child: const Text('Salvar'),
-                    onPressed: () {
-                      if (formKey.currentState!.validate()) {
-                        if (isEdit) {
-                          context.read<CategoryCubit>().updateCategory(
-                            id: category.id,
-                            name: nameController.text.trim(),
-                            description: descriptionController.text.trim().isEmpty
-                                ? null
-                                : descriptionController.text.trim(),
-                          );
-                        } else {
-                          context.read<CategoryCubit>().createCategory(
-                            name: nameController.text.trim(),
-                            description: descriptionController.text.trim().isEmpty
-                                ? null
-                                : descriptionController.text.trim(),
-                          );
-                        }
-                        if (dialogContext.mounted) {
-                          Navigator.of(dialogContext).pop();
-                        }
-                      }
-                    },
-                  ),
-                ),
-              ],
+      title: isEdit ? 'Editar Categoria' : 'Nova Categoria',
+      content: Form(
+        key: formKey,
+        autovalidateMode: AutovalidateMode.onUserInteraction,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            LumenTextField(
+              controller: nameController,
+              textInputAction: TextInputAction.next,
+              textCapitalization: TextCapitalization.words,
+              label: 'Nome *',
+              hint: 'Ex: Eletrônicos',
+              icon: Icons.category,
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) {
+                  return 'Nome é obrigatório';
+                }
+                return null;
+              },
             ),
-          ),
-        ],
+            const SizedBox(height: 16),
+            LumenTextField(
+              controller: descriptionController,
+              keyboardType: TextInputType.multiline,
+              textCapitalization: TextCapitalization.sentences,
+              maxLength: 500,
+              label: 'Descrição',
+              hint: 'Ex: Produtos eletrônicos em geral',
+              icon: Icons.description,
+              minLines: 3,
+              maxLines: null,
+            ),
+          ],
+        ),
       ),
+      actions: [
+        LumenButton(
+          label: 'Salvar',
+          onPressed: () {
+            if (formKey.currentState!.validate()) {
+              if (isEdit) {
+                context.read<CategoryCubit>().updateCategory(
+                  id: category.id,
+                  name: nameController.text.trim(),
+                  description: descriptionController.text.trim().isEmpty
+                      ? null
+                      : descriptionController.text.trim(),
+                );
+              } else {
+                context.read<CategoryCubit>().createCategory(
+                  name: nameController.text.trim(),
+                  description: descriptionController.text.trim().isEmpty
+                      ? null
+                      : descriptionController.text.trim(),
+                );
+              }
+              if (mounted) {
+                Navigator.of(context, rootNavigator: true).pop();
+              }
+            }
+          },
+        ),
+      ],
     );
   }
 }
