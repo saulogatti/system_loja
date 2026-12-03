@@ -1,7 +1,12 @@
 import 'package:flutter/foundation.dart';
+import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Um widget reutilizável para exibir estados vazios com semântica adequada.
+///
+/// Desenha um [LumenEmptyState] centralizado. [action] continua sendo um
+/// [Widget] livre, exibido abaixo do estado vazio, para não obrigar os
+/// chamadores a trocar o botão junto com este widget.
 class EmptyWidget extends StatelessWidget {
   const EmptyWidget({
     required this.message,
@@ -20,7 +25,7 @@ class EmptyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Center(
     child: Padding(
-      padding: const EdgeInsets.all(32),
+      padding: const EdgeInsets.all(8),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
@@ -29,30 +34,9 @@ class EmptyWidget extends StatelessWidget {
             label: semanticLabel ?? (subMessage != null ? '$message. $subMessage' : message),
             container: true,
             excludeSemantics: true,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(icon, size: 64, color: Theme.of(context).colorScheme.primary.withAlpha(128)),
-                const SizedBox(height: 16),
-                Text(
-                  message,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                if (subMessage != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    subMessage!,
-                    textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ],
-            ),
+            child: LumenEmptyState(title: message, message: subMessage, icon: icon),
           ),
-          if (action != null) ...[const SizedBox(height: 16), action!],
+          ?action,
         ],
       ),
     ),
