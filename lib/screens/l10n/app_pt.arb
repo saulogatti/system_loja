@@ -1,0 +1,269 @@
+{
+  "@@locale": "pt",
+
+  "appTitle": "Sistema de Gerenciamento de Loja",
+  "@appTitle": {
+    "description": "Título do aplicativo (janela e alternador de tarefas)."
+  },
+
+  "actionSave": "Salvar",
+  "@actionSave": {
+    "description": "Ação comum: salvar."
+  },
+  "actionCancel": "Cancelar",
+  "@actionCancel": {
+    "description": "Ação comum: cancelar."
+  },
+  "actionDelete": "Excluir",
+  "@actionDelete": {
+    "description": "Ação comum: excluir."
+  },
+  "actionDeleteItem": "Excluir {item}",
+  "@actionDeleteItem": {
+    "description": "Dica do botão que exclui um item nomeado.",
+    "placeholders": {
+      "item": {
+        "type": "String",
+        "example": "Maria"
+      }
+    }
+  },
+  "actionConfirm": "Confirmar",
+  "@actionConfirm": {
+    "description": "Ação comum: confirmar."
+  },
+  "actionEdit": "Editar",
+  "@actionEdit": {
+    "description": "Ação comum: editar."
+  },
+  "actionAdd": "Adicionar",
+  "@actionAdd": {
+    "description": "Ação comum: adicionar."
+  },
+  "actionClose": "Fechar",
+  "@actionClose": {
+    "description": "Ação comum: fechar."
+  },
+  "actionBack": "Voltar",
+  "@actionBack": {
+    "description": "Ação comum: voltar."
+  },
+  "actionSearch": "Buscar",
+  "@actionSearch": {
+    "description": "Ação comum: buscar."
+  },
+  "actionRemove": "Remover",
+  "@actionRemove": {
+    "description": "Ação comum: remover."
+  },
+  "actionRetry": "Tentar novamente",
+  "@actionRetry": {
+    "description": "Ação comum: repetir a operação que falhou."
+  },
+  "actionYes": "Sim",
+  "@actionYes": {
+    "description": "Resposta afirmativa."
+  },
+  "actionNo": "Não",
+  "@actionNo": {
+    "description": "Resposta negativa."
+  },
+  "loading": "Carregando...",
+  "@loading": {
+    "description": "Texto genérico de carregamento."
+  },
+
+  "fieldName": "Nome",
+  "@fieldName": {
+    "description": "Rótulo do campo nome."
+  },
+  "fieldEmail": "Email",
+  "@fieldEmail": {
+    "description": "Rótulo do campo e-mail."
+  },
+  "fieldPhone": "Telefone",
+  "@fieldPhone": {
+    "description": "Rótulo do campo telefone."
+  },
+  "fieldCpf": "CPF",
+  "@fieldCpf": {
+    "description": "Rótulo do campo CPF (documento brasileiro de pessoa física)."
+  },
+  "fieldCnpj": "CNPJ",
+  "@fieldCnpj": {
+    "description": "Rótulo do campo CNPJ (documento brasileiro de pessoa jurídica)."
+  },
+  "fieldAddress": "Endereço",
+  "@fieldAddress": {
+    "description": "Título da seção de endereço."
+  },
+  "fieldStreet": "Rua",
+  "@fieldStreet": {
+    "description": "Rótulo do campo rua do endereço."
+  },
+  "fieldZipCode": "CEP",
+  "@fieldZipCode": {
+    "description": "Rótulo do campo CEP (código postal brasileiro)."
+  },
+  "fieldNeighborhood": "Bairro",
+  "@fieldNeighborhood": {
+    "description": "Rótulo do campo bairro do endereço."
+  },
+  "fieldCity": "Cidade",
+  "@fieldCity": {
+    "description": "Rótulo do campo cidade do endereço."
+  },
+  "fieldState": "Estado",
+  "@fieldState": {
+    "description": "Rótulo do campo estado (UF) do endereço."
+  },
+  "fieldDescription": "Descrição",
+  "@fieldDescription": {
+    "description": "Rótulo do campo descrição."
+  },
+  "fieldPrice": "Preço",
+  "@fieldPrice": {
+    "description": "Rótulo do campo preço."
+  },
+  "fieldStock": "Estoque",
+  "@fieldStock": {
+    "description": "Rótulo do campo estoque."
+  },
+  "fieldCode": "Código",
+  "@fieldCode": {
+    "description": "Rótulo do campo código."
+  },
+  "fieldCategory": "Categoria",
+  "@fieldCategory": {
+    "description": "Rótulo do campo categoria."
+  },
+
+  "hintStreet": "Ex: Rua das Flores, 123",
+  "@hintStreet": {
+    "description": "Exemplo no campo rua."
+  },
+  "hintNeighborhood": "Ex: Centro",
+  "@hintNeighborhood": {
+    "description": "Exemplo no campo bairro."
+  },
+  "hintCity": "Ex: São Paulo",
+  "@hintCity": {
+    "description": "Exemplo no campo cidade."
+  },
+  "hintState": "Ex: SP",
+  "@hintState": {
+    "description": "Exemplo no campo estado (sigla da UF)."
+  },
+  "hintEmail": "Ex: nome@exemplo.com",
+  "@hintEmail": {
+    "description": "Exemplo no campo e-mail."
+  },
+  "hintCpf": "Ex: 000.000.000-00",
+  "@hintCpf": {
+    "description": "Exemplo de máscara do CPF."
+  },
+  "hintPhone": "Ex: (11) 99999-9999",
+  "@hintPhone": {
+    "description": "Exemplo de máscara de telefone brasileiro."
+  },
+
+  "validationRequired": "{field} é obrigatório",
+  "@validationRequired": {
+    "description": "Erro de campo obrigatório vazio.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "Nome"
+      }
+    }
+  },
+  "validationMinLength": "{field} deve ter no mínimo {min} caracteres",
+  "@validationMinLength": {
+    "description": "Erro de texto mais curto que o mínimo.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "Nome"
+      },
+      "min": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "validationMaxLength": "{field} deve ter no máximo {max} caracteres",
+  "@validationMaxLength": {
+    "description": "Erro de texto mais longo que o máximo.",
+    "placeholders": {
+      "field": {
+        "type": "String",
+        "example": "Código"
+      },
+      "max": {
+        "type": "int",
+        "example": "20"
+      }
+    }
+  },
+  "validationInvalidEmail": "Email inválido",
+  "@validationInvalidEmail": {
+    "description": "Erro de e-mail com formato inválido."
+  },
+  "validationPriceInvalid": "Preço inválido. Use apenas números (ex: 10.50)",
+  "@validationPriceInvalid": {
+    "description": "Erro de preço que não é número."
+  },
+  "validationPriceNegative": "Preço não pode ser negativo",
+  "@validationPriceNegative": {
+    "description": "Erro de preço negativo."
+  },
+  "validationPriceDecimals": "Preço deve ter no máximo 2 casas decimais",
+  "@validationPriceDecimals": {
+    "description": "Erro de preço com mais de duas casas decimais."
+  },
+  "validationCodeChars": "Código deve conter apenas letras, números e hífens",
+  "@validationCodeChars": {
+    "description": "Erro de código com caractere não permitido."
+  },
+  "validationQuantityRequired": "Quantidade é obrigatória",
+  "@validationQuantityRequired": {
+    "description": "Erro de quantidade vazia."
+  },
+  "validationQuantityInvalid": "Quantidade inválida. Use apenas números inteiros",
+  "@validationQuantityInvalid": {
+    "description": "Erro de quantidade que não é número inteiro."
+  },
+  "validationQuantityNegative": "Quantidade não pode ser negativa",
+  "@validationQuantityNegative": {
+    "description": "Erro de quantidade negativa."
+  },
+  "validationStockInvalid": "Estoque inválido. Use apenas números inteiros",
+  "@validationStockInvalid": {
+    "description": "Erro de estoque que não é número inteiro."
+  },
+  "validationStockNegative": "Estoque não pode ser negativo",
+  "@validationStockNegative": {
+    "description": "Erro de estoque negativo."
+  },
+
+  "reportExportCsv": "Exportar CSV",
+  "@reportExportCsv": {
+    "description": "Opção do menu de relatório: exportar CSV."
+  },
+  "reportSharePdf": "Compartilhar PDF",
+  "@reportSharePdf": {
+    "description": "Opção do menu de relatório: compartilhar PDF."
+  },
+  "reportPrintPdf": "Imprimir PDF",
+  "@reportPrintPdf": {
+    "description": "Opção do menu de relatório: imprimir PDF."
+  },
+  "reportExportTooltip": "Exportar relatório",
+  "@reportExportTooltip": {
+    "description": "Dica do botão de exportar relatório."
+  },
+  "reportNoDataTooltip": "Cadastre itens para habilitar o relatório",
+  "@reportNoDataTooltip": {
+    "description": "Dica do botão de relatório desabilitado por falta de dados."
+  }
+}

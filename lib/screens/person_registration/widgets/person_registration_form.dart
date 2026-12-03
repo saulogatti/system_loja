@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:system_loja/screens/l10n/l10n.dart';
 import 'package:system_loja/screens/person_registration/models/person_registration_form_data.dart';
 import 'package:system_loja/screens/utils/text_formatters.dart';
 import 'package:system_loja/screens/utils/validators.dart';
@@ -86,8 +87,8 @@ class PersonRegistrationForm extends StatelessWidget {
             hint: isIndividual ? 'Ex: João da Silva' : 'Ex: Empresa Silva LTDA',
             icon: isIndividual ? Icons.person : Icons.business,
             validator: (value) => combineValidators([
-              (v) => validateRequired(v, selectedPersonType.nameLabel),
-              (v) => validateMinLength(v, 3, selectedPersonType.nameLabel),
+              (v) => validateRequired(context.l10n, v, selectedPersonType.nameLabel),
+              (v) => validateMinLength(context.l10n, v, 3, selectedPersonType.nameLabel),
             ])(value),
           ),
           const SizedBox(height: 16),

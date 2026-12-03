@@ -3,6 +3,8 @@ import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/widgets/address_form.dart';
 
+import '../../support/localized_app.dart';
+
 void main() {
   testWidgets('AddressForm fields have correct keyboardType, autofillHints, and textInputAction', (
     tester,
@@ -14,16 +16,14 @@ void main() {
     final stateController = TextEditingController();
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: AddressForm(
-              streetController: streetController,
-              zipCodeController: zipCodeController,
-              neighborhoodController: neighborhoodController,
-              cityController: cityController,
-              stateController: stateController,
-            ),
+      localizedApp(
+        SingleChildScrollView(
+          child: AddressForm(
+            streetController: streetController,
+            zipCodeController: zipCodeController,
+            neighborhoodController: neighborhoodController,
+            cityController: cityController,
+            stateController: stateController,
           ),
         ),
       ),
@@ -68,16 +68,14 @@ void main() {
     final stateController = TextEditingController(text: 'Bahia');
 
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SingleChildScrollView(
-            child: AddressForm(
-              streetController: TextEditingController(),
-              zipCodeController: TextEditingController(),
-              neighborhoodController: TextEditingController(),
-              cityController: TextEditingController(),
-              stateController: stateController,
-            ),
+      localizedApp(
+        SingleChildScrollView(
+          child: AddressForm(
+            streetController: TextEditingController(),
+            zipCodeController: TextEditingController(),
+            neighborhoodController: TextEditingController(),
+            cityController: TextEditingController(),
+            stateController: stateController,
           ),
         ),
       ),

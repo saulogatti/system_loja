@@ -5,8 +5,10 @@ import 'package:system_loja/screens/widgets/text_form_field_cpf.dart';
 import 'package:system_loja/screens/widgets/text_form_field_email.dart';
 import 'package:system_loja/screens/widgets/text_form_field_phone.dart';
 
+import '../../support/localized_app.dart';
+
 Future<TextField> _pumpField(WidgetTester tester, Widget field) async {
-  await tester.pumpWidget(MaterialApp(home: Scaffold(body: field)));
+  await tester.pumpWidget(localizedApp(field));
   expect(find.byType(LumenTextField), findsOneWidget);
   return tester.widget<TextField>(find.byType(TextField));
 }
@@ -43,12 +45,10 @@ void main() {
     final formKey = GlobalKey<FormState>();
     final controller = TextEditingController(text: 'invalido');
     await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: Form(
-            key: formKey,
-            child: TextFormFieldEmail(emailController: controller, isEditing: true),
-          ),
+      localizedApp(
+        Form(
+          key: formKey,
+          child: TextFormFieldEmail(emailController: controller, isEditing: true),
         ),
       ),
     );

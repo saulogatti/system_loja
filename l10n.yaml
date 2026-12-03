@@ -1,0 +1,10 @@
+# Geração das traduções da camada de telas (flutter gen-l10n).
+# O português é a base: toda chave nasce em app_pt.arb e ganha a tradução em app_en.arb.
+arb-dir: lib/screens/l10n
+template-arb-file: app_pt.arb
+output-dir: lib/screens/l10n
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+required-resource-attributes: true
+untranslated-messages-file: build/l10n_untranslated.json
