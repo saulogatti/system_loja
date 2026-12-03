@@ -28,7 +28,7 @@ class ProductInfoScreen extends StatefulWidget implements AutoRouteWrapper {
 }
 
 class _ProductInfoScreenState extends State<ProductInfoScreen> {
-  static const String _mensagemSucesso = 'Produto cadastrado com sucesso!';
+  static const String _messageSuccess = 'Produto cadastrado com sucesso!';
 
   final _formKey = GlobalKey<FormState>();
   final _nomeController = TextEditingController();
@@ -42,11 +42,11 @@ class _ProductInfoScreenState extends State<ProductInfoScreen> {
   Widget build(BuildContext context) => BlocListener<ProductCubit, ProductState>(
     listener: (context, state) {
       if (state is ProductStateInsertSuccess) {
-        _mostrarSucesso(_mensagemSucesso);
+        _showSuccess(_messageSuccess);
         context.router.maybePop(true);
       }
       if (state is ProductStateError) {
-        _mostrarErro(state.message);
+        _showError(state.message);
       }
     },
     child: Scaffold(
@@ -121,14 +121,14 @@ class _ProductInfoScreenState extends State<ProductInfoScreen> {
   }
 
   /// Exibe mensagem de erro em SnackBar.
-  void _mostrarErro(String mensagem) {
+  void _showError(String mensagem) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(mensagem), backgroundColor: Theme.of(context).colorScheme.error),
     );
   }
 
   /// Exibe mensagem de sucesso em SnackBar.
-  void _mostrarSucesso(String mensagem) {
+  void _showSuccess(String mensagem) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(mensagem)));
   }
 }

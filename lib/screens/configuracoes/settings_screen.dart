@@ -87,9 +87,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             );
           }
         } else if (state is SettingsError) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(state.mensagem), backgroundColor: Colors.red));
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.mensagem), backgroundColor: Colors.red));
         }
       },
 
@@ -127,7 +126,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ThemeSettings(
                     config: currentConfig,
                     onConfigChanged: _updateConfig,
-                    onMostrarSeletorCor: () => _mostrarSeletorCor(context, currentConfig),
+                    onOpenSeletorCor: () => _mostrarSeletorCor(context, currentConfig),
                   ),
 
                   const SizedBox(height: 24),

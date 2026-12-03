@@ -9,13 +9,13 @@ import 'package:system_loja/screens/widgets/empty_widget.dart';
 /// Exibe os usuários em formato de lista com cards ou mensagem quando vazio.
 class UsuarioList extends StatelessWidget {
   const UsuarioList({
-    required this.usuarios,
+    required this.users,
     required this.onEdit,
     required this.onDelete,
     required this.onTap,
     super.key,
   });
-  final List<User> usuarios;
+  final List<User> users;
   final Function(User) onEdit;
   final Function(User) onDelete;
   final Function(User) onTap;
@@ -29,7 +29,7 @@ class UsuarioList extends StatelessWidget {
         style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
       ),
       const SizedBox(height: 16),
-      if (usuarios.isEmpty)
+      if (users.isEmpty)
         const EmptyWidget(
           message: 'Nenhum usuário cadastrado',
           icon: Icons.people_outline,
@@ -40,9 +40,9 @@ class UsuarioList extends StatelessWidget {
         ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          itemCount: usuarios.length,
+          itemCount: users.length,
           itemBuilder: (context, index) {
-            final usuario = usuarios[index];
+            final usuario = users[index];
             return UsuarioListItem(
               usuario: usuario,
               onEdit: () => onEdit(usuario),
@@ -57,7 +57,7 @@ class UsuarioList extends StatelessWidget {
   @override
   void debugFillProperties(DiagnosticPropertiesBuilder properties) {
     super.debugFillProperties(properties);
-    properties.add(IterableProperty<User>('usuarios', usuarios));
+    properties.add(IterableProperty<User>('usuarios', users));
     properties.add(ObjectFlagProperty<Function(User)>.has('onEdit', onEdit));
     properties.add(ObjectFlagProperty<Function(User)>.has('onDelete', onDelete));
     properties.add(ObjectFlagProperty<Function(User)>.has('onTap', onTap));

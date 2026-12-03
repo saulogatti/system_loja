@@ -8,7 +8,7 @@ class ThemeSettings extends StatelessWidget {
   const ThemeSettings({
     required this.config,
     required this.onConfigChanged,
-    required this.onMostrarSeletorCor,
+    required this.onOpenSeletorCor,
     super.key,
   });
 
@@ -19,7 +19,7 @@ class ThemeSettings extends StatelessWidget {
   final void Function(AppSettings) onConfigChanged;
 
   /// Callback para mostrar seletor de cor
-  final VoidCallback onMostrarSeletorCor;
+  final VoidCallback onOpenSeletorCor;
 
   @override
   Widget build(BuildContext context) => Card(
@@ -63,7 +63,7 @@ class ThemeSettings extends StatelessWidget {
                 Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
               ],
             ),
-            onTap: onMostrarSeletorCor,
+            onTap: onOpenSeletorCor,
           ),
         ],
       ),
@@ -77,8 +77,6 @@ class ThemeSettings extends StatelessWidget {
     properties.add(
       ObjectFlagProperty<void Function(AppSettings)>.has('onConfigChanged', onConfigChanged),
     );
-    properties.add(
-      ObjectFlagProperty<VoidCallback>.has('onMostrarSeletorCor', onMostrarSeletorCor),
-    );
+    properties.add(ObjectFlagProperty<VoidCallback>.has('onOpenSeletorCor', onOpenSeletorCor));
   }
 }
