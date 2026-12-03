@@ -8,7 +8,7 @@ import 'package:system_loja/core/utils/result_status.dart';
 /// {@category contratos}
 /// {@subCategory Vendas}
 ///
-/// CRUD de [Invoice] via Drift, com geração e validação de número único.
+/// CRUD de [Invoice] via Drift, com geração de número único.
 /// Erros voltam como [ResultStatus.error].
 ///
 /// Resolver com `appInjection.get<ISalesRepository>()`.
