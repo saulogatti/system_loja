@@ -31,7 +31,7 @@ The System Loja project is fully configured to work with GitHub Copilot through:
 - Architecture overview (Drift ORM, BLoC, Material 3)
 - **Required Clean Architecture**: domain in `lib/core/`, data in `lib/data/`, repositories in `lib/domain/`
 - **Backward compatibility is not required** while the app is under development
-- Critical patterns (Drift DAO, ResultStatus, code generation, repository_error_mapper)
+- Critical patterns (Drift DAO, ResultStatus, code generation, RepositoryError)
 - Development workflows
 - Code style requirements
 - Known gotchas
@@ -65,7 +65,7 @@ The System Loja project is fully configured to work with GitHub Copilot through:
 **Applies to:** All agents (automatic or custom)<br>
 **Contents:**
 - Detailed architectural context
-- Required patterns (ResultStatus, models, BLoC, documentation, repository_error_mapper)
+- Required patterns (ResultStatus, models, BLoC, documentation, RepositoryError)
 - Complete development workflow
 - Code conventions
 - Test structure

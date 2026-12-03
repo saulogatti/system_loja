@@ -40,23 +40,26 @@ lib/
 Always use `ResultStatus<R, E>` for operations that can fail (`lib/core/utils/result_status.dart`, which uses `package:meta`). **Never** throw exceptions across layers and **never** use `ExecutionResult`.
 
 ### Repository (`lib/domain/repository/` layer)
-Repositories use internal `try/catch` blocks and return `ResultStatus.error(...)` with user-friendly messages through `mensagemErroRepositorio()` (`lib/core/utils/repository_error_mapper.dart`). They **never** rethrow exceptions to BLoC/Cubit.
+Repositories use internal `try/catch` blocks and return `ResultStatus<R, RepositoryError>` (`lib/core/utils/repository_error.dart`): a typed error with no ready-made text. Caught exceptions go through `RepositoryError.fromException(e, operation: ..., entity: ...)`; business cases use `NotFound`, `AlreadyExists`, etc. They **never** rethrow exceptions to BLoC/Cubit and never return user-facing text.
 
 ```dart
-Future<ResultStatus<Customer, String>> buscar(int id) async {
+Future<ResultStatus<Customer, RepositoryError>> buscar(int id) async {
   try {
     final row = await _dao.getById(id);
-    return ResultStatus.success(row!.toCustomer());
+    if (row == null) {
+      return ResultStatus.error(NotFound(RepositoryEntity.customer, key: '$id'));
+    }
+    return ResultStatus.success(row.toCustomer());
   } catch (e) {
     return ResultStatus.error(
-      mensagemErroRepositorio(e, contexto: 'Falha ao buscar cliente'),
+      RepositoryError.fromException(e, operation: RepositoryOperation.find, entity: RepositoryEntity.customer),
     );
   }
 }
 ```
 
 ### Presentation (`lib/screens/` layer)
-The presentation layer does **not** wrap repository calls in `try/catch`; it uses `when` or `switch` on `ResultStatus` and emits an error state with the already-processed message. In the UI, `try/catch` is reserved for local operations (file pickers, writing to `File`) that do not use the repository contract.
+The presentation layer does **not** wrap repository calls in `try/catch`; it uses `when` or `switch` on `ResultStatus`, keeps the `RepositoryError` in the error state and shows it with `error.text(context.l10n)` (`lib/screens/utils/repository_error_text.dart`). In the UI, `try/catch` is reserved for local operations (file pickers, writing to `File`) that do not use the repository contract.
 
 ```dart
 final resultado = await repository.buscar(id);

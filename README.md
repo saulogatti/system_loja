@@ -9,7 +9,7 @@ A cross-platform Flutter application for store management (customers, products, 
 - Dependency injection with `GetIt` via `setupAppInjection()` in `lib/application/app_injection.dart` — resolve dependencies with `appInjection.get<T>()`.
 - Navigation with `auto_route` in `lib/screens/route/route_app.dart`.
 - Return type between layers: `ResultStatus<R, E>` (`lib/core/utils/result_status.dart`, which uses `package:meta`).
-- Repositories use internal `try/catch` blocks and return `ResultStatus.error(...)` with user-friendly messages via `mensagemErroRepositorio()` (`lib/core/utils/repository_error_mapper.dart`). The presentation layer **does not** wrap repository calls in `try/catch`; it uses `when` or `switch` on `ResultStatus`.
+- Repositories use internal `try/catch` blocks and return `ResultStatus.error(...)` with a typed `RepositoryError` (`lib/core/utils/repository_error.dart`), which the screen translates with `error.text(l10n)`. The presentation layer **does not** wrap repository calls in `try/catch`; it uses `when` or `switch` on `ResultStatus`.
 - **Data** layer (`lib/data/`): Drift, JSON DTOs/entries, conversions, caching, and mapping to models in `lib/core/models/` — it does **not** depend on `lib/domain/` or `lib/application/` (shared constants belong in `lib/core/` when needed).
 - `CacheManager` is registered through `GetIt` (dependency injection) — **do not** use `CacheManager.instance`.
 
@@ -76,7 +76,7 @@ The store's primary persistence is **SQLite through Drift**. Serializable JSON D
 
 ### Important conventions
 
-- Do not propagate exceptions between Interface/Repository; return `ResultStatus`. Repositories catch exceptions internally (`try/catch`) and return `ResultStatus.error(mensagemErroRepositorio(...))`. The presentation layer does not use `try/catch` for repository calls.
+- Do not propagate exceptions between Interface/Repository; return `ResultStatus`. Repositories catch exceptions internally (`try/catch`) and return `ResultStatus.error(RepositoryError.fromException(...))` or another `RepositoryError` case. The presentation layer does not use `try/catch` for repository calls.
 - Drift naming: table `XxxRecords`, generated row `XxxRecord`, DAO `XxxDao`. Drift rows do **not** use `@UseRowClass` with entities from `lib/core/`; domain mapping belongs in extensions/helpers (e.g. `lib/data/database/mapper/`) or DAOs/repositories, following the project pattern.
 - Business models are in `lib/core/models/`.
 - Code, documentation, and comments (`///`) are in English.
@@ -95,7 +95,7 @@ lib/
     constants/
     models/              # domain entities
     services/            # cross-cutting services (when applicable)
-    utils/               # ResultStatus, repository_error_mapper, extensions
+    utils/               # ResultStatus, RepositoryError, extensions
   domain/
     repository/          # repository implementations
     *.dart               # domain services (e.g. code generation)
