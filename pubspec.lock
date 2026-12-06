@@ -25,14 +25,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.3.4"
-  ansicolor:
-    dependency: transitive
-    description:
-      name: ansicolor
-      sha256: "50e982d500bc863e1d703448afdbf9e5a72eb48840a4f766fa361ffd6877055f"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.3"
   archive:
     dependency: "direct main"
     description:
@@ -62,19 +54,19 @@ packages:
     description:
       path: auto_route
       ref: HEAD
-      resolved-ref: c1bc9cccbde9c5202dd7c12f8530ff15ac72c36b
+      resolved-ref: ceaf4b61aafcacb2616bfc9cff3883ba269889dc
       url: "https://github.com/saulogatti/auto_route_library.git"
     source: git
-    version: "11.3.0"
+    version: "11.4.0"
   auto_route_generator:
     dependency: "direct dev"
     description:
       path: auto_route_generator
       ref: HEAD
-      resolved-ref: c1bc9cccbde9c5202dd7c12f8530ff15ac72c36b
+      resolved-ref: ceaf4b61aafcacb2616bfc9cff3883ba269889dc
       url: "https://github.com/saulogatti/auto_route_library.git"
     source: git
-    version: "10.7.0"
+    version: "11.0.0"
   bcrypt:
     dependency: "direct main"
     description:
@@ -423,14 +415,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.1.0"
-  frontend_server_client:
-    dependency: transitive
-    description:
-      name: frontend_server_client
-      sha256: "2b56423afc7651a81da53ed3a4f9f51e92572293f54d0d54e19b759f13714849"
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.2.0"
   get_it:
     dependency: "direct main"
     description:
@@ -463,14 +447,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.2.0"
-  hotreloader:
-    dependency: transitive
-    description:
-      name: hotreloader
-      sha256: f7d4aff79897fded49f372f3f482ade79b3887d4db0d45a7a70f0f2f6bc44144
-      url: "https://pub.dev"
-    source: hosted
-    version: "4.5.0"
   http:
     dependency: transitive
     description:
@@ -575,15 +551,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.0.2"
-  lean_builder:
-    dependency: transitive
-    description:
-      path: "."
-      ref: HEAD
-      resolved-ref: "60ec1f50665116df18e008c5a98e6f68e0561ca6"
-      url: "https://github.com/saulogatti/lean_builder.git"
-    source: git
-    version: "1.3.0"
   lints:
     dependency: transitive
     description:
@@ -1038,14 +1005,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.1.0"
-  xxh3:
-    dependency: transitive
-    description:
-      name: xxh3
-      sha256: "399a0438f5d426785723c99da6b16e136f4953fb1e9db0bf270bd41dd4619916"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.2.0"
   yaml:
     dependency: transitive
     description:
