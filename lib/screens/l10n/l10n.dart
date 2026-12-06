@@ -1,8 +1,16 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/widget_previews.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:system_loja/screens/l10n/app_localizations.dart';
 
 export 'package:system_loja/screens/l10n/app_localizations.dart';
+
+/// Traduções para `@Preview`, em português.
+PreviewLocalizationsData previewLocalizations() => const PreviewLocalizationsData(
+  locale: Locale('pt'),
+  supportedLocales: AppL10n.supportedLocales,
+  localizationsDelegates: AppL10n.delegates,
+);
 
 /// Configuração de idiomas da camada de telas.
 ///
@@ -18,6 +26,7 @@ abstract final class AppL10n {
   static const List<LocalizationsDelegate<Object?>> delegates = [
     AppLocalizations.delegate,
     ...GlobalMaterialLocalizations.delegates,
+    ...GlobalCupertinoLocalizations.delegates,
   ];
 }
 
@@ -25,10 +34,3 @@ abstract final class AppL10n {
 extension L10nContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
 }
-
-/// Traduções para `@Preview`, em português.
-PreviewLocalizationsData previewLocalizations() => const PreviewLocalizationsData(
-  locale: Locale('pt'),
-  supportedLocales: AppL10n.supportedLocales,
-  localizationsDelegates: AppL10n.delegates,
-);
