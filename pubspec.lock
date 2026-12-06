@@ -62,7 +62,7 @@ packages:
     description:
       path: auto_route
       ref: HEAD
-      resolved-ref: "2a102c08c9f7dd4b1a635a1addfd1c58017cf21f"
+      resolved-ref: c1bc9cccbde9c5202dd7c12f8530ff15ac72c36b
       url: "https://github.com/saulogatti/auto_route_library.git"
     source: git
     version: "11.3.0"
@@ -71,7 +71,7 @@ packages:
     description:
       path: auto_route_generator
       ref: HEAD
-      resolved-ref: "2a102c08c9f7dd4b1a635a1addfd1c58017cf21f"
+      resolved-ref: c1bc9cccbde9c5202dd7c12f8530ff15ac72c36b
       url: "https://github.com/saulogatti/auto_route_library.git"
     source: git
     version: "10.7.0"
