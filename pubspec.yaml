@@ -15,8 +15,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
 
-  path_provider: ^2.1.6
-  synchronized: ^3.6.1+1
+  path_provider: ^2.1.7
+  synchronized: ^3.6.1+3
   path: ^1.9.1
   bcrypt: ^1.2.2
   json_annotation: ^4.12.0
@@ -24,8 +24,8 @@ dependencies:
   async: ^2.13.1
   meta: ^1.19.0
   crypto: ^3.0.8
-  flutter_bloc: ^9.1.2
-  bloc: ^9.2.2
+  flutter_bloc: ^9.1.4
+  bloc: ^9.2.3
   freezed_annotation: ^3.1.0
 
   plugin_platform_interface: ^2.1.8
@@ -35,29 +35,29 @@ dependencies:
     git:
       url: https://github.com/saulogatti/auto_route_library.git
       path: auto_route
-    version: ^11.4.0
+    version: ^11.4.1
   intl: ^0.20.3
-  drift: ^2.35.4
+  drift: ^2.36.0
   drift_flutter: ^0.3.1
   sqlite3_flutter_libs: ^0.6.0+eol
   file_selector: ^1.1.0
-  sqlite3: ^3.9.2
+  sqlite3: ^3.9.3
   get_it: ^9.3.0
   archive: ^4.7.1
 
-  material_ui: ^1.12.0
+  material_ui: ^1.14.0
   collection: ^1.19.1
   lumen_kit: ^1.7.0
-  cupertino_ui: ^1.1.7
+  cupertino_ui: ^1.1.8
 dev_dependencies:
   freezed: ^4.0.3
 
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
-  build_runner: ^2.17.1
+  build_runner: ^2.17.2
   json_serializable: ^6.15.2
-  drift_dev: ^2.35.3
+  drift_dev: ^2.36.0
   auto_route_generator:
     git:
       url: https://github.com/saulogatti/auto_route_library.git
@@ -67,7 +67,7 @@ dev_dependencies:
     git:
       url: https://github.com/dart-lang/build.git
       path: builder_pkgs/mockito
-    version: ^5.8.2-wip
+    version: ^5.9.1
 flutter:
   uses-material-design: true
   generate: true
