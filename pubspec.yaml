@@ -41,9 +41,9 @@ dependencies:
   drift_flutter: ^0.3.1
   sqlite3_flutter_libs: ^0.6.0+eol
   file_selector: ^1.1.0
-  sqlite3: ^3.9.3
+  sqlite3: ^3.9.4
   get_it: ^9.3.0
-  archive: ^4.7.1
+  archive: ^4.8.3
 
   material_ui: ^1.14.0
   collection: ^1.19.1
@@ -63,11 +63,7 @@ dev_dependencies:
       url: https://github.com/saulogatti/auto_route_library.git
       path: auto_route_generator/
   
-  mockito:
-    git:
-      url: https://github.com/dart-lang/build.git
-      path: builder_pkgs/mockito
-    version: ^5.9.1
+  mockito: ^5.9.1
 flutter:
   uses-material-design: true
   generate: true
