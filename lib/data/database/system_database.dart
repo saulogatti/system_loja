@@ -36,25 +36,30 @@ part 'system_database.g.dart';
 )
 class SystemDatabase extends _$SystemDatabase {
   /// Abre o banco de sistema ou usa [executor] (testes em memória).
-  SystemDatabase({QueryExecutor? executor})
-    : super(executor ?? _openConnection());
+  SystemDatabase({QueryExecutor? executor}) : super(executor ?? _openConnection());
   static const _nameBd = 'system_database';
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    onUpgrade: (m, from, to) async {},
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.addColumn(systemRecords, systemRecords.isAutoCleanEnabled);
+        await m.addColumn(systemRecords, systemRecords.isMultiUserEnabled);
+        await m.addColumn(systemRecords, systemRecords.isPasswordRequired);
+        await m.addColumn(systemRecords, systemRecords.lockTimeoutMinutes);
+        await m.addColumn(systemRecords, systemRecords.logRetentionDays);
+      }
+    },
   );
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   static QueryExecutor _openConnection() => driftDatabase(
-      name: _nameBd,
-      web: DriftWebOptions(
-        sqlite3Wasm: Uri.parse('sqlite3.wasm'),
-        driftWorker: Uri.parse('drift_worker.js'),
-      ),
-      native: const DriftNativeOptions(
-        databaseDirectory: getApplicationSupportDirectory,
-      ),
-    );
+    name: _nameBd,
+    web: DriftWebOptions(
+      sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+      driftWorker: Uri.parse('drift_worker.js'),
+    ),
+    native: const DriftNativeOptions(databaseDirectory: getApplicationSupportDirectory),
+  );
 }

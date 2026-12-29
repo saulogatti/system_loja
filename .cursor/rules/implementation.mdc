@@ -71,7 +71,7 @@ resultado.when(
 
 ## 3. Drift DAO (two databases)
 
-There are **two databases**: `AppDatabase` (`app_database.dart`, `schemaVersion => 12`) and `SystemDatabase` (`system_database.dart`, `schemaVersion => 1`).
+There are **two databases**: `AppDatabase` (`app_database.dart`, `schemaVersion => 12`) and `SystemDatabase` (`system_database.dart`, `schemaVersion => 2`).
 
 - Do **not** couple tables to classes in `lib/core/models/` with `@UseRowClass`; use the generated `XxxRecord` and map it to the domain in `lib/data/database/mapper/` or in a DAO/repository.
 - Naming convention: table `XxxRecords`, row `XxxRecord`, DAO `XxxDao`.

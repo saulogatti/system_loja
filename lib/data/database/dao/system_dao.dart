@@ -29,9 +29,9 @@ class SystemDao extends DatabaseAccessor<SystemDatabase> with _$SystemDaoMixin {
     await transaction(() async {
       final latestConfiguration = await _getLatestConfiguration();
       if (latestConfiguration != null) {
-        await (delete(systemRecords)
-              ..where((table) => table.id.equals(latestConfiguration.id)))
-            .go();
+        await (delete(
+          systemRecords,
+        )..where((table) => table.id.equals(latestConfiguration.id))).go();
       }
     });
   }
@@ -47,9 +47,12 @@ class SystemDao extends DatabaseAccessor<SystemDatabase> with _$SystemDaoMixin {
             priceConfiguration: data.priceConfiguration,
             registrationDate: data.registrationDate,
             lastUpdatedDate: data.lastUpdatedDate,
-            systemUserData: SystemUserDataEntry.fromSystemUserData(
-              data.systemUserData,
-            ),
+            systemUserData: SystemUserDataEntry.fromSystemUserData(data.systemUserData),
+            isAutoCleanEnabled: Value(data.isAutoCleanEnabled),
+            logRetentionDays: Value(data.logRetentionDays),
+            isPasswordRequired: Value(data.isPasswordRequired),
+            lockTimeoutMinutes: Value(data.lockTimeoutMinutes),
+            isMultiUserEnabled: Value(data.isMultiUserEnabled),
           ),
         );
         return;
@@ -62,6 +65,11 @@ class SystemDao extends DatabaseAccessor<SystemDatabase> with _$SystemDaoMixin {
           priceConfiguration: Value(data.priceConfiguration),
           registrationDate: Value(latestConfiguration.registrationDate),
           lastUpdatedDate: Value(data.lastUpdatedDate),
+          isAutoCleanEnabled: Value(data.isAutoCleanEnabled),
+          logRetentionDays: Value(data.logRetentionDays),
+          isPasswordRequired: Value(data.isPasswordRequired),
+          lockTimeoutMinutes: Value(data.lockTimeoutMinutes),
+          isMultiUserEnabled: Value(data.isMultiUserEnabled),
         ),
       );
 
@@ -71,8 +79,9 @@ class SystemDao extends DatabaseAccessor<SystemDatabase> with _$SystemDaoMixin {
     });
   }
 
-  Future<SystemConfigurationEntry?> _getLatestConfiguration() => (select(systemRecords)
-          ..orderBy([(table) => OrderingTerm.desc(table.id)])
-          ..limit(1))
-        .getSingleOrNull();
+  Future<SystemConfigurationEntry?> _getLatestConfiguration() =>
+      (select(systemRecords)
+            ..orderBy([(table) => OrderingTerm.desc(table.id)])
+            ..limit(1))
+          .getSingleOrNull();
 }
