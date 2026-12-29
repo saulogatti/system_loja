@@ -175,18 +175,6 @@ void main() {
         expect(updatedConfig.limiteEstoqueBaixo, equals(limite));
       }
     });
-
-    // test('Deve aceitar tempo de bloqueio válido', () async {
-    //   final tempos = [1, 5, 15, 30, 60];
-
-    //   for (final tempo in tempos) {
-    //     final currentConfig = await _obterSucesso(manager.loadConfiguration());
-    //     final config = currentConfig.copyWith(tempoBloqueioMinutos: tempo);
-    //     await _executarSucesso(manager.updateAppSettings(config));
-    //     final updatedConfig = await _obterSucesso(manager.loadConfiguration());
-    //     expect(updatedConfig.tempoBloqueioMinutos, equals(tempo));
-    //   }
-    // });
   });
 
   group('ConfiguracaoManager - Serialização JSON', () {
