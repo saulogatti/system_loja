@@ -134,6 +134,11 @@ class SystemRepository implements ISystemRepository {
           reportConfiguration: importedData.priceConfiguration.reportConfiguration,
         ),
         systemUserData: importedData.systemUserData,
+        isAutoCleanEnabled: importedData.isAutoCleanEnabled,
+        logRetentionDays: importedData.logRetentionDays,
+        isPasswordRequired: importedData.isPasswordRequired,
+        lockTimeoutMinutes: importedData.lockTimeoutMinutes,
+        isMultiUserEnabled: importedData.isMultiUserEnabled,
       );
 
       await _systemDao.saveSystemConfiguration(normalizedData);

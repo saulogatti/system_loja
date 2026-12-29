@@ -72,7 +72,7 @@ Screen (BLoC/Cubit)
 Current database state:
 
 - `AppDatabase`: `schemaVersion => 12`
-- `SystemDatabase`: `schemaVersion => 1`
+- `SystemDatabase`: `schemaVersion => 2`
 
 When changing tables, DAOs, or persisted types:
 

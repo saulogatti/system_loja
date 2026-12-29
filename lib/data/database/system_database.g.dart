@@ -6,8 +6,7 @@
 part of 'system_database.dart';
 
 // ignore_for_file: type=lint
-class $UsersRecordsTable extends UsersRecords
-    with TableInfo<$UsersRecordsTable, UserEntry> {
+class $UsersRecordsTable extends UsersRecords with TableInfo<$UsersRecordsTable, UserEntry> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -30,22 +29,17 @@ class $UsersRecordsTable extends UsersRecords
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
-  static const VerificationMeta _lastUpdatedDateMeta = const VerificationMeta(
-    'lastUpdatedDate',
-  );
+  static const VerificationMeta _lastUpdatedDateMeta = const VerificationMeta('lastUpdatedDate');
   @override
-  late final GeneratedColumn<DateTime> lastUpdatedDate =
-      GeneratedColumn<DateTime>(
-        'last_updated_date',
-        aliasedName,
-        true,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: false,
-      );
+  late final GeneratedColumn<DateTime> lastUpdatedDate = GeneratedColumn<DateTime>(
+    'last_updated_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
   late final GeneratedColumn<String> name = GeneratedColumn<String>(
@@ -55,9 +49,7 @@ class $UsersRecordsTable extends UsersRecords
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _passwordHashMeta = const VerificationMeta(
-    'passwordHash',
-  );
+  static const VerificationMeta _passwordHashMeta = const VerificationMeta('passwordHash');
   @override
   late final GeneratedColumn<String> passwordHash = GeneratedColumn<String>(
     'password_hash',
@@ -66,9 +58,7 @@ class $UsersRecordsTable extends UsersRecords
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _permissionMeta = const VerificationMeta(
-    'permission',
-  );
+  static const VerificationMeta _permissionMeta = const VerificationMeta('permission');
   @override
   late final GeneratedColumn<int> permission = GeneratedColumn<int>(
     'permission',
@@ -77,19 +67,16 @@ class $UsersRecordsTable extends UsersRecords
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _registrationDateMeta = const VerificationMeta(
-    'registrationDate',
-  );
+  static const VerificationMeta _registrationDateMeta = const VerificationMeta('registrationDate');
   @override
-  late final GeneratedColumn<DateTime> registrationDate =
-      GeneratedColumn<DateTime>(
-        'registration_date',
-        aliasedName,
-        false,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: false,
-        defaultValue: currentDateAndTime,
-      );
+  late final GeneratedColumn<DateTime> registrationDate = GeneratedColumn<DateTime>(
+    'registration_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     email,
@@ -113,10 +100,7 @@ class $UsersRecordsTable extends UsersRecords
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('email')) {
-      context.handle(
-        _emailMeta,
-        email.isAcceptableOrUnknown(data['email']!, _emailMeta),
-      );
+      context.handle(_emailMeta, email.isAcceptableOrUnknown(data['email']!, _emailMeta));
     }
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
@@ -124,27 +108,18 @@ class $UsersRecordsTable extends UsersRecords
     if (data.containsKey('last_updated_date')) {
       context.handle(
         _lastUpdatedDateMeta,
-        lastUpdatedDate.isAcceptableOrUnknown(
-          data['last_updated_date']!,
-          _lastUpdatedDateMeta,
-        ),
+        lastUpdatedDate.isAcceptableOrUnknown(data['last_updated_date']!, _lastUpdatedDateMeta),
       );
     }
     if (data.containsKey('name')) {
-      context.handle(
-        _nameMeta,
-        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
-      );
+      context.handle(_nameMeta, name.isAcceptableOrUnknown(data['name']!, _nameMeta));
     } else if (isInserting) {
       context.missing(_nameMeta);
     }
     if (data.containsKey('password_hash')) {
       context.handle(
         _passwordHashMeta,
-        passwordHash.isAcceptableOrUnknown(
-          data['password_hash']!,
-          _passwordHashMeta,
-        ),
+        passwordHash.isAcceptableOrUnknown(data['password_hash']!, _passwordHashMeta),
       );
     } else if (isInserting) {
       context.missing(_passwordHashMeta);
@@ -160,10 +135,7 @@ class $UsersRecordsTable extends UsersRecords
     if (data.containsKey('registration_date')) {
       context.handle(
         _registrationDateMeta,
-        registrationDate.isAcceptableOrUnknown(
-          data['registration_date']!,
-          _registrationDateMeta,
-        ),
+        registrationDate.isAcceptableOrUnknown(data['registration_date']!, _registrationDateMeta),
       );
     }
     return context;
@@ -175,14 +147,8 @@ class $UsersRecordsTable extends UsersRecords
   UserEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return UserEntry(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      name: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}name'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      name: attachedDatabase.typeMapping.read(DriftSqlType.string, data['${effectivePrefix}name'])!,
       passwordHash: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}password_hash'],
@@ -322,24 +288,20 @@ class UsersRecordsCompanion extends UpdateCompanion<UserEntry> {
   }
 }
 
-class $LogsRecordsTable extends LogsRecords
-    with TableInfo<$LogsRecordsTable, LogsRecord> {
+class $LogsRecordsTable extends LogsRecords with TableInfo<$LogsRecordsTable, LogsRecord> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
   $LogsRecordsTable(this.attachedDatabase, [this._alias]);
   @override
-  late final GeneratedColumnWithTypeConverter<ActionType, int> actionType =
-      GeneratedColumn<int>(
-        'action_type',
-        aliasedName,
-        false,
-        type: DriftSqlType.int,
-        requiredDuringInsert: true,
-      ).withConverter<ActionType>($LogsRecordsTable.$converteractionType);
-  static const VerificationMeta _detailsMeta = const VerificationMeta(
-    'details',
-  );
+  late final GeneratedColumnWithTypeConverter<ActionType, int> actionType = GeneratedColumn<int>(
+    'action_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  ).withConverter<ActionType>($LogsRecordsTable.$converteractionType);
+  static const VerificationMeta _detailsMeta = const VerificationMeta('details');
   @override
   late final GeneratedColumn<String> details = GeneratedColumn<String>(
     'details',
@@ -367,39 +329,29 @@ class $LogsRecordsTable extends LogsRecords
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
-    defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
-    ),
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
   );
-  static const VerificationMeta _lastUpdatedDateMeta = const VerificationMeta(
-    'lastUpdatedDate',
-  );
+  static const VerificationMeta _lastUpdatedDateMeta = const VerificationMeta('lastUpdatedDate');
   @override
-  late final GeneratedColumn<DateTime> lastUpdatedDate =
-      GeneratedColumn<DateTime>(
-        'last_updated_date',
-        aliasedName,
-        false,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: false,
-        defaultValue: currentDateAndTime,
-      );
-  static const VerificationMeta _registrationDateMeta = const VerificationMeta(
-    'registrationDate',
+  late final GeneratedColumn<DateTime> lastUpdatedDate = GeneratedColumn<DateTime>(
+    'last_updated_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
   );
+  static const VerificationMeta _registrationDateMeta = const VerificationMeta('registrationDate');
   @override
-  late final GeneratedColumn<DateTime> registrationDate =
-      GeneratedColumn<DateTime>(
-        'registration_date',
-        aliasedName,
-        false,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: false,
-        defaultValue: currentDateAndTime,
-      );
-  static const VerificationMeta _timestampMeta = const VerificationMeta(
-    'timestamp',
+  late final GeneratedColumn<DateTime> registrationDate = GeneratedColumn<DateTime>(
+    'registration_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
   );
+  static const VerificationMeta _timestampMeta = const VerificationMeta('timestamp');
   @override
   late final GeneratedColumn<DateTime> timestamp = GeneratedColumn<DateTime>(
     'timestamp',
@@ -418,9 +370,7 @@ class $LogsRecordsTable extends LogsRecords
     type: DriftSqlType.int,
     requiredDuringInsert: true,
   );
-  static const VerificationMeta _userNameMeta = const VerificationMeta(
-    'userName',
-  );
+  static const VerificationMeta _userNameMeta = const VerificationMeta('userName');
   @override
   late final GeneratedColumn<String> userName = GeneratedColumn<String>(
     'user_name',
@@ -454,16 +404,10 @@ class $LogsRecordsTable extends LogsRecords
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('details')) {
-      context.handle(
-        _detailsMeta,
-        details.isAcceptableOrUnknown(data['details']!, _detailsMeta),
-      );
+      context.handle(_detailsMeta, details.isAcceptableOrUnknown(data['details']!, _detailsMeta));
     }
     if (data.containsKey('entity')) {
-      context.handle(
-        _entityMeta,
-        entity.isAcceptableOrUnknown(data['entity']!, _entityMeta),
-      );
+      context.handle(_entityMeta, entity.isAcceptableOrUnknown(data['entity']!, _entityMeta));
     } else if (isInserting) {
       context.missing(_entityMeta);
     }
@@ -473,19 +417,13 @@ class $LogsRecordsTable extends LogsRecords
     if (data.containsKey('last_updated_date')) {
       context.handle(
         _lastUpdatedDateMeta,
-        lastUpdatedDate.isAcceptableOrUnknown(
-          data['last_updated_date']!,
-          _lastUpdatedDateMeta,
-        ),
+        lastUpdatedDate.isAcceptableOrUnknown(data['last_updated_date']!, _lastUpdatedDateMeta),
       );
     }
     if (data.containsKey('registration_date')) {
       context.handle(
         _registrationDateMeta,
-        registrationDate.isAcceptableOrUnknown(
-          data['registration_date']!,
-          _registrationDateMeta,
-        ),
+        registrationDate.isAcceptableOrUnknown(data['registration_date']!, _registrationDateMeta),
       );
     }
     if (data.containsKey('timestamp')) {
@@ -495,10 +433,7 @@ class $LogsRecordsTable extends LogsRecords
       );
     }
     if (data.containsKey('user_id')) {
-      context.handle(
-        _userIdMeta,
-        userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta),
-      );
+      context.handle(_userIdMeta, userId.isAcceptableOrUnknown(data['user_id']!, _userIdMeta));
     } else if (isInserting) {
       context.missing(_userIdMeta);
     }
@@ -520,10 +455,7 @@ class $LogsRecordsTable extends LogsRecords
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return LogsRecord(
       actionType: $LogsRecordsTable.$converteractionType.fromSql(
-        attachedDatabase.typeMapping.read(
-          DriftSqlType.int,
-          data['${effectivePrefix}action_type'],
-        )!,
+        attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}action_type'])!,
       ),
       details: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
@@ -533,10 +465,7 @@ class $LogsRecordsTable extends LogsRecords
         DriftSqlType.string,
         data['${effectivePrefix}entity'],
       )!,
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       lastUpdatedDate: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_updated_date'],
@@ -594,9 +523,7 @@ class LogsRecord extends DataClass implements Insertable<LogsRecord> {
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     {
-      map['action_type'] = Variable<int>(
-        $LogsRecordsTable.$converteractionType.toSql(actionType),
-      );
+      map['action_type'] = Variable<int>($LogsRecordsTable.$converteractionType.toSql(actionType));
     }
     map['details'] = Variable<String>(details);
     map['entity'] = Variable<String>(entity);
@@ -623,10 +550,7 @@ class LogsRecord extends DataClass implements Insertable<LogsRecord> {
     );
   }
 
-  factory LogsRecord.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
+  factory LogsRecord.fromJson(Map<String, dynamic> json, {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return LogsRecord(
       actionType: $LogsRecordsTable.$converteractionType.fromJson(
@@ -683,9 +607,7 @@ class LogsRecord extends DataClass implements Insertable<LogsRecord> {
   );
   LogsRecord copyWithCompanion(LogsRecordsCompanion data) {
     return LogsRecord(
-      actionType: data.actionType.present
-          ? data.actionType.value
-          : this.actionType,
+      actionType: data.actionType.present ? data.actionType.value : this.actionType,
       details: data.details.present ? data.details.value : this.details,
       entity: data.entity.present ? data.entity.value : this.entity,
       id: data.id.present ? data.id.value : this.id,
@@ -894,62 +816,120 @@ class $SystemRecordsTable extends SystemRecords
     hasAutoIncrement: true,
     type: DriftSqlType.int,
     requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'),
+  );
+  static const VerificationMeta _isAutoCleanEnabledMeta = const VerificationMeta(
+    'isAutoCleanEnabled',
+  );
+  @override
+  late final GeneratedColumn<bool> isAutoCleanEnabled = GeneratedColumn<bool>(
+    'is_auto_clean_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'PRIMARY KEY AUTOINCREMENT',
+      'CHECK ("is_auto_clean_enabled" IN (0, 1))',
     ),
+    defaultValue: const Constant(false),
   );
-  static const VerificationMeta _lastUpdatedDateMeta = const VerificationMeta(
-    'lastUpdatedDate',
+  static const VerificationMeta _isMultiUserEnabledMeta = const VerificationMeta(
+    'isMultiUserEnabled',
   );
   @override
-  late final GeneratedColumn<DateTime> lastUpdatedDate =
-      GeneratedColumn<DateTime>(
-        'last_updated_date',
-        aliasedName,
-        false,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: true,
-      );
+  late final GeneratedColumn<bool> isMultiUserEnabled = GeneratedColumn<bool>(
+    'is_multi_user_enabled',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_multi_user_enabled" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _isPasswordRequiredMeta = const VerificationMeta(
+    'isPasswordRequired',
+  );
   @override
-  late final GeneratedColumnWithTypeConverter<PriceConfiguration, String>
-  priceConfiguration =
+  late final GeneratedColumn<bool> isPasswordRequired = GeneratedColumn<bool>(
+    'is_password_required',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_password_required" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _lastUpdatedDateMeta = const VerificationMeta('lastUpdatedDate');
+  @override
+  late final GeneratedColumn<DateTime> lastUpdatedDate = GeneratedColumn<DateTime>(
+    'last_updated_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lockTimeoutMinutesMeta = const VerificationMeta(
+    'lockTimeoutMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> lockTimeoutMinutes = GeneratedColumn<int>(
+    'lock_timeout_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(15),
+  );
+  static const VerificationMeta _logRetentionDaysMeta = const VerificationMeta('logRetentionDays');
+  @override
+  late final GeneratedColumn<int> logRetentionDays = GeneratedColumn<int>(
+    'log_retention_days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(90),
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<PriceConfiguration, String> priceConfiguration =
       GeneratedColumn<String>(
         'price_configuration',
         aliasedName,
         false,
         type: DriftSqlType.string,
         requiredDuringInsert: true,
-      ).withConverter<PriceConfiguration>(
-        $SystemRecordsTable.$converterpriceConfiguration,
-      );
-  static const VerificationMeta _registrationDateMeta = const VerificationMeta(
-    'registrationDate',
+      ).withConverter<PriceConfiguration>($SystemRecordsTable.$converterpriceConfiguration);
+  static const VerificationMeta _registrationDateMeta = const VerificationMeta('registrationDate');
+  @override
+  late final GeneratedColumn<DateTime> registrationDate = GeneratedColumn<DateTime>(
+    'registration_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
   );
   @override
-  late final GeneratedColumn<DateTime> registrationDate =
-      GeneratedColumn<DateTime>(
-        'registration_date',
-        aliasedName,
-        false,
-        type: DriftSqlType.dateTime,
-        requiredDuringInsert: true,
-      );
-  @override
-  late final GeneratedColumnWithTypeConverter<SystemUserDataEntry, String>
-  systemUserData =
+  late final GeneratedColumnWithTypeConverter<SystemUserDataEntry, String> systemUserData =
       GeneratedColumn<String>(
         'system_user_data',
         aliasedName,
         false,
         type: DriftSqlType.string,
         requiredDuringInsert: true,
-      ).withConverter<SystemUserDataEntry>(
-        $SystemRecordsTable.$convertersystemUserData,
-      );
+      ).withConverter<SystemUserDataEntry>($SystemRecordsTable.$convertersystemUserData);
   @override
   List<GeneratedColumn> get $columns => [
     id,
+    isAutoCleanEnabled,
+    isMultiUserEnabled,
+    isPasswordRequired,
     lastUpdatedDate,
+    lockTimeoutMinutes,
+    logRetentionDays,
     priceConfiguration,
     registrationDate,
     systemUserData,
@@ -969,24 +949,60 @@ class $SystemRecordsTable extends SystemRecords
     if (data.containsKey('id')) {
       context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
     }
+    if (data.containsKey('is_auto_clean_enabled')) {
+      context.handle(
+        _isAutoCleanEnabledMeta,
+        isAutoCleanEnabled.isAcceptableOrUnknown(
+          data['is_auto_clean_enabled']!,
+          _isAutoCleanEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_multi_user_enabled')) {
+      context.handle(
+        _isMultiUserEnabledMeta,
+        isMultiUserEnabled.isAcceptableOrUnknown(
+          data['is_multi_user_enabled']!,
+          _isMultiUserEnabledMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_password_required')) {
+      context.handle(
+        _isPasswordRequiredMeta,
+        isPasswordRequired.isAcceptableOrUnknown(
+          data['is_password_required']!,
+          _isPasswordRequiredMeta,
+        ),
+      );
+    }
     if (data.containsKey('last_updated_date')) {
       context.handle(
         _lastUpdatedDateMeta,
-        lastUpdatedDate.isAcceptableOrUnknown(
-          data['last_updated_date']!,
-          _lastUpdatedDateMeta,
-        ),
+        lastUpdatedDate.isAcceptableOrUnknown(data['last_updated_date']!, _lastUpdatedDateMeta),
       );
     } else if (isInserting) {
       context.missing(_lastUpdatedDateMeta);
     }
+    if (data.containsKey('lock_timeout_minutes')) {
+      context.handle(
+        _lockTimeoutMinutesMeta,
+        lockTimeoutMinutes.isAcceptableOrUnknown(
+          data['lock_timeout_minutes']!,
+          _lockTimeoutMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('log_retention_days')) {
+      context.handle(
+        _logRetentionDaysMeta,
+        logRetentionDays.isAcceptableOrUnknown(data['log_retention_days']!, _logRetentionDaysMeta),
+      );
+    }
     if (data.containsKey('registration_date')) {
       context.handle(
         _registrationDateMeta,
-        registrationDate.isAcceptableOrUnknown(
-          data['registration_date']!,
-          _registrationDateMeta,
-        ),
+        registrationDate.isAcceptableOrUnknown(data['registration_date']!, _registrationDateMeta),
       );
     } else if (isInserting) {
       context.missing(_registrationDateMeta);
@@ -997,23 +1013,16 @@ class $SystemRecordsTable extends SystemRecords
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  SystemConfigurationEntry map(
-    Map<String, dynamic> data, {
-    String? tablePrefix,
-  }) {
+  SystemConfigurationEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return SystemConfigurationEntry(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}id'],
-      )!,
-      priceConfiguration: $SystemRecordsTable.$converterpriceConfiguration
-          .fromSql(
-            attachedDatabase.typeMapping.read(
-              DriftSqlType.string,
-              data['${effectivePrefix}price_configuration'],
-            )!,
-          ),
+      id: attachedDatabase.typeMapping.read(DriftSqlType.int, data['${effectivePrefix}id'])!,
+      priceConfiguration: $SystemRecordsTable.$converterpriceConfiguration.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}price_configuration'],
+        )!,
+      ),
       systemUserData: $SystemRecordsTable.$convertersystemUserData.fromSql(
         attachedDatabase.typeMapping.read(
           DriftSqlType.string,
@@ -1028,6 +1037,26 @@ class $SystemRecordsTable extends SystemRecords
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_updated_date'],
       )!,
+      isAutoCleanEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_auto_clean_enabled'],
+      )!,
+      logRetentionDays: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}log_retention_days'],
+      )!,
+      isPasswordRequired: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_password_required'],
+      )!,
+      lockTimeoutMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}lock_timeout_minutes'],
+      )!,
+      isMultiUserEnabled: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_multi_user_enabled'],
+      )!,
     );
   }
 
@@ -1036,28 +1065,43 @@ class $SystemRecordsTable extends SystemRecords
     return $SystemRecordsTable(attachedDatabase, alias);
   }
 
-  static JsonTypeConverter2<PriceConfiguration, String, Object?>
-  $converterpriceConfiguration = PriceConfigurationCodec.driftConverter;
+  static JsonTypeConverter2<PriceConfiguration, String, Object?> $converterpriceConfiguration =
+      PriceConfigurationCodec.driftConverter;
   static TypeConverter<SystemUserDataEntry, String> $convertersystemUserData =
       const SystemUserDataConverter();
 }
 
 class SystemRecordsCompanion extends UpdateCompanion<SystemConfigurationEntry> {
   final Value<int> id;
+  final Value<bool> isAutoCleanEnabled;
+  final Value<bool> isMultiUserEnabled;
+  final Value<bool> isPasswordRequired;
   final Value<DateTime> lastUpdatedDate;
+  final Value<int> lockTimeoutMinutes;
+  final Value<int> logRetentionDays;
   final Value<PriceConfiguration> priceConfiguration;
   final Value<DateTime> registrationDate;
   final Value<SystemUserDataEntry> systemUserData;
   const SystemRecordsCompanion({
     this.id = const Value.absent(),
+    this.isAutoCleanEnabled = const Value.absent(),
+    this.isMultiUserEnabled = const Value.absent(),
+    this.isPasswordRequired = const Value.absent(),
     this.lastUpdatedDate = const Value.absent(),
+    this.lockTimeoutMinutes = const Value.absent(),
+    this.logRetentionDays = const Value.absent(),
     this.priceConfiguration = const Value.absent(),
     this.registrationDate = const Value.absent(),
     this.systemUserData = const Value.absent(),
   });
   SystemRecordsCompanion.insert({
     this.id = const Value.absent(),
+    this.isAutoCleanEnabled = const Value.absent(),
+    this.isMultiUserEnabled = const Value.absent(),
+    this.isPasswordRequired = const Value.absent(),
     required DateTime lastUpdatedDate,
+    this.lockTimeoutMinutes = const Value.absent(),
+    this.logRetentionDays = const Value.absent(),
     required PriceConfiguration priceConfiguration,
     required DateTime registrationDate,
     required SystemUserDataEntry systemUserData,
@@ -1067,14 +1111,24 @@ class SystemRecordsCompanion extends UpdateCompanion<SystemConfigurationEntry> {
        systemUserData = Value(systemUserData);
   static Insertable<SystemConfigurationEntry> custom({
     Expression<int>? id,
+    Expression<bool>? isAutoCleanEnabled,
+    Expression<bool>? isMultiUserEnabled,
+    Expression<bool>? isPasswordRequired,
     Expression<DateTime>? lastUpdatedDate,
+    Expression<int>? lockTimeoutMinutes,
+    Expression<int>? logRetentionDays,
     Expression<String>? priceConfiguration,
     Expression<DateTime>? registrationDate,
     Expression<String>? systemUserData,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
+      if (isAutoCleanEnabled != null) 'is_auto_clean_enabled': isAutoCleanEnabled,
+      if (isMultiUserEnabled != null) 'is_multi_user_enabled': isMultiUserEnabled,
+      if (isPasswordRequired != null) 'is_password_required': isPasswordRequired,
       if (lastUpdatedDate != null) 'last_updated_date': lastUpdatedDate,
+      if (lockTimeoutMinutes != null) 'lock_timeout_minutes': lockTimeoutMinutes,
+      if (logRetentionDays != null) 'log_retention_days': logRetentionDays,
       if (priceConfiguration != null) 'price_configuration': priceConfiguration,
       if (registrationDate != null) 'registration_date': registrationDate,
       if (systemUserData != null) 'system_user_data': systemUserData,
@@ -1083,14 +1137,24 @@ class SystemRecordsCompanion extends UpdateCompanion<SystemConfigurationEntry> {
 
   SystemRecordsCompanion copyWith({
     Value<int>? id,
+    Value<bool>? isAutoCleanEnabled,
+    Value<bool>? isMultiUserEnabled,
+    Value<bool>? isPasswordRequired,
     Value<DateTime>? lastUpdatedDate,
+    Value<int>? lockTimeoutMinutes,
+    Value<int>? logRetentionDays,
     Value<PriceConfiguration>? priceConfiguration,
     Value<DateTime>? registrationDate,
     Value<SystemUserDataEntry>? systemUserData,
   }) {
     return SystemRecordsCompanion(
       id: id ?? this.id,
+      isAutoCleanEnabled: isAutoCleanEnabled ?? this.isAutoCleanEnabled,
+      isMultiUserEnabled: isMultiUserEnabled ?? this.isMultiUserEnabled,
+      isPasswordRequired: isPasswordRequired ?? this.isPasswordRequired,
       lastUpdatedDate: lastUpdatedDate ?? this.lastUpdatedDate,
+      lockTimeoutMinutes: lockTimeoutMinutes ?? this.lockTimeoutMinutes,
+      logRetentionDays: logRetentionDays ?? this.logRetentionDays,
       priceConfiguration: priceConfiguration ?? this.priceConfiguration,
       registrationDate: registrationDate ?? this.registrationDate,
       systemUserData: systemUserData ?? this.systemUserData,
@@ -1103,14 +1167,27 @@ class SystemRecordsCompanion extends UpdateCompanion<SystemConfigurationEntry> {
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
+    if (isAutoCleanEnabled.present) {
+      map['is_auto_clean_enabled'] = Variable<bool>(isAutoCleanEnabled.value);
+    }
+    if (isMultiUserEnabled.present) {
+      map['is_multi_user_enabled'] = Variable<bool>(isMultiUserEnabled.value);
+    }
+    if (isPasswordRequired.present) {
+      map['is_password_required'] = Variable<bool>(isPasswordRequired.value);
+    }
     if (lastUpdatedDate.present) {
       map['last_updated_date'] = Variable<DateTime>(lastUpdatedDate.value);
     }
+    if (lockTimeoutMinutes.present) {
+      map['lock_timeout_minutes'] = Variable<int>(lockTimeoutMinutes.value);
+    }
+    if (logRetentionDays.present) {
+      map['log_retention_days'] = Variable<int>(logRetentionDays.value);
+    }
     if (priceConfiguration.present) {
       map['price_configuration'] = Variable<String>(
-        $SystemRecordsTable.$converterpriceConfiguration.toSql(
-          priceConfiguration.value,
-        ),
+        $SystemRecordsTable.$converterpriceConfiguration.toSql(priceConfiguration.value),
       );
     }
     if (registrationDate.present) {
@@ -1118,9 +1195,7 @@ class SystemRecordsCompanion extends UpdateCompanion<SystemConfigurationEntry> {
     }
     if (systemUserData.present) {
       map['system_user_data'] = Variable<String>(
-        $SystemRecordsTable.$convertersystemUserData.toSql(
-          systemUserData.value,
-        ),
+        $SystemRecordsTable.$convertersystemUserData.toSql(systemUserData.value),
       );
     }
     return map;
@@ -1130,7 +1205,12 @@ class SystemRecordsCompanion extends UpdateCompanion<SystemConfigurationEntry> {
   String toString() {
     return (StringBuffer('SystemRecordsCompanion(')
           ..write('id: $id, ')
+          ..write('isAutoCleanEnabled: $isAutoCleanEnabled, ')
+          ..write('isMultiUserEnabled: $isMultiUserEnabled, ')
+          ..write('isPasswordRequired: $isPasswordRequired, ')
           ..write('lastUpdatedDate: $lastUpdatedDate, ')
+          ..write('lockTimeoutMinutes: $lockTimeoutMinutes, ')
+          ..write('logRetentionDays: $logRetentionDays, ')
           ..write('priceConfiguration: $priceConfiguration, ')
           ..write('registrationDate: $registrationDate, ')
           ..write('systemUserData: $systemUserData')
@@ -1152,36 +1232,29 @@ abstract class _$SystemDatabase extends GeneratedDatabase {
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [
-    usersRecords,
-    logsRecords,
-    systemRecords,
-  ];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [usersRecords, logsRecords, systemRecords];
 }
 
-typedef $$UsersRecordsTableCreateCompanionBuilder =
-    UsersRecordsCompanion Function({
-      Value<String?> email,
-      Value<int> id,
-      Value<DateTime?> lastUpdatedDate,
-      required String name,
-      required String passwordHash,
-      required int permission,
-      Value<DateTime> registrationDate,
-    });
-typedef $$UsersRecordsTableUpdateCompanionBuilder =
-    UsersRecordsCompanion Function({
-      Value<String?> email,
-      Value<int> id,
-      Value<DateTime?> lastUpdatedDate,
-      Value<String> name,
-      Value<String> passwordHash,
-      Value<int> permission,
-      Value<DateTime> registrationDate,
-    });
+typedef $$UsersRecordsTableCreateCompanionBuilder = UsersRecordsCompanion Function({
+  Value<String?> email,
+  Value<int> id,
+  Value<DateTime?> lastUpdatedDate,
+  required String name,
+  required String passwordHash,
+  required int permission,
+  Value<DateTime> registrationDate,
+});
+typedef $$UsersRecordsTableUpdateCompanionBuilder = UsersRecordsCompanion Function({
+  Value<String?> email,
+  Value<int> id,
+  Value<DateTime?> lastUpdatedDate,
+  Value<String> name,
+  Value<String> passwordHash,
+  Value<int> permission,
+  Value<DateTime> registrationDate,
+});
 
-class $$UsersRecordsTableFilterComposer
-    extends Composer<_$SystemDatabase, $UsersRecordsTable> {
+class $$UsersRecordsTableFilterComposer extends Composer<_$SystemDatabase, $UsersRecordsTable> {
   $$UsersRecordsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1189,35 +1262,25 @@ class $$UsersRecordsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<String> get email => $composableBuilder(
-    column: $table.email,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get lastUpdatedDate => $composableBuilder(
     column: $table.lastUpdatedDate,
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get passwordHash => $composableBuilder(
-    column: $table.passwordHash,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get passwordHash =>
+      $composableBuilder(column: $table.passwordHash, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get permission => $composableBuilder(
-    column: $table.permission,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get permission =>
+      $composableBuilder(column: $table.permission, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get registrationDate => $composableBuilder(
     column: $table.registrationDate,
@@ -1225,8 +1288,7 @@ class $$UsersRecordsTableFilterComposer
   );
 }
 
-class $$UsersRecordsTableOrderingComposer
-    extends Composer<_$SystemDatabase, $UsersRecordsTable> {
+class $$UsersRecordsTableOrderingComposer extends Composer<_$SystemDatabase, $UsersRecordsTable> {
   $$UsersRecordsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1234,35 +1296,25 @@ class $$UsersRecordsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<String> get email => $composableBuilder(
-    column: $table.email,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get email =>
+      $composableBuilder(column: $table.email, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
   ColumnOrderings<DateTime> get lastUpdatedDate => $composableBuilder(
     column: $table.lastUpdatedDate,
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<String> get name => $composableBuilder(
-    column: $table.name,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get passwordHash => $composableBuilder(
-    column: $table.passwordHash,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get passwordHash =>
+      $composableBuilder(column: $table.passwordHash, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get permission => $composableBuilder(
-    column: $table.permission,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get permission =>
+      $composableBuilder(column: $table.permission, builder: (column) => ColumnOrderings(column));
 
   ColumnOrderings<DateTime> get registrationDate => $composableBuilder(
     column: $table.registrationDate,
@@ -1270,8 +1322,7 @@ class $$UsersRecordsTableOrderingComposer
   );
 }
 
-class $$UsersRecordsTableAnnotationComposer
-    extends Composer<_$SystemDatabase, $UsersRecordsTable> {
+class $$UsersRecordsTableAnnotationComposer extends Composer<_$SystemDatabase, $UsersRecordsTable> {
   $$UsersRecordsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1282,31 +1333,22 @@ class $$UsersRecordsTableAnnotationComposer
   GeneratedColumn<String> get email =>
       $composableBuilder(column: $table.email, builder: (column) => column);
 
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get lastUpdatedDate => $composableBuilder(
-    column: $table.lastUpdatedDate,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get lastUpdatedDate =>
+      $composableBuilder(column: $table.lastUpdatedDate, builder: (column) => column);
 
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
 
-  GeneratedColumn<String> get passwordHash => $composableBuilder(
-    column: $table.passwordHash,
-    builder: (column) => column,
-  );
+  GeneratedColumn<String> get passwordHash =>
+      $composableBuilder(column: $table.passwordHash, builder: (column) => column);
 
-  GeneratedColumn<int> get permission => $composableBuilder(
-    column: $table.permission,
-    builder: (column) => column,
-  );
+  GeneratedColumn<int> get permission =>
+      $composableBuilder(column: $table.permission, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get registrationDate => $composableBuilder(
-    column: $table.registrationDate,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get registrationDate =>
+      $composableBuilder(column: $table.registrationDate, builder: (column) => column);
 }
 
 class $$UsersRecordsTableTableManager
@@ -1320,10 +1362,7 @@ class $$UsersRecordsTableTableManager
           $$UsersRecordsTableAnnotationComposer,
           $$UsersRecordsTableCreateCompanionBuilder,
           $$UsersRecordsTableUpdateCompanionBuilder,
-          (
-            UserEntry,
-            BaseReferences<_$SystemDatabase, $UsersRecordsTable, UserEntry>,
-          ),
+          (UserEntry, BaseReferences<_$SystemDatabase, $UsersRecordsTable, UserEntry>),
           UserEntry,
           PrefetchHooks Function()
         > {
@@ -1332,10 +1371,8 @@ class $$UsersRecordsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$UsersRecordsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$UsersRecordsTableOrderingComposer($db: db, $table: table),
+          createFilteringComposer: () => $$UsersRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$UsersRecordsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$UsersRecordsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
@@ -1378,11 +1415,7 @@ class $$UsersRecordsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$UsersRecordsTable, UserEntry>(table),
-                  BaseReferences<
-                    _$SystemDatabase,
-                    $UsersRecordsTable,
-                    UserEntry
-                  >(db, table, e),
+                  BaseReferences<_$SystemDatabase, $UsersRecordsTable, UserEntry>(db, table, e),
                 ),
               )
               .toList(),
@@ -1401,40 +1434,34 @@ typedef $$UsersRecordsTableProcessedTableManager =
       $$UsersRecordsTableAnnotationComposer,
       $$UsersRecordsTableCreateCompanionBuilder,
       $$UsersRecordsTableUpdateCompanionBuilder,
-      (
-        UserEntry,
-        BaseReferences<_$SystemDatabase, $UsersRecordsTable, UserEntry>,
-      ),
+      (UserEntry, BaseReferences<_$SystemDatabase, $UsersRecordsTable, UserEntry>),
       UserEntry,
       PrefetchHooks Function()
     >;
-typedef $$LogsRecordsTableCreateCompanionBuilder =
-    LogsRecordsCompanion Function({
-      required ActionType actionType,
-      Value<String> details,
-      required String entity,
-      Value<int> id,
-      Value<DateTime> lastUpdatedDate,
-      Value<DateTime> registrationDate,
-      Value<DateTime> timestamp,
-      required int userId,
-      required String userName,
-    });
-typedef $$LogsRecordsTableUpdateCompanionBuilder =
-    LogsRecordsCompanion Function({
-      Value<ActionType> actionType,
-      Value<String> details,
-      Value<String> entity,
-      Value<int> id,
-      Value<DateTime> lastUpdatedDate,
-      Value<DateTime> registrationDate,
-      Value<DateTime> timestamp,
-      Value<int> userId,
-      Value<String> userName,
-    });
+typedef $$LogsRecordsTableCreateCompanionBuilder = LogsRecordsCompanion Function({
+  required ActionType actionType,
+  Value<String> details,
+  required String entity,
+  Value<int> id,
+  Value<DateTime> lastUpdatedDate,
+  Value<DateTime> registrationDate,
+  Value<DateTime> timestamp,
+  required int userId,
+  required String userName,
+});
+typedef $$LogsRecordsTableUpdateCompanionBuilder = LogsRecordsCompanion Function({
+  Value<ActionType> actionType,
+  Value<String> details,
+  Value<String> entity,
+  Value<int> id,
+  Value<DateTime> lastUpdatedDate,
+  Value<DateTime> registrationDate,
+  Value<DateTime> timestamp,
+  Value<int> userId,
+  Value<String> userName,
+});
 
-class $$LogsRecordsTableFilterComposer
-    extends Composer<_$SystemDatabase, $LogsRecordsTable> {
+class $$LogsRecordsTableFilterComposer extends Composer<_$SystemDatabase, $LogsRecordsTable> {
   $$LogsRecordsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1442,26 +1469,19 @@ class $$LogsRecordsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnWithTypeConverterFilters<ActionType, ActionType, int> get actionType =>
-      $composableBuilder(
-        column: $table.actionType,
-        builder: (column) => ColumnWithTypeConverterFilters(column),
-      );
-
-  ColumnFilters<String> get details => $composableBuilder(
-    column: $table.details,
-    builder: (column) => ColumnFilters(column),
+  ColumnWithTypeConverterFilters<ActionType, ActionType, int> get actionType => $composableBuilder(
+    column: $table.actionType,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 
-  ColumnFilters<String> get entity => $composableBuilder(
-    column: $table.entity,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
 
   ColumnFilters<DateTime> get lastUpdatedDate => $composableBuilder(
     column: $table.lastUpdatedDate,
@@ -1473,24 +1493,17 @@ class $$LogsRecordsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<DateTime> get timestamp => $composableBuilder(
-    column: $table.timestamp,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<DateTime> get timestamp =>
+      $composableBuilder(column: $table.timestamp, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<int> get userId => $composableBuilder(
-    column: $table.userId,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<int> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => ColumnFilters(column));
 
-  ColumnFilters<String> get userName => $composableBuilder(
-    column: $table.userName,
-    builder: (column) => ColumnFilters(column),
-  );
+  ColumnFilters<String> get userName =>
+      $composableBuilder(column: $table.userName, builder: (column) => ColumnFilters(column));
 }
 
-class $$LogsRecordsTableOrderingComposer
-    extends Composer<_$SystemDatabase, $LogsRecordsTable> {
+class $$LogsRecordsTableOrderingComposer extends Composer<_$SystemDatabase, $LogsRecordsTable> {
   $$LogsRecordsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1498,25 +1511,17 @@ class $$LogsRecordsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get actionType => $composableBuilder(
-    column: $table.actionType,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get actionType =>
+      $composableBuilder(column: $table.actionType, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get details => $composableBuilder(
-    column: $table.details,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get details =>
+      $composableBuilder(column: $table.details, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get entity => $composableBuilder(
-    column: $table.entity,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get entity =>
+      $composableBuilder(column: $table.entity, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
 
   ColumnOrderings<DateTime> get lastUpdatedDate => $composableBuilder(
     column: $table.lastUpdatedDate,
@@ -1528,24 +1533,17 @@ class $$LogsRecordsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<DateTime> get timestamp => $composableBuilder(
-    column: $table.timestamp,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<DateTime> get timestamp =>
+      $composableBuilder(column: $table.timestamp, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<int> get userId => $composableBuilder(
-    column: $table.userId,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<int> get userId =>
+      $composableBuilder(column: $table.userId, builder: (column) => ColumnOrderings(column));
 
-  ColumnOrderings<String> get userName => $composableBuilder(
-    column: $table.userName,
-    builder: (column) => ColumnOrderings(column),
-  );
+  ColumnOrderings<String> get userName =>
+      $composableBuilder(column: $table.userName, builder: (column) => ColumnOrderings(column));
 }
 
-class $$LogsRecordsTableAnnotationComposer
-    extends Composer<_$SystemDatabase, $LogsRecordsTable> {
+class $$LogsRecordsTableAnnotationComposer extends Composer<_$SystemDatabase, $LogsRecordsTable> {
   $$LogsRecordsTableAnnotationComposer({
     required super.$db,
     required super.$table,
@@ -1554,10 +1552,7 @@ class $$LogsRecordsTableAnnotationComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   GeneratedColumnWithTypeConverter<ActionType, int> get actionType =>
-      $composableBuilder(
-        column: $table.actionType,
-        builder: (column) => column,
-      );
+      $composableBuilder(column: $table.actionType, builder: (column) => column);
 
   GeneratedColumn<String> get details =>
       $composableBuilder(column: $table.details, builder: (column) => column);
@@ -1565,18 +1560,13 @@ class $$LogsRecordsTableAnnotationComposer
   GeneratedColumn<String> get entity =>
       $composableBuilder(column: $table.entity, builder: (column) => column);
 
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get lastUpdatedDate => $composableBuilder(
-    column: $table.lastUpdatedDate,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get lastUpdatedDate =>
+      $composableBuilder(column: $table.lastUpdatedDate, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get registrationDate => $composableBuilder(
-    column: $table.registrationDate,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get registrationDate =>
+      $composableBuilder(column: $table.registrationDate, builder: (column) => column);
 
   GeneratedColumn<DateTime> get timestamp =>
       $composableBuilder(column: $table.timestamp, builder: (column) => column);
@@ -1599,10 +1589,7 @@ class $$LogsRecordsTableTableManager
           $$LogsRecordsTableAnnotationComposer,
           $$LogsRecordsTableCreateCompanionBuilder,
           $$LogsRecordsTableUpdateCompanionBuilder,
-          (
-            LogsRecord,
-            BaseReferences<_$SystemDatabase, $LogsRecordsTable, LogsRecord>,
-          ),
+          (LogsRecord, BaseReferences<_$SystemDatabase, $LogsRecordsTable, LogsRecord>),
           LogsRecord,
           PrefetchHooks Function()
         > {
@@ -1611,10 +1598,8 @@ class $$LogsRecordsTableTableManager
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$LogsRecordsTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$LogsRecordsTableOrderingComposer($db: db, $table: table),
+          createFilteringComposer: () => $$LogsRecordsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () => $$LogsRecordsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$LogsRecordsTableAnnotationComposer($db: db, $table: table),
           updateCompanionCallback:
@@ -1665,11 +1650,7 @@ class $$LogsRecordsTableTableManager
               .map(
                 (e) => (
                   e.readTable<$LogsRecordsTable, LogsRecord>(table),
-                  BaseReferences<
-                    _$SystemDatabase,
-                    $LogsRecordsTable,
-                    LogsRecord
-                  >(db, table, e),
+                  BaseReferences<_$SystemDatabase, $LogsRecordsTable, LogsRecord>(db, table, e),
                 ),
               )
               .toList(),
@@ -1688,32 +1669,36 @@ typedef $$LogsRecordsTableProcessedTableManager =
       $$LogsRecordsTableAnnotationComposer,
       $$LogsRecordsTableCreateCompanionBuilder,
       $$LogsRecordsTableUpdateCompanionBuilder,
-      (
-        LogsRecord,
-        BaseReferences<_$SystemDatabase, $LogsRecordsTable, LogsRecord>,
-      ),
+      (LogsRecord, BaseReferences<_$SystemDatabase, $LogsRecordsTable, LogsRecord>),
       LogsRecord,
       PrefetchHooks Function()
     >;
-typedef $$SystemRecordsTableCreateCompanionBuilder =
-    SystemRecordsCompanion Function({
-      Value<int> id,
-      required DateTime lastUpdatedDate,
-      required PriceConfiguration priceConfiguration,
-      required DateTime registrationDate,
-      required SystemUserDataEntry systemUserData,
-    });
-typedef $$SystemRecordsTableUpdateCompanionBuilder =
-    SystemRecordsCompanion Function({
-      Value<int> id,
-      Value<DateTime> lastUpdatedDate,
-      Value<PriceConfiguration> priceConfiguration,
-      Value<DateTime> registrationDate,
-      Value<SystemUserDataEntry> systemUserData,
-    });
+typedef $$SystemRecordsTableCreateCompanionBuilder = SystemRecordsCompanion Function({
+  Value<int> id,
+  Value<bool> isAutoCleanEnabled,
+  Value<bool> isMultiUserEnabled,
+  Value<bool> isPasswordRequired,
+  required DateTime lastUpdatedDate,
+  Value<int> lockTimeoutMinutes,
+  Value<int> logRetentionDays,
+  required PriceConfiguration priceConfiguration,
+  required DateTime registrationDate,
+  required SystemUserDataEntry systemUserData,
+});
+typedef $$SystemRecordsTableUpdateCompanionBuilder = SystemRecordsCompanion Function({
+  Value<int> id,
+  Value<bool> isAutoCleanEnabled,
+  Value<bool> isMultiUserEnabled,
+  Value<bool> isPasswordRequired,
+  Value<DateTime> lastUpdatedDate,
+  Value<int> lockTimeoutMinutes,
+  Value<int> logRetentionDays,
+  Value<PriceConfiguration> priceConfiguration,
+  Value<DateTime> registrationDate,
+  Value<SystemUserDataEntry> systemUserData,
+});
 
-class $$SystemRecordsTableFilterComposer
-    extends Composer<_$SystemDatabase, $SystemRecordsTable> {
+class $$SystemRecordsTableFilterComposer extends Composer<_$SystemDatabase, $SystemRecordsTable> {
   $$SystemRecordsTableFilterComposer({
     required super.$db,
     required super.$table,
@@ -1721,13 +1706,36 @@ class $$SystemRecordsTableFilterComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnFilters<int> get id => $composableBuilder(
-    column: $table.id,
+  ColumnFilters<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnFilters(column));
+
+  ColumnFilters<bool> get isAutoCleanEnabled => $composableBuilder(
+    column: $table.isAutoCleanEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isMultiUserEnabled => $composableBuilder(
+    column: $table.isMultiUserEnabled,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isPasswordRequired => $composableBuilder(
+    column: $table.isPasswordRequired,
     builder: (column) => ColumnFilters(column),
   );
 
   ColumnFilters<DateTime> get lastUpdatedDate => $composableBuilder(
     column: $table.lastUpdatedDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lockTimeoutMinutes => $composableBuilder(
+    column: $table.lockTimeoutMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get logRetentionDays => $composableBuilder(
+    column: $table.logRetentionDays,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1742,19 +1750,14 @@ class $$SystemRecordsTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnWithTypeConverterFilters<
-    SystemUserDataEntry,
-    SystemUserDataEntry,
-    String
-  >
+  ColumnWithTypeConverterFilters<SystemUserDataEntry, SystemUserDataEntry, String>
   get systemUserData => $composableBuilder(
     column: $table.systemUserData,
     builder: (column) => ColumnWithTypeConverterFilters(column),
   );
 }
 
-class $$SystemRecordsTableOrderingComposer
-    extends Composer<_$SystemDatabase, $SystemRecordsTable> {
+class $$SystemRecordsTableOrderingComposer extends Composer<_$SystemDatabase, $SystemRecordsTable> {
   $$SystemRecordsTableOrderingComposer({
     required super.$db,
     required super.$table,
@@ -1762,13 +1765,36 @@ class $$SystemRecordsTableOrderingComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  ColumnOrderings<int> get id => $composableBuilder(
-    column: $table.id,
+  ColumnOrderings<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => ColumnOrderings(column));
+
+  ColumnOrderings<bool> get isAutoCleanEnabled => $composableBuilder(
+    column: $table.isAutoCleanEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isMultiUserEnabled => $composableBuilder(
+    column: $table.isMultiUserEnabled,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isPasswordRequired => $composableBuilder(
+    column: $table.isPasswordRequired,
     builder: (column) => ColumnOrderings(column),
   );
 
   ColumnOrderings<DateTime> get lastUpdatedDate => $composableBuilder(
     column: $table.lastUpdatedDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lockTimeoutMinutes => $composableBuilder(
+    column: $table.lockTimeoutMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get logRetentionDays => $composableBuilder(
+    column: $table.logRetentionDays,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -1797,30 +1823,34 @@ class $$SystemRecordsTableAnnotationComposer
     super.$addJoinBuilderToRootComposer,
     super.$removeJoinBuilderFromRootComposer,
   });
-  GeneratedColumn<int> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
+  GeneratedColumn<int> get id => $composableBuilder(column: $table.id, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get lastUpdatedDate => $composableBuilder(
-    column: $table.lastUpdatedDate,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get isAutoCleanEnabled =>
+      $composableBuilder(column: $table.isAutoCleanEnabled, builder: (column) => column);
 
-  GeneratedColumnWithTypeConverter<PriceConfiguration, String>
-  get priceConfiguration => $composableBuilder(
-    column: $table.priceConfiguration,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get isMultiUserEnabled =>
+      $composableBuilder(column: $table.isMultiUserEnabled, builder: (column) => column);
 
-  GeneratedColumn<DateTime> get registrationDate => $composableBuilder(
-    column: $table.registrationDate,
-    builder: (column) => column,
-  );
+  GeneratedColumn<bool> get isPasswordRequired =>
+      $composableBuilder(column: $table.isPasswordRequired, builder: (column) => column);
 
-  GeneratedColumnWithTypeConverter<SystemUserDataEntry, String>
-  get systemUserData => $composableBuilder(
-    column: $table.systemUserData,
-    builder: (column) => column,
-  );
+  GeneratedColumn<DateTime> get lastUpdatedDate =>
+      $composableBuilder(column: $table.lastUpdatedDate, builder: (column) => column);
+
+  GeneratedColumn<int> get lockTimeoutMinutes =>
+      $composableBuilder(column: $table.lockTimeoutMinutes, builder: (column) => column);
+
+  GeneratedColumn<int> get logRetentionDays =>
+      $composableBuilder(column: $table.logRetentionDays, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<PriceConfiguration, String> get priceConfiguration =>
+      $composableBuilder(column: $table.priceConfiguration, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get registrationDate =>
+      $composableBuilder(column: $table.registrationDate, builder: (column) => column);
+
+  GeneratedColumnWithTypeConverter<SystemUserDataEntry, String> get systemUserData =>
+      $composableBuilder(column: $table.systemUserData, builder: (column) => column);
 }
 
 class $$SystemRecordsTableTableManager
@@ -1836,24 +1866,17 @@ class $$SystemRecordsTableTableManager
           $$SystemRecordsTableUpdateCompanionBuilder,
           (
             SystemConfigurationEntry,
-            BaseReferences<
-              _$SystemDatabase,
-              $SystemRecordsTable,
-              SystemConfigurationEntry
-            >,
+            BaseReferences<_$SystemDatabase, $SystemRecordsTable, SystemConfigurationEntry>,
           ),
           SystemConfigurationEntry,
           PrefetchHooks Function()
         > {
-  $$SystemRecordsTableTableManager(
-    _$SystemDatabase db,
-    $SystemRecordsTable table,
-  ) : super(
+  $$SystemRecordsTableTableManager(_$SystemDatabase db, $SystemRecordsTable table)
+    : super(
         TableManagerState(
           db: db,
           table: table,
-          createFilteringComposer: () =>
-              $$SystemRecordsTableFilterComposer($db: db, $table: table),
+          createFilteringComposer: () => $$SystemRecordsTableFilterComposer($db: db, $table: table),
           createOrderingComposer: () =>
               $$SystemRecordsTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
@@ -1861,15 +1884,23 @@ class $$SystemRecordsTableTableManager
           updateCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<bool> isAutoCleanEnabled = const Value.absent(),
+                Value<bool> isMultiUserEnabled = const Value.absent(),
+                Value<bool> isPasswordRequired = const Value.absent(),
                 Value<DateTime> lastUpdatedDate = const Value.absent(),
-                Value<PriceConfiguration> priceConfiguration =
-                    const Value.absent(),
+                Value<int> lockTimeoutMinutes = const Value.absent(),
+                Value<int> logRetentionDays = const Value.absent(),
+                Value<PriceConfiguration> priceConfiguration = const Value.absent(),
                 Value<DateTime> registrationDate = const Value.absent(),
-                Value<SystemUserDataEntry> systemUserData =
-                    const Value.absent(),
+                Value<SystemUserDataEntry> systemUserData = const Value.absent(),
               }) => SystemRecordsCompanion(
                 id: id,
+                isAutoCleanEnabled: isAutoCleanEnabled,
+                isMultiUserEnabled: isMultiUserEnabled,
+                isPasswordRequired: isPasswordRequired,
                 lastUpdatedDate: lastUpdatedDate,
+                lockTimeoutMinutes: lockTimeoutMinutes,
+                logRetentionDays: logRetentionDays,
                 priceConfiguration: priceConfiguration,
                 registrationDate: registrationDate,
                 systemUserData: systemUserData,
@@ -1877,13 +1908,23 @@ class $$SystemRecordsTableTableManager
           createCompanionCallback:
               ({
                 Value<int> id = const Value.absent(),
+                Value<bool> isAutoCleanEnabled = const Value.absent(),
+                Value<bool> isMultiUserEnabled = const Value.absent(),
+                Value<bool> isPasswordRequired = const Value.absent(),
                 required DateTime lastUpdatedDate,
+                Value<int> lockTimeoutMinutes = const Value.absent(),
+                Value<int> logRetentionDays = const Value.absent(),
                 required PriceConfiguration priceConfiguration,
                 required DateTime registrationDate,
                 required SystemUserDataEntry systemUserData,
               }) => SystemRecordsCompanion.insert(
                 id: id,
+                isAutoCleanEnabled: isAutoCleanEnabled,
+                isMultiUserEnabled: isMultiUserEnabled,
+                isPasswordRequired: isPasswordRequired,
                 lastUpdatedDate: lastUpdatedDate,
+                lockTimeoutMinutes: lockTimeoutMinutes,
+                logRetentionDays: logRetentionDays,
                 priceConfiguration: priceConfiguration,
                 registrationDate: registrationDate,
                 systemUserData: systemUserData,
@@ -1891,14 +1932,12 @@ class $$SystemRecordsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable<$SystemRecordsTable, SystemConfigurationEntry>(
+                  e.readTable<$SystemRecordsTable, SystemConfigurationEntry>(table),
+                  BaseReferences<_$SystemDatabase, $SystemRecordsTable, SystemConfigurationEntry>(
+                    db,
                     table,
+                    e,
                   ),
-                  BaseReferences<
-                    _$SystemDatabase,
-                    $SystemRecordsTable,
-                    SystemConfigurationEntry
-                  >(db, table, e),
                 ),
               )
               .toList(),
@@ -1919,11 +1958,7 @@ typedef $$SystemRecordsTableProcessedTableManager =
       $$SystemRecordsTableUpdateCompanionBuilder,
       (
         SystemConfigurationEntry,
-        BaseReferences<
-          _$SystemDatabase,
-          $SystemRecordsTable,
-          SystemConfigurationEntry
-        >,
+        BaseReferences<_$SystemDatabase, $SystemRecordsTable, SystemConfigurationEntry>,
       ),
       SystemConfigurationEntry,
       PrefetchHooks Function()

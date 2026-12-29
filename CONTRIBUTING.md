@@ -139,7 +139,7 @@ class CustomerRepository implements ICustomerRepository {
 
 #### Persistence
 
-- **Primary**: Drift (`AppDatabase` schema 12 / `SystemDatabase` schema 1); IDs auto-increment where a table uses `autoIncrement()`. `SystemDatabase` accepts an optional `QueryExecutor` in its constructor for in-memory database tests.
+- **Primary**: Drift (`AppDatabase` schema 12 / `SystemDatabase` schema 2); IDs auto-increment where a table uses `autoIncrement()`. `SystemDatabase` accepts an optional `QueryExecutor` in its constructor for in-memory database tests.
 - **JSON DTOs**: in `lib/data/entry/` when needed (serialization/import). There is no `lib/core/managers/` directory.
 
 ### Flutter UI

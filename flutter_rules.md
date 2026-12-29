@@ -38,4 +38,4 @@ For general information about Flutter and Dart development, see
 * Run code generation from the terminal with `dart run build_runner build` after relevant changes to codegen inputs (JSON, Drift, BLoC states, routes).
 * Write documentation descriptions and comments in English, consistent with the project.
 * DI: `setupAppInjection()` in `lib/application/app_injection.dart`; resolve dependencies with `appInjection.get<T>()`.
-* Primary persistence: Drift (`AppDatabase` schema 12 / `SystemDatabase` schema 1). JSON DTOs belong in `lib/data/entry/` when needed — there is no `managers/` directory.
+* Primary persistence: Drift (`AppDatabase` schema 12 / `SystemDatabase` schema 2). JSON DTOs belong in `lib/data/entry/` when needed — there is no `managers/` directory.

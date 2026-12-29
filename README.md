@@ -68,7 +68,7 @@ dart doc -o docs/
 ### Drift databases
 
 - `AppDatabase` (`lib/data/database/app_database.dart`) with `schemaVersion => 12`.
-- `SystemDatabase` (`lib/data/database/system_database.dart`) with `schemaVersion => 1`.
+- `SystemDatabase` (`lib/data/database/system_database.dart`) with `schemaVersion => 2`.
 
 ### Persistence and DTOs
 

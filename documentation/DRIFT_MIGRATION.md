@@ -7,7 +7,7 @@ This document consolidates guidance for Drift schema migrations in System Loja.
 ## Current Database State
 
 - `AppDatabase`: `schemaVersion => 12`
-- `SystemDatabase`: `schemaVersion => 1`
+- `SystemDatabase`: `schemaVersion => 2`
 
 ## When to Create a Migration
 

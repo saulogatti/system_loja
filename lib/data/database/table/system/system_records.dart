@@ -16,9 +16,13 @@ import 'package:system_loja/data/entry/system_user_data_entry.dart';
 @UseRowClass(SystemConfigurationEntry)
 class SystemRecords extends Table {
   IntColumn get id => integer().autoIncrement()();
+  BoolColumn get isAutoCleanEnabled => boolean().withDefault(const Constant(false))();
+  BoolColumn get isMultiUserEnabled => boolean().withDefault(const Constant(false))();
+  BoolColumn get isPasswordRequired => boolean().withDefault(const Constant(false))();
   DateTimeColumn get lastUpdatedDate => dateTime()();
-  TextColumn get priceConfiguration =>
-      text().map(PriceConfigurationCodec.driftConverter)();
+  IntColumn get lockTimeoutMinutes => integer().withDefault(const Constant(15))();
+  IntColumn get logRetentionDays => integer().withDefault(const Constant(90))();
+  TextColumn get priceConfiguration => text().map(PriceConfigurationCodec.driftConverter)();
   DateTimeColumn get registrationDate => dateTime()();
   TextColumn get systemUserData => text().map(const SystemUserDataConverter())();
 }
@@ -27,13 +31,11 @@ class SystemRecords extends Table {
 ///
 /// {@category persistencia}
 /// {@subCategory Sistema}
-class SystemUserDataConverter
-    extends TypeConverter<SystemUserDataEntry, String> {
+class SystemUserDataConverter extends TypeConverter<SystemUserDataEntry, String> {
   const SystemUserDataConverter();
 
   @override
-  SystemUserDataEntry fromSql(String fromDb) =>
-      SystemUserDataEntry.fromJson(jsonDecode(fromDb));
+  SystemUserDataEntry fromSql(String fromDb) => SystemUserDataEntry.fromJson(jsonDecode(fromDb));
 
   @override
   String toSql(SystemUserDataEntry value) => jsonEncode(value.toJson());
