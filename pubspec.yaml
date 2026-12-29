@@ -62,7 +62,7 @@ dev_dependencies:
     git:
       url: https://github.com/saulogatti/auto_route_library.git
       path: auto_route_generator/
-  
+
   mockito: ^5.9.1
 flutter:
   uses-material-design: true
