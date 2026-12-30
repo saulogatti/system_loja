@@ -53,6 +53,7 @@ void main() {
           unitPrice: 10,
         )).toList(),
         paymentMethod: 'Dinheiro',
+        customerId: 1,
       ),
     );
 

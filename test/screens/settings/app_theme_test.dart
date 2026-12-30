@@ -8,32 +8,38 @@ void main() {
 
   // LumenPalette não implementa ==; compara os tokens que mudam com a semente
   // e com o brilho.
-  void expectSamePalette(LumenPalette actual, LumenPalette expected) {
-    expect(actual.primary, expected.primary);
-    expect(actual.secondary, expected.secondary);
-    expect(actual.backgroundDeep, expected.backgroundDeep);
-    expect(actual.surface, expected.surface);
-    expect(actual.textPrimary, expected.textPrimary);
+  void expectPaletteFrom(LumenPalette actual, ColorScheme scheme) {
+    expect(actual.primary, scheme.primary);
+    expect(actual.secondary, scheme.secondary);
+    expect(actual.backgroundDeep, scheme.surface);
+    expect(actual.surface, scheme.surfaceContainerHigh);
+    expect(actual.textPrimary, scheme.onSurface);
   }
 
   group('AppTheme registra LumenThemeExt', () {
-    test('tema claro usa paleta clara da cor-semente e estilo soft', () {
-      final ext = AppTheme.light(seedColor: seed).extension<LumenThemeExt>();
+    test('tema claro usa o esquema Material claro da cor-semente e o estilo do app', () {
+      final theme = AppTheme.light(seedColor: seed);
+      final ext = theme.extension<LumenThemeExt>();
 
+      expect(theme.brightness, Brightness.light);
+      expect(theme.colorScheme.brightness, Brightness.light);
       expect(ext, isNotNull);
-      expect(ext!.style, LumenStyle.soft);
-      expectSamePalette(
-        ext.palette,
-        LumenPalette.fromSeed(primary: seed, brightness: Brightness.light),
-      );
+      expect(ext!.style, AppTheme.lumenStyle);
+      expectPaletteFrom(ext.palette, ColorScheme.fromSeed(seedColor: seed));
     });
 
-    test('tema escuro usa paleta escura da cor-semente e estilo soft', () {
-      final ext = AppTheme.dark(seedColor: seed).extension<LumenThemeExt>();
+    test('tema escuro usa o esquema Material escuro da cor-semente e o estilo do app', () {
+      final theme = AppTheme.dark(seedColor: seed);
+      final ext = theme.extension<LumenThemeExt>();
 
+      expect(theme.brightness, Brightness.dark);
+      expect(theme.colorScheme.brightness, Brightness.dark);
       expect(ext, isNotNull);
-      expect(ext!.style, LumenStyle.soft);
-      expectSamePalette(ext.palette, LumenPalette.fromSeed(primary: seed));
+      expect(ext!.style, AppTheme.lumenStyle);
+      expectPaletteFrom(
+        ext.palette,
+        ColorScheme.fromSeed(seedColor: seed, brightness: Brightness.dark),
+      );
     });
 
     test('claro e escuro geram fundos diferentes', () {

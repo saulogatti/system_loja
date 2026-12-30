@@ -71,6 +71,7 @@ void main() {
         invoiceNumber: 'NF-BENCHMARK',
         items: items,
         paymentMethod: 'Credit Card',
+        customerId: 1,
         customerName: 'Test Customer',
       ),
     );
