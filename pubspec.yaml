@@ -47,9 +47,7 @@ dependencies:
 
   material_ui: ^1.14.0
   collection: ^1.19.1
-  lumen_kit:
-    git:
-      url: https://github.com/saulogatti/lumen-kit.git
+  lumen_kit: ^1.7.1
   cupertino_ui: ^1.1.8
 dev_dependencies:
   freezed: ^4.0.3
