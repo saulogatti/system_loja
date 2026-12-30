@@ -28,7 +28,12 @@ class AppTheme {
       ),
     );
     final lumenPalette = _materialPalette(materialTheme.colorScheme);
-    final lumenTheme = lumen.AppTheme.fromPalette(lumenPalette, style: lumenStyle);
+    // Sem `brightness`, o kit assume o tema escuro.
+    final lumenTheme = lumen.AppTheme.fromPalette(
+      lumenPalette,
+      brightness: materialTheme.brightness,
+      style: lumenStyle,
+    );
     return lumenTheme;
   }
 
