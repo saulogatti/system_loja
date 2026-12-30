@@ -23,15 +23,14 @@ ProductData _$ProductDataFromJson(Map<String, dynamic> json) => ProductData(
       : DateTime.parse(json['lastUpdatedDate'] as String),
 );
 
-Map<String, dynamic> _$ProductDataToJson(ProductData instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'description': instance.description,
-      'price': instance.price,
-      'stockQuantity': instance.stockQuantity,
-      'categoryId': instance.categoryId,
-      'code': instance.code,
-      'registrationDate': instance.registrationDate.toIso8601String(),
-      'lastUpdatedDate': instance.lastUpdatedDate?.toIso8601String(),
-    };
+Map<String, dynamic> _$ProductDataToJson(ProductData instance) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'description': instance.description,
+  'price': instance.price,
+  'stockQuantity': instance.stockQuantity,
+  'categoryId': instance.categoryId,
+  'code': instance.code,
+  'registrationDate': instance.registrationDate.toIso8601String(),
+  'lastUpdatedDate': instance.lastUpdatedDate?.toIso8601String(),
+};

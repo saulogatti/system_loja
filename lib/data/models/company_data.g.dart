@@ -22,14 +22,13 @@ CompanyData _$CompanyDataFromJson(Map<String, dynamic> json) => CompanyData(
       : DateTime.parse(json['lastUpdatedDate'] as String),
 );
 
-Map<String, dynamic> _$CompanyDataToJson(CompanyData instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'cnpj': instance.cnpj,
-      'phone': instance.phone,
-      'email': instance.email,
-      'address': instance.address.toJson(),
-      'registrationDate': instance.registrationDate.toIso8601String(),
-      'lastUpdatedDate': instance.lastUpdatedDate?.toIso8601String(),
-    };
+Map<String, dynamic> _$CompanyDataToJson(CompanyData instance) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'cnpj': instance.cnpj,
+  'phone': instance.phone,
+  'email': instance.email,
+  'address': instance.address.toJson(),
+  'registrationDate': instance.registrationDate.toIso8601String(),
+  'lastUpdatedDate': instance.lastUpdatedDate?.toIso8601String(),
+};

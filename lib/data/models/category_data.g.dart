@@ -19,11 +19,10 @@ CategoryData _$CategoryDataFromJson(Map<String, dynamic> json) => CategoryData(
       : DateTime.parse(json['lastUpdatedDate'] as String),
 );
 
-Map<String, dynamic> _$CategoryDataToJson(CategoryData instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'name': instance.name,
-      'description': instance.description,
-      'registrationDate': instance.registrationDate.toIso8601String(),
-      'lastUpdatedDate': instance.lastUpdatedDate?.toIso8601String(),
-    };
+Map<String, dynamic> _$CategoryDataToJson(CategoryData instance) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+  'description': instance.description,
+  'registrationDate': instance.registrationDate.toIso8601String(),
+  'lastUpdatedDate': instance.lastUpdatedDate?.toIso8601String(),
+};
