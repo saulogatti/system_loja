@@ -586,10 +586,11 @@ packages:
   lumen_kit:
     dependency: "direct main"
     description:
-      name: lumen_kit
-      sha256: b92ca8088f1e5fbe14d0aa7cce2b7a84dfa7cb9dc1c6f159f53e0707849d4980
-      url: "https://pub.dev"
-    source: hosted
+      path: "."
+      ref: HEAD
+      resolved-ref: "863dfd8b31bb5dd8e7317b90977e43253a3dc4a8"
+      url: "https://github.com/saulogatti/lumen-kit.git"
+    source: git
     version: "1.7.0"
   matcher:
     dependency: transitive
