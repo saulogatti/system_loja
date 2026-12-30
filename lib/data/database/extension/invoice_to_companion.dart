@@ -13,23 +13,23 @@ extension InvoiceFromData on InvoicesRecord {
   /// Nota: os itens da nota fiscal devem ser carregados separadamente
   /// usando `InvoiceItemDao.getByInvoiceId()`.
   Invoice toDomain(List<InvoiceItem> items) => Invoice(
-      id: id,
-      data: InvoiceData(
-        invoiceNumber: invoiceNumber,
-        customerId: customerId,
-        customerName: customerName,
-        customerCpf: customerCpf,
-        companyId: companyId,
-        companyName: companyName,
-        companyCnpj: companyCnpj,
-        type: type,
-        items: items,
-        paymentMethod: paymentMethod,
-        issueDate: issueDate,
-      ),
-      registrationDate: registrationDate,
-      lastUpdatedDate: lastUpdatedDate,
-    );
+    id: id,
+    data: InvoiceData(
+      invoiceNumber: invoiceNumber,
+      customerId: customerId,
+      customerName: customerName,
+      customerCpf: customerCpf,
+      companyId: companyId,
+      companyName: companyName,
+      companyCnpj: companyCnpj,
+      type: type,
+      items: items,
+      paymentMethod: paymentMethod,
+      issueDate: issueDate,
+    ),
+    registrationDate: registrationDate,
+    lastUpdatedDate: lastUpdatedDate,
+  );
 }
 
 /// Converte [Invoice] (domínio) para [InvoicesRecordsCompanion] (Drift).
@@ -84,12 +84,12 @@ extension InvoiceToCompanion on Invoice {
 extension InvoiceItemFromData on InvoiceItemsRecord {
   /// Converte um registro do banco de dados para o modelo de domínio [InvoiceItem].
   InvoiceItem toDomain() => InvoiceItem(
-      productId: productId,
-      productName: productName,
-      productCode: productCode,
-      quantity: quantity,
-      unitPrice: unitPrice,
-    );
+    productId: productId,
+    productName: productName,
+    productCode: productCode,
+    quantity: quantity,
+    unitPrice: unitPrice,
+  );
 }
 
 /// Converte [InvoiceItem] (domínio) para [InvoiceItemsRecordsCompanion] (Drift).
@@ -100,14 +100,9 @@ extension InvoiceItemToCompanion on InvoiceItem {
   /// Converte um modelo de domínio [InvoiceItem] para Companion usado em insert.
   ///
   /// Requer o [invoiceId] para estabelecer o relacionamento com a nota fiscal.
-  InvoiceItemsRecordsCompanion toCompanion({
-    required int invoiceId,
-    bool forUpdate = false,
-  }) {
+  InvoiceItemsRecordsCompanion toCompanion({required int invoiceId, bool forUpdate = false}) {
     if (forUpdate) {
-      throw UnimplementedError(
-        'Update de InvoiceItem não suportado. Delete e reinsira os itens.',
-      );
+      throw UnimplementedError('Update de InvoiceItem não suportado. Delete e reinsira os itens.');
     }
     return InvoiceItemsRecordsCompanion.insert(
       invoiceId: invoiceId,

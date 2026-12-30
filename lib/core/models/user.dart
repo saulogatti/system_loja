@@ -7,7 +7,6 @@ import 'package:system_loja/core/models/default/people_data.dart';
 ///
 /// Herda [PersonDefault] (nome, e-mail). A senha fica só como hash.
 class User extends PersonDefault {
-
   User({
     required super.name,
     required super.email,
@@ -17,6 +16,7 @@ class User extends PersonDefault {
     super.lastUpdatedDate,
     super.id,
   });
+
   /// Hash da senha do usuário.
   final String passwordHash;
 
@@ -27,20 +27,16 @@ class User extends PersonDefault {
   ///
   /// Preserva [registrationDate] original. A [lastUpdatedDate] **não** é
   /// alterada automaticamente — atualize-a explicitamente se necessário.
-  User copyWith({
-    String? name,
-    String? email,
-    String? passwordHash,
-    int? permission,
-  }) => User(
-      name: name ?? this.name,
-      email: email ?? this.email,
-      passwordHash: passwordHash ?? this.passwordHash,
-      permission: permission ?? this.permission,
-      registrationDate: registrationDate,
-      lastUpdatedDate: lastUpdatedDate,
-    );
+  User copyWith({String? name, String? email, String? passwordHash, int? permission}) => User(
+    name: name ?? this.name,
+    email: email ?? this.email,
+    passwordHash: passwordHash ?? this.passwordHash,
+    permission: permission ?? this.permission,
+    registrationDate: registrationDate,
+    lastUpdatedDate: lastUpdatedDate,
+  );
 
   @override
-  String toString() => 'User(name: $name, email: $email, passwordHash: $passwordHash, permission: $permission)';
+  String toString() =>
+      'User(name: $name, email: $email, passwordHash: $passwordHash, permission: $permission)';
 }

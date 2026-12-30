@@ -1,5 +1,4 @@
 class ChangeSalesPurchaseGrouping extends SalesPurchaseAnalyticsEvent {
-
   const ChangeSalesPurchaseGrouping(this.grouping);
   final SalesPurchaseGrouping grouping;
 }

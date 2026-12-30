@@ -31,10 +31,7 @@ import 'package:system_loja/data/database/dao/customer_dao.dart';
 /// - [ICustomerRepository] - contrato da interface
 /// - [CustomerDao] - DAO do Drift
 class CustomerRepository implements ICustomerRepository {
-  CustomerRepository({
-    required this._logRepository,
-    required this._customerDao,
-  });
+  CustomerRepository({required this._logRepository, required this._customerDao});
   final ILogRepository _logRepository;
   final CustomerDao _customerDao;
 
@@ -46,9 +43,7 @@ class CustomerRepository implements ICustomerRepository {
     try {
       final customer = await _customerDao.getById(id);
       if (customer == null) {
-        return ResultStatus.error(
-          NotFound(RepositoryEntity.customer, key: '$id'),
-        );
+        return ResultStatus.error(NotFound(RepositoryEntity.customer, key: '$id'));
       }
 
       await _customerDao.deleteCustomer(id);
@@ -65,10 +60,7 @@ class CustomerRepository implements ICustomerRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.delete,
-          entity: RepositoryEntity.customer,
-        ),
+        const OperationFailed(RepositoryOperation.delete, entity: RepositoryEntity.customer),
       );
     }
   }
@@ -77,22 +69,16 @@ class CustomerRepository implements ICustomerRepository {
   ///
   /// Retorna [ResultStatus] com Map de clientes ou [RepositoryError].
   @override
-  Future<ResultStatus<Map<int, Customer>, RepositoryError>>
-  fetchMappedCustomers() async {
+  Future<ResultStatus<Map<int, Customer>, RepositoryError>> fetchMappedCustomers() async {
     try {
       final data = await _customerDao.getAll();
       final customers = data;
-      final mappedCustomers = {
-        for (final customer in customers) customer.id: customer,
-      };
+      final mappedCustomers = {for (final customer in customers) customer.id: customer};
       return ResultStatus.success(mappedCustomers);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.load,
-          entity: RepositoryEntity.customer,
-        ),
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.customer),
       );
     }
   }
@@ -101,19 +87,14 @@ class CustomerRepository implements ICustomerRepository {
   ///
   /// Retorna [ResultStatus] com o cliente encontrado ou [RepositoryError].
   @override
-  Future<ResultStatus<Customer?, RepositoryError>> findCustomerById(
-    int id,
-  ) async {
+  Future<ResultStatus<Customer?, RepositoryError>> findCustomerById(int id) async {
     try {
       final data = await _customerDao.getById(id);
       return ResultStatus.success(data);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.find,
-          entity: RepositoryEntity.customer,
-        ),
+        const OperationFailed(RepositoryOperation.find, entity: RepositoryEntity.customer),
       );
     }
   }
@@ -122,19 +103,14 @@ class CustomerRepository implements ICustomerRepository {
   ///
   /// Retorna [ResultStatus] com o cliente encontrado ou [RepositoryError].
   @override
-  Future<ResultStatus<Customer?, RepositoryError>> findWith({
-    required String cpf,
-  }) async {
+  Future<ResultStatus<Customer?, RepositoryError>> findWith({required String cpf}) async {
     try {
       final customer = await _customerDao.getByCpf(cpf);
       return ResultStatus.success(customer);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.find,
-          entity: RepositoryEntity.customer,
-        ),
+        const OperationFailed(RepositoryOperation.find, entity: RepositoryEntity.customer),
       );
     }
   }
@@ -143,18 +119,14 @@ class CustomerRepository implements ICustomerRepository {
   ///
   /// Retorna [ResultStatus] com lista de clientes ou [RepositoryError].
   @override
-  Future<ResultStatus<List<Customer>, RepositoryError>>
-  getAllCustomers() async {
+  Future<ResultStatus<List<Customer>, RepositoryError>> getAllCustomers() async {
     try {
       final data = await _customerDao.getAll();
       return ResultStatus.success(data);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.load,
-          entity: RepositoryEntity.customer,
-        ),
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.customer),
       );
     }
   }
@@ -163,9 +135,7 @@ class CustomerRepository implements ICustomerRepository {
   ///
   /// Retorna [ResultStatus] indicando sucesso ou erro ([RepositoryError]).
   @override
-  Future<ResultStatus<bool, RepositoryError>> saveCustomer(
-    Customer customer,
-  ) async {
+  Future<ResultStatus<bool, RepositoryError>> saveCustomer(Customer customer) async {
     try {
       await _customerDao.addCustomer(customer);
 
@@ -181,10 +151,7 @@ class CustomerRepository implements ICustomerRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.create,
-          entity: RepositoryEntity.customer,
-        ),
+        const OperationFailed(RepositoryOperation.create, entity: RepositoryEntity.customer),
       );
     }
   }
@@ -193,15 +160,11 @@ class CustomerRepository implements ICustomerRepository {
   ///
   /// Retorna [ResultStatus] indicando sucesso ou erro ([RepositoryError]).
   @override
-  Future<ResultStatus<bool, RepositoryError>> updateCustomer(
-    Customer customer,
-  ) async {
+  Future<ResultStatus<bool, RepositoryError>> updateCustomer(Customer customer) async {
     try {
       final exists = await _customerDao.getById(customer.id);
       if (exists == null) {
-        return ResultStatus.error(
-          NotFound(RepositoryEntity.customer, key: '${customer.id}'),
-        );
+        return ResultStatus.error(NotFound(RepositoryEntity.customer, key: '${customer.id}'));
       }
 
       await _customerDao.updateCustomer(customer);
@@ -218,10 +181,7 @@ class CustomerRepository implements ICustomerRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.update,
-          entity: RepositoryEntity.customer,
-        ),
+        const OperationFailed(RepositoryOperation.update, entity: RepositoryEntity.customer),
       );
     }
   }

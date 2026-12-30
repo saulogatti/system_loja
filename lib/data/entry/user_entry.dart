@@ -11,7 +11,6 @@ part 'user_entry.g.dart';
 /// Persistência principal é Drift; JSON serve a import/export e cache.
 @JsonSerializable(explicitToJson: true)
 class UserEntry {
-
   const UserEntry({
     required this.id,
     required this.name,
@@ -22,18 +21,17 @@ class UserEntry {
     this.lastUpdatedDate,
   });
 
-  factory UserEntry.fromJson(Map<String, dynamic> json) =>
-      _$UserEntryFromJson(json);
+  factory UserEntry.fromJson(Map<String, dynamic> json) => _$UserEntryFromJson(json);
 
   factory UserEntry.fromUser(User user) => UserEntry(
-      id: user.id,
-      name: user.name,
-      passwordHash: user.passwordHash,
-      registrationDate: user.registrationDate,
-      email: user.email,
-      permission: user.permission,
-      lastUpdatedDate: user.lastUpdatedDate,
-    );
+    id: user.id,
+    name: user.name,
+    passwordHash: user.passwordHash,
+    registrationDate: user.registrationDate,
+    email: user.email,
+    permission: user.permission,
+    lastUpdatedDate: user.lastUpdatedDate,
+  );
   final int id;
   final String name;
   final String? email;

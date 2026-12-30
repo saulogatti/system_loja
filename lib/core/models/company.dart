@@ -9,7 +9,6 @@ import 'package:system_loja/core/models/default/people_data.dart';
 /// Serialização em `lib/data/models/company_data.dart`.
 /// Herda [PersonDefault] (nome, e-mail, telefone).
 class Company extends PersonDefault {
-
   Company({
     required super.name,
     required this.cnpj,
@@ -20,6 +19,7 @@ class Company extends PersonDefault {
     super.registrationDate,
     super.lastUpdatedDate,
   }) : address = address ?? const Address();
+
   /// CNPJ da empresa. Utilizado como chave única de busca.
   final String cnpj;
 

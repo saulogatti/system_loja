@@ -40,8 +40,7 @@ abstract interface class ICustomerRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com `Map<int, Customer>` ou [RepositoryError]
-  Future<ResultStatus<Map<int, Customer>, RepositoryError>>
-  fetchMappedCustomers();
+  Future<ResultStatus<Map<int, Customer>, RepositoryError>> fetchMappedCustomers();
 
   /// Busca um cliente específico pelo ID.
   ///
@@ -61,9 +60,7 @@ abstract interface class ICustomerRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com o cliente encontrado (ou null) ou [RepositoryError]
-  Future<ResultStatus<Customer?, RepositoryError>> findWith({
-    required String cpf,
-  });
+  Future<ResultStatus<Customer?, RepositoryError>> findWith({required String cpf});
 
   /// Retorna todos os clientes cadastrados no sistema.
   ///

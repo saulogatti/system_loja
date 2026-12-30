@@ -2,12 +2,7 @@
 ///
 /// {@category utilitarios}
 class DocumentException implements Exception {
-
-  DocumentException({
-    required this.message,
-    required this.field,
-    required this.suggestion,
-  });
+  DocumentException({required this.message, required this.field, required this.suggestion});
   final String message;
   final String field;
   final String suggestion;

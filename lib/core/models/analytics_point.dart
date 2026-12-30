@@ -8,13 +8,13 @@ import 'package:meta/meta.dart';
 /// Um agrupamento (data ou produto) com totais de venda, compra e quantidade.
 @immutable
 class AnalyticsPoint {
-
   const AnalyticsPoint({
     required this.label,
     required this.salesValue,
     required this.purchaseValue,
     required this.productsCount,
   });
+
   /// Rótulo do agrupamento (ex.: '10/03' ou nome do produto).
   final String label;
 

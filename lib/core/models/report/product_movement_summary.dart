@@ -3,7 +3,6 @@
 /// {@category modelos}
 /// {@subCategory Relatórios}
 class ProductMovementSummary {
-
   const ProductMovementSummary({
     required this.totalEntryQuantity,
     required this.totalExitQuantity,

@@ -40,8 +40,7 @@ abstract interface class ICompanyRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com `Map<int, Company>` ou [RepositoryError]
-  Future<ResultStatus<Map<int, Company>, RepositoryError>>
-  fetchMappedCompanies();
+  Future<ResultStatus<Map<int, Company>, RepositoryError>> fetchMappedCompanies();
 
   /// Busca uma empresa pelo CNPJ.
   ///
@@ -52,9 +51,7 @@ abstract interface class ICompanyRepository {
   ///
   /// Retorna:
   /// - [ResultStatus] com a empresa encontrada (ou null) ou [RepositoryError]
-  Future<ResultStatus<Company?, RepositoryError>> findByCnpj({
-    required String cnpj,
-  });
+  Future<ResultStatus<Company?, RepositoryError>> findByCnpj({required String cnpj});
 
   /// Busca uma empresa específica pelo ID.
   ///

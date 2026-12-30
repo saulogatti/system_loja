@@ -7,7 +7,6 @@ import 'package:system_loja/core/models/default/default_object.dart';
 ///
 /// Serialização em `lib/data/models/product_data.dart`.
 class Product extends DefaultObject {
-
   Product({
     required this.name,
     required this.description,
@@ -19,6 +18,7 @@ class Product extends DefaultObject {
     this.categoryId,
     super.id,
   });
+
   /// Nome do produto.
   final String name;
 
@@ -48,14 +48,14 @@ class Product extends DefaultObject {
 
     DateTime? lastUpdatedDate,
   }) => Product(
-      name: name ?? this.name,
-      description: description ?? this.description,
-      price: price ?? this.price,
-      stockQuantity: stockQuantity ?? this.stockQuantity,
-      categoryId: categoryId ?? this.categoryId,
-      code: code,
-      registrationDate: registrationDate,
-      lastUpdatedDate: lastUpdatedDate ?? this.lastUpdatedDate,
-      id: id,
-    );
+    name: name ?? this.name,
+    description: description ?? this.description,
+    price: price ?? this.price,
+    stockQuantity: stockQuantity ?? this.stockQuantity,
+    categoryId: categoryId ?? this.categoryId,
+    code: code,
+    registrationDate: registrationDate,
+    lastUpdatedDate: lastUpdatedDate ?? this.lastUpdatedDate,
+    id: id,
+  );
 }

@@ -5,7 +5,6 @@ import 'package:system_loja/core/exceptions/validation_exception.dart';
 /// {@category modelos}
 /// {@subCategory Cadastros}
 abstract class Document {
-
   Document(this.value) {
     final validationError = validateDocument();
     if (validationError != null) {

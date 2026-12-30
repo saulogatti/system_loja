@@ -18,10 +18,10 @@ class SystemUserData extends PersonDefault {
   final String systemKey;
   final String description;
   static SystemUserData defaultObject() => SystemUserData(
-      name: 'Default User',
-      email: 'default@user.com',
-      phone: '1234567890',
-      systemKey: '',
-      description: '',
-    );
+    name: 'Default User',
+    email: 'default@user.com',
+    phone: '1234567890',
+    systemKey: '',
+    description: '',
+  );
 }

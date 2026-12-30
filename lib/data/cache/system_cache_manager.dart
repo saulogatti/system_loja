@@ -42,8 +42,7 @@ class SystemCacheManager with FileStorageUtility, LoggerClassMixin {
               final dataMap = Map<String, dynamic>.from(jsonData);
               final errorModel = SystemErrorModel.fromJson(dataMap);
               errors.add(errorModel);
-              _fileStorageOptions['${errorModel.code}_error'] =
-                  errorModel.cacheKey;
+              _fileStorageOptions['${errorModel.code}_error'] = errorModel.cacheKey;
             }
           }
         case ResultError(resultError: final error):

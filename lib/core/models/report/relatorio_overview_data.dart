@@ -5,7 +5,6 @@ import 'package:system_loja/core/models/product.dart';
 /// {@category modelos}
 /// {@subCategory Relatórios}
 class RelatorioEstoqueOverviewData {
-
   const RelatorioEstoqueOverviewData({
     required this.totalProdutos,
     required this.produtosSemEstoque,
@@ -23,7 +22,6 @@ class RelatorioEstoqueOverviewData {
 /// {@category modelos}
 /// {@subCategory Relatórios}
 class RelatorioNotasOverviewData {
-
   const RelatorioNotasOverviewData({
     required this.quantidadeEntradas,
     required this.quantidadeSaidas,

@@ -7,7 +7,6 @@ import 'package:system_loja/data/models/address_data.dart' show AddressData;
 ///
 /// Serialização em [AddressData]. Campos opcionais com string vazia.
 class Address {
-
   const Address({
     this.street = '',
     this.zipCode = '',
@@ -15,6 +14,7 @@ class Address {
     this.city = '',
     this.state = '',
   });
+
   /// Logradouro (nome da rua, avenida, etc.).
   final String street;
 

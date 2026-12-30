@@ -10,8 +10,8 @@ import 'package:system_loja/core/models/invoice_type.dart';
 /// Serialização em `lib/data/models/invoice_export_data.dart`.
 /// Tipo em [InvoiceType]; payload em [InvoiceData].
 class Invoice extends DefaultObject {
-
   Invoice({required this.data, super.registrationDate, super.lastUpdatedDate, super.id});
+
   /// Dados da nota fiscal (número, tipo, itens, valores, etc.).
   final InvoiceData data;
 
@@ -51,7 +51,6 @@ class Invoice extends DefaultObject {
 ///
 /// O [totalValue] é calculado automaticamente a partir da soma dos [items].
 class InvoiceData {
-
   InvoiceData({
     required this.invoiceNumber,
     required this.items,
@@ -72,6 +71,7 @@ class InvoiceData {
       throw ArgumentError('Informe exatamente um vínculo: customerId ou companyId.');
     }
   }
+
   /// Número único da nota fiscal (ex.: NF-20260123-0001).
   String invoiceNumber;
 

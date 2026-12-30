@@ -11,9 +11,9 @@ import 'package:meta/meta.dart';
 /// - `R`: tipo do valor em caso de sucesso
 /// - `E`: tipo do erro em caso de falha
 class ResultError<R, E> extends ResultStatus<R, E> {
-
   /// Cria uma instância de erro com o erro fornecido.
   ResultError(this.resultError);
+
   /// Erro ocorrido durante a operação.
   final E resultError;
 }
@@ -81,10 +81,7 @@ sealed class ResultStatus<R, E> {
   ///
   /// - `onSuccess` é chamado se for sucesso.
   /// - `onError` é chamado se for erro.
-  void when({
-    required void Function(R valor) onSuccess,
-    required void Function(E error) onError,
-  }) {
+  void when({required void Function(R valor) onSuccess, required void Function(E error) onError}) {
     if (this is ResultSuccess<R, E>) {
       onSuccess((this as ResultSuccess<R, E>).result);
     } else if (this is ResultError<R, E>) {
@@ -100,9 +97,9 @@ sealed class ResultStatus<R, E> {
 /// Subclasse de `ResultStatus<R, E>` utilizada quando a operação
 /// foi concluída com sucesso.
 class ResultSuccess<R, E> extends ResultStatus<R, E> {
-
   /// Cria uma instância de sucesso com o valor especificado.
   ResultSuccess(this.result);
+
   /// Valor resultante da operação.
   final R result;
 }

@@ -11,7 +11,6 @@ part 'address_data.g.dart';
 /// Persistência principal é Drift; JSON é só DTO/codec.
 @JsonSerializable()
 class AddressData {
-
   const AddressData({
     this.street = '',
     this.zipCode = '',
@@ -20,8 +19,7 @@ class AddressData {
     this.state = '',
   });
 
-  factory AddressData.fromJson(Map<String, dynamic> json) =>
-      _$AddressDataFromJson(json);
+  factory AddressData.fromJson(Map<String, dynamic> json) => _$AddressDataFromJson(json);
 
   factory AddressData.fromDomain(Address value) => AddressData(
     street: value.street,

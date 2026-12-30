@@ -25,20 +25,8 @@ void main() {
 
     test('should correctly count products with zero and low stock', () {
       final products = [
-        Product(
-          name: 'P1',
-          description: '',
-          price: 10,
-          stockQuantity: 0,
-          code: 'C1',
-        ),
-        Product(
-          name: 'P2',
-          description: '',
-          price: 10,
-          stockQuantity: 3,
-          code: 'C2',
-        ),
+        Product(name: 'P1', description: '', price: 10, stockQuantity: 0, code: 'C1'),
+        Product(name: 'P2', description: '', price: 10, stockQuantity: 3, code: 'C2'),
         Product(
           name: 'P3',
           description: '',
@@ -64,27 +52,9 @@ void main() {
 
     test('should return products sorted by stock quantity', () {
       final products = [
-        Product(
-          name: 'P1',
-          description: '',
-          price: 10,
-          stockQuantity: 10,
-          code: 'C1',
-        ),
-        Product(
-          name: 'P2',
-          description: '',
-          price: 10,
-          stockQuantity: 2,
-          code: 'C2',
-        ),
-        Product(
-          name: 'P3',
-          description: '',
-          price: 10,
-          stockQuantity: 5,
-          code: 'C3',
-        ),
+        Product(name: 'P1', description: '', price: 10, stockQuantity: 10, code: 'C1'),
+        Product(name: 'P2', description: '', price: 10, stockQuantity: 2, code: 'C2'),
+        Product(name: 'P3', description: '', price: 10, stockQuantity: 5, code: 'C3'),
       ];
 
       final result = service.buildEstoqueOverview(products);
@@ -97,10 +67,7 @@ void main() {
 
   group('RelatorioOverviewService - buildNotasOverview', () {
     test('should return zeroed overview when invoice maps are empty', () {
-      final result = service.buildNotasOverview(
-        entryInvoices: {},
-        exitInvoices: {},
-      );
+      final result = service.buildNotasOverview(entryInvoices: {}, exitInvoices: {});
 
       expect(result.quantidadeEntradas, 0);
       expect(result.quantidadeSaidas, 0);
@@ -114,14 +81,7 @@ void main() {
           id: 1,
           data: InvoiceData(
             invoiceNumber: 'E1',
-            items: [
-              InvoiceItem(
-                productName: 'P1',
-                productCode: 'C1',
-                quantity: 2,
-                unitPrice: 50,
-              ),
-            ],
+            items: [InvoiceItem(productName: 'P1', productCode: 'C1', quantity: 2, unitPrice: 50)],
             paymentMethod: 'Money',
             companyId: 100,
             companyName: 'Supplier A',
@@ -135,14 +95,7 @@ void main() {
           id: 2,
           data: InvoiceData(
             invoiceNumber: 'S1',
-            items: [
-              InvoiceItem(
-                productName: 'P1',
-                productCode: 'C1',
-                quantity: 1,
-                unitPrice: 150,
-              ),
-            ],
+            items: [InvoiceItem(productName: 'P1', productCode: 'C1', quantity: 1, unitPrice: 150)],
             paymentMethod: 'Card',
             customerId: 200,
             customerName: 'Client B',
@@ -152,14 +105,7 @@ void main() {
           id: 3,
           data: InvoiceData(
             invoiceNumber: 'S2',
-            items: [
-              InvoiceItem(
-                productName: 'P2',
-                productCode: 'C2',
-                quantity: 2,
-                unitPrice: 25,
-              ),
-            ],
+            items: [InvoiceItem(productName: 'P2', productCode: 'C2', quantity: 2, unitPrice: 25)],
             paymentMethod: 'Pix',
             customerId: 200,
             customerName: 'Client B',

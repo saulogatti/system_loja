@@ -25,7 +25,6 @@ class StackTraceJsonConverter implements JsonConverter<StackTrace, String> {
 /// Não substitui o Drift; serve só para serializar o erro em disco.
 @JsonSerializable()
 class SystemErrorModel {
-
   SystemErrorModel({
     required this.message,
     required this.code,
@@ -33,14 +32,10 @@ class SystemErrorModel {
     String? cacheKeyConstraint,
   }) : cacheKey = cacheKeyConstraint ?? '';
 
-  factory SystemErrorModel.fromJson(Map<String, dynamic> json) =>
-      _$SystemErrorModelFromJson(json);
+  factory SystemErrorModel.fromJson(Map<String, dynamic> json) => _$SystemErrorModelFromJson(json);
 
-  factory SystemErrorModel.fromDomain(SystemError error) => SystemErrorModel(
-    message: error.message,
-    code: error.code,
-    stackTrace: error.stackTrace,
-  );
+  factory SystemErrorModel.fromDomain(SystemError error) =>
+      SystemErrorModel(message: error.message, code: error.code, stackTrace: error.stackTrace);
   final String message;
   final int code;
   @StackTraceJsonConverter()
@@ -50,6 +45,5 @@ class SystemErrorModel {
   Map<String, dynamic> toJson() => _$SystemErrorModelToJson(this);
 
   /// Converte o DTO para o modelo de domínio [SystemError].
-  SystemError toDomain() =>
-      SystemError(message: message, code: code, stackTrace: stackTrace);
+  SystemError toDomain() => SystemError(message: message, code: code, stackTrace: stackTrace);
 }

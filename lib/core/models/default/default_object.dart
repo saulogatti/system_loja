@@ -6,14 +6,11 @@
 /// Todas as entidades do sistema herdam desta classe para garantir
 /// rastreabilidade de criação e atualização.
 abstract class DefaultObject {
+  DefaultObject({DateTime? registrationDate, DateTime? lastUpdatedDate, int? id})
+    : id = id ?? -1,
+      registrationDate = registrationDate ?? DateTime.now(),
+      lastUpdatedDate = lastUpdatedDate ?? DateTime.now();
 
-  DefaultObject({
-    DateTime? registrationDate,
-    DateTime? lastUpdatedDate,
-    int? id,
-  }) : id = id ?? -1,
-       registrationDate = registrationDate ?? DateTime.now(),
-       lastUpdatedDate = lastUpdatedDate ?? DateTime.now();
   /// Identificador único da entidade. Valor padrão -1 indica objeto não persistido.
   final int id;
 

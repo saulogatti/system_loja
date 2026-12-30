@@ -12,7 +12,6 @@ part 'activity_log_data.g.dart';
 /// Persistência principal é Drift em [LogsRecords].
 @JsonSerializable()
 class ActivityLogData {
-
   const ActivityLogData({
     required this.actionType,
     required this.entity,
@@ -24,8 +23,7 @@ class ActivityLogData {
     this.lastUpdatedDate,
   });
 
-  factory ActivityLogData.fromJson(Map<String, dynamic> json) =>
-      _$ActivityLogDataFromJson(json);
+  factory ActivityLogData.fromJson(Map<String, dynamic> json) => _$ActivityLogDataFromJson(json);
 
   factory ActivityLogData.fromDomain(ActivityLog value) => ActivityLogData(
     actionType: value.actionType,

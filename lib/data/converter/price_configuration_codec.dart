@@ -2,7 +2,8 @@ import 'dart:convert';
 
 import 'package:drift/drift.dart' as drift;
 import 'package:system_loja/core/models/system_config/price_configuration.dart';
-import 'package:system_loja/core/models/system_config/system_configuration.dart' show SystemConfiguration;
+import 'package:system_loja/core/models/system_config/system_configuration.dart'
+    show SystemConfiguration;
 import 'package:system_loja/data/entry/price_configuration_entry.dart';
 
 /// Ponte entre [PriceConfiguration] (domínio) e JSON/Drift.
@@ -13,11 +14,10 @@ import 'package:system_loja/data/entry/price_configuration_entry.dart';
 /// O contrato JSON é [PriceConfigurationEntry] (`json_serializable`).
 /// Persistência principal continua no Drift.
 class PriceConfigurationCodec {
-
   PriceConfigurationCodec._();
+
   /// Conversor Drift (coluna texto ↔ objeto de domínio).
-  static drift.JsonTypeConverter2<PriceConfiguration, String, Object?>
-  get driftConverter =>
+  static drift.JsonTypeConverter2<PriceConfiguration, String, Object?> get driftConverter =>
       drift.TypeConverter.json2(fromJson: fromJson, toJson: toJson);
 
   /// [json] pode ser `null` quando o mapa pai omite `priceConfiguration`
@@ -26,9 +26,7 @@ class PriceConfigurationCodec {
     if (json == null) {
       return PriceConfiguration.defaultConfiguration();
     }
-    final priceConfigurationData = PriceConfigurationEntry.fromJson(
-      json as Map<String, dynamic>,
-    );
+    final priceConfigurationData = PriceConfigurationEntry.fromJson(json as Map<String, dynamic>);
     return priceConfigurationData.toDomain();
   }
 

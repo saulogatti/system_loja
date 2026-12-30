@@ -43,19 +43,23 @@ void main() {
   }
 
   Invoice buildInvoice(List<int> productIds, int quantityPerItem) => Invoice(
-      data: InvoiceData(
-        invoiceNumber: 'NF-BENCH-${DateTime.now().microsecondsSinceEpoch}',
-        items: productIds.map((id) => InvoiceItem(
-          productId: id,
-          productName: 'Produto $id',
-          productCode: 'PROD-$id',
-          quantity: quantityPerItem,
-          unitPrice: 10,
-        )).toList(),
-        paymentMethod: 'Dinheiro',
-        customerId: 1,
-      ),
-    );
+    data: InvoiceData(
+      invoiceNumber: 'NF-BENCH-${DateTime.now().microsecondsSinceEpoch}',
+      items: productIds
+          .map(
+            (id) => InvoiceItem(
+              productId: id,
+              productName: 'Produto $id',
+              productCode: 'PROD-$id',
+              quantity: quantityPerItem,
+              unitPrice: 10,
+            ),
+          )
+          .toList(),
+      paymentMethod: 'Dinheiro',
+      customerId: 1,
+    ),
+  );
 
   test('Benchmark N+1 Query vs Batch Fetching', () async {
     const itemCount = 50;
@@ -71,7 +75,9 @@ void main() {
       }
     }
     stopwatchN1.stop();
-    print('BENCHMARK_RESULT: N+1 Query validation took: ${stopwatchN1.elapsedMilliseconds}ms for $itemCount items');
+    print(
+      'BENCHMARK_RESULT: N+1 Query validation took: ${stopwatchN1.elapsedMilliseconds}ms for $itemCount items',
+    );
 
     // 2. Optimized: Using the new getByIds
     final stopwatchBatch = Stopwatch()..start();
@@ -86,7 +92,9 @@ void main() {
       }
     }
     stopwatchBatch.stop();
-    print('BENCHMARK_RESULT: Batch validation took: ${stopwatchBatch.elapsedMilliseconds}ms for $itemCount items');
+    print(
+      'BENCHMARK_RESULT: Batch validation took: ${stopwatchBatch.elapsedMilliseconds}ms for $itemCount items',
+    );
 
     expect(stopwatchBatch.elapsedMilliseconds, lessThanOrEqualTo(stopwatchN1.elapsedMilliseconds));
   });

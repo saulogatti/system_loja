@@ -31,10 +31,7 @@ void main() {
         const description = 'Produtos eletrônicos e tecnologia';
 
         // Act
-        final id = await categoryDao.insertCategory(
-          name: name,
-          description: description,
-        );
+        final id = await categoryDao.insertCategory(name: name, description: description);
 
         // Assert
         expect(id, greaterThan(0));
