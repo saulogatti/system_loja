@@ -13,7 +13,6 @@ part 'customer_data.g.dart';
 /// Persistência principal é Drift em [CustomerRecords].
 @JsonSerializable(explicitToJson: true)
 class CustomerData {
-
   const CustomerData({
     required this.id,
     required this.name,
@@ -25,8 +24,7 @@ class CustomerData {
     this.lastUpdatedDate,
   });
 
-  factory CustomerData.fromJson(Map<String, dynamic> json) =>
-      _$CustomerDataFromJson(json);
+  factory CustomerData.fromJson(Map<String, dynamic> json) => _$CustomerDataFromJson(json);
 
   factory CustomerData.fromDomain(Customer value) => CustomerData(
     id: value.id,

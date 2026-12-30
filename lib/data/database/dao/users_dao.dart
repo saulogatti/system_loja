@@ -15,7 +15,6 @@ part 'users_dao.g.dart';
 /// Persistência principal é Drift.
 @DriftAccessor(tables: [UsersRecords])
 class UsersDao extends DatabaseAccessor<SystemDatabase> with _$UsersDaoMixin {
-
   UsersDao(this.db) : super(db);
   final SystemDatabase db;
 
@@ -44,9 +43,7 @@ class UsersDao extends DatabaseAccessor<SystemDatabase> with _$UsersDaoMixin {
   ///
   /// Retorna null se o usuário não for encontrado.
   Future<User?> getById(int id) async {
-    final row = await (select(
-      usersRecords,
-    )..where((tbl) => tbl.id.equals(id))).getSingleOrNull();
+    final row = await (select(usersRecords)..where((tbl) => tbl.id.equals(id))).getSingleOrNull();
     return row?.toUser();
   }
 

@@ -11,7 +11,6 @@ part 'system_user_data_entry.g.dart';
 /// Usado em import/export, cache de arquivo e coluna JSON do Drift.
 @JsonSerializable()
 class SystemUserDataEntry {
-
   const SystemUserDataEntry({
     required this.name,
     required this.systemKey,
@@ -26,18 +25,17 @@ class SystemUserDataEntry {
   factory SystemUserDataEntry.fromJson(Map<String, dynamic> json) =>
       _$SystemUserDataEntryFromJson(json);
 
-  factory SystemUserDataEntry.fromSystemUserData(
-    SystemUserData systemUserData,
-  ) => SystemUserDataEntry(
-      name: systemUserData.name,
-      email: systemUserData.email,
-      phone: systemUserData.phone,
-      systemKey: systemUserData.systemKey,
-      description: systemUserData.description,
-      id: systemUserData.id,
-      registrationDate: systemUserData.registrationDate,
-      lastUpdatedDate: systemUserData.lastUpdatedDate,
-    );
+  factory SystemUserDataEntry.fromSystemUserData(SystemUserData systemUserData) =>
+      SystemUserDataEntry(
+        name: systemUserData.name,
+        email: systemUserData.email,
+        phone: systemUserData.phone,
+        systemKey: systemUserData.systemKey,
+        description: systemUserData.description,
+        id: systemUserData.id,
+        registrationDate: systemUserData.registrationDate,
+        lastUpdatedDate: systemUserData.lastUpdatedDate,
+      );
   final String name;
   final String? email;
   final String? phone;

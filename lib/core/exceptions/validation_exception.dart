@@ -5,7 +5,6 @@
 /// Esta classe representa erros de validação de campos de entrada,
 /// fornecendo mensagens detalhadas sobre o que falhou e como corrigir.
 class ValidationException implements Exception {
-
   /// Cria uma nova exceção de validação.
   ///
   /// Parâmetros:
@@ -13,12 +12,8 @@ class ValidationException implements Exception {
   /// - [field]: Nome do campo que falhou (opcional)
   /// - [suggestion]: Sugestão de correção (opcional)
   /// - [invalidValue]: Valor que causou o erro (opcional)
-  const ValidationException(
-    this.message, {
-    this.field,
-    this.suggestion,
-    this.invalidValue,
-  });
+  const ValidationException(this.message, {this.field, this.suggestion, this.invalidValue});
+
   /// Mensagem principal descrevendo o erro de validação
   final String message;
 

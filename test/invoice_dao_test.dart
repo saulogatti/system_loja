@@ -30,41 +30,41 @@ void main() {
   });
 
   Future<int> insertProduct({int stockQuantity = 10}) => productDao.insertProduct(
-      Product(
-        name: 'Produto Teste',
-        description: 'Descrição teste',
-        price: 5,
-        stockQuantity: stockQuantity,
-        code: 'PROD-${DateTime.now().microsecondsSinceEpoch}',
-      ),
-    );
+    Product(
+      name: 'Produto Teste',
+      description: 'Descrição teste',
+      price: 5,
+      stockQuantity: stockQuantity,
+      code: 'PROD-${DateTime.now().microsecondsSinceEpoch}',
+    ),
+  );
 
   Invoice buildInvoice({
     required int productId,
     required int quantity,
     required InvoiceType type,
   }) => Invoice(
-      data: InvoiceData(
-        invoiceNumber: 'NF-${DateTime.now().microsecondsSinceEpoch}',
-        companyId: type == InvoiceType.entry ? 1 : null,
-        companyName: type == InvoiceType.entry ? 'Fornecedor Teste' : null,
-        companyCnpj: type == InvoiceType.entry ? '00.000.000/0001-00' : null,
-        customerId: type == InvoiceType.exit ? 1 : null,
-        customerName: type == InvoiceType.exit ? 'Cliente Teste' : null,
-        customerCpf: type == InvoiceType.exit ? '000.000.000-00' : null,
-        type: type,
-        items: [
-          InvoiceItem(
-            productId: productId,
-            productName: 'Produto Teste',
-            productCode: 'PROD-001',
-            quantity: quantity,
-            unitPrice: 5,
-          ),
-        ],
-        paymentMethod: 'Dinheiro',
-      ),
-    );
+    data: InvoiceData(
+      invoiceNumber: 'NF-${DateTime.now().microsecondsSinceEpoch}',
+      companyId: type == InvoiceType.entry ? 1 : null,
+      companyName: type == InvoiceType.entry ? 'Fornecedor Teste' : null,
+      companyCnpj: type == InvoiceType.entry ? '00.000.000/0001-00' : null,
+      customerId: type == InvoiceType.exit ? 1 : null,
+      customerName: type == InvoiceType.exit ? 'Cliente Teste' : null,
+      customerCpf: type == InvoiceType.exit ? '000.000.000-00' : null,
+      type: type,
+      items: [
+        InvoiceItem(
+          productId: productId,
+          productName: 'Produto Teste',
+          productCode: 'PROD-001',
+          quantity: quantity,
+          unitPrice: 5,
+        ),
+      ],
+      paymentMethod: 'Dinheiro',
+    ),
+  );
 
   group('Orquestração nota + itens + estoque (espelho do SalesRepository)', () {
     group('nota de entrada', () {
@@ -88,8 +88,7 @@ void main() {
         expect(
           product!.stockQuantity,
           equals(initialStock + invoiceQuantity),
-          reason:
-              'Nota de entrada deve somar a quantidade ao estoque do produto',
+          reason: 'Nota de entrada deve somar a quantidade ao estoque do produto',
         );
       });
 
@@ -135,32 +134,25 @@ void main() {
         expect(
           product!.stockQuantity,
           equals(initialStock - invoiceQuantity),
-          reason:
-              'Nota de saída deve subtrair a quantidade do estoque do produto',
+          reason: 'Nota de saída deve subtrair a quantidade do estoque do produto',
         );
       });
 
-      test(
-        'deve falhar antes de persistir quando estoque insuficiente (nota de saída)',
-        () async {
-          const initialStock = 2;
-          const invoiceQuantity = 5;
-          final productId = await insertProduct(stockQuantity: initialStock);
+      test('deve falhar antes de persistir quando estoque insuficiente (nota de saída)', () async {
+        const initialStock = 2;
+        const invoiceQuantity = 5;
+        final productId = await insertProduct(stockQuantity: initialStock);
 
-          final invoice = buildInvoice(
-            productId: productId,
-            quantity: invoiceQuantity,
-            type: InvoiceType.exit,
-          );
+        final invoice = buildInvoice(
+          productId: productId,
+          quantity: invoiceQuantity,
+          type: InvoiceType.exit,
+        );
 
-          expect(
-            () => insertInvoiceWithItemsLikeRepository(database, invoice),
-            throwsStateError,
-          );
-          final product = await productDao.getById(productId);
-          expect(product!.stockQuantity, equals(initialStock));
-        },
-      );
+        expect(() => insertInvoiceWithItemsLikeRepository(database, invoice), throwsStateError);
+        final product = await productDao.getById(productId);
+        expect(product!.stockQuantity, equals(initialStock));
+      });
     });
   });
 }

@@ -31,10 +31,8 @@ import 'package:system_loja/data/database/dao/company_dao.dart';
 /// - [ICompanyRepository] - contrato da interface
 /// - [CompanyDao] - DAO do Drift
 class CompanyRepository implements ICompanyRepository {
-  CompanyRepository({
-    required this._logRepository,
-    required CompanyDao companyDao,
-  }) : dao = companyDao;
+  CompanyRepository({required this._logRepository, required CompanyDao companyDao})
+    : dao = companyDao;
   final ILogRepository _logRepository;
   final CompanyDao dao;
 
@@ -46,9 +44,7 @@ class CompanyRepository implements ICompanyRepository {
     try {
       final company = await dao.getById(id);
       if (company == null) {
-        return ResultStatus.error(
-          NotFound(RepositoryEntity.company, key: '$id'),
-        );
+        return ResultStatus.error(NotFound(RepositoryEntity.company, key: '$id'));
       }
 
       await dao.deleteCompany(id);
@@ -65,10 +61,7 @@ class CompanyRepository implements ICompanyRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.delete,
-          entity: RepositoryEntity.company,
-        ),
+        const OperationFailed(RepositoryOperation.delete, entity: RepositoryEntity.company),
       );
     }
   }
@@ -77,22 +70,16 @@ class CompanyRepository implements ICompanyRepository {
   ///
   /// Retorna [ResultStatus] com Map de empresas ou [RepositoryError].
   @override
-  Future<ResultStatus<Map<int, Company>, RepositoryError>>
-  fetchMappedCompanies() async {
+  Future<ResultStatus<Map<int, Company>, RepositoryError>> fetchMappedCompanies() async {
     try {
       final data = await dao.getAll();
       final companies = data;
-      final mappedCompanies = {
-        for (final company in companies) company.id: company,
-      };
+      final mappedCompanies = {for (final company in companies) company.id: company};
       return ResultStatus.success(mappedCompanies);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.load,
-          entity: RepositoryEntity.company,
-        ),
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.company),
       );
     }
   }
@@ -101,19 +88,14 @@ class CompanyRepository implements ICompanyRepository {
   ///
   /// Retorna [ResultStatus] com a empresa encontrada ou [RepositoryError].
   @override
-  Future<ResultStatus<Company?, RepositoryError>> findByCnpj({
-    required String cnpj,
-  }) async {
+  Future<ResultStatus<Company?, RepositoryError>> findByCnpj({required String cnpj}) async {
     try {
       final company = await dao.getByCnpj(cnpj);
       return ResultStatus.success(company);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.find,
-          entity: RepositoryEntity.company,
-        ),
+        const OperationFailed(RepositoryOperation.find, entity: RepositoryEntity.company),
       );
     }
   }
@@ -122,19 +104,14 @@ class CompanyRepository implements ICompanyRepository {
   ///
   /// Retorna [ResultStatus] com a empresa encontrada ou [RepositoryError].
   @override
-  Future<ResultStatus<Company?, RepositoryError>> findCompanyById(
-    int id,
-  ) async {
+  Future<ResultStatus<Company?, RepositoryError>> findCompanyById(int id) async {
     try {
       final data = await dao.getById(id);
       return ResultStatus.success(data);
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.find,
-          entity: RepositoryEntity.company,
-        ),
+        const OperationFailed(RepositoryOperation.find, entity: RepositoryEntity.company),
       );
     }
   }
@@ -150,10 +127,7 @@ class CompanyRepository implements ICompanyRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.load,
-          entity: RepositoryEntity.company,
-        ),
+        const OperationFailed(RepositoryOperation.load, entity: RepositoryEntity.company),
       );
     }
   }
@@ -162,16 +136,12 @@ class CompanyRepository implements ICompanyRepository {
   ///
   /// Retorna [ResultStatus] indicando sucesso ou erro ([RepositoryError]).
   @override
-  Future<ResultStatus<bool, RepositoryError>> saveCompany(
-    Company company,
-  ) async {
+  Future<ResultStatus<bool, RepositoryError>> saveCompany(Company company) async {
     try {
       // Verifica se já existe empresa com o mesmo CNPJ
       final existingCompany = await dao.getByCnpj(company.cnpj);
       if (existingCompany != null) {
-        return ResultStatus.error(
-          AlreadyExists(RepositoryEntity.company, key: company.cnpj),
-        );
+        return ResultStatus.error(AlreadyExists(RepositoryEntity.company, key: company.cnpj));
       }
 
       await dao.addCompany(company);
@@ -188,10 +158,7 @@ class CompanyRepository implements ICompanyRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.create,
-          entity: RepositoryEntity.company,
-        ),
+        const OperationFailed(RepositoryOperation.create, entity: RepositoryEntity.company),
       );
     }
   }
@@ -200,23 +167,17 @@ class CompanyRepository implements ICompanyRepository {
   ///
   /// Retorna [ResultStatus] indicando sucesso ou erro ([RepositoryError]).
   @override
-  Future<ResultStatus<bool, RepositoryError>> updateCompany(
-    Company company,
-  ) async {
+  Future<ResultStatus<bool, RepositoryError>> updateCompany(Company company) async {
     try {
       final exists = await dao.getById(company.id);
       if (exists == null) {
-        return ResultStatus.error(
-          NotFound(RepositoryEntity.company, key: '${company.id}'),
-        );
+        return ResultStatus.error(NotFound(RepositoryEntity.company, key: '${company.id}'));
       }
 
       // Verifica se o CNPJ já existe em outra empresa
       final existingCompany = await dao.getByCnpj(company.cnpj);
       if (existingCompany != null && existingCompany.id != company.id) {
-        return ResultStatus.error(
-          AlreadyExists(RepositoryEntity.company, key: company.cnpj),
-        );
+        return ResultStatus.error(AlreadyExists(RepositoryEntity.company, key: company.cnpj));
       }
 
       await dao.updateCompany(company);
@@ -233,10 +194,7 @@ class CompanyRepository implements ICompanyRepository {
     } catch (e, stackTrace) {
       await reportError(e, stackTrace);
       return ResultStatus.error(
-        const OperationFailed(
-          RepositoryOperation.update,
-          entity: RepositoryEntity.company,
-        ),
+        const OperationFailed(RepositoryOperation.update, entity: RepositoryEntity.company),
       );
     }
   }

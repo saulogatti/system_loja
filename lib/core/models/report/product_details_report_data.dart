@@ -6,7 +6,6 @@ import 'package:system_loja/core/models/report/product_movement_summary.dart';
 /// {@category modelos}
 /// {@subCategory Relatórios}
 class ProductDetailsReportData {
-
   const ProductDetailsReportData({
     required this.categoryName,
     required this.entries,

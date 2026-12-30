@@ -7,11 +7,11 @@ import 'package:system_loja/core/utils/string_extensions.dart';
 /// {@category modelos}
 /// {@subCategory Cadastros}
 class Cpf extends Document {
-
   /// Cria uma instância de [Cpf] com o valor informado.
   ///
   /// Lança [ValidationException] se o formato ou os dígitos forem inválidos.
   Cpf(super.value);
+
   /// Expressões regulares para validar o formato do CPF
   /// - _cpfRegExp: Valida o formato XXX.XXX.XXX-XX
   /// - _cpfCleanRegExp: Valida apenas os 11 dígitos numéricos
@@ -32,8 +32,7 @@ class Cpf extends Document {
       return null;
     }
 
-    if (!_cpfRegExp.hasMatch(valueCheck) &&
-        !_cpfCleanRegExp.hasMatch(valueCheck)) {
+    if (!_cpfRegExp.hasMatch(valueCheck) && !_cpfCleanRegExp.hasMatch(valueCheck)) {
       return 'CPF deve estar no formato XXX.XXX.XXX-XX ou conter apenas 11 dígitos';
     }
 

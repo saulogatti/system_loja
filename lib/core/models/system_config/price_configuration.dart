@@ -29,17 +29,17 @@ class PriceConfiguration extends DefaultObject {
     List<String>? measurementUnits,
     ReportConfiguration? reportConfiguration,
   }) => PriceConfiguration(
-      types: types ?? this.types,
-      measurementUnits: measurementUnits ?? this.measurementUnits,
-      reportConfiguration: reportConfiguration ?? this.reportConfiguration,
-      id: id,
-      lastUpdatedDate: lastUpdatedDate,
-      registrationDate: registrationDate,
-    );
+    types: types ?? this.types,
+    measurementUnits: measurementUnits ?? this.measurementUnits,
+    reportConfiguration: reportConfiguration ?? this.reportConfiguration,
+    id: id,
+    lastUpdatedDate: lastUpdatedDate,
+    registrationDate: registrationDate,
+  );
 
   static PriceConfiguration defaultConfiguration() => PriceConfiguration(
-      types: [],
-      measurementUnits: [],
-      reportConfiguration: ReportConfiguration(),
-    );
+    types: [],
+    measurementUnits: [],
+    reportConfiguration: ReportConfiguration(),
+  );
 }

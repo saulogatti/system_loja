@@ -13,7 +13,6 @@ part 'price_configuration_entry.g.dart';
 /// Usado em import/export, cache de arquivo e codec de coluna Drift.
 @JsonSerializable()
 class PriceConfigurationEntry {
-
   const PriceConfigurationEntry({
     required this.types,
     required this.measurementUnits,
@@ -26,20 +25,17 @@ class PriceConfigurationEntry {
   factory PriceConfigurationEntry.fromJson(Map<String, dynamic> json) =>
       _$PriceConfigurationEntryFromJson(json);
 
-  factory PriceConfigurationEntry.fromDomain(
-    PriceConfiguration priceConfiguration,
-  ) => PriceConfigurationEntry(
-      types: priceConfiguration.types,
-      measurementUnits: priceConfiguration.measurementUnits,
-      reportConfiguration: priceConfiguration.reportConfiguration != null
-          ? ReportConfigurationEntry.fromDomain(
-              priceConfiguration.reportConfiguration!,
-            )
-          : ReportConfigurationEntry.fromDomain(ReportConfiguration()),
-      id: priceConfiguration.id,
-      registrationDate: priceConfiguration.registrationDate,
-      lastUpdatedDate: priceConfiguration.lastUpdatedDate,
-    );
+  factory PriceConfigurationEntry.fromDomain(PriceConfiguration priceConfiguration) =>
+      PriceConfigurationEntry(
+        types: priceConfiguration.types,
+        measurementUnits: priceConfiguration.measurementUnits,
+        reportConfiguration: priceConfiguration.reportConfiguration != null
+            ? ReportConfigurationEntry.fromDomain(priceConfiguration.reportConfiguration!)
+            : ReportConfigurationEntry.fromDomain(ReportConfiguration()),
+        id: priceConfiguration.id,
+        registrationDate: priceConfiguration.registrationDate,
+        lastUpdatedDate: priceConfiguration.lastUpdatedDate,
+      );
   final List<PaymentMethodType> types;
   final List<String> measurementUnits;
   final ReportConfigurationEntry? reportConfiguration;
@@ -53,8 +49,7 @@ class PriceConfigurationEntry {
   PriceConfiguration toDomain() => PriceConfiguration(
     types: types,
     measurementUnits: measurementUnits,
-    reportConfiguration:
-        reportConfiguration?.toDomain() ?? ReportConfiguration(),
+    reportConfiguration: reportConfiguration?.toDomain() ?? ReportConfiguration(),
     id: id,
     registrationDate: registrationDate,
     lastUpdatedDate: lastUpdatedDate,

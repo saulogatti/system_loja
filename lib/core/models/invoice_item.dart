@@ -18,6 +18,7 @@ class InvoiceItem {
     required this.unitPrice,
     this.productId = kInvalidId,
   }) : totalValue = quantity * unitPrice;
+
   /// ID do produto; [kInvalidId] quando o vínculo não se aplica.
   final int productId;
 

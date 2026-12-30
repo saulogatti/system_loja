@@ -10,15 +10,9 @@ import 'package:system_loja/core/models/report/relatorio_overview_data.dart';
 class RelatorioOverviewService {
   /// Calcula resumo de estoque e ordenação por quantidade.
   RelatorioEstoqueOverviewData buildEstoqueOverview(List<Product> products) {
-    final produtosSemEstoque = products
-        .where((p) => p.stockQuantity == 0)
-        .length;
+    final produtosSemEstoque = products.where((p) => p.stockQuantity == 0).length;
     final produtosComEstoqueBaixo = products
-        .where(
-          (p) =>
-              p.stockQuantity > 0 &&
-              p.stockQuantity <= Constants.kLowStockThreshold,
-        )
+        .where((p) => p.stockQuantity > 0 && p.stockQuantity <= Constants.kLowStockThreshold)
         .length;
     final produtosOrdenadosPorEstoque = List<Product>.from(products)
       ..sort((a, b) => a.stockQuantity.compareTo(b.stockQuantity));
@@ -40,10 +34,7 @@ class RelatorioOverviewService {
       0,
       (sum, inv) => sum + inv.data.totalValue,
     );
-    final totalSaida = exitInvoices.values.fold<double>(
-      0,
-      (sum, inv) => sum + inv.data.totalValue,
-    );
+    final totalSaida = exitInvoices.values.fold<double>(0, (sum, inv) => sum + inv.data.totalValue);
 
     return RelatorioNotasOverviewData(
       quantidadeEntradas: entryInvoices.length,

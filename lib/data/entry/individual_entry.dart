@@ -13,7 +13,6 @@ part 'individual_entry.g.dart';
 /// Usado em import/export e cache de arquivo. Persistência principal é Drift.
 @JsonSerializable(converters: [CpfConverter()])
 class IndividualEntry {
-
   const IndividualEntry({
     required this.name,
     required this.document,
@@ -24,18 +23,17 @@ class IndividualEntry {
     this.phone,
   });
 
-  factory IndividualEntry.fromJson(Map<String, dynamic> json) =>
-      _$IndividualEntryFromJson(json);
+  factory IndividualEntry.fromJson(Map<String, dynamic> json) => _$IndividualEntryFromJson(json);
 
   factory IndividualEntry.fromPerson(Person<Cpf> person) => IndividualEntry(
-      name: person.name,
-      document: person.document,
-      email: person.email,
-      phone: person.phone,
-      id: person.id,
-      registrationDate: person.registrationDate,
-      lastUpdatedDate: person.lastUpdatedDate,
-    );
+    name: person.name,
+    document: person.document,
+    email: person.email,
+    phone: person.phone,
+    id: person.id,
+    registrationDate: person.registrationDate,
+    lastUpdatedDate: person.lastUpdatedDate,
+  );
   final String name;
   final Cpf document;
   final DateTime registrationDate;

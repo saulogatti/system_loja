@@ -14,11 +14,11 @@ final secondWeights = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
 /// {@category modelos}
 /// {@subCategory Cadastros}
 class Cnpj extends Document {
-
   /// Cria uma instância de [Cnpj] com o valor informado.
   ///
   /// Lança [ValidationException] se o formato ou os dígitos forem inválidos.
   Cnpj(super.value);
+
   /// Expressões regulares para validar o formato do CNPJ
   /// - _cnpjRegExp: Valida o formato XX.XXX.XXX/XXXX-XX com base alfanumérica
   /// - _cnpjCleanRegExp: Valida base alfanumérica (12) + DV numérico (2)

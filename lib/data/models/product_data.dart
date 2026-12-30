@@ -12,7 +12,6 @@ part 'product_data.g.dart';
 /// Persistência principal é Drift em [ProductsRecords].
 @JsonSerializable()
 class ProductData {
-
   const ProductData({
     required this.id,
     required this.name,
@@ -25,8 +24,7 @@ class ProductData {
     this.lastUpdatedDate,
   });
 
-  factory ProductData.fromJson(Map<String, dynamic> json) =>
-      _$ProductDataFromJson(json);
+  factory ProductData.fromJson(Map<String, dynamic> json) => _$ProductDataFromJson(json);
 
   factory ProductData.fromDomain(Product value) => ProductData(
     id: value.id,

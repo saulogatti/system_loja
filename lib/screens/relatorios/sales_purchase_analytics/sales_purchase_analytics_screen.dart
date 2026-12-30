@@ -17,9 +17,9 @@ class SalesPurchaseAnalyticsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocProvider(
-      create: (_) => SalesPurchaseAnalyticsBloc(
-        analyticsRepository: appInjection.get<IAnalyticsRepository>(),
-      )..add(const LoadSalesPurchaseAnalytics()),
-      child: const SalesPurchaseAnalyticsView(),
-    );
+    create: (_) =>
+        SalesPurchaseAnalyticsBloc(analyticsRepository: appInjection.get<IAnalyticsRepository>())
+          ..add(const LoadSalesPurchaseAnalytics()),
+    child: const SalesPurchaseAnalyticsView(),
+  );
 }

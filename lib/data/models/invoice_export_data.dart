@@ -14,7 +14,6 @@ part 'invoice_export_data.g.dart';
 /// Não persiste no Drift; use [InvoiceExportData] para o envelope completo.
 @JsonSerializable(explicitToJson: true)
 class InvoiceDataExport {
-
   const InvoiceDataExport({
     required this.invoiceNumber,
     required this.items,
@@ -98,7 +97,6 @@ class InvoiceDataExport {
 /// Persistência principal é Drift em [InvoicesRecords].
 @JsonSerializable(explicitToJson: true)
 class InvoiceExportData {
-
   const InvoiceExportData({
     required this.id,
     required this.registrationDate,

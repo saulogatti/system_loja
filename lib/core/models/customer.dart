@@ -9,7 +9,6 @@ import 'package:system_loja/core/models/default/people_data.dart';
 /// Serialização em `lib/data/models/customer_data.dart`.
 /// Herda [PersonDefault] (nome, e-mail, telefone).
 class Customer extends PersonDefault {
-
   Customer({
     required super.name,
     required this.cpf,
@@ -20,6 +19,7 @@ class Customer extends PersonDefault {
     super.registrationDate,
     super.lastUpdatedDate,
   }) : address = address ?? const Address();
+
   /// CPF do cliente. Utilizado como chave de busca única.
   final String cpf;
 

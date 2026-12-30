@@ -62,13 +62,13 @@ class SystemConfiguration extends DefaultObject {
     List<String>? productCategories,
     SystemUserData? systemUserData,
   }) => SystemConfiguration(
-      priceConfiguration: priceConfiguration ?? this.priceConfiguration,
-      productCategories: productCategories ?? this.productCategories,
-      systemUserData: systemUserData ?? this.systemUserData,
-      isAutoCleanEnabled: isAutoCleanEnabled ?? this.isAutoCleanEnabled,
-      logRetentionDays: logRetentionDays ?? this.logRetentionDays,
-      isPasswordRequired: isPasswordRequired ?? this.isPasswordRequired,
-      lockTimeoutMinutes: lockTimeoutMinutes ?? this.lockTimeoutMinutes,
-      isMultiUserEnabled: isMultiUserEnabled ?? this.isMultiUserEnabled,
-    );
+    priceConfiguration: priceConfiguration ?? this.priceConfiguration,
+    productCategories: productCategories ?? this.productCategories,
+    systemUserData: systemUserData ?? this.systemUserData,
+    isAutoCleanEnabled: isAutoCleanEnabled ?? this.isAutoCleanEnabled,
+    logRetentionDays: logRetentionDays ?? this.logRetentionDays,
+    isPasswordRequired: isPasswordRequired ?? this.isPasswordRequired,
+    lockTimeoutMinutes: lockTimeoutMinutes ?? this.lockTimeoutMinutes,
+    isMultiUserEnabled: isMultiUserEnabled ?? this.isMultiUserEnabled,
+  );
 }

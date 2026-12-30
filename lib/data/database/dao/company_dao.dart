@@ -23,9 +23,8 @@ class CompanyDao extends DatabaseAccessor<AppDatabase> with _$CompanyDaoMixin {
   /// Aceita um objeto Company do domínio e o converte para Companion.
   /// Retorna o ID gerado automaticamente.
   /// Lança exceção se o CNPJ já existir (constraint UNIQUE).
-  Future<int> addCompany(Company company) => into(
-      companyRecords,
-    ).insert(company.toCompanion(), mode: InsertMode.insertOrAbort);
+  Future<int> addCompany(Company company) =>
+      into(companyRecords).insert(company.toCompanion(), mode: InsertMode.insertOrAbort);
 
   /// Remove uma empresa do banco de dados pelo ID.
   ///
@@ -42,9 +41,7 @@ class CompanyDao extends DatabaseAccessor<AppDatabase> with _$CompanyDaoMixin {
   ///
   /// Retorna null se a empresa não for encontrada.
   Future<Company?> getById(int id) async {
-    final record = await (select(
-      companyRecords,
-    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    final record = await (select(companyRecords)..where((t) => t.id.equals(id))).getSingleOrNull();
     return record?.toDomain();
   }
 
@@ -61,5 +58,6 @@ class CompanyDao extends DatabaseAccessor<AppDatabase> with _$CompanyDaoMixin {
   /// Atualiza uma empresa existente no banco de dados.
   ///
   /// Retorna true se a atualização foi bem-sucedida, false caso contrário.
-  Future<bool> updateCompany(Company company) => update(companyRecords).replace(company.toCompanion(forUpdate: true));
+  Future<bool> updateCompany(Company company) =>
+      update(companyRecords).replace(company.toCompanion(forUpdate: true));
 }

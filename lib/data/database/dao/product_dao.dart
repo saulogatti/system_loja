@@ -28,9 +28,7 @@ class ProductDao extends DatabaseAccessor<AppDatabase> with _$ProductDaoMixin {
   ///
   /// Retorna null se o produto não for encontrado.
   Future<Product?> getById(int id) async {
-    final row = await (select(
-      productsRecords,
-    )..where((t) => t.id.equals(id))).getSingleOrNull();
+    final row = await (select(productsRecords)..where((t) => t.id.equals(id))).getSingleOrNull();
     return row?.toDomain();
   }
 
@@ -38,9 +36,7 @@ class ProductDao extends DatabaseAccessor<AppDatabase> with _$ProductDaoMixin {
   ///
   /// Retorna uma lista de produtos encontrados.
   Future<List<Product>> getByIds(List<int> ids) async {
-    final rows = await (select(productsRecords)
-          ..where((t) => t.id.isIn(ids)))
-        .get();
+    final rows = await (select(productsRecords)..where((t) => t.id.isIn(ids))).get();
     return rows.map((e) => e.toDomain()).toList();
   }
 
@@ -49,40 +45,40 @@ class ProductDao extends DatabaseAccessor<AppDatabase> with _$ProductDaoMixin {
   /// Usa `insertOrAbort` com `DoNothing` em conflito para evitar duplicatas.
   /// Retorna o ID gerado automaticamente, ou 0 em caso de conflito.
   Future<int> insertProduct(Product data) => into(productsRecords).insert(
-      ProductsRecordsCompanion.insert(
-        code: data.code,
-        categoryId: Value(data.categoryId),
-        description: data.description,
-        name: data.name,
-        price: data.price,
-        stockQuantity: data.stockQuantity,
-      ),
-      mode: InsertMode.insertOrAbort,
-      onConflict: DoNothing(),
-    );
+    ProductsRecordsCompanion.insert(
+      code: data.code,
+      categoryId: Value(data.categoryId),
+      description: data.description,
+      name: data.name,
+      price: data.price,
+      stockQuantity: data.stockQuantity,
+    ),
+    mode: InsertMode.insertOrAbort,
+    onConflict: DoNothing(),
+  );
 
   /// Remove um produto pelo ID.
   ///
   /// Retorna true se o produto foi removido, false se não encontrado.
-  Future<bool> remove(int id) async => await (delete(productsRecords)..where((t) => t.id.equals(id))).go() >
-        0;
+  Future<bool> remove(int id) async =>
+      await (delete(productsRecords)..where((t) => t.id.equals(id))).go() > 0;
 
   /// Atualiza os dados de um produto existente.
   ///
   /// Retorna true se a atualização foi bem-sucedida, false caso contrário.
   Future<bool> updateProduct(Product data) => update(productsRecords).replace(
-      ProductsRecordsCompanion(
-        id: Value(data.id),
-        code: Value(data.code),
-        categoryId: Value(data.categoryId),
-        description: Value(data.description),
-        name: Value(data.name),
-        price: Value(data.price),
-        stockQuantity: Value(data.stockQuantity),
-        lastUpdatedDate: Value(data.lastUpdatedDate),
-        registrationDate: Value(data.registrationDate),
-      ),
-    );
+    ProductsRecordsCompanion(
+      id: Value(data.id),
+      code: Value(data.code),
+      categoryId: Value(data.categoryId),
+      description: Value(data.description),
+      name: Value(data.name),
+      price: Value(data.price),
+      stockQuantity: Value(data.stockQuantity),
+      lastUpdatedDate: Value(data.lastUpdatedDate),
+      registrationDate: Value(data.registrationDate),
+    ),
+  );
 
   /// Busca um produto pelo código.
   ///

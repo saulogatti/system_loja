@@ -5,12 +5,12 @@ import 'package:system_loja/data/cache/cache_manager.dart' show CacheManager;
 /// {@category dados}
 /// {@subCategory Sistema}
 class CacheException implements Exception {
-
   /// Cria uma nova instância de [CacheException].
   ///
   /// [message] descreve o erro que ocorreu.
   /// [cause] é a exceção original que causou este erro (opcional).
   const CacheException(this.message, [this.cause]);
+
   /// Mensagem descritiva do erro ocorrido.
   final String message;
 
@@ -43,12 +43,11 @@ class CacheNotInitializedException extends CacheException {
 /// {@category dados}
 /// {@subCategory Sistema}
 class CacheKeyNotFoundException extends CacheException {
-
   /// Cria uma nova instância de [CacheKeyNotFoundException].
   ///
   /// [key] é a chave que não foi encontrada no cache.
-  const CacheKeyNotFoundException(this.key)
-    : super('Chave não encontrada no cache: $key');
+  const CacheKeyNotFoundException(this.key) : super('Chave não encontrada no cache: $key');
+
   /// A chave que não foi encontrada.
   final String key;
 }

@@ -3,12 +3,7 @@
 /// {@category modelos}
 /// {@subCategory Sistema}
 class SystemError {
-
-  SystemError({
-    required this.message,
-    required this.code,
-    required this.stackTrace,
-  });
+  SystemError({required this.message, required this.code, required this.stackTrace});
   final String message;
   final int code;
 

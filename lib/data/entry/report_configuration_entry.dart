@@ -11,7 +11,6 @@ part 'report_configuration_entry.g.dart';
 /// Usado em import/export e cache de arquivo. Persistência principal é Drift.
 @JsonSerializable()
 class ReportConfigurationEntry {
-
   const ReportConfigurationEntry({
     required this.registrationDate,
     required this.lastUpdatedDate,
@@ -24,16 +23,15 @@ class ReportConfigurationEntry {
   factory ReportConfigurationEntry.fromJson(Map<String, dynamic> json) =>
       _$ReportConfigurationEntryFromJson(json);
 
-  factory ReportConfigurationEntry.fromDomain(
-    ReportConfiguration reportConfiguration,
-  ) => ReportConfigurationEntry(
-      enableSalesByPeriod: reportConfiguration.enableSalesByPeriod,
-      enableTopProducts: reportConfiguration.enableTopProducts,
-      defaultPeriodInDays: reportConfiguration.defaultPeriodInDays,
-      id: reportConfiguration.id,
-      registrationDate: reportConfiguration.registrationDate,
-      lastUpdatedDate: reportConfiguration.lastUpdatedDate,
-    );
+  factory ReportConfigurationEntry.fromDomain(ReportConfiguration reportConfiguration) =>
+      ReportConfigurationEntry(
+        enableSalesByPeriod: reportConfiguration.enableSalesByPeriod,
+        enableTopProducts: reportConfiguration.enableTopProducts,
+        defaultPeriodInDays: reportConfiguration.defaultPeriodInDays,
+        id: reportConfiguration.id,
+        registrationDate: reportConfiguration.registrationDate,
+        lastUpdatedDate: reportConfiguration.lastUpdatedDate,
+      );
   final bool enableSalesByPeriod;
   final bool enableTopProducts;
   final int defaultPeriodInDays;
@@ -54,7 +52,6 @@ class ReportConfigurationEntry {
   );
 
   /// Serializa [ReportConfiguration] no contrato JSON desta entry.
-  static Map<String, dynamic> toJsonStatic(
-    ReportConfiguration reportConfiguration,
-  ) => ReportConfigurationEntry.fromDomain(reportConfiguration).toJson();
+  static Map<String, dynamic> toJsonStatic(ReportConfiguration reportConfiguration) =>
+      ReportConfigurationEntry.fromDomain(reportConfiguration).toJson();
 }

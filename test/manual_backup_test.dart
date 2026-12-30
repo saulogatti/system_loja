@@ -62,7 +62,10 @@ void main() {
     final supportDir = await testApplicationSupportDirectory() as Directory;
     // We try to inject a second command.
     // If parameterized query works, this whole string is treated as one filename.
-    final injectionFile = p.join(supportDir.path, "test.db'; DROP TABLE IF EXISTS non_existent; --");
+    final injectionFile = p.join(
+      supportDir.path,
+      "test.db'; DROP TABLE IF EXISTS non_existent; --",
+    );
 
     try {
       await db.manualBackup(injectionFile);

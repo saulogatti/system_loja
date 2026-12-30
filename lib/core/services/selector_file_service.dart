@@ -26,9 +26,7 @@ class SelectorFileService {
     return content;
   }
 
-  Future<void> saveSystemConfiguration(
-    SystemConfiguration systemConfiguration,
-  ) async {
+  Future<void> saveSystemConfiguration(SystemConfiguration systemConfiguration) async {
     const acceptedTypes = <XTypeGroup>[
       XTypeGroup(label: 'json', extensions: ['json']),
     ];

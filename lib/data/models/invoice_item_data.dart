@@ -12,7 +12,6 @@ part 'invoice_item_data.g.dart';
 /// Persistência principal é Drift em [InvoiceItemsRecords].
 @JsonSerializable()
 class InvoiceItemData {
-
   const InvoiceItemData({
     required this.productName,
     required this.productCode,
@@ -21,8 +20,7 @@ class InvoiceItemData {
     this.productId,
   });
 
-  factory InvoiceItemData.fromJson(Map<String, dynamic> json) =>
-      _$InvoiceItemDataFromJson(json);
+  factory InvoiceItemData.fromJson(Map<String, dynamic> json) => _$InvoiceItemDataFromJson(json);
 
   factory InvoiceItemData.fromDomain(InvoiceItem value) => InvoiceItemData(
     productId: value.productId == kInvalidId ? null : value.productId,

@@ -12,23 +12,23 @@ extension PersonSelectionInvoiceMapping on PersonSelection {
     required List<InvoiceItem> items,
     required String paymentMethod,
   }) => switch (this) {
-      CustomerSelection(:final customer) => InvoiceData(
-        invoiceNumber: invoiceNumber,
-        type: type,
-        customerId: customer.id,
-        customerName: customer.name,
-        customerCpf: customer.cpf,
-        items: items,
-        paymentMethod: paymentMethod,
-      ),
-      CompanySelection(:final company) => InvoiceData(
-        invoiceNumber: invoiceNumber,
-        type: type,
-        companyId: company.id,
-        companyName: company.name,
-        companyCnpj: company.cnpj,
-        items: items,
-        paymentMethod: paymentMethod,
-      ),
-    };
+    CustomerSelection(:final customer) => InvoiceData(
+      invoiceNumber: invoiceNumber,
+      type: type,
+      customerId: customer.id,
+      customerName: customer.name,
+      customerCpf: customer.cpf,
+      items: items,
+      paymentMethod: paymentMethod,
+    ),
+    CompanySelection(:final company) => InvoiceData(
+      invoiceNumber: invoiceNumber,
+      type: type,
+      companyId: company.id,
+      companyName: company.name,
+      companyCnpj: company.cnpj,
+      items: items,
+      paymentMethod: paymentMethod,
+    ),
+  };
 }
