@@ -21,17 +21,15 @@ class AppTheme {
   }
 
   static ThemeData _buildTheme(bool isDark, Color seedColor) {
-    final materialTheme = ThemeData.from(
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: seedColor,
-        brightness: isDark ? Brightness.dark : Brightness.light,
-      ),
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: seedColor,
+      brightness: isDark ? Brightness.dark : Brightness.light,
+      dynamicSchemeVariant: .fidelity,
     );
-    final lumenPalette = _materialPalette(materialTheme.colorScheme);
-    // Sem `brightness`, o kit assume o tema escuro.
+    final lumenPalette = _materialPalette(colorScheme);
     final lumenTheme = lumen.AppTheme.fromPalette(
       lumenPalette,
-      brightness: materialTheme.brightness,
+      brightness: colorScheme.brightness,
       style: lumenStyle,
     );
     return lumenTheme;
